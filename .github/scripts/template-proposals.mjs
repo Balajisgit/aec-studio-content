@@ -14,10 +14,11 @@ const gh = (...a) => run(process.env.GH_BIN || "gh", ...a);
 const DIR = "library/templates/proposals", NEW = /^([a-z][a-z0-9-]*)@(\d+\.\d+\.\d+)\.json$/, DEF = /^default-([a-z][a-z0-9-]*)\.json$/;
 // R155 step 2: a piece (a construction, the standards) changed where it was seen: piece-<kind>-<id>@<version>.json holds its
 // next version and the next version of each template made with it; one branch piece/<kind>-<id>-<version>, one pull request.
-const PIECE = /^piece-(construction|standards)-([a-z][a-z0-9-]*)@(\d+\.\d+\.\d+)\.json$/, PIECE_DIR = { construction: "library/constructions", standards: "library/standards" };
+const PIECE = /^piece-(construction|standards|typology)-([a-z][a-z0-9-]*)@(\d+\.\d+\.\d+)\.json$/, PIECE_DIR = { construction: "library/constructions", standards: "library/standards", typology: "library/typologies" };
 /** What the owner reads for a piece's change. */
 function pieceBody(rec) {
   const p = rec.piece, lines = [`Proposed from the Library: **${p.data.name}** as \`${p.data.id}\`.`, "", rec.note || "", ""];
+  if ((rec.also || []).length) { lines.push("What builds on it takes the new version too:", ""); for (const a of rec.also) lines.push(`- ${a.data.name}: \`${a.data.id}\``); lines.push(""); }
   if ((rec.templates || []).length) { lines.push("The templates made with it take the new version, each as its own next version:", ""); for (const t of rec.templates) lines.push(`- ${t.name}: \`${t.id}\``); lines.push(""); }
   const f = rec.from || {}; lines.push(`Made${f.piece ? ` from ${f.piece}` : ""}${f.by ? ` by ${f.by}` : ""}.`, "");
   lines.push("Nothing is changed in place: earlier versions stay, and a project moves only when someone moves it to the newer template. Merge to add it; close to turn it down (the proposal is then removed).");
@@ -54,9 +55,12 @@ if (cmd === "open") {
       if (tryGit("ls-remote", "--exit-code", "--heads", "origin", branch) !== null) { console.log(`${file}: its pull request is already open (branch ${branch}).`); continue; }
       if (existsSync(target)) { console.log(`::warning file=${DIR}/${file}::${target} is already there; this record can be removed.`); continue; }
       const tfiles = (rec.templates || []).map((t) => { const [ti, tv] = String(t.id).split("@"); return { t, dir: join("library/templates", ti), file: `library/templates/${ti}/${tv}.json` }; });
+      const bad = (rec.also || []).find((a) => !PIECE_DIR[a.kind] || !a.data || a.data.id !== `${a.id}@${a.version}` || existsSync(`${PIECE_DIR[a.kind]}/${a.id}/${a.version}.json`)); if (bad) { console.log(`::error file=${DIR}/${file}::also: ${bad.id}@${bad.version} is not sound or is already there`); failed++; continue; }
       const clash = tfiles.find((x) => existsSync(x.file)); if (clash) { console.log(`::error file=${DIR}/${file}::${clash.file} is already there: propose the change again from the Library`); failed++; continue; }
       git("checkout", "-q", "-B", branch, "origin/main");
       mkdirSync(join(PIECE_DIR[kind], id), { recursive: true }); writeFileSync(target, JSON.stringify(rec.piece.data, null, 2) + "\n"); const add = [target];
+      // R163: the kinds that build on a changed building kind take its new version, each as its own next version
+      for (const a of rec.also || []) { const af = `${PIECE_DIR[a.kind]}/${a.id}/${a.version}.json`; mkdirSync(join(PIECE_DIR[a.kind], a.id), { recursive: true }); writeFileSync(af, JSON.stringify(a.data, null, 2) + "\n"); add.push(af); }
       for (const x of tfiles) { mkdirSync(x.dir, { recursive: true }); writeFileSync(x.file, JSON.stringify(x.t, null, 2) + "\n"); add.push(x.file); }
       git("rm", "-q", join(DIR, file)); git("add", ...add);
       const title = `Library: ${rec.piece.data.name} ${version}${rec.note ? ` (${String(rec.note).replace(/^[^:]*:\s*/, "").replace(/\.$/, "").slice(0, 80)})` : ""}`;
@@ -86,7 +90,7 @@ if (cmd === "open") {
   }
   console.log(`template proposals: ${opened} opened, ${failed} with problems, ${files.length} on main`); process.exit(failed ? 1 : 0);
 } else if (cmd === "closed") {
-  const pm = /^piece\/(construction|standards)-(.+)-(\d+\.\d+\.\d+)$/.exec(arg || "");
+  const pm = /^piece\/(construction|standards|typology)-(.+)-(\d+\.\d+\.\d+)$/.exec(arg || "");
   if (pm) { const file = join(DIR, `piece-${pm[1]}-${pm[2]}@${pm[3]}.json`);
     if (existsSync(file)) { rmSync(file); git("add", "-A", DIR); git("commit", "-q", "-m", `Library: ${file} was not merged; its proposal is removed`); git("push", "-q", "origin", "HEAD:main"); console.log(`${file}: removed from main.`); } else console.log(`${file}: no record on main.`);
     tryGit("push", "-q", "origin", "--delete", arg); process.exit(0); }

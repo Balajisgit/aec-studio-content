@@ -105,12 +105,14 @@ try { const td = join(root, "library", "templates");
     if (id === "proposals") { // records the app commits (R77); the template-proposals Action turns each into a pull request
       for (const n of readdirSync(dir)) { if (n === ".gitkeep") continue; const rel = `library/templates/proposals/${n}`, m = /^(?:([a-z][a-z0-9-]*)@(\d+\.\d+\.\d+)|default-([a-z][a-z0-9-]*))\.json$/.exec(n);
         // R155 step 2: a piece changed where it was seen: its next version and the templates that take it, in one record
-        const pc = /^piece-(construction|standards)-([a-z][a-z0-9-]*)@(\d+\.\d+\.\d+)\.json$/.exec(n);
+        const pc = /^piece-(construction|standards|typology)-([a-z][a-z0-9-]*)@(\d+\.\d+\.\d+)\.json$/.exec(n);
         if (pc) { let r; try { r = JSON.parse(readFileSync(join(dir, n), "utf8")); } catch (e) { problems.push(`${rel}: ${e.message}`); continue; }
           if (!r.piece || r.piece.kind !== pc[1] || r.piece.id !== pc[2] || r.piece.version !== pc[3] || !r.piece.data || r.piece.data.id !== `${pc[2]}@${pc[3]}`) problems.push(`${rel}: piece must be {kind: ${pc[1]}, id: ${pc[2]}, version: ${pc[3]}, data} with data.id ${pc[2]}@${pc[3]}`);
-          for (const t of Array.isArray(r.templates) ? r.templates : []) if (!t || !/^[a-z][a-z0-9-]*@\d+\.\d+\.\d+$/.test(String(t.id)) || t[pc[1]] !== `${pc[2]}@${pc[3]}`) problems.push(`${rel}: each template has an id and is made with ${pc[2]}@${pc[3]}`);
+          const made = new Set([`${pc[2]}@${pc[3]}`, ...(Array.isArray(r.also) ? r.also : []).map((a) => a && a.data && a.data.id)]); // (R163: or with a kind that builds on it, in also)
+          for (const a of Array.isArray(r.also) ? r.also : []) if (!a || a.kind !== pc[1] || !a.data || a.data.id !== `${a.id}@${a.version}`) problems.push(`${rel}: also holds {kind: ${pc[1]}, id, version, data} with data.id id@version`);
+          for (const t of Array.isArray(r.templates) ? r.templates : []) if (!t || !/^[a-z][a-z0-9-]*@\d+\.\d+\.\d+$/.test(String(t.id)) || !made.has(t[pc[1]])) problems.push(`${rel}: each template has an id and is made with ${pc[2]}@${pc[3]}`);
           continue; }
-        if (!m) { problems.push(`${rel}: name it <id>@<version>.json, default-<id>.json or piece-<construction|standards>-<id>@<version>.json`); continue; } let r; try { r = JSON.parse(readFileSync(join(dir, n), "utf8")); } catch (e) { problems.push(`${rel}: ${e.message}`); continue; }
+        if (!m) { problems.push(`${rel}: name it <id>@<version>.json, default-<id>.json or piece-<construction|standards|typology>-<id>@<version>.json`); continue; } let r; try { r = JSON.parse(readFileSync(join(dir, n), "utf8")); } catch (e) { problems.push(`${rel}: ${e.message}`); continue; }
         if (m[1] && (!r.template || r.template.id !== `${m[1]}@${m[2]}`)) problems.push(`${rel}: template.id must be ${m[1]}@${m[2]}`);
         if (m[3] && r.default !== m[3]) problems.push(`${rel}: default must be ${m[3]}`); }
       continue; }
