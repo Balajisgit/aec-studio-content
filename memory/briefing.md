@@ -64,7 +64,6 @@ _The open requests (requests/ in the content repository)._
 - R80 · Blender jobs anywhere: on the owner's PC (Helper), in a Claude chat (through the Studio connector), or on the Studio's server when no PC is connected
 - R102 · Mixed use: several typologies in one project, and a programme in sections
 - R132 · chat
-- R162 · Three small gaps: three walls meeting honour butt, what stands on an Object starts at its top, a newer template is offered (in aec-studio#176)
 - R163 · A building kind's rooms changed where they are seen: a smallest size, a room kind added or taken out (in aec-studio#176)
 
 **A pipeline**
