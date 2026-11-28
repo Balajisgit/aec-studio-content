@@ -66,7 +66,7 @@ _The open requests (requests/ in the content repository)._
 - R132 · chat
 - R155 · The Library as the firm's knowledge: plain names, start from what we design, a sample building, Why is this here?, change it where you see it (in aec-studio#176)
 - R162 · Three small gaps: three walls meeting honour butt, what stands on an Object starts at its top, a newer template is offered (in aec-studio#176)
-- R163 · A building kind's rooms changed where they are seen: a smallest size, a room kind added or taken out
+- R163 · A building kind's rooms changed where they are seen: a smallest size, a room kind added or taken out (in aec-studio#176)
 
 **A pipeline**
 - R4 · Try Brief to Library on a real deck (planned)
