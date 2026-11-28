@@ -71,7 +71,7 @@ _The open requests (requests/ in the content repository)._
 
 **The Library**
 - R1 · Propose test1's WC and basin to the Library when wanted · from project test1
-- R164 · Villa on the current standards, so a change to the standards reaches it
+- R164 · Villa on the current standards, so a change to the standards reaches it (in aec-studio-content#95)
 
 **A setting**
 - R8 · Optional: COPY_DIR=D:\aec in .env for the folder copy
