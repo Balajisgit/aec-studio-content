@@ -104,7 +104,13 @@ try { const td = join(root, "library", "templates");
   for (const id of readdirSync(td)) { const dir = join(td, id);
     if (id === "proposals") { // records the app commits (R77); the template-proposals Action turns each into a pull request
       for (const n of readdirSync(dir)) { if (n === ".gitkeep") continue; const rel = `library/templates/proposals/${n}`, m = /^(?:([a-z][a-z0-9-]*)@(\d+\.\d+\.\d+)|default-([a-z][a-z0-9-]*))\.json$/.exec(n);
-        if (!m) { problems.push(`${rel}: name it <id>@<version>.json or default-<id>.json`); continue; } let r; try { r = JSON.parse(readFileSync(join(dir, n), "utf8")); } catch (e) { problems.push(`${rel}: ${e.message}`); continue; }
+        // R155 step 2: a piece changed where it was seen: its next version and the templates that take it, in one record
+        const pc = /^piece-(construction|standards)-([a-z][a-z0-9-]*)@(\d+\.\d+\.\d+)\.json$/.exec(n);
+        if (pc) { let r; try { r = JSON.parse(readFileSync(join(dir, n), "utf8")); } catch (e) { problems.push(`${rel}: ${e.message}`); continue; }
+          if (!r.piece || r.piece.kind !== pc[1] || r.piece.id !== pc[2] || r.piece.version !== pc[3] || !r.piece.data || r.piece.data.id !== `${pc[2]}@${pc[3]}`) problems.push(`${rel}: piece must be {kind: ${pc[1]}, id: ${pc[2]}, version: ${pc[3]}, data} with data.id ${pc[2]}@${pc[3]}`);
+          for (const t of Array.isArray(r.templates) ? r.templates : []) if (!t || !/^[a-z][a-z0-9-]*@\d+\.\d+\.\d+$/.test(String(t.id)) || t[pc[1]] !== `${pc[2]}@${pc[3]}`) problems.push(`${rel}: each template has an id and is made with ${pc[2]}@${pc[3]}`);
+          continue; }
+        if (!m) { problems.push(`${rel}: name it <id>@<version>.json, default-<id>.json or piece-<construction|standards>-<id>@<version>.json`); continue; } let r; try { r = JSON.parse(readFileSync(join(dir, n), "utf8")); } catch (e) { problems.push(`${rel}: ${e.message}`); continue; }
         if (m[1] && (!r.template || r.template.id !== `${m[1]}@${m[2]}`)) problems.push(`${rel}: template.id must be ${m[1]}@${m[2]}`);
         if (m[3] && r.default !== m[3]) problems.push(`${rel}: default must be ${m[3]}`); }
       continue; }

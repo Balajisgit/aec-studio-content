@@ -36,7 +36,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
   closed:
-    if: github.event_name == 'pull_request' && !github.event.pull_request.merged && startsWith(github.event.pull_request.head.ref, 'template/') && github.event.pull_request.head.repo.full_name == github.repository
+    if: github.event_name == 'pull_request' && !github.event.pull_request.merged && (startsWith(github.event.pull_request.head.ref, 'template/') || startsWith(github.event.pull_request.head.ref, 'piece/')) && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
