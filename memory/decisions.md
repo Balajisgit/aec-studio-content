@@ -185,3 +185,10 @@ Every decision, newest last, with the session it was made in.
 - **2026-11-27 · Session 52** — Owner on R150's questions: "As u suggest. For doors, windows - scripts like structure it or by hand when manual"; "Ok" to build; "Merge and do that 2 steps"; "Ok do"; "Merge".
 - **2026-11-27 · Session 52** — Owner on the Workplace typology: "1. variants 2. firm codes - may be india codes as rules or whichever fits 3. ok", then "ok" to the typology, a fit-out construction and the templates 2.0.0; "merge".
 - **2026-11-27 · Session 52** — Owner: "any project should record a program even when the brief or starting prompt doesn not include one", then "agree", "quietly" and "ok" to a level starting from the floor below; "build r151 and 152"; "merge and wrap up".
+- **2026-11-29 · Session 53** — Owner on wall joins: "Rather than replacing, give as configurations like centre , left and right justifications"; "Object params is ok as u suggest"; "When two different objects meets(either top or side), face orientation is the params as like justification for similar objects."; "Ok build".
+- **2026-11-29 · Session 53** — Owner: "Ok build it. Also calibration, scale and uom settings are needed.", then "Yes. Build it"; on a traced plan: "Ok with it as a layer."
+- **2026-11-29 · Session 53** — Owner: "Do section 1 and then section 4" and "Merge and do next": #169, #170, content#89, #90, then #171, #172 merged.
+- **2026-11-29 · Session 53** — Owner on the five kernel items left: "Do 1,2,3,4,5"; then "Merge and build" (#174, content#92 merged; R161 built) and "Merge" (#175, content#93, #173, content#91).
+- **2026-11-29 · Session 53** — Owner on R155 step 2 and the three gaps: "Do this"; "Ok" to room kinds and smallest sizes first; "Do Merges as per the order": content#94, then #176.
+- **2026-11-29 · Session 53** — Rule kept: nothing in the Library changes in place. A piece changed where it is seen is a new version of it and of each template made with it; a piece or template with a change waiting goes first.
+- **2026-11-29 · Session 53** — Owner: "Update first and wrap up": staging and the online preview brought to main, then this record.

@@ -1,6 +1,6 @@
 # Briefing
 
-_Generated from memory/core.md and memory/sessions/; do not edit by hand. Next session: 53._
+_Generated from memory/core.md and memory/sessions/; do not edit by hand. Next session: 54._
 
 ## What this is
 
@@ -80,6 +80,31 @@ _The open requests (requests/ in the content repository)._
 - R9 · Fix or confirm the example model's P1 parameters; clean up the old app's runs/ helper files
 
 ## Recent sessions
+
+### Session 53 · 2026-11-29 · How walls sit and meet (R156), units, scale and tracing (R157, R159), the kernel study finished (R158, R160-R162), the Library as the firm's knowledge (R155), test fit for deep floors (R131)
+The kernel study was carried through: walls say where they sit and how they meet, design numbers left the kernel, an Object can stand on another. Projects got units, a drawing scale and plans to trace. The Library gained a page for every piece of the firm's knowledge, changed where it is seen. All merged at the owner's word; staging and the preview updated.
+
+Done:
+- R156, R120 (aec-studio#169, content#89): justify (centre, left, right), corner (mitre, butt), priority and align as Object parameters; doors and windows sit in the wall's body; a wall lines up over the wall below by a relationship.
+- R157, R159 (aec-studio#170, #172, content#90): lengths and areas in the project's units (mm, m, ft-in), a drawing scale and print sheet, a plan or PDF traced as a layer, calibrated, turned and straightened.
+- R158 (aec-studio#171): curves held to the no-crossing rule (I4), labels their own rule (I14), one rule list I1-I14.
+- R160 (aec-studio#174, content#92): design numbers out of the kernel into setOut (share 250, step 10, near 500); stands-on and lets-light; primers.js in parts (kernel/primers/); kernel/carry/ for what brings old models forward; cuts-floor-above and slab_above retired.
+- R161 (aec-studio#175, content#93): a Setting out row in Model defaults; furniture.table-lamp, the first Object that stands on another; workplace templates 2.2.0 and fit-out 1.2.0 with the glazed walls that say lets-light.
+- R162 (aec-studio#176, content#94): three walls meeting at angles honour butt; what stands on an Object starts at its top (lamp 1.1.0); Model defaults offers a newer version of the project's template.
+- R155 (aec-studio#168 step 1, #176 step 2): the Library opens on what we design; shelves for How we build, Our standards, Codes we follow, How we work; each piece's page with what it depends on and what is made with it.
+- R155 step 2, R163 (#176, content#94): change it where it is seen: floor to floor, the standards' sizes, module, setting out and scale, a building kind's rooms; one proposal makes the piece's next version and each template's, as one pull request.
+- R131 (aec-studio#173, content#91): workplace test fit 4.0.0 puts rooms round the cores as well as the facade; on a rebuilt 63 by 75 m floor all 93 rooms placed (3.0.0: 63). Not run on the owner's DLF 9A project.
+- Fixed on the way: a room's clear size was measured to the kernel's 230; it now reads the real wall the rules will put there (roomWallOf).
+- 539 tests, smoke and canvas pass on main; staging and the online preview updated to app 2ebb3b6, content 21fcee5.
+
+Decided:
+- Owner on wall joins: "Rather than replacing, give as configurations like centre , left and right justifications"; "Object params is ok as u suggest"; "When two different objects meets(either top or side), face orientation is the params as like justification for similar objects."; "Ok build".
+- Owner: "Ok build it. Also calibration, scale and uom settings are needed.", then "Yes. Build it"; on a traced plan: "Ok with it as a layer."
+- Owner: "Do section 1 and then section 4" and "Merge and do next": #169, #170, content#89, #90, then #171, #172 merged.
+- Owner on the five kernel items left: "Do 1,2,3,4,5"; then "Merge and build" (#174, content#92 merged; R161 built) and "Merge" (#175, content#93, #173, content#91).
+- Owner on R155 step 2 and the three gaps: "Do this"; "Ok" to room kinds and smallest sizes first; "Do Merges as per the order": content#94, then #176.
+- Rule kept: nothing in the Library changes in place. A piece changed where it is seen is a new version of it and of each template made with it; a piece or template with a change waiting goes first.
+- Owner: "Update first and wrap up": staging and the online preview brought to main, then this record.
 
 ### Session 52 · 2026-11-27 · Templates in three parts and a placing engine (R150), Structure it, Doors and windows, the Workplace typology (R153), a programme always (R151), levels from below (R152)
 What the model defaults place became rules in the content, read by one placing engine. Templates are now a Typology, a Construction and Standards; Villa 2.0.0 builds an RCC frame house from lines and names. Scripts propose columns, doors and windows. A researched Workplace typology with variants and India codes followed, then a programme for every project and floors that start from the one below. All merged at the owner's word.
@@ -168,19 +193,9 @@ Decided:
 - Owner: "dont square off": a floor is drawn with its real outline and its columns.
 - Owner on R125: "yes do now", then "merge".
 
-### Session 48 · 2026-11-24 · Script room-areas proposed
-A no-token script that lists every room's net and gross area was written in the chat, tried on two projects and sent as a proposal for the owner to merge.
-
-Done:
-- room-areas@1.0.0 proposed (report; project scope; reads project and library): level, room, use, net and gross m², totals; notes unnamed rooms and rooms with no use
-- Calculation tried on L-type office floor (19 rooms); final version tried in full on test1 (8 rooms)
-- Not tested: curved walls, several levels, plot/footprint/void left out, wall thickness set by hand
-
-Decided:
-- Owner: "start a cloud session to make a script that lists every room's area"; the session could not start (R119), so offered to write it in the chat: "A"
-
 ## Earlier sessions
 
+- **48** · 2026-11-24 · Script room-areas proposed — A no-token script that lists every room's net and gross area was written in the chat, tried on two projects and sent as a proposal for the owner to merge.
 - **47** · 2026-11-23 · R116 done: Innowa writes plans, skills and scripts stand alone, plans that work are saved as playbooks, the fixed pipelines retire — R116 steps 2 to 4 were built and merged at the owner's word. Innowa writes a plan for an ask from skills and scripts, or picks a playbook that suits; a plan that changes the project or the Library waits for his OK; a plan that worked is saved as a playbook; scripts give layouts, reports or files; the old fixed pipelines and lone agents are gone.
 - **46** · 2026-11-22 · R115 done (Innowa works playbook steps in the chat) and R116 begun: skills, scripts, tools and dynamic playbooks, with the owner's gates fixed in the app — Pipelines felt slow and narrow, so Innowa now works a playbook's steps itself in the chat, with the owner, instead of cold agents per stage. Office floor plan, Programme from a brief, Read a brief and Make an Object run this way. The owner then chose skills, scripts, tools and plans Innowa assembles over fixed pipelines (R116); step 1, the owner's gates in the app, is merged.
 - **45** · 2026-11-21 · R110, R111, R112 done: a dragged Object follows the pointer, a new project from the canvas, requests answer at once and can be edited — The three small fixes noted on the PC were built in one pull request and merged at the owner's word. Dragging an Object on the canvas no longer lags, a new project is made from the canvas's project list, and noting a request no longer holds the app while GitHub is reached; requests can now be edited.
