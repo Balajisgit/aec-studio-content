@@ -67,6 +67,7 @@ _The open requests (requests/ in the content repository)._
 - R173 · Inline canvas in a Claude chat: draw on it (walls, rooms, doors, moving things), each a logged step that can be undone
 - R174 · Cards in a Claude chat: a run's decision with buttons, design options side by side, the Library as a picker, the programme as a table
 - R175 · Connector tool gaps: memory through the connector (load and wrap up without cloning), files out, exports, requests edited and settled
+- R176 · Progress for long work through the connector: a run or a script says how far it is, so a Claude chat does not look stuck
 
 **A pipeline**
 - R4 · Try Brief to Library on a real deck (planned)
