@@ -65,6 +65,7 @@ _The open requests (requests/ in the content repository)._
 - R102 · Mixed use: several typologies in one project, and a programme in sections
 - R171 · Fixes found while taking DLF 9A through the Office floor plan playbook: collect them, then do them all once the project is complete · from project DLF IT SEZ Block 9A – tech office
 - R173 · Inline canvas in a Claude chat: draw on it (walls, rooms, doors, moving things), each a logged step that can be undone
+- R174 · Cards in a Claude chat: a run's decision with buttons, design options side by side, the Library as a picker, the programme as a table
 
 **A pipeline**
 - R4 · Try Brief to Library on a real deck (planned)
