@@ -67,7 +67,6 @@ _The open requests (requests/ in the content repository)._
 - R173 · Inline canvas in a Claude chat: draw on it (walls, rooms, doors, moving things), each a logged step that can be undone
 - R174 · Cards in a Claude chat: a run's decision with buttons, design options side by side, the Library as a picker, the programme as a table
 - R176 · Progress for long work through the connector: a run or a script says how far it is, so a Claude chat does not look stuck
-- R177 · Drawing by hand with no model defaults: units, drawing scale and walls that sit left or right (in aec-studio#185)
 
 **A pipeline**
 - R4 · Try Brief to Library on a real deck (planned)
