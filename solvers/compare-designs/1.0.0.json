@@ -1,0 +1,14 @@
+{
+  "id": "compare-designs",
+  "name": "Compare two design options",
+  "about": "What changed between the design option the run is on and another of the project (the preferred one when not said), thing by thing: added, removed, moved (by how much), set differently (its parameters, with what they were and are), swapped for another Object, and rooms added, removed or renamed. Design options are full copies, so a thing keeps its id in each. Nothing is changed.",
+  "useWhen": "The owner wants to know how one design option differs from another: an As built option against the chosen design, an option against the one it was copied from, before choosing between them.",
+  "gives": "report",
+  "scopes": ["project"],
+  "reads": ["designs"],
+  "settings": {
+    "against": { "name": "Compare with (preferred, first, or a design option's name or id)", "kind": "text", "default": "preferred" },
+    "tolerance": { "name": "Moves smaller than this are not counted", "kind": "mm", "default": 5, "min": 0 }
+  },
+  "timeoutSeconds": 30
+}
