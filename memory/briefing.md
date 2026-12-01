@@ -67,7 +67,7 @@ _The open requests (requests/ in the content repository)._
 - R173 · Inline canvas in a Claude chat: draw on it (walls, rooms, doors, moving things), each a logged step that can be undone
 - R174 · Cards in a Claude chat: a run's decision with buttons, design options side by side, the Library as a picker, the programme as a table
 - R176 · Progress for long work through the connector: a run or a script says how far it is, so a Claude chat does not look stuck
-- R182 · Add-ons: firm features declared in the content, with records kept beside the model
+- R182 · Add-ons: firm features declared in the content, with records kept beside the model (in aec-studio#191)
 - R187 · IFC import for model integration
 
 **A pipeline**
