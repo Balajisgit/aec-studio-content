@@ -1,0 +1,12 @@
+{
+ "catalogue": 1,
+ "line": "Floor-mounted, with cistern",
+ "uses": [],
+ "ifc": "IfcSanitaryTerminal",
+ "keywords": [
+  "wc",
+  "ewc",
+  "toilet",
+  "water closet"
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "catalogue": 1,
+ "line": "By its modules",
+ "uses": [],
+ "ifc": "IfcSwitchingDevice",
+ "keywords": [
+  "switch",
+  "switch board",
+  "sb"
+ ]
+}

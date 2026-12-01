@@ -1,0 +1,65 @@
+{
+  "id": "electrical.cctv-camera@1.0.0",
+  "name": "CCTV camera",
+  "contract": "electrical.cctv-camera",
+  "kind": "cctv",
+  "behaves": [],
+  "about": "A CCTV camera, turned the way it looks (its Placement's turn). Its height is the Placement's: how far above the floor it is fixed (z).",
+  "params": {
+    "diameter": 120,
+    "depth": 100
+  },
+  "limits": {
+    "diameter": {
+      "min": 60,
+      "max": 300,
+      "step": 5
+    },
+    "depth": {
+      "min": 40,
+      "max": 300,
+      "step": 5
+    }
+  },
+  "symbol2d": [
+    {
+      "name": "body",
+      "shape": "circle",
+      "at": [
+        "0",
+        "0"
+      ],
+      "r": "diameter / 2",
+      "style": "outline"
+    },
+    {
+      "name": "view",
+      "shape": "line",
+      "count": "2",
+      "from": [
+        "0",
+        "0"
+      ],
+      "to": [
+        "diameter / 2",
+        "(i == 0 ? -1 : 1) * diameter / 4"
+      ],
+      "style": "thin"
+    }
+  ],
+  "primitive3d": [
+    {
+      "name": "body",
+      "shape": "cylinder",
+      "at": [
+        "0",
+        "0",
+        "0"
+      ],
+      "size": [
+        "diameter",
+        "depth"
+      ]
+    }
+  ]
+}

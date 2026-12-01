@@ -1,0 +1,77 @@
+{
+  "id": "electrical.switch-board@1.0.0",
+  "name": "Switch board",
+  "contract": "electrical.switch-board",
+  "kind": "switch",
+  "behaves": [],
+  "about": "A switch board on the wall, as wide as its modules. Its height is the Placement's: how far above the floor it is fixed (z).",
+  "params": {
+    "modules": 4,
+    "module": 40,
+    "depth": 50,
+    "height": 120
+  },
+  "limits": {
+    "modules": {
+      "min": 1,
+      "max": 18,
+      "step": 1
+    },
+    "module": {
+      "min": 20,
+      "max": 80,
+      "step": 5
+    },
+    "depth": {
+      "min": 20,
+      "max": 100,
+      "step": 5
+    },
+    "height": {
+      "min": 60,
+      "max": 300,
+      "step": 5
+    }
+  },
+  "symbol2d": [
+    {
+      "name": "plate",
+      "shape": "rect",
+      "at": [
+        "0",
+        "0"
+      ],
+      "size": [
+        "modules * module",
+        "depth"
+      ],
+      "style": "fill"
+    },
+    {
+      "name": "mark",
+      "shape": "text",
+      "at": [
+        "0",
+        "depth"
+      ],
+      "text": "S",
+      "h": 90
+    }
+  ],
+  "primitive3d": [
+    {
+      "name": "plate",
+      "shape": "box",
+      "at": [
+        "0",
+        "0",
+        "0"
+      ],
+      "size": [
+        "modules * module",
+        "depth",
+        "height"
+      ]
+    }
+  ]
+}
