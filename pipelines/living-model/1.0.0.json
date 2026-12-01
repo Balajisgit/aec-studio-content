@@ -1,0 +1,70 @@
+{
+  "id": "living-model@1.0.0",
+  "name": "Living model",
+  "playbook": true,
+  "about": "A playbook to keep an as-built model true after handover: each change on site (a wall moved, a fitting replaced, a room refitted) is recorded with Site photos, Innowa brings the As built model in step with the records since the last round, you accept, and the report says what changed this round. Run it whenever the building changes; each round is dated in the log.",
+  "useWhen": "A building's As built model has been handed over (the As built playbook ran) and the building changes afterwards: a refit, a repair, a new fitting, a periodic survey.",
+  "scopes": ["project"],
+  "input": {
+    "notes": true,
+    "files": true,
+    "about": "Start it on the As built design option. In the notes: what changed on site and since when (yyyy-mm-dd): the date of the last round."
+  },
+  "rules": [
+    { "id": "R1", "text": "Only what changed since the last round: read the records since its date, and change only what they speak of." },
+    { "id": "R2", "text": "Nothing reaches the As built model until the owner accepts; every change is a step with its record in its why." },
+    { "id": "R3", "text": "Say what you did in a sentence or two at each step_done, and what you left for the owner." }
+  ],
+  "steps": [
+    {
+      "kind": "stage",
+      "id": "since",
+      "name": "What changed on site",
+      "by": "innowa",
+      "outcome": "The owner knows the records since the last round: how many, by verdict, about what.",
+      "instructions": [
+        "Read the date of the last round from the notes (ask the owner when it is not there) and the records since then (record_list with since).",
+        "Say in a few lines what they speak of: how many records, by verdict, on which levels."
+      ],
+      "tools": ["run_inputs", "project_summary", "record_list"],
+      "checks": ["as-built-ready"]
+    },
+    {
+      "kind": "stage",
+      "id": "correct",
+      "name": "Bring the model up to date",
+      "by": "innowa",
+      "outcome": "The As built model, on the run's draft, says what the records since the last round found.",
+      "instructions": [
+        "Follow the skill as-built-corrections with the records since the last round only.",
+        "Show a picture of each level you changed (project_picture) and say what you changed and what you need decided."
+      ],
+      "skills": ["as-built-corrections"],
+      "tools": ["run_inputs", "record_list", "project_ops", "project_model", "project_look", "project_at", "project_section", "project_picture", "project_edit", "library_list"],
+      "checks": ["model-sound"]
+    },
+    {
+      "kind": "decision",
+      "id": "accept",
+      "name": "Accept this round",
+      "question": "Put this round's changes into the As built model? Send it back with what to change.",
+      "form": "confirm",
+      "places": "draft",
+      "sendBack": "correct"
+    },
+    {
+      "kind": "stage",
+      "id": "report",
+      "name": "The report after this round",
+      "outcome": "The as-built report as the building stands now.",
+      "solver": "as-built-report",
+      "checks": ["report-made"],
+      "retries": 0
+    }
+  ],
+  "output": {
+    "id": "living-model",
+    "name": "As-built model, kept true",
+    "about": "The As built design option in step with the building after this round, each change a dated step with its record, and the report."
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "id": "as-built-ready",
+  "name": "Ready to record as built",
+  "about": "R186: the run is on a copy of the chosen design (the As built design option, not the first), and an add-on that records a verdict (Site photos) is switched on for the project.",
+  "implementedBy": "app: managers/pipelines/checks.js"
+}
