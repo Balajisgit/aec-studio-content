@@ -192,3 +192,7 @@ Every decision, newest last, with the session it was made in.
 - **2026-11-29 · Session 53** — Owner on R155 step 2 and the three gaps: "Do this"; "Ok" to room kinds and smallest sizes first; "Do Merges as per the order": content#94, then #176.
 - **2026-11-29 · Session 53** — Rule kept: nothing in the Library changes in place. A piece changed where it is seen is a new version of it and of each template made with it; a piece or template with a change waiting goes first.
 - **2026-11-29 · Session 53** — Owner: "Update first and wrap up": staging and the online preview brought to main, then this record.
+- **2026-12-01 · Session 54** — Owner on drawing by hand with no defaults: "Go ahead and build", then "Merge" (#185).
+- **2026-12-01 · Session 54** — Owner: "analyse the right and left panelitems - and look for redinancy and tidy up"; nothing removed, only folded or moved.
+- **2026-12-01 · Session 54** — Owner on Measure, Calibrate and the scale chip: "I ll go by ur suggestions on this": Calibrate scales a traced plan or the drawing, Measure stays temporary (keeping dimensions later), the 1:100 chip on the tool bar.
+- **2026-12-01 · Session 54** — Owner: "merge": #186, then #187 (rebased onto #186 first).

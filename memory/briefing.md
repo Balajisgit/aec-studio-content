@@ -1,6 +1,6 @@
 # Briefing
 
-_Generated from memory/core.md and memory/sessions/; do not edit by hand. Next session: 54._
+_Generated from memory/core.md and memory/sessions/; do not edit by hand. Next session: 55._
 
 ## What this is
 
@@ -83,6 +83,23 @@ _The open requests (requests/ in the content repository)._
 - R9 · Fix or confirm the example model's P1 parameters; clean up the old app's runs/ helper files
 
 ## Recent sessions
+
+### Session 54 · 2026-12-01 · Drawing by hand with no model defaults (R177), the canvas panels tidied, Measure and Calibrate on the tool bar and the drawing scale chip (R178)
+Questions on where units and wall justify live showed gaps when drawing by hand, so units, scale and walls from the Library came to projects with no template. The canvas panels were tidied: folded groups, actions under the name. Measure and Calibrate joined the tool bar, with a kernel scale step and the drawing scale as a chip. All merged at the owner's word.
+
+Done:
+- Loaded context. Answered where units are set, where the wall tool is (the Line tool, Draw as) and why justify was missing (walls on Object versions before R156).
+- R177 (aec-studio#185): Units and Drawing scale shown with no template, the project's own (lookOf); the Line tool draws any line Object in the Library with Sits; library.list says sits; the inspector offers Move to the newest version for a wall with no justify.
+- Canvas panels tidied (aec-studio#186): Model defaults folded into Walls and beams, Units and drawing, Setting out; Print beside the drawing scale; Canvas picker last and only with a choice; Delete, Match, Done under the name; Arrange and Why folded; folds remembered per browser.
+- Explained Your layers: the project's own groups (an option, a phase, a trade); making and assigning them is a step, hiding and locking only this browser's view.
+- R178 (aec-studio#187): Measure (M) with lengths, angles, total and area, changing nothing; Calibrate (K) with the distance typed in the panel, for a traced plan or the drawing; a kernel scale operation; the drawing scale chip on the tool bar.
+- 581 tests and the GitHub browser checks pass on main. Staging and the online preview were not updated.
+
+Decided:
+- Owner on drawing by hand with no defaults: "Go ahead and build", then "Merge" (#185).
+- Owner: "analyse the right and left panelitems - and look for redinancy and tidy up"; nothing removed, only folded or moved.
+- Owner on Measure, Calibrate and the scale chip: "I ll go by ur suggestions on this": Calibrate scales a traced plan or the drawing, Measure stays temporary (keeping dimensions later), the 1:100 chip on the tool bar.
+- Owner: "merge": #186, then #187 (rebased onto #186 first).
 
 ### Session 53 · 2026-11-29 · How walls sit and meet (R156), units, scale and tracing (R157, R159), the kernel study finished (R158, R160-R162), the Library as the firm's knowledge (R155), test fit for deep floors (R131)
 The kernel study was carried through: walls say where they sit and how they meet, design numbers left the kernel, an Object can stand on another. Projects got units, a drawing scale and plans to trace. The Library gained a page for every piece of the firm's knowledge, changed where it is seen. All merged at the owner's word; staging and the preview updated.
@@ -173,31 +190,9 @@ Decided:
 - Owner on notes: "make notes recorded in the model json whoever creates", then "ok" to keeping them outside the model itself.
 - Owner: "merge" (#144); "merge" (#145, content#76); "lets merge together. so build wat left in the order", then "Merge first and wrap up" (#146 to #149).
 
-### Session 49 · 2026-11-24 · The Studio connector (R81), hosted skills (R118), cloud sessions removed (R119), runs that never stop halfway (R121 to R124), files through the connector (R125)
-Claude in claude.ai now works in the Studio as the person, through the connector. Cloud sessions were found never to start and were removed at the owner's word: Innowa makes scripts and skills in its own chat. A run whose app step fails now passes it to Innowa, never lands on newer work, and the test fit reads real floor shapes and columns.
-
-Done:
-- R117 built and merged (aec-studio#136, #137, #138; content#71, #72): skills load the way Claude loads them; drafts tried on the owner's work first.
-- R81: the Studio connector, OAuth and /mcp (aec-studio#139); never approves, merges or releases.
-- R118: skills in a chat on a PC's Helper on the hosted Studio, Helper 2h (aec-studio#140).
-- R119: cloud sessions never started (the CLI starts one only in a real terminal); removed (aec-studio#141, content#74). Innowa makes scripts and skills in its chat; app code goes to a claude.ai chat.
-- room-areas script merged (content#73), written by Innowa in its chat.
-- R121: a run checks its project has not moved on before its draft or pick goes in; offers to redo on the project as it is (aec-studio#142).
-- R122: an app step can fall back to Innowa inside the run; Office floor plan 1.2.0 uses it (aec-studio#142, content#75).
-- R123: workplace test fit 3.0.0 reads non-rectangular floors (voids, notches, bumps) and keeps desks, tables and booths off columns (content#75).
-- R124: runs worked by Claude through the connector say so in the Studio's chat and on the run page (aec-studio#142).
-- R125: files_put saves a file from a claude.ai chat into a project's files (aec-studio#143). 407 tests, smoke and canvas pass.
-
-Decided:
-- Owner on cloud sessions: "innowa will use claude.ai itself to write the script and proposes even the larger one too. even i wanted this only", then "ok" to removing them; and "merge".
-- Owner: "both are different connectors ... use BuilderPluss Studio tools" (the older BuilderPluss connector stays unused).
-- Owner: "ok make as requuests for ths fixes and do all in the order" (R121 to R124), then "merge".
-- Owner: "no need to update this all the time. will do once a while": staging and the online preview are updated only when he asks.
-- Owner: "dont square off": a floor is drawn with its real outline and its columns.
-- Owner on R125: "yes do now", then "merge".
-
 ## Earlier sessions
 
+- **49** · 2026-11-24 · The Studio connector (R81), hosted skills (R118), cloud sessions removed (R119), runs that never stop halfway (R121 to R124), files through the connector (R125) — Claude in claude.ai now works in the Studio as the person, through the connector. Cloud sessions were found never to start and were removed at the owner's word: Innowa makes scripts and skills in its own chat. A run whose app step fails now passes it to Innowa, never lands on newer work, and the test fit reads real floor shapes and columns.
 - **48** · 2026-11-24 · Script room-areas proposed — A no-token script that lists every room's net and gross area was written in the chat, tried on two projects and sent as a proposal for the owner to merge.
 - **47** · 2026-11-23 · R116 done: Innowa writes plans, skills and scripts stand alone, plans that work are saved as playbooks, the fixed pipelines retire — R116 steps 2 to 4 were built and merged at the owner's word. Innowa writes a plan for an ask from skills and scripts, or picks a playbook that suits; a plan that changes the project or the Library waits for his OK; a plan that worked is saved as a playbook; scripts give layouts, reports or files; the old fixed pipelines and lone agents are gone.
 - **46** · 2026-11-22 · R115 done (Innowa works playbook steps in the chat) and R116 begun: skills, scripts, tools and dynamic playbooks, with the owner's gates fixed in the app — Pipelines felt slow and narrow, so Innowa now works a playbook's steps itself in the chat, with the owner, instead of cold agents per stage. Office floor plan, Programme from a brief, Read a brief and Make an Object run this way. The owner then chose skills, scripts, tools and plans Innowa assembles over fixed pipelines (R116); step 1, the owner's gates in the app, is merged.
