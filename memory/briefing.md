@@ -78,6 +78,7 @@ _The open requests (requests/ in the content repository)._
 - R76 · Hybrid render: a quick Blender render and product mask, then Krea enhance as a firm script with the firm's own Krea key
 - R185 · Scripts: compare two design options, and the as-built report
 - R186 · Playbooks for a living model: as-built, living model, model integration, clash detection
+- R188 · Clash detection Script and an Issues add-on
 
 **The Library**
 - R1 · Propose test1's WC and basin to the Library when wanted · from project test1
