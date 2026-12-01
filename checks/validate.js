@@ -7,7 +7,7 @@ import { settingProblem } from "./settings.mjs";
 import { KINDS as PROPOSAL_KINDS, recordProblems } from "../.github/scripts/proposals.mjs";
 
 const root = join(fileURLToPath(import.meta.url), "..", ".."), problems = [];
-const TOP = new Set(["pipelines", "agents", "skills", "checks", "solvers", "panels", "library", "canvases", "memory", "lessons", "requests", "docs", "scripts", "proposals", "settings.json", "README.md", "package.json", ".github", ".gitkeep"]);
+const TOP = new Set(["pipelines", "agents", "skills", "checks", "solvers", "panels", "library", "canvases", "memory", "lessons", "requests", "docs", "scripts", "proposals", "addons", "settings.json", "README.md", "package.json", ".github", ".gitkeep"]);
 for (const n of readdirSync(root)) if (!n.startsWith(".git") && !TOP.has(n)) problems.push(`${n}: not part of the content layout (see README.md)`);
 const walk = (d) => { for (const n of readdirSync(d)) { if (n === ".git" || n === "node_modules") continue; const f = join(d, n); if (statSync(f).isDirectory()) walk(f); else if (n.endsWith(".json")) {
   try { JSON.parse(readFileSync(f, "utf8")); } catch (e) { problems.push(`${relative(root, f).split(sep).join("/")}: not valid JSON (${e.message})`); } } } };
@@ -343,4 +343,18 @@ for (const n of (() => { try { return readdirSync(join(root, "skills")); } catch
 for (const kind of (() => { try { return readdirSync(join(root, "proposals")); } catch { return []; } })()) { if (kind === ".gitkeep" || kind === "README.md") continue;
   if (!PROPOSAL_KINDS[kind]) { problems.push(`proposals/${kind}: the kinds are ${Object.keys(PROPOSAL_KINDS).join(", ")}`); continue; }
   for (const n of readdirSync(join(root, "proposals", kind))) { if (n === ".gitkeep") continue; let rec = null; try { rec = JSON.parse(readFileSync(join(root, "proposals", kind, n), "utf8")); } catch { continue; } problems.push(...recordProblems(kind, n, rec)); } }
+// addons/<id>/<version>.json (R182): a firm's feature declared as content. The app checks one fully (managers/projects/addons.js); here
+// the shape the app relies on: its id matches where it is kept, a name, what it is for, what a record hangs on, its fields
+const FTYPES = ["text", "longtext", "number", "length", "date", "choice", "photos", "person"];
+for (const id of (() => { try { return readdirSync(join(root, "addons")); } catch { return []; } })()) { if (id === ".gitkeep" || id === "README.md") continue;
+  if (!/^[a-z][a-z0-9-]*$/.test(id)) { problems.push(`addons/${id}: an add-on's folder is its id, lower case with hyphens`); continue; }
+  for (const f of readdirSync(join(root, "addons", id))) { const rel = `addons/${id}/${f}`, m = /^(\d+\.\d+\.\d+)\.json$/.exec(f); if (!m) { problems.push(`${rel}: an add-on is kept as <version>.json`); continue; }
+    let a = null; try { a = JSON.parse(readFileSync(join(root, rel), "utf8")); } catch (e) { problems.push(`${rel}: not JSON (${e.message})`); continue; }
+    if (a.id !== `${id}@${m[1]}`) problems.push(`${rel}: its id is ${a.id}, kept as ${id}@${m[1]}`);
+    if (!a.name || !a.about) problems.push(`${rel}: name and about are required`);
+    if (!Array.isArray(a.on) || !a.on.length || a.on.some((x) => !["element", "level", "project"].includes(x))) problems.push(`${rel}: on lists element, level or project`);
+    const F = Array.isArray(a.fields) ? a.fields : []; if (!F.length) problems.push(`${rel}: fields lists what a record holds`);
+    const keys = new Set(); for (const fl of F) { if (!fl || !/^[a-z][a-z0-9_]{0,30}$/.test(String(fl.key || "")) || keys.has(fl.key)) problems.push(`${rel}: each field has its own short key`); else keys.add(fl.key);
+      if (!FTYPES.includes(fl && fl.type)) problems.push(`${rel}: field ${fl && fl.key}: type is one of ${FTYPES.join(", ")}`);
+      if (fl && fl.type === "choice" && (!Array.isArray(fl.options) || !fl.options.length || (fl.default != null && !fl.options.some((o) => o.id === fl.default)))) problems.push(`${rel}: field ${fl.key}: a choice lists its options, and its default is one of them`); } } }
 console.log(`content: ${problems.length} problem${problems.length === 1 ? "" : "s"}`); process.exit(problems.length ? 1 : 0);

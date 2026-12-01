@@ -33,6 +33,8 @@ library/codes/<id>/<version>.json        what a code asks, as checks (of a room,
 library/tree.json                 the Library's browse tree (R114): categories by what a thing is for, each listing its products (a contract, or {name, line?, choices: [contracts]}); unlisted keeps the generic ones out; anything else unplaced shows under More
 library/origins/<contract>/<version>.json   where each Object came from (a project, a pipeline run, the starters); written by the Action with the Object
 library/materials/<id>.json       how a finish is shown in 3D (R92): its id a part's slot (wood, metal, glass) or a kind (wall, slab); {id, name, color, roughness?, metalness?, opacity?, about?}; a firm adds its own in its layer
+addons/<id>/<version>.json        add-ons (R182): a firm's feature declared as content: fields (what a record holds), on (element, level, project), shows (inspector, markers, card),
+                                  folder (where its photos go in a project's files); records kept beside the model; site-photos (R183) the first
 requests/R<4 digits>.md   the owner's requests for the shared work (the app, a pipeline, the Library, a setting), noted from any page; files added to one in requests/files/R<n>/
 library/proposals/<contract>@<version>.json   Project Objects the owner proposed (records from the app); an Action opens a pull request for each
 canvases/<id>.json                canvas setups
