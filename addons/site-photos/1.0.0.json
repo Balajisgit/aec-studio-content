@@ -1,0 +1,24 @@
+{
+  "id": "site-photos@1.0.0",
+  "name": "Site photos",
+  "about": "Photos of what is built on site, each about the walls, columns, rooms or fittings it shows, with the date it was taken, who took it, a measurement where one was taken, and a verdict against the chosen design: as planned, differs, not built, or added on site. The first add-on of the as-built work (R183).",
+  "useWhen": "Recording a building as built against its chosen design option: a site visit, a progress check, a handover.",
+  "on": ["element"],
+  "folder": "Site photos",
+  "fields": [
+    { "key": "photos", "name": "Photos", "type": "photos" },
+    { "key": "verdict", "name": "Verdict", "type": "choice", "default": "as-planned", "options": [
+      { "id": "as-planned", "name": "As planned", "color": "#2e7d32" },
+      { "id": "differs", "name": "Differs", "color": "#c77700" },
+      { "id": "not-built", "name": "Not built", "color": "#b3261e" },
+      { "id": "added-on-site", "name": "Added on site", "color": "#1565c0" }
+    ] },
+    { "key": "caption", "name": "What it shows", "type": "text" },
+    { "key": "taken", "name": "Taken on", "type": "date" },
+    { "key": "measured", "name": "Measured", "type": "length" },
+    { "key": "note", "name": "Note", "type": "longtext" },
+    { "key": "by", "name": "By", "type": "person" }
+  ],
+  "shows": { "inspector": true, "markers": { "by": "verdict" }, "card": { "by": "verdict" } },
+  "who": { "add": "files.add" }
+}
