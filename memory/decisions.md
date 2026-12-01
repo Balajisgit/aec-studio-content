@@ -196,3 +196,8 @@ Every decision, newest last, with the session it was made in.
 - **2026-12-01 · Session 54** — Owner: "analyse the right and left panelitems - and look for redinancy and tidy up"; nothing removed, only folded or moved.
 - **2026-12-01 · Session 54** — Owner on Measure, Calibrate and the scale chip: "I ll go by ur suggestions on this": Calibrate scales a traced plan or the drawing, Measure stays temporary (keeping dimensions later), the 1:100 chip on the tool bar.
 - **2026-12-01 · Session 54** — Owner: "merge": #186, then #187 (rebased onto #186 first).
+- **2026-12-01 · Session 55** — Owner: "Features like this may grow. How to accommodate as per the firms requirements. Not as general app."; "Start declared-only": add-ons as content.
+- **2026-12-01 · Session 55** — Owner: "Let's have these lines as a category of dimensions lines"; dimension lines kept in the model: "Ok".
+- **2026-12-01 · Session 55** — Owner: "Playbook is to build as built model to maintain a living model against the chosen design option, model integration and clash detection. Not as single playbook, cab be divided as modular".
+- **2026-12-01 · Session 55** — Owner on the hotel: "Let's convert here in the claude and bring it as native json. No converters needed as it is one off."
+- **2026-12-01 · Session 55** — Owner: "merge all", "Merge", "Merge and build", "Merge all and do next", "Merge in orde and do r46", "Merge and say what has done till now for this outcome": each pull request merged at his word.

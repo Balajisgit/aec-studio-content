@@ -1,6 +1,6 @@
 # Briefing
 
-_Generated from memory/core.md and memory/sessions/; do not edit by hand. Next session: 55._
+_Generated from memory/core.md and memory/sessions/; do not edit by hand. Next session: 56._
 
 ## What this is
 
@@ -85,6 +85,29 @@ _The open requests (requests/ in the content repository)._
 
 ## Recent sessions
 
+### Session 55 · 2026-12-01 · As-built work from first principles: grid lines (R180), beams column to column (R181), add-ons (R182), Site photos (R183), fittings (R184), reports (R185), playbooks (R186), IFC export (R46)
+A hotel's model browser page started the question of bringing a planned model to as built. The build order was agreed and built in one day: grid lines, beams column to column, add-ons with Site photos as the first, fitting Objects, the compare and as-built scripts, the As built and Living model playbooks, and IFC export. All merged at the owner's word.
+
+Done:
+- Loaded context. Reviewed the hotel's model browser page and how far it fits the Studio; its one-off conversion to a native project is project work, in that project's note.
+- R181 (aec-studio#189, content#98): a beam on a line of its own, column to column; Beam 1.2.0 and Ground beam 1.0.0.
+- R180 (aec-studio#190): dimension lines by category: kept, grid (labels in bubbles, snapping, Layers), and the grid's dimensions worked out. Built on R179 (#188, from another chat), merged first.
+- R182 (aec-studio#191): add-ons as content (addons/<id>/<version>.json): fields, on, shows; records beside the model, shared by design options; inspector, markers, an Add-ons tab, connector tools, exports.
+- R183 (content#99): Site photos, the first add-on: photos, date, by, measurement, verdict (as planned, differs, not built, added on site).
+- R184 (content#100): 13 fitting Objects (Electrical; WC, basin, faucet, floor trap, sink), covering R1.
+- R185 (aec-studio#192, content#101): scripts may read design options and records; Compare two design options; As-built report.
+- R186 (aec-studio#193, content#102): the As built and Living model playbooks, skill as-built-corrections, stage tool record_list, checks as-built-ready and model-sound.
+- R46 (aec-studio#194): IFC4 export in JavaScript (no Python helper): spaces, every Placement as its class, the grid, site records; Export IFC and project_export ifc. On the hotel: valid in IfcOpenShell.
+- 616 tests pass on main. Staging and the online preview were not updated.
+- Discussed locking the chosen and As built design options and a site recorder role (not built).
+
+Decided:
+- Owner: "Features like this may grow. How to accommodate as per the firms requirements. Not as general app."; "Start declared-only": add-ons as content.
+- Owner: "Let's have these lines as a category of dimensions lines"; dimension lines kept in the model: "Ok".
+- Owner: "Playbook is to build as built model to maintain a living model against the chosen design option, model integration and clash detection. Not as single playbook, cab be divided as modular".
+- Owner on the hotel: "Let's convert here in the claude and bring it as native json. No converters needed as it is one off."
+- Owner: "merge all", "Merge", "Merge and build", "Merge all and do next", "Merge in orde and do r46", "Merge and say what has done till now for this outcome": each pull request merged at his word.
+
 ### Session 54 · 2026-12-01 · Drawing by hand with no model defaults (R177), the canvas panels tidied, Measure and Calibrate on the tool bar and the drawing scale chip (R178)
 Questions on where units and wall justify live showed gaps when drawing by hand, so units, scale and walls from the Library came to projects with no template. The canvas panels were tidied: folded groups, actions under the name. Measure and Calibrate joined the tool bar, with a kernel scale step and the drawing scale as a chip. All merged at the owner's word.
 
@@ -168,31 +191,9 @@ Decided:
 - Owner on beams: "A beam hosted on the wall: that small kernel change … go with this"; beams by default "can be done as model defaults? rit?", then "ok" with the cantilever slab.
 - Owner: "merge in the order u suggested" (R142 to R146); "ok" (R147); "Merge" (R148, R149); "Update both and then wrap up".
 
-### Session 50 · 2026-11-25 · Programme and spaces side by side (R126), programme and design options with measures (R127 to R129), the canvas Programme tab (R130), dropped files and notes (R133, R134)
-A floor drawn from claude.ai showed what checking against the programme lacked. Now the project page and the canvas light a programme line's rooms. A project holds programme options and design options, each measured on what its typology says. Files dropped in the chat say where they go, and every project keeps notes whoever works on it. All merged at the owner's word.
-
-Done:
-- Loaded context; a tech office floor was drawn from claude.ai through the connector (project work: in that project's notes). The test fit left most rooms out on a deep floor with a central core: noted as R131.
-- R126 (aec-studio#144): the project page opens with Programme and Spaces side by side; a programme line or gap lights its rooms in the list and on the plan; the Faces card became Spaces; Undo and Redo are off the page.
-- R127 (aec-studio#145): programme options A, B, C…, one current, a tab each, compared side by side (the lines that differ, and the measures against each); tools for Innowa and the connector.
-- R129 (aec-studio#145, content#76): measures: a core set (programme met, rooms under size, net and gross area, efficiency), the typology's in its template (workplaces, villa; added to the 1.0.0 templates in place), the project's own in its overrides.
-- R128 (aec-studio#146): design options, each a full copy of the model as a project of its own under the project, answering a programme option; a Design options strip with plans, measures, the best marked, one preferred; roles and files are the project's.
-- R130 (aec-studio#147): a Programme tab on the canvas after Inspector and Run; a line selects its rooms on the plan, a picked room lights its line.
-- R133 (aec-studio#148): a chip says where dropped files go (the open project by default); a new-project message asks first; the project the chat makes takes them; Move to… on the Files card.
-- R134 (aec-studio#149): a note from the log for whoever made steps; connector steps logged as "Claude (claude.ai)"; the connector tells Claude to keep project notes; notes go out and back in with model.json, never in the model.
-- checks/syntax.js also catches a comment hiding a call further on its line (an R130 slip found when the four pull requests were tried together); their clashing changes were moved apart so they merged in order. 428 tests, smoke and canvas pass on main.
-
-Decided:
-- Owner: "put programm card first and spaces next to it. when i click a programm item it should highlight here. this is to chk against the program."
-- Owner: "undo/redo not needed in the project page"; "programme tab if available for a project - can be given as a tab in the canvas left side panal next to run".
-- Owner on options: "both. yes" (programme and design options, a layout tied to one programme option), "full copy per option", "ok canvas at second step".
-- Owner on measures: "can be declared in content as per the firm and also as per the project"; on the core set and the villa's measures: "so u decide this".
-- Owner on dropped files: "should they go into the open project by default, with the chip showing it? yes also if the chat has a new proj context, it should ask that too".
-- Owner on notes: "make notes recorded in the model json whoever creates", then "ok" to keeping them outside the model itself.
-- Owner: "merge" (#144); "merge" (#145, content#76); "lets merge together. so build wat left in the order", then "Merge first and wrap up" (#146 to #149).
-
 ## Earlier sessions
 
+- **50** · 2026-11-25 · Programme and spaces side by side (R126), programme and design options with measures (R127 to R129), the canvas Programme tab (R130), dropped files and notes (R133, R134) — A floor drawn from claude.ai showed what checking against the programme lacked. Now the project page and the canvas light a programme line's rooms. A project holds programme options and design options, each measured on what its typology says. Files dropped in the chat say where they go, and every project keeps notes whoever works on it. All merged at the owner's word.
 - **49** · 2026-11-24 · The Studio connector (R81), hosted skills (R118), cloud sessions removed (R119), runs that never stop halfway (R121 to R124), files through the connector (R125) — Claude in claude.ai now works in the Studio as the person, through the connector. Cloud sessions were found never to start and were removed at the owner's word: Innowa makes scripts and skills in its own chat. A run whose app step fails now passes it to Innowa, never lands on newer work, and the test fit reads real floor shapes and columns.
 - **48** · 2026-11-24 · Script room-areas proposed — A no-token script that lists every room's net and gross area was written in the chat, tried on two projects and sent as a proposal for the owner to merge.
 - **47** · 2026-11-23 · R116 done: Innowa writes plans, skills and scripts stand alone, plans that work are saved as playbooks, the fixed pipelines retire — R116 steps 2 to 4 were built and merged at the owner's word. Innowa writes a plan for an ask from skills and scripts, or picks a playbook that suits; a plan that changes the project or the Library waits for his OK; a plan that worked is saved as a playbook; scripts give layouts, reports or files; the old fixed pipelines and lone agents are gone.
