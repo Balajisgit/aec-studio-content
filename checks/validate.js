@@ -326,7 +326,7 @@ for (const id of (() => { try { return readdirSync(join(root, "solvers")); } cat
       if (j.gives !== undefined && !["candidates", "report", "files"].includes(j.gives)) problems.push(`${rel}: gives is candidates, report or files`);
       if (j.scopes !== undefined && !(Array.isArray(j.scopes) && j.scopes.length && j.scopes.every((x) => ["project", "library", "studio"].includes(x)))) problems.push(`${rel}: scopes lists project, library or studio`);
       if ((j.gives || "candidates") === "candidates" && j.scopes !== undefined && j.scopes.join() !== "project") problems.push(`${rel}: a script that gives candidates works in a project`);
-      if (j.reads !== undefined && !(Array.isArray(j.reads) && j.reads.every((x) => ["project", "library", "library-checks", "given"].includes(x)))) problems.push(`${rel}: reads lists project, library, library-checks or given`);
+      if (j.reads !== undefined && !(Array.isArray(j.reads) && j.reads.every((x) => ["project", "library", "library-checks", "given", "designs", "records"].includes(x)))) problems.push(`${rel}: reads lists project, library, library-checks, given, designs or records`);
       if (j.useWhen !== undefined && !String(j.useWhen).trim()) problems.push(`${rel}: useWhen, when given, says when to use it`);
       if (j.roles !== undefined && !(Array.isArray(j.roles) && j.roles.every((r) => /^[a-z][a-z0-9-]*$/.test(r)))) problems.push(`${rel}: roles lists role ids`); // a solver for a model before 4.2
       if (j.uses !== undefined && !(Array.isArray(j.uses) && j.uses.every((r) => /^[a-z][a-z0-9-]*$/.test(r)))) problems.push(`${rel}: uses lists the space uses and Placement kinds it reads`); }
