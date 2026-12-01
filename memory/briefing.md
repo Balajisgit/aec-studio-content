@@ -58,7 +58,7 @@ _The open requests (requests/ in the content repository)._
 - R6 · Canvas13: online preview and its gaps
 - R21 · PC helper: desktop apps (Blender and others) for a server-hosted Studio
 - R22 · Studio for clients: accounts, each on their own Claude key
-- R46 · Python helper on the server for IFC export
+- R46 · Python helper on the server for IFC export (in aec-studio#194)
 - R56 · RBAC from first principles: platform roles, organizations, workspaces, project roles, FDEs, agents
 - R57 · Export schedules (e.g. opening schedule) as PDF · from project test1
 - R80 · Blender jobs anywhere: on the owner's PC (Helper), in a Claude chat (through the Studio connector), or on the Studio's server when no PC is connected
