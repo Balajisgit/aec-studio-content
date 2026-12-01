@@ -78,7 +78,6 @@ _The open requests (requests/ in the content repository)._
 
 **The Library**
 - R1 · Propose test1's WC and basin to the Library when wanted · from project test1
-- R183 · Site photos add-on: photos, date taken, by, measurement and a verdict per element (in aec-studio-content#99)
 - R184 · Fitting Objects in the Library: lights, sockets, switches, fans, CCTV, sanitary fittings, floor traps
 
 **A setting**
