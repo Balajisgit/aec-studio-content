@@ -67,7 +67,7 @@ _The open requests (requests/ in the content repository)._
 - R173 · Inline canvas in a Claude chat: draw on it (walls, rooms, doors, moving things), each a logged step that can be undone
 - R174 · Cards in a Claude chat: a run's decision with buttons, design options side by side, the Library as a picker, the programme as a table
 - R176 · Progress for long work through the connector: a run or a script says how far it is, so a Claude chat does not look stuck
-- R180 · Dimension lines: a family of lines in the model, with grid, kept dimension and automatic categories
+- R180 · Dimension lines: a family of lines in the model, with grid, kept dimension and automatic categories (in aec-studio#190)
 - R182 · Add-ons: firm features declared in the content, with records kept beside the model
 - R187 · IFC import for model integration
 
