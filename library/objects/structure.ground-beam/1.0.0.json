@@ -1,0 +1,71 @@
+{
+  "id": "structure.ground-beam@1.0.0",
+  "name": "Ground beam",
+  "contract": "structure.ground-beam",
+  "kind": "ground-beam",
+  "behaves": [
+    "spans-host"
+  ],
+  "on": "segment",
+  "about": "A concrete ground (plinth or footing) beam below the floor: on a line of its own from column to column, or along a wall it carries (R181). Its top is set by top, measured from the floor of its level (below it: a negative number), so the Studio's beam relationships leave it alone; its depth hangs down from there. On a line of its own its line divides nothing.",
+  "length": {
+    "default": 3000,
+    "min": 300,
+    "max": 15000
+  },
+  "params": {
+    "width": 230,
+    "depth": 450,
+    "top": -300
+  },
+  "limits": {
+    "width": {
+      "min": 150,
+      "max": 1200,
+      "step": 5
+    },
+    "depth": {
+      "min": 150,
+      "max": 1500,
+      "step": 5
+    },
+    "top": {
+      "min": -5000,
+      "max": 0,
+      "step": 5
+    }
+  },
+  "symbol2d": [
+    {
+      "name": "ground beam",
+      "shape": "rect",
+      "style": "hidden",
+      "at": [
+        "0",
+        "0"
+      ],
+      "size": [
+        "length",
+        "width"
+      ],
+      "slot": "concrete"
+    }
+  ],
+  "primitive3d": [
+    {
+      "name": "ground beam",
+      "shape": "box",
+      "at": [
+        "0",
+        "0",
+        "top - depth"
+      ],
+      "size": [
+        "length",
+        "width",
+        "depth"
+      ],
+      "slot": "concrete"
+    }
+  ]
+}

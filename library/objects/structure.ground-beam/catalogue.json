@@ -1,0 +1,17 @@
+{
+ "catalogue": 1,
+ "line": "Concrete, below the floor, column to column",
+ "uses": [],
+ "typology": [
+  "villa",
+  "workplace"
+ ],
+ "ifc": "IfcFooting",
+ "keywords": [
+  "ground beam",
+  "plinth beam",
+  "footing",
+  "tie beam",
+  "rcc"
+ ]
+}
