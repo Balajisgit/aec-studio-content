@@ -68,6 +68,7 @@ _The open requests (requests/ in the content repository)._
 - R174 · Cards in a Claude chat: a run's decision with buttons, design options side by side, the Library as a picker, the programme as a table
 - R176 · Progress for long work through the connector: a run or a script says how far it is, so a Claude chat does not look stuck
 - R179 · Dimensions kept on the plan from Measure, and a slimmer tool bar (in aec-studio#188)
+- R180 · Dimension lines: a family of lines in the model, with grid, kept dimension and automatic categories
 
 **A pipeline**
 - R4 · Try Brief to Library on a real deck (planned)
