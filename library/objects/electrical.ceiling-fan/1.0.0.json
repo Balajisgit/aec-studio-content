@@ -1,0 +1,94 @@
+{
+  "id": "electrical.ceiling-fan@1.0.0",
+  "name": "Ceiling fan",
+  "contract": "electrical.ceiling-fan",
+  "kind": "fan",
+  "behaves": [],
+  "about": "A ceiling fan: its sweep drawn faint round its body. Its height is the Placement's: how far above the floor it is fixed (z).",
+  "params": {
+    "sweep": 1200,
+    "body": 200,
+    "drop": 300
+  },
+  "limits": {
+    "sweep": {
+      "min": 600,
+      "max": 1600,
+      "step": 50
+    },
+    "body": {
+      "min": 100,
+      "max": 400,
+      "step": 5
+    },
+    "drop": {
+      "min": 100,
+      "max": 1000,
+      "step": 10
+    }
+  },
+  "symbol2d": [
+    {
+      "name": "sweep",
+      "shape": "circle",
+      "at": [
+        "0",
+        "0"
+      ],
+      "r": "sweep / 2",
+      "style": "hidden"
+    },
+    {
+      "name": "body",
+      "shape": "circle",
+      "at": [
+        "0",
+        "0"
+      ],
+      "r": "body / 2",
+      "style": "outline"
+    },
+    {
+      "name": "blades",
+      "shape": "line",
+      "count": "2",
+      "from": [
+        "(i == 0 ? -1 : 0) * sweep / 2",
+        "(i == 0 ? 0 : -1) * sweep / 2"
+      ],
+      "to": [
+        "(i == 0 ? 1 : 0) * sweep / 2",
+        "(i == 0 ? 0 : 1) * sweep / 2"
+      ],
+      "style": "thin"
+    }
+  ],
+  "primitive3d": [
+    {
+      "name": "body",
+      "shape": "cylinder",
+      "at": [
+        "0",
+        "0",
+        "0"
+      ],
+      "size": [
+        "body",
+        "drop"
+      ]
+    },
+    {
+      "name": "blades",
+      "shape": "cylinder",
+      "at": [
+        "0",
+        "0",
+        "0"
+      ],
+      "size": [
+        "sweep",
+        "10"
+      ]
+    }
+  ]
+}

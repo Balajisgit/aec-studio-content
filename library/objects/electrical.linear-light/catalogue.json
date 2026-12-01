@@ -1,0 +1,12 @@
+{
+ "catalogue": 1,
+ "line": "LED strip or batten",
+ "uses": [],
+ "ifc": "IfcLightFixture",
+ "keywords": [
+  "linear",
+  "batten",
+  "strip",
+  "light"
+ ]
+}

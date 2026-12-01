@@ -1,0 +1,13 @@
+{
+ "catalogue": 1,
+ "line": "Data or telephone",
+ "uses": [],
+ "ifc": "IfcOutlet",
+ "keywords": [
+  "data",
+  "tel",
+  "telephone",
+  "network",
+  "outlet"
+ ]
+}

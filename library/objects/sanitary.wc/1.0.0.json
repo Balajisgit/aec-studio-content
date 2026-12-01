@@ -1,0 +1,88 @@
+{
+  "id": "sanitary.wc@1.0.0",
+  "name": "WC",
+  "contract": "sanitary.wc",
+  "kind": "sanitary",
+  "behaves": [],
+  "about": "A floor-mounted European WC (EWC) with its cistern at the back: turned so its back is to the wall.",
+  "params": {
+    "width": 380,
+    "depth": 700,
+    "height": 400
+  },
+  "limits": {
+    "width": {
+      "min": 320,
+      "max": 500,
+      "step": 5
+    },
+    "depth": {
+      "min": 500,
+      "max": 800,
+      "step": 5
+    },
+    "height": {
+      "min": 300,
+      "max": 500,
+      "step": 5
+    }
+  },
+  "symbol2d": [
+    {
+      "name": "cistern",
+      "shape": "rect",
+      "at": [
+        "0",
+        "depth / 2 - 90"
+      ],
+      "size": [
+        "width",
+        "180"
+      ],
+      "style": "fill",
+      "slot": "ceramic"
+    },
+    {
+      "name": "bowl",
+      "shape": "circle",
+      "at": [
+        "0",
+        "-depth / 2 + width / 2 + 20"
+      ],
+      "r": "width / 2",
+      "style": "outline"
+    }
+  ],
+  "primitive3d": [
+    {
+      "name": "bowl",
+      "shape": "box",
+      "at": [
+        "0",
+        "-90",
+        "0"
+      ],
+      "size": [
+        "width",
+        "depth - 180",
+        "height"
+      ],
+      "slot": "ceramic"
+    },
+    {
+      "name": "cistern",
+      "shape": "box",
+      "at": [
+        "0",
+        "depth / 2 - 90",
+        "0"
+      ],
+      "size": [
+        "width",
+        "180",
+        "height + 400"
+      ],
+      "slot": "ceramic"
+    }
+  ]
+}

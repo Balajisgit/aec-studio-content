@@ -1,0 +1,12 @@
+{
+ "catalogue": 1,
+ "line": "Round, recessed, by wattage",
+ "uses": [],
+ "ifc": "IfcLightFixture",
+ "keywords": [
+  "downlight",
+  "light",
+  "dl",
+  "led"
+ ]
+}

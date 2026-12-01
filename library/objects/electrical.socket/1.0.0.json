@@ -1,0 +1,102 @@
+{
+  "id": "electrical.socket@1.0.0",
+  "name": "Socket",
+  "contract": "electrical.socket",
+  "kind": "socket",
+  "behaves": [],
+  "about": "A power socket on the wall, by its rating: 6 A, 16 A or 20 A (S6A, S16A, S20A on drawings). Its height is the Placement's: how far above the floor it is fixed (z).",
+  "params": {
+    "rating": "6A",
+    "width": 80,
+    "depth": 50,
+    "height": 80
+  },
+  "limits": {
+    "rating": {
+      "options": [
+        "6A",
+        "16A",
+        "20A"
+      ]
+    },
+    "width": {
+      "min": 40,
+      "max": 200,
+      "step": 5
+    },
+    "depth": {
+      "min": 20,
+      "max": 100,
+      "step": 5
+    },
+    "height": {
+      "min": 40,
+      "max": 200,
+      "step": 5
+    }
+  },
+  "symbol2d": [
+    {
+      "name": "plate",
+      "shape": "rect",
+      "at": [
+        "0",
+        "0"
+      ],
+      "size": [
+        "width",
+        "depth"
+      ],
+      "style": "outline"
+    },
+    {
+      "name": "6A",
+      "shape": "text",
+      "when": "rating == '6A'",
+      "at": [
+        "0",
+        "depth"
+      ],
+      "text": "6A",
+      "h": 80
+    },
+    {
+      "name": "16A",
+      "shape": "text",
+      "when": "rating == '16A'",
+      "at": [
+        "0",
+        "depth"
+      ],
+      "text": "16A",
+      "h": 80
+    },
+    {
+      "name": "20A",
+      "shape": "text",
+      "when": "rating == '20A'",
+      "at": [
+        "0",
+        "depth"
+      ],
+      "text": "20A",
+      "h": 80
+    }
+  ],
+  "primitive3d": [
+    {
+      "name": "plate",
+      "shape": "box",
+      "at": [
+        "0",
+        "0",
+        "0"
+      ],
+      "size": [
+        "width",
+        "depth",
+        "height"
+      ]
+    }
+  ]
+}

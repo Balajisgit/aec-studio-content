@@ -1,0 +1,74 @@
+{
+  "id": "electrical.linear-light@1.0.0",
+  "name": "Linear light",
+  "contract": "electrical.linear-light",
+  "kind": "light",
+  "behaves": [],
+  "about": "A linear LED light, surface or recessed, as long as asked. Its height is the Placement's: how far above the floor it is fixed (z).",
+  "params": {
+    "length": 1200,
+    "width": 75,
+    "depth": 60
+  },
+  "limits": {
+    "length": {
+      "min": 300,
+      "max": 3000,
+      "step": 10
+    },
+    "width": {
+      "min": 30,
+      "max": 300,
+      "step": 5
+    },
+    "depth": {
+      "min": 20,
+      "max": 200,
+      "step": 5
+    }
+  },
+  "symbol2d": [
+    {
+      "name": "body",
+      "shape": "rect",
+      "at": [
+        "0",
+        "0"
+      ],
+      "size": [
+        "length",
+        "width"
+      ],
+      "style": "outline"
+    },
+    {
+      "name": "lamp",
+      "shape": "line",
+      "from": [
+        "-length / 2",
+        "0"
+      ],
+      "to": [
+        "length / 2",
+        "0"
+      ],
+      "style": "thin"
+    }
+  ],
+  "primitive3d": [
+    {
+      "name": "body",
+      "shape": "box",
+      "at": [
+        "0",
+        "0",
+        "0"
+      ],
+      "size": [
+        "length",
+        "width",
+        "depth"
+      ]
+    }
+  ]
+}

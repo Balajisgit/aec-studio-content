@@ -1,0 +1,65 @@
+{
+  "id": "sanitary.floor-trap@1.0.0",
+  "name": "Floor trap",
+  "contract": "sanitary.floor-trap",
+  "kind": "floor-trap",
+  "behaves": [],
+  "about": "A floor trap with its grating, in a wet floor (FT on drawings).",
+  "params": {
+    "size": 150,
+    "depth": 80
+  },
+  "limits": {
+    "size": {
+      "min": 100,
+      "max": 300,
+      "step": 5
+    },
+    "depth": {
+      "min": 40,
+      "max": 200,
+      "step": 5
+    }
+  },
+  "symbol2d": [
+    {
+      "name": "grating",
+      "shape": "rect",
+      "at": [
+        "0",
+        "0"
+      ],
+      "size": [
+        "size",
+        "size"
+      ],
+      "style": "outline"
+    },
+    {
+      "name": "drain",
+      "shape": "circle",
+      "at": [
+        "0",
+        "0"
+      ],
+      "r": "size / 3",
+      "style": "thin"
+    }
+  ],
+  "primitive3d": [
+    {
+      "name": "trap",
+      "shape": "box",
+      "at": [
+        "0",
+        "0",
+        "-depth"
+      ],
+      "size": [
+        "size",
+        "size",
+        "depth"
+      ]
+    }
+  ]
+}

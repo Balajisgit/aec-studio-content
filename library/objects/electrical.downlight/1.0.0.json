@@ -1,0 +1,142 @@
+{
+  "id": "electrical.downlight@1.0.0",
+  "name": "Downlight",
+  "contract": "electrical.downlight",
+  "kind": "light",
+  "behaves": [],
+  "about": "A round recessed downlight in the ceiling, its wattage said (DL10, DL15 on drawings). Its height is the Placement's: how far above the floor it is fixed (z).",
+  "params": {
+    "diameter": 150,
+    "watts": "15",
+    "depth": 60
+  },
+  "limits": {
+    "diameter": {
+      "min": 60,
+      "max": 400,
+      "step": 5
+    },
+    "watts": {
+      "options": [
+        "6",
+        "10",
+        "12",
+        "15",
+        "18",
+        "24"
+      ]
+    },
+    "depth": {
+      "min": 20,
+      "max": 200,
+      "step": 5
+    }
+  },
+  "symbol2d": [
+    {
+      "name": "lamp",
+      "shape": "circle",
+      "at": [
+        "0",
+        "0"
+      ],
+      "r": "diameter / 2",
+      "style": "outline"
+    },
+    {
+      "name": "cross",
+      "shape": "line",
+      "count": "2",
+      "from": [
+        "(i == 0 ? -1 : 0) * diameter / 2",
+        "(i == 0 ? 0 : -1) * diameter / 2"
+      ],
+      "to": [
+        "(i == 0 ? 1 : 0) * diameter / 2",
+        "(i == 0 ? 0 : 1) * diameter / 2"
+      ],
+      "style": "thin"
+    },
+    {
+      "name": "6 W",
+      "shape": "text",
+      "when": "watts == '6'",
+      "at": [
+        "0",
+        "-diameter"
+      ],
+      "text": "6W",
+      "h": 60
+    },
+    {
+      "name": "10 W",
+      "shape": "text",
+      "when": "watts == '10'",
+      "at": [
+        "0",
+        "-diameter"
+      ],
+      "text": "10W",
+      "h": 60
+    },
+    {
+      "name": "12 W",
+      "shape": "text",
+      "when": "watts == '12'",
+      "at": [
+        "0",
+        "-diameter"
+      ],
+      "text": "12W",
+      "h": 60
+    },
+    {
+      "name": "15 W",
+      "shape": "text",
+      "when": "watts == '15'",
+      "at": [
+        "0",
+        "-diameter"
+      ],
+      "text": "15W",
+      "h": 60
+    },
+    {
+      "name": "18 W",
+      "shape": "text",
+      "when": "watts == '18'",
+      "at": [
+        "0",
+        "-diameter"
+      ],
+      "text": "18W",
+      "h": 60
+    },
+    {
+      "name": "24 W",
+      "shape": "text",
+      "when": "watts == '24'",
+      "at": [
+        "0",
+        "-diameter"
+      ],
+      "text": "24W",
+      "h": 60
+    }
+  ],
+  "primitive3d": [
+    {
+      "name": "lamp",
+      "shape": "cylinder",
+      "at": [
+        "0",
+        "0",
+        "0"
+      ],
+      "size": [
+        "diameter",
+        "depth"
+      ]
+    }
+  ]
+}

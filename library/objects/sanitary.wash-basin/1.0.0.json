@@ -1,0 +1,79 @@
+{
+  "id": "sanitary.wash-basin@1.0.0",
+  "name": "Wash basin",
+  "contract": "sanitary.wash-basin",
+  "kind": "sanitary",
+  "behaves": [],
+  "about": "A wall-hung wash basin (WB): its back to the wall; its rim at height.",
+  "params": {
+    "width": 550,
+    "depth": 450,
+    "height": 850,
+    "bowl": 120
+  },
+  "limits": {
+    "width": {
+      "min": 350,
+      "max": 1200,
+      "step": 5
+    },
+    "depth": {
+      "min": 300,
+      "max": 600,
+      "step": 5
+    },
+    "height": {
+      "min": 600,
+      "max": 1000,
+      "step": 5
+    },
+    "bowl": {
+      "min": 80,
+      "max": 250,
+      "step": 5
+    }
+  },
+  "symbol2d": [
+    {
+      "name": "top",
+      "shape": "rect",
+      "at": [
+        "0",
+        "0"
+      ],
+      "size": [
+        "width",
+        "depth"
+      ],
+      "style": "outline",
+      "slot": "ceramic"
+    },
+    {
+      "name": "bowl",
+      "shape": "circle",
+      "at": [
+        "0",
+        "-depth / 10"
+      ],
+      "r": "min(width, depth) / 2 - 40",
+      "style": "thin"
+    }
+  ],
+  "primitive3d": [
+    {
+      "name": "basin",
+      "shape": "box",
+      "at": [
+        "0",
+        "0",
+        "height - bowl"
+      ],
+      "size": [
+        "width",
+        "depth",
+        "bowl"
+      ],
+      "slot": "ceramic"
+    }
+  ]
+}
