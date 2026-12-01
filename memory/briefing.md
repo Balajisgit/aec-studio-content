@@ -70,6 +70,7 @@ _The open requests (requests/ in the content repository)._
 - R179 · Dimensions kept on the plan from Measure, and a slimmer tool bar (in aec-studio#188)
 - R180 · Dimension lines: a family of lines in the model, with grid, kept dimension and automatic categories
 - R181 · Beams that span column to column, not only on a wall
+- R182 · Add-ons: firm features declared in the content, with records kept beside the model
 
 **A pipeline**
 - R4 · Try Brief to Library on a real deck (planned)
