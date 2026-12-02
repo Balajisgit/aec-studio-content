@@ -1,6 +1,6 @@
 {
   "id": "working-set-complete",
   "name": "Working set complete",
-  "about": "R189: every sheet of the Standards' working set is made from the current model, each with its revision: working plans with dimensions, tags and levels, elevations, sections, the door and window schedule, structure, electrical and plumbing layouts, enlarged plans and the area statement; it says which sheet is missing or older than the model, and what on a sheet has no size or tag. Built with views and sheets (R190).",
+  "about": "R189: every sheet of the Standards' working set is made from the current model, each with its revision: working plans with dimensions, tags and levels, elevations, sections, the door and window schedule, structure, electrical and plumbing layouts, enlarged plans and the area statement; it says which sheet is missing or older than the model, and what on a sheet has no size or tag.",
   "implementedBy": "app: managers/pipelines/checks.js (R190)"
 }
