@@ -67,6 +67,7 @@ _The open requests (requests/ in the content repository)._
 - R176 · Progress for long work through the connector: a run or a script says how far it is, so a Claude chat does not look stuck
 - R187 · IFC import for model integration
 - R197 · Lock design options; one copy kept up to date from site records
+- R198 · The first real house pack: plot area, semi-open spaces, enlarged plans per group, the terrace sheet, views that fit · from project Residence – house pack 1
 
 **A pipeline**
 - R4 · Try Brief to Library on a real deck (planned)
