@@ -74,7 +74,6 @@ _The open requests (requests/ in the content repository)._
 
 **The Library**
 - R1 · Propose test1's WC and basin to the Library when wanted · from project test1
-- R195 · Objects for a flat-roofed house: rainwater outlet, overhead tank, stair headroom room (mumty), north arrow and level mark symbols (in aec-studio-content#105)
 
 **A setting**
 - R8 · Optional: COPY_DIR=D:\aec in .env for the folder copy
