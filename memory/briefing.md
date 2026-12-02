@@ -69,7 +69,7 @@ _The open requests (requests/ in the content repository)._
 - R187 · IFC import for model integration
 - R191 · Elevations, sections as views to scale, and section and elevation marks on the plan (in aec-studio#196)
 - R192 · Notes and labels on the canvas: text, leaders, north arrow, level marks, and tags that fill in by themselves (in aec-studio#197)
-- R194 · Working-stage drawings: enlarged views, views by trade with legends, revisions and an issue log, a locked design option
+- R194 · Working-stage drawings: enlarged views, views by trade with legends, revisions and an issue log, a locked design option (in aec-studio#199)
 
 **A pipeline**
 - R4 · Try Brief to Library on a real deck (planned)
