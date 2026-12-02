@@ -72,6 +72,7 @@ _The open requests (requests/ in the content repository)._
 - R202 · When a pack is complete: the checks in content, not the app · from project Residence – house pack 1
 - R203 · How a view looks: line weights, fills and colours in the Standards · from project Residence – house pack 1
 - R204 · Shared pages: a page declared in content, shared by sign-in or link, that works in the Studio with the rights its definition gives
+- R205 · Page blocks: plan, 3D, sheets, record form, records list, report, decision, upload, comments, checklist
 
 **A pipeline**
 - R4 · Try Brief to Library on a real deck (planned)
