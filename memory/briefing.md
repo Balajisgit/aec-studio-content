@@ -68,6 +68,7 @@ _The open requests (requests/ in the content repository)._
 - R176 · Progress for long work through the connector: a run or a script says how far it is, so a Claude chat does not look stuck
 - R187 · IFC import for model integration
 - R190 · Views and sheets, and the pack as one PDF
+- R191 · Elevations, sections as views to scale, and section and elevation marks on the plan
 
 **A pipeline**
 - R4 · Try Brief to Library on a real deck (planned)
