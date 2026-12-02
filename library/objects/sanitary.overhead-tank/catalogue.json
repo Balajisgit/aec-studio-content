@@ -1,0 +1,15 @@
+{
+  "catalogue": 1,
+  "line": "On its stand",
+  "uses": [
+    "terrace"
+  ],
+  "ifc": "IfcTank",
+  "keywords": [
+    "overhead tank",
+    "oht",
+    "water tank",
+    "sintex",
+    "loft tank"
+  ]
+}

@@ -90,14 +90,16 @@
   {
    "id": "bathroom",
    "name": "Bathroom",
-   "about": "Showers, WCs, basins and fittings",
+   "about": "Showers, WCs, basins and fittings; rainwater outlets and the overhead tank",
    "products": [
     "furniture.shower-cubicle",
     "furniture.shower",
     "sanitary.wc",
     "sanitary.wash-basin",
     "sanitary.health-faucet",
-    "sanitary.floor-trap"
+    "sanitary.floor-trap",
+    "sanitary.rainwater-outlet",
+    "sanitary.overhead-tank"
    ]
   },
   {

@@ -1,0 +1,80 @@
+{
+  "id": "sanitary.rainwater-outlet@1.0.0",
+  "name": "Rainwater outlet",
+  "contract": "sanitary.rainwater-outlet",
+  "kind": "rainwater-outlet",
+  "behaves": [],
+  "about": "A rainwater outlet (khurra) in a flat roof or terrace, at the low point the slab slopes to, with the down pipe it drains to (RWO on drawings).",
+  "params": {
+    "size": 150,
+    "pipe": 110,
+    "depth": 150
+  },
+  "limits": {
+    "size": {
+      "min": 100,
+      "max": 450,
+      "step": 5
+    },
+    "pipe": {
+      "min": 75,
+      "max": 160,
+      "step": 5
+    },
+    "depth": {
+      "min": 75,
+      "max": 300,
+      "step": 5
+    }
+  },
+  "symbol2d": [
+    {
+      "name": "grating",
+      "shape": "rect",
+      "at": [
+        "0",
+        "0"
+      ],
+      "size": [
+        "size",
+        "size"
+      ],
+      "style": "outline"
+    },
+    {
+      "name": "pipe",
+      "shape": "circle",
+      "at": [
+        "0",
+        "0"
+      ],
+      "r": "pipe / 2",
+      "style": "fill"
+    },
+    {
+      "name": "label",
+      "shape": "text",
+      "at": [
+        "0",
+        "size"
+      ],
+      "text": "RWO"
+    }
+  ],
+  "primitive3d": [
+    {
+      "name": "outlet",
+      "shape": "box",
+      "at": [
+        "0",
+        "0",
+        "-depth"
+      ],
+      "size": [
+        "size",
+        "size",
+        "depth"
+      ]
+    }
+  ]
+}

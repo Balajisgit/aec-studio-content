@@ -1,0 +1,80 @@
+{
+  "id": "sanitary.overhead-tank@1.0.0",
+  "name": "Overhead water tank",
+  "contract": "sanitary.overhead-tank",
+  "kind": "tank",
+  "behaves": [],
+  "about": "A water tank on the terrace or the stair headroom room's roof, on its stand (OHT on drawings): its diameter, its height and the stand's height (1250 by 1300 holds about 1000 litres).",
+  "params": {
+    "diameter": 1250,
+    "height": 1300,
+    "stand": 450
+  },
+  "limits": {
+    "diameter": {
+      "min": 600,
+      "max": 2500,
+      "step": 50
+    },
+    "height": {
+      "min": 600,
+      "max": 2500,
+      "step": 50
+    },
+    "stand": {
+      "min": 150,
+      "max": 1500,
+      "step": 50
+    }
+  },
+  "symbol2d": [
+    {
+      "name": "tank",
+      "shape": "circle",
+      "at": [
+        "0",
+        "0"
+      ],
+      "r": "diameter / 2",
+      "style": "outline"
+    },
+    {
+      "name": "label",
+      "shape": "text",
+      "at": [
+        "0",
+        "0"
+      ],
+      "text": "OHT"
+    }
+  ],
+  "primitive3d": [
+    {
+      "name": "stand",
+      "shape": "box",
+      "at": [
+        "0",
+        "0",
+        "0"
+      ],
+      "size": [
+        "diameter",
+        "diameter",
+        "stand"
+      ]
+    },
+    {
+      "name": "tank",
+      "shape": "cylinder",
+      "at": [
+        "0",
+        "0",
+        "stand"
+      ],
+      "size": [
+        "diameter",
+        "height"
+      ]
+    }
+  ]
+}
