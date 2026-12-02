@@ -89,6 +89,7 @@ _The open requests (requests/ in the content repository)._
 **Other**
 - R5 · Archive the old app (AEC Agent Studio 2)
 - R9 · Fix or confirm the example model's P1 parameters; clean up the old app's runs/ helper files
+- R196 · A standing test house and sheet snapshot checks on GitHub
 
 ## Recent sessions
 
