@@ -1,0 +1,15 @@
+{
+  "catalogue": 1,
+  "line": "With its grating and down pipe",
+  "uses": [
+    "terrace"
+  ],
+  "ifc": "IfcWasteTerminal",
+  "keywords": [
+    "rainwater outlet",
+    "rwo",
+    "khurra",
+    "roof drain",
+    "terrace drain"
+  ]
+}
