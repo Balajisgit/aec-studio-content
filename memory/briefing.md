@@ -59,7 +59,6 @@ _The open requests (requests/ in the content repository)._
 - R21 · PC helper: desktop apps (Blender and others) for a server-hosted Studio
 - R22 · Studio for clients: accounts, each on their own Claude key
 - R56 · RBAC from first principles: platform roles, organizations, workspaces, project roles, FDEs, agents
-- R57 · Export schedules (e.g. opening schedule) as PDF (in aec-studio#198) · from project test1
 - R80 · Blender jobs anywhere: on the owner's PC (Helper), in a Claude chat (through the Studio connector), or on the Studio's server when no PC is connected
 - R102 · Mixed use: several typologies in one project, and a programme in sections
 - R171 · Fixes found while taking DLF 9A through the Office floor plan playbook: collect them, then do them all once the project is complete · from project DLF IT SEZ Block 9A – tech office
