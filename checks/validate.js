@@ -70,7 +70,7 @@ try { for (const c of readdirSync(objDir)) { if (c === ".gitkeep") continue; con
 // for: spaces, measures, checks), library/constructions (how it is built: presets, rules, openings, levels, relationships,
 // checks) and library/standards (naming, module, sizes). A part's "$name" is a standards size. Each part file is checked
 // here; a template that names parts is put together and checked like any other.
-const PARTS = { typology: ["typologies", ["spaces", "measures", "checks", "module", "extends"]], construction: ["constructions", ["presets", "rules", "openings", "levels", "relationships", "checks"]], standards: ["standards", ["naming", "module", "sizes", "codes", "units", "drawing", "setOut"]], codes: ["codes", ["checks", "ratios", "values"]] };
+const PARTS = { typology: ["typologies", ["spaces", "measures", "checks", "module", "extends"]], construction: ["constructions", ["presets", "rules", "openings", "levels", "relationships", "checks"]], standards: ["standards", ["naming", "module", "sizes", "codes", "units", "drawing", "setOut", "sheets"]], codes: ["codes", ["checks", "ratios", "values"]] };
 // R153: a typology may extend another (its uses by id on top, off: true takes one out; ratios by name; measures by id; pairs
 // kept apart added); codes (library/codes) are named by the standards or the template: their ratios join the typology's.
 const byKey = (list, key) => { const m = new Map(); for (const x of list) if (x) m.set(key(x), { ...(m.get(key(x)) || {}), ...x }); return [...m.values()].filter((x) => !x.off); };
@@ -85,6 +85,9 @@ for (const [kind, [folder, keys]] of Object.entries(PARTS)) { const pd = join(ro
     for (const v of readdirSync(dir)) { const rel = `library/${folder}/${id}/${v}`; let d; try { d = JSON.parse(readFileSync(join(dir, v), "utf8")); } catch (e) { problems.push(`${rel}: ${e.message}`); continue; }
       if (d.id !== `${id}@${v.slice(0, -5)}`) problems.push(`${rel}: id must be ${id}@${v.slice(0, -5)}`); if (!String(d.name || "").trim()) problems.push(`${rel}: it needs a name`);
       for (const k of Object.keys(d)) if (!["id", "name", "about", ...keys].includes(k)) problems.push(`${rel}: a ${kind} holds ${keys.join(", ")} (not ${k})`);
+      if (kind === "standards" && d.sheets != null) for (const [k, set] of Object.entries(d.sheets)) { if (["titleBlock", "numbering"].includes(k)) continue; // a design pack's sheet sets (R189)
+        if (!set || !String(set.name || "").trim() || !Array.isArray(set.sheets) || !set.sheets.length) { problems.push(`${rel}: sheets.${k} needs a name and a list of sheets (R189)`); continue; }
+        for (const [i, sh] of set.sheets.entries()) if (!sh || !String(sh.name || "").trim() || !Array.isArray(sh.views) || !sh.views.length || sh.views.some((v) => !v || typeof v.of !== "string" || (v.scale !== undefined && !(Number.isInteger(v.scale) && v.scale > 0)))) problems.push(`${rel}: sheets.${k}.sheets[${i}] needs a name and views, each with of and a whole scale (R189)`); }
       if (kind === "standards" && d.sizes != null) for (const [k, n] of Object.entries(d.sizes)) if (!/^[a-z][a-z0-9_]*$/.test(k) || typeof n !== "number") problems.push(`${rel}: sizes are {name: mm} (${k})`); } } }
 /** A template with its parts put together (the app's composeTemplate does the same). @param {any} t @param {string} rel */
 function composed(t, rel) {
