@@ -275,6 +275,8 @@ try { for (const p of readdirSync(join(root, "pipelines"))) { const pd = join(ro
     if (!d.name) problems.push(`${rel}: name is missing`);
     if (d.useWhen !== undefined && (typeof d.useWhen !== "string" || d.useWhen.length > 400)) problems.push(`${rel}: useWhen is one sentence (at most 400 characters): when the chat should offer this pipeline`);
     if (d.scopes !== undefined && (!Array.isArray(d.scopes) || !d.scopes.length || d.scopes.some((x) => !SCOPES.includes(x)))) problems.push(`${rel}: scopes must be a list of ${SCOPES.join(", ")}`);
+    // R197: a playbook that keeps a design option from site records puts its accepted draft into the one kept from them
+    if (d.fromRecords !== undefined && !(d.fromRecords === true && (Array.isArray(d.steps) ? d.steps : []).some((s) => s && s.kind === "decision" && s.places === "draft"))) problems.push(`${rel}: fromRecords is true, in a playbook with a decision that places its draft (places: "draft")`);
     const steps = Array.isArray(d.steps) ? d.steps : []; if (!steps.some((s) => s.kind === "stage")) problems.push(`${rel}: needs at least one stage`);
     const ids = new Set(); for (const s of steps) { if (ids.has(s.id)) problems.push(`${rel}: step id ${s.id} is used twice`); ids.add(s.id);
       if (s.when !== undefined && !/^[a-z][a-z0-9-]*$/.test(String(s.when))) problems.push(`${rel}: step ${s.id}: when names a condition, like review-wanted`);
