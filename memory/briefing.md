@@ -67,7 +67,6 @@ _The open requests (requests/ in the content repository)._
 - R174 · Cards in a Claude chat: a run's decision with buttons, design options side by side, the Library as a picker, the programme as a table
 - R176 · Progress for long work through the connector: a run or a script says how far it is, so a Claude chat does not look stuck
 - R187 · IFC import for model integration
-- R190 · Views and sheets, and the pack as one PDF (in aec-studio#195)
 - R191 · Elevations, sections as views to scale, and section and elevation marks on the plan
 - R192 · Notes and labels on the canvas: text, leaders, north arrow, level marks, and tags that fill in by themselves
 - R194 · Working-stage drawings: enlarged views, views by trade with legends, revisions and an issue log, a locked design option
