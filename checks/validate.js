@@ -70,7 +70,7 @@ try { for (const c of readdirSync(objDir)) { if (c === ".gitkeep") continue; con
 // for: spaces, measures, checks), library/constructions (how it is built: presets, rules, openings, levels, relationships,
 // checks) and library/standards (naming, module, sizes). A part's "$name" is a standards size. Each part file is checked
 // here; a template that names parts is put together and checked like any other.
-const PARTS = { typology: ["typologies", ["spaces", "measures", "checks", "module", "extends"]], construction: ["constructions", ["presets", "rules", "openings", "levels", "relationships", "checks"]], standards: ["standards", ["naming", "module", "sizes", "codes", "units", "drawing", "setOut", "sheets"]], codes: ["codes", ["checks", "ratios", "values"]] };
+const PARTS = { typology: ["typologies", ["spaces", "measures", "checks", "module", "extends"]], construction: ["constructions", ["presets", "rules", "openings", "levels", "relationships", "checks"]], standards: ["standards", ["naming", "module", "sizes", "codes", "units", "drawing", "setOut", "sheets", "areas"]], codes: ["codes", ["checks", "ratios", "values"]] };
 // R153: a typology may extend another (its uses by id on top, off: true takes one out; ratios by name; measures by id; pairs
 // kept apart added); codes (library/codes) are named by the standards or the template: their ratios join the typology's.
 const byKey = (list, key) => { const m = new Map(); for (const x of list) if (x) m.set(key(x), { ...(m.get(key(x)) || {}), ...x }); return [...m.values()].filter((x) => !x.off); };
@@ -86,8 +86,16 @@ for (const [kind, [folder, keys]] of Object.entries(PARTS)) { const pd = join(ro
       if (d.id !== `${id}@${v.slice(0, -5)}`) problems.push(`${rel}: id must be ${id}@${v.slice(0, -5)}`); if (!String(d.name || "").trim()) problems.push(`${rel}: it needs a name`);
       for (const k of Object.keys(d)) if (!["id", "name", "about", ...keys].includes(k)) problems.push(`${rel}: a ${kind} holds ${keys.join(", ")} (not ${k})`);
       if (kind === "standards" && d.sheets != null) for (const [k, set] of Object.entries(d.sheets)) { if (["titleBlock", "numbering"].includes(k)) continue; // a design pack's sheet sets (R189)
+        if (k === "script") { if (!/^[a-z0-9-]+(@\d+\.\d+\.\d+)?$/.test(String(set)) || !existsSync(join(root, "solvers", String(set).split("@")[0]))) problems.push(`${rel}: sheets.script names a script in solvers/ (R201): ${set}`); continue; }
+        if (set && set.script != null && !existsSync(join(root, "solvers", String(set.script).split("@")[0]))) problems.push(`${rel}: sheets.${k}.script names a script in solvers/ (R201): ${set.script}`);
         if (!set || !String(set.name || "").trim() || !Array.isArray(set.sheets) || !set.sheets.length) { problems.push(`${rel}: sheets.${k} needs a name and a list of sheets (R189)`); continue; }
         for (const [i, sh] of set.sheets.entries()) if (!sh || !String(sh.name || "").trim() || !Array.isArray(sh.views) || !sh.views.length || sh.views.some((v) => !v || typeof v.of !== "string" || (v.scale !== undefined && !(Number.isInteger(v.scale) && v.scale > 0)))) problems.push(`${rel}: sheets.${k}.sheets[${i}] needs a name and views, each with of and a whole scale (R189)`); }
+      if (kind === "standards" && d.areas != null) { const A = d.areas, M = ["carpet", "builtUp", "far"]; // R200: how much each kind of space counts
+        if (!A || !Array.isArray(A.rules)) problems.push(`${rel}: areas is {about?, rules: [...]} (R200)`);
+        else A.rules.forEach((r, i) => { const at = `${rel}: areas.rules[${i}]`; if (!r || (r.use == null && r.open == null)) problems.push(`${at} says which spaces: use (an id or a list) or open (semi or open)`);
+          if (r && r.open != null && !["semi", "open"].includes(r.open)) problems.push(`${at}: open is semi or open`);
+          if (r && !M.some((k) => r[k] != null)) problems.push(`${at} says how much it counts towards ${M.join(", ")}`);
+          for (const k of M) if (r && r[k] != null && !(typeof r[k] === "number" && r[k] >= 0 && r[k] <= 1)) problems.push(`${at}: ${k} is a share from 0 to 1`); }); }
       if (kind === "standards" && d.sizes != null) for (const [k, n] of Object.entries(d.sizes)) if (!/^[a-z][a-z0-9_]*$/.test(k) || typeof n !== "number") problems.push(`${rel}: sizes are {name: mm} (${k})`); } } }
 /** A template with its parts put together (the app's composeTemplate does the same). @param {any} t @param {string} rel */
 function composed(t, rel) {
@@ -331,7 +339,7 @@ for (const id of (() => { try { return readdirSync(join(root, "solvers")); } cat
       if (j.gives !== undefined && !["candidates", "report", "files"].includes(j.gives)) problems.push(`${rel}: gives is candidates, report or files`);
       if (j.scopes !== undefined && !(Array.isArray(j.scopes) && j.scopes.length && j.scopes.every((x) => ["project", "library", "studio"].includes(x)))) problems.push(`${rel}: scopes lists project, library or studio`);
       if ((j.gives || "candidates") === "candidates" && j.scopes !== undefined && j.scopes.join() !== "project") problems.push(`${rel}: a script that gives candidates works in a project`);
-      if (j.reads !== undefined && !(Array.isArray(j.reads) && j.reads.every((x) => ["project", "library", "library-checks", "given", "designs", "records"].includes(x)))) problems.push(`${rel}: reads lists project, library, library-checks, given, designs or records`);
+      if (j.reads !== undefined && !(Array.isArray(j.reads) && j.reads.every((x) => ["project", "library", "library-checks", "given", "designs", "records", "pack"].includes(x)))) problems.push(`${rel}: reads lists project, library, library-checks, given, designs, records or pack`);
       if (j.useWhen !== undefined && !String(j.useWhen).trim()) problems.push(`${rel}: useWhen, when given, says when to use it`);
       if (j.roles !== undefined && !(Array.isArray(j.roles) && j.roles.every((r) => /^[a-z][a-z0-9-]*$/.test(r)))) problems.push(`${rel}: roles lists role ids`); // a solver for a model before 4.2
       if (j.uses !== undefined && !(Array.isArray(j.uses) && j.uses.every((r) => /^[a-z][a-z0-9-]*$/.test(r)))) problems.push(`${rel}: uses lists the space uses and Placement kinds it reads`); }
