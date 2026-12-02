@@ -73,6 +73,7 @@ _The open requests (requests/ in the content repository)._
 - R203 · How a view looks: line weights, fills and colours in the Standards · from project Residence – house pack 1
 - R204 · Shared pages: a page declared in content, shared by sign-in or link, that works in the Studio with the rights its definition gives
 - R205 · Page blocks: plan, 3D, sheets, record form, records list, report, decision, upload, comments, checklist
+- R206 · Custom blocks on shared pages: a firm's own HTML and script, reviewed before use
 
 **A pipeline**
 - R4 · Try Brief to Library on a real deck (planned)
