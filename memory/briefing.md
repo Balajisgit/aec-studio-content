@@ -75,6 +75,7 @@ _The open requests (requests/ in the content repository)._
 - R205 · Page blocks: plan, 3D, sheets, record form, records list, report, decision, upload, comments, checklist
 - R206 · Custom blocks on shared pages: a firm's own HTML and script, reviewed before use
 - R207 · Pages look like the firm: logo, colours and fonts from the firm's design system
+- R208 · Site recording, the first shared page (content): As built plan, Site photos form, today's records, what is left to check
 
 **A pipeline**
 - R4 · Try Brief to Library on a real deck (planned)
