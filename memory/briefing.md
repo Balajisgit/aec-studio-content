@@ -76,6 +76,7 @@ _The open requests (requests/ in the content repository)._
 - R76 · Hybrid render: a quick Blender render and product mask, then Krea enhance as a firm script with the firm's own Krea key
 - R188 · Clash detection Script and an Issues add-on
 - R189 · Playbooks House concept pack and House working drawings, with their sheet sets in BuilderPluss Standards
+- R193 · Area statement and door and window schedule as Scripts, printed as tables on sheets
 
 **The Library**
 - R1 · Propose test1's WC and basin to the Library when wanted · from project test1
