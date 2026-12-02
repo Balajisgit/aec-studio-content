@@ -69,6 +69,7 @@ _The open requests (requests/ in the content repository)._
 - R198 · The first real house pack: plot area, semi-open spaces, enlarged plans per group, the terrace sheet, views that fit (in aec-studio#201) · from project Residence – house pack 1
 - R200 · Area rules in the Standards: what counts towards carpet, built-up, coverage and FAR (in aec-studio#203) · from project Residence – house pack 1
 - R201 · Packs made by a content script: the app gives each view drawn and the facts, a script lays out the sheets (in aec-studio#203) · from project Residence – house pack 1
+- R202 · When a pack is complete: the checks in content, not the app · from project Residence – house pack 1
 
 **A pipeline**
 - R4 · Try Brief to Library on a real deck (planned)
