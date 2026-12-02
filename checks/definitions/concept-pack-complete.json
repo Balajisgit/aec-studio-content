@@ -1,0 +1,6 @@
+{
+  "id": "concept-pack-complete",
+  "name": "Concept pack complete",
+  "about": "R189: every sheet of the Standards' concept set is made from the current model: each level's furnished plan, the terrace plan, four elevations, a section, the area statement and the views; it says which sheet is missing or older than the model. Built with views and sheets (R190).",
+  "implementedBy": "app: managers/pipelines/checks.js (R190)"
+}

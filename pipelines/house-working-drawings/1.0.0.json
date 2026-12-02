@@ -1,0 +1,153 @@
+{
+  "id": "house-working-drawings@1.0.0",
+  "name": "House working drawings",
+  "playbook": true,
+  "about": "A playbook for the working drawings of a house, drawn by hand on the canvas, on a copy of the concept the owner accepted (House concept pack): the grid and structure, every opening and fitting, the terrace's slopes and outlets, sizes, tags, level marks, notes and section marks, then the working set of sheets from the model (the BuilderPluss standards for homes) with a revision on each, issued when the owner says so.",
+  "useWhen": "A house whose concept is accepted, to take to drawings it can be built from: setting out, working plans, elevations, sections, schedules, structure, electrical and plumbing, enlarged plans. Flat roof. Start it on a copy of the accepted concept.",
+  "scopes": [
+    "project"
+  ],
+  "input": {
+    "notes": true,
+    "files": true,
+    "about": "Start it on a design option copied from the accepted concept (project page, design options: + New, named Working drawings). In the notes: the revision, and what changed since the last issue when it is not the first."
+  },
+  "rules": [
+    {
+      "id": "R1",
+      "text": "The owner draws: walls, rooms, stair, doors, windows, furniture and fittings are placed by hand on the canvas (Line, Room, Place, Trim, Measure). Innowa reads, checks and says what is missing or wrong; it changes the model only when the owner asks, each change one step he can undo."
+    },
+    {
+      "id": "R2",
+      "text": "The accepted concept is never changed: this playbook works on its copy. A change to the plan the concept agreed is asked of the owner first."
+    },
+    {
+      "id": "R3",
+      "text": "Every size is in whole millimetres and on the model, never typed on a sheet; the sheets come from the model and the Standards' working set."
+    },
+    {
+      "id": "R4",
+      "text": "Say what you did in a sentence or two at each step_done, and what you left for the owner."
+    }
+  ],
+  "steps": [
+    {
+      "kind": "stage",
+      "id": "ready",
+      "name": "Ready for working drawings",
+      "by": "innowa",
+      "outcome": "The run is on a copy of the accepted concept, and the owner knows what the working set needs that the model does not have yet.",
+      "instructions": [
+        "Check the run is on a copy of the accepted concept (project_summary names it); if not, tell the owner what to do and stop.",
+        "List what the Standards' working set needs that the model lacks: grid, columns and beams, fittings, rainwater outlets, kept sizes, tags, section marks."
+      ],
+      "tools": [
+        "run_inputs",
+        "project_summary",
+        "project_look",
+        "project_picture"
+      ],
+      "checks": [
+        "model-sound"
+      ]
+    },
+    {
+      "kind": "decision",
+      "id": "structure",
+      "name": "Draw the grid and structure",
+      "question": "Draw the grid (dimension lines, grid category) and place the columns on it, by hand or with Structure it; beams follow from the Villa template. Go on when the structure is drawn.",
+      "form": "confirm"
+    },
+    {
+      "kind": "decision",
+      "id": "services",
+      "name": "Draw the openings and services",
+      "question": "Check every door and window, then place the electrical points, the sanitary fittings, the terrace's rainwater outlets and the overhead tank by hand. Go on when they are placed.",
+      "form": "confirm"
+    },
+    {
+      "kind": "stage",
+      "id": "review",
+      "name": "Model checked",
+      "by": "innowa",
+      "outcome": "What the model still lacks for the working set: columns off the grid, beams with no support, rooms with no light or socket, wet rooms with no floor trap, a terrace with no outlet, anything that differs from the accepted concept.",
+      "instructions": [
+        "Read every level and the sections (project_look, project_section, project_picture). List what is missing or wrong, floor by floor.",
+        "Change nothing unless the owner asks; when he asks, make each change one project_edit step with a label and a why."
+      ],
+      "tools": [
+        "project_ops",
+        "project_model",
+        "project_look",
+        "project_at",
+        "project_section",
+        "project_picture",
+        "project_programme",
+        "library_list",
+        "project_edit"
+      ],
+      "checks": [
+        "model-sound"
+      ]
+    },
+    {
+      "kind": "decision",
+      "id": "annotate",
+      "name": "Sizes, tags and marks",
+      "question": "Add the sizes to keep, the room, door and window tags, the level marks, the notes and the section marks (A and B) on the plans. Go on when they are on.",
+      "form": "confirm"
+    },
+    {
+      "kind": "stage",
+      "id": "areas",
+      "name": "Room areas",
+      "outcome": "Every room's net and gross area by level, for the area statement.",
+      "solver": "room-areas",
+      "checks": [
+        "report-made"
+      ],
+      "retries": 0
+    },
+    {
+      "kind": "stage",
+      "id": "sheets",
+      "name": "Working sheets",
+      "by": "innowa",
+      "outcome": "The working set made from the model, as the Standards' working set says, each sheet with the run's revision; one PDF of them all.",
+      "instructions": [
+        "Follow the skill residential-pack for the working stage: make each sheet the Standards' working set lists, with the schedules and the area statement.",
+        "Show each sheet (project_picture) and say what is on it and what has no size or tag. Where the app cannot yet make a sheet, say which one and leave it for the owner; do not draw it some other way."
+      ],
+      "skills": [
+        "residential-pack"
+      ],
+      "tools": [
+        "project_ops",
+        "project_model",
+        "project_look",
+        "project_at",
+        "project_section",
+        "project_picture",
+        "project_programme",
+        "library_list",
+        "project_edit"
+      ],
+      "checks": [
+        "working-set-complete"
+      ]
+    },
+    {
+      "kind": "decision",
+      "id": "issue",
+      "name": "Issue the set",
+      "question": "Issue this working set with its revision? Send it back with what to change.",
+      "form": "confirm",
+      "sendBack": "sheets"
+    }
+  ],
+  "output": {
+    "id": "working-set",
+    "name": "House working drawings",
+    "about": "The working set of sheets as one PDF with its revision: setting out, working plans, terrace plan, elevations, sections, door and window schedule, column and beam layouts, electrical and plumbing layouts, enlarged plans and the area statement."
+  }
+}
