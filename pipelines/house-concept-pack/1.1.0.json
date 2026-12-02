@@ -1,0 +1,173 @@
+{
+  "id": "house-concept-pack@1.1.0",
+  "name": "House concept pack",
+  "playbook": true,
+  "about": "A playbook for the concept design of a house, drawn by hand on the canvas: the brief becomes the programme, the plot and its setbacks are set, the owner draws each floor and furnishes it, Innowa checks it against the programme and the Villa typology, and the concept set of sheets is made from the model (the BuilderPluss standards for homes: furnished plans, terrace plan, elevations, a section, the area statement, views). It ends when the owner accepts the concept; that design option is then kept as it is, and House working drawings starts from a copy of it. 1.1.0: its sheets step reads and keeps the pack with project_sheets (R190).",
+  "useWhen": "A house on its own plot (a villa, an independent house) to design from a brief, by hand on the canvas, up to a concept the client agrees: plans, elevations, a section, areas and views. Flat roof. Best in a project made from the Villa template 2.4.0 or later.",
+  "scopes": [
+    "project"
+  ],
+  "input": {
+    "notes": true,
+    "files": true,
+    "about": "The brief: in the notes or the project's files, e.g. \"30 x 40 ft plot facing east, G+1, 3 bedrooms, a home office, parking for one car\"; the plot's setbacks if known."
+  },
+  "rules": [
+    {
+      "id": "R1",
+      "text": "The owner draws: walls, rooms, stair, doors, windows, furniture and fittings are placed by hand on the canvas (Line, Room, Place, Trim, Measure). Innowa reads, checks and says what is missing or wrong; it changes the model only when the owner asks, each change one step he can undo."
+    },
+    {
+      "id": "R2",
+      "text": "The programme decides. Write only what the brief asks for; ask the owner where the brief is silent on something that changes the plan (floors, bedrooms, parking, setbacks)."
+    },
+    {
+      "id": "R3",
+      "text": "Work in whole millimetres; lengths are shown in the project's units. Sheets come from the model and the Standards' concept set: nothing is drawn on a sheet that is not in the model."
+    },
+    {
+      "id": "R4",
+      "text": "Say what you did in a sentence or two at each step_done, and what you left for the owner."
+    }
+  ],
+  "steps": [
+    {
+      "kind": "stage",
+      "id": "brief",
+      "name": "Programme from the brief",
+      "by": "innowa",
+      "outcome": "The house's programme: its rooms by floor with their sizes, written from the brief and the Villa typology.",
+      "instructions": [
+        "Read the brief (run_inputs). Write the programme with programme_put: each room with its use, how many and the size the brief or the typology says; say its source.",
+        "Ask the owner, in the chat, what the brief leaves open that changes the plan."
+      ],
+      "tools": [
+        "run_inputs",
+        "project_programme",
+        "programme_put",
+        "project_summary"
+      ],
+      "checks": [
+        "programme-set"
+      ]
+    },
+    {
+      "kind": "decision",
+      "id": "programme",
+      "name": "Agree the programme",
+      "question": "Is this the house's programme? Change it on the project page or tell Innowa what to change.",
+      "form": "confirm"
+    },
+    {
+      "kind": "decision",
+      "id": "plot",
+      "name": "Draw the plot",
+      "question": "Draw the plot on the ground floor (Line tool, then Room named Plot), label its road edge front and put Plot setbacks on it from the Library. Go on when it is drawn.",
+      "form": "confirm"
+    },
+    {
+      "kind": "stage",
+      "id": "site",
+      "name": "Plot checked",
+      "by": "innowa",
+      "outcome": "The plot is drawn with its front and its setbacks, and the owner knows the buildable area and what the setbacks leave.",
+      "instructions": [
+        "Look at the ground floor (project_picture, project_look). Say the plot's size, the buildable area inside the setbacks and anything missing (a front edge, a setback distance)."
+      ],
+      "tools": [
+        "run_inputs",
+        "project_summary",
+        "project_look",
+        "project_picture"
+      ],
+      "checks": [
+        "plot-set"
+      ]
+    },
+    {
+      "kind": "decision",
+      "id": "draw",
+      "name": "Draw the floors",
+      "question": "Draw each floor by hand: walls and rooms with their names (Line, Room), the stair, doors and windows (Place), and furnish the rooms (Place). The terrace is the top level with its parapet. Go on when a first plan of every floor is drawn.",
+      "form": "confirm"
+    },
+    {
+      "kind": "stage",
+      "id": "review",
+      "name": "Plans checked",
+      "by": "innowa",
+      "outcome": "What the drawn plans meet and miss: each programme line against its rooms, the Villa typology's sizes and checks, rooms with no door or no window, the stair landing on every floor, the terrace's parapet.",
+      "instructions": [
+        "Read every level (project_look, project_picture, project_section) and the programme (project_programme). List, in a few lines per floor, what is met and what is not, most important first.",
+        "Change nothing unless the owner asks; when he asks, make each change one project_edit step with a label and a why."
+      ],
+      "tools": [
+        "project_ops",
+        "project_model",
+        "project_look",
+        "project_at",
+        "project_section",
+        "project_picture",
+        "project_programme",
+        "library_list",
+        "project_edit"
+      ],
+      "checks": [
+        "programme-met",
+        "model-sound"
+      ]
+    },
+    {
+      "kind": "decision",
+      "id": "plans",
+      "name": "Accept the plans",
+      "question": "Are the plans right for the concept? Send them back to the drawing with what to change.",
+      "form": "confirm",
+      "sendBack": "review"
+    },
+    {
+      "kind": "stage",
+      "id": "sheets",
+      "name": "Concept sheets",
+      "by": "innowa",
+      "outcome": "The concept set made from the model, as the Standards' concept set says: cover and list, site plan, furnished floor plans, terrace plan, four elevations, a section, the area statement and views; one PDF of them all.",
+      "instructions": [
+        "Read the concept sheets with project_sheets (stage: concept): each sheet, its views and what is still to do.",
+        "Follow the skill residential-pack: before the sheets, tell the owner what the model lacks for them (a tag, a size, a mark); the owner draws it.",
+        "When the owner is ready, keep the pack with project_sheets (stage: concept, save: true) and say where it is in the project's files. Show the plans (project_picture).",
+        "Say which sheets are made and which are not yet, with the request that brings each, as project_sheets says. Never stand in with a drawing made some other way."
+      ],
+      "skills": [
+        "residential-pack"
+      ],
+      "tools": [
+        "project_ops",
+        "project_model",
+        "project_look",
+        "project_at",
+        "project_section",
+        "project_picture",
+        "project_programme",
+        "library_list",
+        "project_edit",
+        "project_sheets"
+      ],
+      "checks": [
+        "concept-pack-complete"
+      ]
+    },
+    {
+      "kind": "decision",
+      "id": "accept",
+      "name": "Accept the concept",
+      "question": "Is this the concept to take to working drawings? Accepting keeps this design option as it is; House working drawings starts from a copy. Send it back with what to change.",
+      "form": "confirm",
+      "sendBack": "sheets"
+    }
+  ],
+  "output": {
+    "id": "concept-pack",
+    "name": "House concept pack",
+    "about": "The concept set of sheets as one PDF, from a design option the owner accepted: furnished plans, terrace plan, elevations, a section, the area statement and views."
+  }
+}

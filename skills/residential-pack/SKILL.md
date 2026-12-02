@@ -26,5 +26,5 @@ The pack is made **from the model**: every line, size, tag and note on a sheet i
 1. Read the Standards' set for the stage and the model (project_look, project_picture per level, project_section).
 2. Before making sheets, list what the model lacks for them (a tag, a kept size, a mark, an outlet) and say it to the owner: the owner draws, you do not fill gaps on a sheet.
 3. Make each sheet; show it; say in a line what is on it.
-4. Where the app cannot yet make a kind of sheet (views and sheets come with R190; elevations and marks with R191; notes and tags with R192; schedules and the statement with R193; enlarged and trade views with R194), name the sheet and leave it. Never stand in with a picture drawn some other way.
+4. Where the app cannot yet make a kind of sheet (elevations and marks with R191; notes and tags with R192; schedules and the statement with R193; enlarged and trade views with R194), name the sheet and leave it. Never stand in with a picture drawn some other way.
 5. End with the list: sheets made, sheets missing and why, and what the owner should check.
