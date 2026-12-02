@@ -69,6 +69,7 @@ _The open requests (requests/ in the content repository)._
 - R187 · IFC import for model integration
 - R190 · Views and sheets, and the pack as one PDF
 - R191 · Elevations, sections as views to scale, and section and elevation marks on the plan
+- R192 · Notes and labels on the canvas: text, leaders, north arrow, level marks, and tags that fill in by themselves
 
 **A pipeline**
 - R4 · Try Brief to Library on a real deck (planned)
