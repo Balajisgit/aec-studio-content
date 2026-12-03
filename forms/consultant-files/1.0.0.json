@@ -1,0 +1,49 @@
+{
+  "id": "consultant-files@1.0.0",
+  "name": "Consultant files",
+  "about": "For a consultant (structure, services, landscape): the plans and the project's files to read, and a place to send their drawings, which go into the project's files under the page's folder.",
+  "useWhen": "A consultant needs the plans and sends drawings back.",
+  "access": [
+    "people",
+    "link"
+  ],
+  "opens": "shared",
+  "days": 60,
+  "can": [
+    "see",
+    "upload"
+  ],
+  "fields": [],
+  "layouts": [
+    {
+      "id": "main",
+      "name": "Consultant files",
+      "tabs": [
+        {
+          "id": "plans",
+          "name": "Plans",
+          "blocks": [
+            {
+              "block": "plan"
+            }
+          ]
+        },
+        {
+          "id": "files",
+          "name": "Files",
+          "blocks": [
+            {
+              "block": "upload",
+              "folder": "From consultants",
+              "title": "Send your drawings"
+            },
+            {
+              "block": "files",
+              "title": "The project's files"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

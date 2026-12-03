@@ -7,7 +7,7 @@ import { settingProblem } from "./settings.mjs";
 import { KINDS as PROPOSAL_KINDS, recordProblems } from "../.github/scripts/proposals.mjs";
 
 const root = join(fileURLToPath(import.meta.url), "..", ".."), problems = [];
-const TOP = new Set(["pipelines", "agents", "skills", "checks", "solvers", "panels", "library", "canvases", "memory", "lessons", "requests", "docs", "scripts", "proposals", "addons", "pages", "look", "settings.json", "README.md", "package.json", ".github", ".gitkeep"]);
+const TOP = new Set(["pipelines", "agents", "skills", "checks", "solvers", "panels", "library", "canvases", "memory", "lessons", "requests", "docs", "scripts", "proposals", "forms", "look", "settings.json", "README.md", "package.json", ".github", ".gitkeep"]);
 for (const n of readdirSync(root)) if (!n.startsWith(".git") && !TOP.has(n)) problems.push(`${n}: not part of the content layout (see README.md)`);
 const walk = (d) => { for (const n of readdirSync(d)) { if (n === ".git" || n === "node_modules") continue; const f = join(d, n); if (statSync(f).isDirectory()) walk(f); else if (n.endsWith(".json")) {
   try { JSON.parse(readFileSync(f, "utf8")); } catch (e) { problems.push(`${relative(root, f).split(sep).join("/")}: not valid JSON (${e.message})`); } } } };
@@ -356,43 +356,41 @@ for (const n of (() => { try { return readdirSync(join(root, "skills")); } catch
 for (const kind of (() => { try { return readdirSync(join(root, "proposals")); } catch { return []; } })()) { if (kind === ".gitkeep" || kind === "README.md") continue;
   if (!PROPOSAL_KINDS[kind]) { problems.push(`proposals/${kind}: the kinds are ${Object.keys(PROPOSAL_KINDS).join(", ")}`); continue; }
   for (const n of readdirSync(join(root, "proposals", kind))) { if (n === ".gitkeep") continue; let rec = null; try { rec = JSON.parse(readFileSync(join(root, "proposals", kind, n), "utf8")); } catch { continue; } problems.push(...recordProblems(kind, n, rec)); } }
-// addons/<id>/<version>.json (R182): a firm's feature declared as content. The app checks one fully (managers/projects/addons.js); here
-// the shape the app relies on: its id matches where it is kept, a name, what it is for, what a record hangs on, its fields
+// forms/<id>/<version>.json (R209: what was addons/ and pages/): a Form, what is recorded (fields, on) and how it is shared with
+// people outside the app (layouts of tabs of blocks, can, access, opens), with its custom blocks in forms/<id>/blocks/ (R206).
+// The app checks one fully (managers/projects/addons.js, pages.js); here the shape it relies on.
 const FTYPES = ["text", "longtext", "number", "length", "date", "choice", "photos", "person"];
-for (const id of (() => { try { return readdirSync(join(root, "addons")); } catch { return []; } })()) { if (id === ".gitkeep" || id === "README.md") continue;
-  if (!/^[a-z][a-z0-9-]*$/.test(id)) { problems.push(`addons/${id}: an add-on's folder is its id, lower case with hyphens`); continue; }
-  for (const f of readdirSync(join(root, "addons", id))) { const rel = `addons/${id}/${f}`, m = /^(\d+\.\d+\.\d+)\.json$/.exec(f); if (!m) { problems.push(`${rel}: an add-on is kept as <version>.json`); continue; }
+const BLOCKS = { text: null, plan: "see", "3d": "see", sheets: "see", "record-form": "records", records: "see", report: "see", decisions: "decide", upload: "upload", comments: "comment", checklist: "records", files: "see", custom: null };
+const CANRE = /^(see|comment|upload|decide|edit|records(:[a-z][a-z0-9-]{1,40})?|run(:[a-z0-9-]{1,60})?)$/;
+const hasCan = (can, need, form) => !need || (need === "records" ? can.includes("records") || (form ? can.includes(`records:${form}`) : can.some((c) => c.startsWith("records:"))) || (form === "comments" && can.includes("comment")) : can.includes(need));
+for (const top of ["addons", "pages"]) if (existsSync(join(root, top))) problems.push(`${top}/: since R209 add-ons and pages are forms, in forms/`);
+for (const id of (() => { try { return readdirSync(join(root, "forms")); } catch { return []; } })()) { if (id === ".gitkeep" || id === "README.md") continue;
+  if (!/^[a-z][a-z0-9-]*$/.test(id)) { problems.push(`forms/${id}: a form's folder is its id, lower case with hyphens`); continue; }
+  const blocks = new Set((() => { try { return readdirSync(join(root, "forms", id, "blocks")); } catch { return []; } })());
+  for (const b of blocks) if (!/^[a-z0-9][a-z0-9-]{0,40}\.html$/.test(b)) problems.push(`forms/${id}/blocks/${b}: a custom block is <name>.html`);
+  for (const f of readdirSync(join(root, "forms", id))) { if (f === "blocks") continue; const rel = `forms/${id}/${f}`, m = /^(\d+\.\d+\.\d+)\.json$/.exec(f); if (!m) { problems.push(`${rel}: a form is kept as <version>.json`); continue; }
     let a = null; try { a = JSON.parse(readFileSync(join(root, rel), "utf8")); } catch (e) { problems.push(`${rel}: not JSON (${e.message})`); continue; }
     if (a.id !== `${id}@${m[1]}`) problems.push(`${rel}: its id is ${a.id}, kept as ${id}@${m[1]}`);
     if (!a.name || !a.about) problems.push(`${rel}: name and about are required`);
-    if (!Array.isArray(a.on) || !a.on.length || a.on.some((x) => !["element", "level", "project"].includes(x))) problems.push(`${rel}: on lists element, level or project`);
-    const F = Array.isArray(a.fields) ? a.fields : []; if (!F.length) problems.push(`${rel}: fields lists what a record holds`);
+    const F = Array.isArray(a.fields) ? a.fields : [], layouts = Array.isArray(a.layouts) ? a.layouts : [];
+    if (!F.length && !layouts.length) problems.push(`${rel}: a form records (fields) or is shared (layouts), or both`);
+    if (F.length && (!Array.isArray(a.on) || !a.on.length || a.on.some((x) => !["element", "level", "project"].includes(x)))) problems.push(`${rel}: on lists element, level or project`);
     const keys = new Set(); for (const fl of F) { if (!fl || !/^[a-z][a-z0-9_]{0,30}$/.test(String(fl.key || "")) || keys.has(fl.key)) problems.push(`${rel}: each field has its own short key`); else keys.add(fl.key);
       if (!FTYPES.includes(fl && fl.type)) problems.push(`${rel}: field ${fl && fl.key}: type is one of ${FTYPES.join(", ")}`);
-      if (fl && fl.type === "choice" && (!Array.isArray(fl.options) || !fl.options.length || (fl.default != null && !fl.options.some((o) => o.id === fl.default)))) problems.push(`${rel}: field ${fl.key}: a choice lists its options, and its default is one of them`); } } }
-// pages/<id>/<version>.json (R204): shared pages, and their custom blocks pages/<id>/blocks/<name>.html (R206). The app checks a page
-// fully (managers/projects/pages.js); here the shape it relies on: its id, what it can do, how it is shared, its tabs and blocks
-const BLOCKS = { text: null, plan: "see", "3d": "see", sheets: "see", "record-form": "records", records: "see", report: "see", decisions: "decide", upload: "upload", comments: "comment", checklist: "records", files: "see", custom: null };
-const CANRE = /^(see|comment|upload|decide|edit|records(:[a-z][a-z0-9-]{1,40})?|run(:[a-z0-9-]{1,60})?)$/;
-const hasCan = (can, need, addon) => !need || (need === "records" ? can.includes("records") || (addon ? can.includes(`records:${addon}`) : can.some((c) => c.startsWith("records:"))) || (addon === "comments" && can.includes("comment")) : can.includes(need));
-for (const id of (() => { try { return readdirSync(join(root, "pages")); } catch { return []; } })()) { if (id === ".gitkeep" || id === "README.md") continue;
-  if (!/^[a-z][a-z0-9-]*$/.test(id)) { problems.push(`pages/${id}: a page's folder is its id, lower case with hyphens`); continue; }
-  const blocks = new Set((() => { try { return readdirSync(join(root, "pages", id, "blocks")); } catch { return []; } })());
-  for (const b of blocks) if (!/^[a-z0-9][a-z0-9-]{0,40}\.html$/.test(b)) problems.push(`pages/${id}/blocks/${b}: a custom block is <name>.html`);
-  for (const f of readdirSync(join(root, "pages", id))) { if (f === "blocks") continue; const rel = `pages/${id}/${f}`, m = /^(\d+\.\d+\.\d+)\.json$/.exec(f); if (!m) { problems.push(`${rel}: a page is kept as <version>.json`); continue; }
-    let p = null; try { p = JSON.parse(readFileSync(join(root, rel), "utf8")); } catch (e) { problems.push(`${rel}: not JSON (${e.message})`); continue; }
-    if (p.id !== `${id}@${m[1]}`) problems.push(`${rel}: its id is ${p.id}, kept as ${id}@${m[1]}`);
-    if (!p.name || !p.about) problems.push(`${rel}: name and about are required`);
-    const can = Array.isArray(p.can) ? p.can : []; if (!can.length || can.some((c) => !CANRE.test(String(c)))) problems.push(`${rel}: can lists see, comment, records(:<add-on>), upload, decide, run(:<playbook>), edit`);
-    if (!Array.isArray(p.access) || !p.access.length || p.access.some((a) => !["people", "link"].includes(a))) problems.push(`${rel}: access lists people and/or link`);
-    if (p.opens != null && !["shared", "kept-from-records", "preferred"].includes(p.opens)) problems.push(`${rel}: opens is shared, kept-from-records or preferred`);
-    const tabs = Array.isArray(p.tabs) ? p.tabs : []; if (!tabs.length) problems.push(`${rel}: tabs lists its tabs, each with its blocks`);
-    for (const t of tabs) if (!t || !/^[a-z][a-z0-9-]{0,30}$/.test(String(t.id || "")) || !t.name) problems.push(`${rel}: each tab has an id (a short word starting with a letter) and a name`);
-    for (const t of tabs) for (const b of (t && t.blocks) || []) { const k = b && b.block;
-      if (!(k in BLOCKS)) { problems.push(`${rel}: tab ${t.id}: block ${k} is not one the app gives`); continue; }
-      if (!hasCan(can, BLOCKS[k], k === "comments" ? "comments" : b.addon)) problems.push(`${rel}: tab ${t.id}: a ${k} block needs can ${BLOCKS[k]}`);
-      if (k === "custom" && !blocks.has(String(b.file || "").replace(/^blocks\//, ""))) problems.push(`${rel}: tab ${t.id}: its custom block ${b.file} is not in pages/${id}/blocks`);
-      if (["record-form", "checklist"].includes(k) && !existsSync(join(root, "addons", String(b.addon || "")))) problems.push(`${rel}: tab ${t.id}: ${k} keeps records in an add-on that is not in addons/: ${b.addon}`); } } }
+      if (fl && fl.type === "choice" && (!Array.isArray(fl.options) || !fl.options.length || (fl.default != null && !fl.options.some((o) => o.id === fl.default)))) problems.push(`${rel}: field ${fl.key}: a choice lists its options, and its default is one of them`); }
+    if (!layouts.length) continue;
+    const can = Array.isArray(a.can) ? a.can : []; if (!can.length || can.some((c) => !CANRE.test(String(c)))) problems.push(`${rel}: can lists see, comment, records(:<form>), upload, decide, run(:<playbook>), edit`);
+    if (!Array.isArray(a.access) || !a.access.length || a.access.some((x) => !["people", "link"].includes(x))) problems.push(`${rel}: access lists people and/or link`);
+    if (a.opens != null && !["shared", "kept-from-records", "preferred"].includes(a.opens)) problems.push(`${rel}: opens is shared, kept-from-records or preferred`);
+    const lids = new Set();
+    for (const L of layouts) { if (!L || !/^[a-z][a-z0-9-]{0,30}$/.test(String(L.id || "")) || !L.name || lids.has(L.id)) { problems.push(`${rel}: each layout has its own id (a short word) and a name`); continue; } lids.add(L.id);
+      const tabs = Array.isArray(L.tabs) ? L.tabs : []; if (!tabs.length) problems.push(`${rel}: layout ${L.id}: tabs lists its tabs, each with its blocks`);
+      for (const t of tabs) if (!t || !/^[a-z][a-z0-9-]{0,30}$/.test(String(t.id || "")) || !t.name) problems.push(`${rel}: layout ${L.id}: each tab has an id (a short word starting with a letter) and a name`);
+      for (const t of tabs) for (const b of (t && t.blocks) || []) { const k = b && b.block, form = k === "comments" ? "comments" : b.form || (F.length && ["record-form", "records", "report", "plan", "3d"].includes(k) ? id : null);
+        if (!(k in BLOCKS)) { problems.push(`${rel}: ${L.id}/${t.id}: block ${k} is not one the app gives`); continue; }
+        if (!hasCan(can, BLOCKS[k], form)) problems.push(`${rel}: ${L.id}/${t.id}: a ${k} block needs can ${BLOCKS[k]}${form ? ` (records:${form})` : ""}`);
+        if (k === "custom" && !blocks.has(String(b.file || "").replace(/^blocks\//, ""))) problems.push(`${rel}: ${L.id}/${t.id}: its custom block ${b.file} is not in forms/${id}/blocks`);
+        if (["record-form", "checklist"].includes(k) && !(form && existsSync(join(root, "forms", form)))) problems.push(`${rel}: ${L.id}/${t.id}: ${k} keeps records in a form that is not in forms/: ${form}`); } } } }
 // look/firm.json (R207): how shared pages look; a logo is an SVG with no script
 for (const f of (() => { try { return readdirSync(join(root, "look")); } catch { return []; } })()) { const rel = `look/${f}`;
   if (f === "firm.json") { try { const L = JSON.parse(readFileSync(join(root, rel), "utf8")); for (const k of ["accent", "ink", "paper", "chip"]) if (L[k] != null && !/^#[0-9a-f]{6}$/i.test(String(L[k]))) problems.push(`${rel}: ${k} is #rrggbb`); if (L.logo && !existsSync(join(root, L.logo))) problems.push(`${rel}: its logo ${L.logo} is not there`); } catch (e) { problems.push(`${rel}: not JSON (${e.message})`); } }

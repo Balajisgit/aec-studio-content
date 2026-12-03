@@ -33,13 +33,13 @@ library/codes/<id>/<version>.json        what a code asks, as checks (of a room,
 library/tree.json                 the Library's browse tree (R114): categories by what a thing is for, each listing its products (a contract, or {name, line?, choices: [contracts]}); unlisted keeps the generic ones out; anything else unplaced shows under More
 library/origins/<contract>/<version>.json   where each Object came from (a project, a pipeline run, the starters); written by the Action with the Object
 library/materials/<id>.json       how a finish is shown in 3D (R92): its id a part's slot (wood, metal, glass) or a kind (wall, slab); {id, name, color, roughness?, metalness?, opacity?, about?}; a firm adds its own in its layer
-addons/<id>/<version>.json        add-ons (R182): a firm's feature declared as content: fields (what a record holds), on (element, level, project), shows (inspector, markers, card),
-                                  folder (where its photos go in a project's files); records kept beside the model; site-photos (R183) the first
-pages/<id>/<version>.json         shared pages (R204): a page shared from a project, by a link or to people who sign in, that works in
-                                  the Studio with exactly its can (see, comment, records(:<add-on>), upload, decide, run, edit); its
-                                  tabs of blocks the app gives (R205: text, plan, 3d, sheets, record-form, records, report, decisions,
-                                  upload, comments, checklist, files) and custom ones; opens (shared, kept-from-records, preferred)
-pages/<id>/blocks/<name>.html     a page's custom block (R206): its own HTML and script, run apart, calling the page's actions only;
+forms/<id>/<version>.json         Forms (R209, were addons/ and pages/): what is recorded (fields; on: element, level, project; shows:
+                                  inspector, markers, card; folder for photos) and how it is shared with people outside the app
+                                  (layouts, each tabs of blocks the app gives: text, plan, 3d, sheets, record-form, records, report,
+                                  decisions, upload, comments, checklist, files, custom; can: see, comment, records(:<form>), upload,
+                                  decide, run, edit; access: people, link; opens: shared, kept-from-records, preferred; replaces: the
+                                  pages from before R209 whose shares it opens). Records are kept beside the model.
+forms/<id>/blocks/<name>.html     a form's custom block (R206): its own HTML and script, run apart, calling the form's actions only;
                                   used once the owner accepts that version in the Studio
 look/firm.json, look/<logo>.svg   how shared pages look (R207): name, accent, ink, paper, chip, font, logo; a page may change it
 requests/R<4 digits>.md   the owner's requests for the shared work (the app, a pipeline, the Library, a setting), noted from any page; files added to one in requests/files/R<n>/
