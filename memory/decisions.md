@@ -211,3 +211,10 @@ Every decision, newest last, with the session it was made in.
 - **2026-12-03 · Session 57** — Owner on BuilderPluss's own forms: "2. explain", then "A" (proposed: a pull request only the owner merges, as Library proposals; a firm may offer its own the same way).
 - **2026-12-03 · Session 57** — Owner on the preview: "3. real proj"; on Claude drafting from words: "4. yes".
 - **2026-12-03 · Session 57** — Owner: "build r213", then "merge".
+- **2026-12-03 · Session 58** — Owner: "playbooks are seems to limiting the capabalities. just mcp tools and innowa should do a thing for a request - chat sessiosn and threads like in the claude - but auto classifed to the categories".
+- **2026-12-03 · Session 58** — Owner on the brief: "it should get from the images and files uploaded too"; a file that contradicts a confirmed fact: "innowa asks".
+- **2026-12-03 · Session 58** — Owner on design sense: "dont be specific. let claude use its general sense to start with. we might be wrong or limit the exploration at first".
+- **2026-12-03 · Session 58** — Owner: "lets limit the typology to building types, spaces etc. not stages. we move stages thru direct innowa ask to create options, sheets and renders etc. renders don have home".
+- **2026-12-03 · Session 58** — Owner: "lessons mining, we do offline as a background drill task once in a while to distill"; when it runs: "when asked".
+- **2026-12-03 · Session 58** — Owner on tool fixes and long work (sorted chats, task lists): "good to go".
+- **2026-12-03 · Session 58** — Owner: "ok" (R215 order A–D), "merge" (content#111), "merge" (aec-studio#210), "build all", then "Merge" (aec-studio#211, content#112).
