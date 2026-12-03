@@ -129,10 +129,10 @@
    "name": "Floors and slabs",
    "about": "Floor finishes and slabs",
    "products": [
-    "room.tiled-floor",
-    "room.vinyl-floor",
-    "room.carpet-tile",
-    "room.polished-concrete",
+    "floor.tiled",
+    "floor.vinyl",
+    "floor.carpet-tile",
+    "floor.polished-concrete",
     "slab.rcc-150"
    ]
   },
@@ -189,8 +189,13 @@
   "window.generic",
   "wall.generic",
   "slab.generic",
-  "room.generic",
+  "floor.generic",
   "fence.generic",
-  "gate.generic"
+  "gate.generic",
+  "room.tiled-floor",
+  "room.vinyl-floor",
+  "room.carpet-tile",
+  "room.polished-concrete",
+  "room.generic"
  ]
 }
