@@ -68,7 +68,6 @@ _The open requests (requests/ in the content repository)._
 - R187 · IFC import for model integration
 - R202 · When a pack is complete: the checks in content, not the app · from project Residence – house pack 1
 - R203 · How a view looks: line weights, fills and colours in the Standards · from project Residence – house pack 1
-- R207 · Pages look like the firm: logo, colours and fonts from the firm's design system (in aec-studio#204)
 - R208 · Site recording, the first shared page (content): As built plan, Site photos form, today's records, what is left to check (in aec-studio-content#108)
 
 **A pipeline**
