@@ -78,7 +78,6 @@ _The open requests (requests/ in the content repository)._
 - R210 · Model · from project Residence – house pack 1
 - R212 · model · from project Residence – house pack 1
 - R214 · Separate the factory from the Studio: BuilderPluss's own factory, and a smaller one for each firm
-- R218 · Lesson drill: mine chats, notes, logs and corrections offline into lessons, when the owner asks (in aec-studio#211)
 - R219 · Tool fixes for Innowa: remove a room in one step, shorter project reads, the 408 timeout, progress, more context (in aec-studio#211)
 
 **A pipeline**
