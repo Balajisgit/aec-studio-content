@@ -68,7 +68,6 @@ _The open requests (requests/ in the content repository)._
 - R187 · IFC import for model integration
 - R202 · When a pack is complete: the checks in content, not the app · from project Residence – house pack 1
 - R203 · How a view looks: line weights, fills and colours in the Standards · from project Residence – house pack 1
-- R204 · Shared pages: a page declared in content, shared by sign-in or link, that works in the Studio with the rights its definition gives (in aec-studio#204)
 - R205 · Page blocks: plan, 3D, sheets, record form, records list, report, decision, upload, comments, checklist (in aec-studio#204)
 - R206 · Custom blocks on shared pages: a firm's own HTML and script, reviewed before use (in aec-studio#204)
 - R207 · Pages look like the firm: logo, colours and fonts from the firm's design system (in aec-studio#204)
