@@ -81,6 +81,7 @@ _The open requests (requests/ in the content repository)._
 - R215 · Innowa without playbook rails: MCP tools, skills by need, OK cards per change, chats auto-sorted into categories (in aec-studio#210)
 - R216 · Project brief from words and uploads, and Innowa's architect comments after changes
 - R217 · A home for outputs: renders, sheets and exports per design option, each saying what it was made from
+- R218 · Lesson drill: mine chats, notes, logs and corrections offline into lessons, when the owner asks
 
 **A pipeline**
 - R4 · Try Brief to Library on a real deck (planned)
