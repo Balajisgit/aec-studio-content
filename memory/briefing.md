@@ -1,6 +1,6 @@
 # Briefing
 
-_Generated from memory/core.md and memory/sessions/; do not edit by hand. Next session: 59._
+_Generated from memory/core.md and memory/sessions/; do not edit by hand. Next session: 60._
 
 ## What this is
 
@@ -95,6 +95,23 @@ _The open requests (requests/ in the content repository)._
 
 ## Recent sessions
 
+### Session 59 · 2026-12-03 · Room, floor and slab as separate Objects (R210), the plot in Layers (R212), and two fixes found on the way
+The two requests the owner noted in the app on the first house project were worked through. The plot is its own group in the canvas's Layers. Floors are their own kind of Library Object, placed by new constructions and templates, apart from the room and the slab. A room's floors no longer count a plot's setbacks. All merged at the owner's word.
+
+Done:
+- Loaded context (session 59); found the two requests noted in the app today (R210, R212); none others were waiting.
+- R212 (aec-studio#212): a space whose use is not a room (plot, footprint, void) is its own group in Layers with its bare outline; sheets draw as before.
+- R210 (content#113): floor.tiled, vinyl, carpet-tile, polished-concrete and generic, kind floor; the room.* finishes stay, unlisted.
+- R210 (content#113): rcc-frame-brick 1.2.0 and fit-out-rcc-shell 1.3.0 place a floor on each room; Villa 2.7.0 and the five workplace templates 2.3.0 use them.
+- R210 (aec-studio#213, #214): a room's floors are what covers it, not a plot's setbacks (told by lines that bound no room); new templates start with a floor.
+- R219 fix (aec-studio#214): project_look's only taken as JSON text too, as Claude chats send it.
+- 670 tests pass. At wrap-up the Studio had not yet followed #214 (the slow follow noted in R171).
+
+Decided:
+- Owner on R210: "Room, floor and slab are separate objects".
+- Owner on where the plot grouping lives: "Content or studio?"; answered: the grouping is the Studio's code; which uses are not rooms is the typology's (room: false).
+- Owner: "Ok do. Switched" (build R210 and move the house project to the new template), then "Merge" (#212, #213, content#113) and "Merge 214".
+
 ### Session 58 · 2026-12-03 · Innowa without playbook rails (R215): tools first, OK per change, chats sorted with task lists; the brief (R216), outputs (R217), lesson drill (R218), tool fixes (R219)
 Playbooks felt limiting, so Innowa and Claude chats now work tools first, with playbooks as examples. A change waits for the owner's own words, chats are sorted with task lists, and every project has a brief filled from words and files. Outputs say what they were made from, a lesson drill runs on request, and tools were smoothed. All merged at the owner's word.
 
@@ -180,25 +197,9 @@ Decided:
 - Owner on the hotel: "Let's convert here in the claude and bring it as native json. No converters needed as it is one off."
 - Owner: "merge all", "Merge", "Merge and build", "Merge all and do next", "Merge in orde and do r46", "Merge and say what has done till now for this outcome": each pull request merged at his word.
 
-### Session 54 · 2026-12-01 · Drawing by hand with no model defaults (R177), the canvas panels tidied, Measure and Calibrate on the tool bar and the drawing scale chip (R178)
-Questions on where units and wall justify live showed gaps when drawing by hand, so units, scale and walls from the Library came to projects with no template. The canvas panels were tidied: folded groups, actions under the name. Measure and Calibrate joined the tool bar, with a kernel scale step and the drawing scale as a chip. All merged at the owner's word.
-
-Done:
-- Loaded context. Answered where units are set, where the wall tool is (the Line tool, Draw as) and why justify was missing (walls on Object versions before R156).
-- R177 (aec-studio#185): Units and Drawing scale shown with no template, the project's own (lookOf); the Line tool draws any line Object in the Library with Sits; library.list says sits; the inspector offers Move to the newest version for a wall with no justify.
-- Canvas panels tidied (aec-studio#186): Model defaults folded into Walls and beams, Units and drawing, Setting out; Print beside the drawing scale; Canvas picker last and only with a choice; Delete, Match, Done under the name; Arrange and Why folded; folds remembered per browser.
-- Explained Your layers: the project's own groups (an option, a phase, a trade); making and assigning them is a step, hiding and locking only this browser's view.
-- R178 (aec-studio#187): Measure (M) with lengths, angles, total and area, changing nothing; Calibrate (K) with the distance typed in the panel, for a traced plan or the drawing; a kernel scale operation; the drawing scale chip on the tool bar.
-- 581 tests and the GitHub browser checks pass on main. Staging and the online preview were not updated.
-
-Decided:
-- Owner on drawing by hand with no defaults: "Go ahead and build", then "Merge" (#185).
-- Owner: "analyse the right and left panelitems - and look for redinancy and tidy up"; nothing removed, only folded or moved.
-- Owner on Measure, Calibrate and the scale chip: "I ll go by ur suggestions on this": Calibrate scales a traced plan or the drawing, Measure stays temporary (keeping dimensions later), the 1:100 chip on the tool bar.
-- Owner: "merge": #186, then #187 (rebased onto #186 first).
-
 ## Earlier sessions
 
+- **54** · 2026-12-01 · Drawing by hand with no model defaults (R177), the canvas panels tidied, Measure and Calibrate on the tool bar and the drawing scale chip (R178) — Questions on where units and wall justify live showed gaps when drawing by hand, so units, scale and walls from the Library came to projects with no template. The canvas panels were tidied: folded groups, actions under the name. Measure and Calibrate joined the tool bar, with a kernel scale step and the drawing scale as a chip. All merged at the owner's word.
 - **53** · 2026-11-29 · How walls sit and meet (R156), units, scale and tracing (R157, R159), the kernel study finished (R158, R160-R162), the Library as the firm's knowledge (R155), test fit for deep floors (R131) — The kernel study was carried through: walls say where they sit and how they meet, design numbers left the kernel, an Object can stand on another. Projects got units, a drawing scale and plans to trace. The Library gained a page for every piece of the firm's knowledge, changed where it is seen. All merged at the owner's word; staging and the preview updated.
 - **52** · 2026-11-27 · Templates in three parts and a placing engine (R150), Structure it, Doors and windows, the Workplace typology (R153), a programme always (R151), levels from below (R152) — What the model defaults place became rules in the content, read by one placing engine. Templates are now a Typology, a Construction and Standards; Villa 2.0.0 builds an RCC frame house from lines and names. Scripts propose columns, doors and windows. A researched Workplace typology with variants and India codes followed, then a programme for every project and floors that start from the one below. All merged at the owner's word.
 - **51** · 2026-11-26 · The project page as a dashboard and its options (R135 to R141), checks and relationships as rules (R142, R144), setbacks, levels and naming (R143, R145, R146), beams and cantilever slab (R147 to R149) — The project page became a dashboard with design options per programme option, imports and exports. Design rules left the code: checks, relationships between Objects, setbacks and level naming are now in the content. The kernel reads only each Object's own parameters. Beams along walls, beams by default and cantilever slabs followed. All merged at the owner's word; staging and the preview updated.

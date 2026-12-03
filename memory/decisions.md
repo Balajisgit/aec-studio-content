@@ -218,3 +218,6 @@ Every decision, newest last, with the session it was made in.
 - **2026-12-03 · Session 58** — Owner: "lessons mining, we do offline as a background drill task once in a while to distill"; when it runs: "when asked".
 - **2026-12-03 · Session 58** — Owner on tool fixes and long work (sorted chats, task lists): "good to go".
 - **2026-12-03 · Session 58** — Owner: "ok" (R215 order A–D), "merge" (content#111), "merge" (aec-studio#210), "build all", then "Merge" (aec-studio#211, content#112).
+- **2026-12-03 · Session 59** — Owner on R210: "Room, floor and slab are separate objects".
+- **2026-12-03 · Session 59** — Owner on where the plot grouping lives: "Content or studio?"; answered: the grouping is the Studio's code; which uses are not rooms is the typology's (room: false).
+- **2026-12-03 · Session 59** — Owner: "Ok do. Switched" (build R210 and move the house project to the new template), then "Merge" (#212, #213, content#113) and "Merge 214".
