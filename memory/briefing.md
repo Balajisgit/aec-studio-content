@@ -12,6 +12,13 @@ BuilderPluss Studio (formerly AEC Studio 6), owned by Balaji (BuilderPluss): a l
 - **Architecture:** the owner's doc *AEC Studio 6 — Architecture* (2 Nov 2026); the short version is `docs/architecture.md` in the app repository.
 - **The old app** (AEC Agent Studio 2, `Balajisgit/aec-agent-studio`, D:\aec-agent-studio-5.1) is to be archived now that phase 5 is built (the owner's call). Its pipelines, agents, checks and rules are not carried over.
 
+## The Studio and the factory (owner, 3 Dec 2026)
+
+- **The Studio** is a meta harness: the infrastructure to create and keep a project's model. In general through Innowa, the project manager, and Files and Storage; in a firm's way through the Library and playbooks (with skills, scripts, typologies, standards and codes). A project's model is model.json (guarded by the kernel's rules) with its programme options, design options, site records, Form data, notes and log.
+- **The factory** is what builds and changes the Studio itself: sessions, requests, the briefing, decisions and the GitHub flow.
+- Two splits, not one: by purpose (factory / Studio) and by place (app repository: generic code / content repository: the firm's way and the records). Each half has parts in both repositories. The GitHub flow (propose, pull request, the owner merges) serves both: the factory changes the app with it, and a firm grows its Library and playbooks with it.
+- Today the factory sits partly inside the Studio (the Memory & Discussion manager, + Request, memory_record); separating it for hosted firms is R214.
+
 ## Managers and build phases
 
 Studio (phase 1: versions, updates, settings, Claude runtime) · Memory & Discussion (phase 2: the chat, sessions, briefing, decisions) · Projects and Canvas (phase 3) · Library (phase 4) · Pipelines, now Playbooks (phase 5; since R116: playbooks, plans, skills, scripts) · Files and Storage (phase 6, ready for hosting). All six phases are built (2 Nov 2026).
