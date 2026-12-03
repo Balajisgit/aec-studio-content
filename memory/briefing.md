@@ -1,6 +1,6 @@
 # Briefing
 
-_Generated from memory/core.md and memory/sessions/; do not edit by hand. Next session: 57._
+_Generated from memory/core.md and memory/sessions/; do not edit by hand. Next session: 58._
 
 ## What this is
 
@@ -97,6 +97,23 @@ _The open requests (requests/ in the content repository)._
 
 ## Recent sessions
 
+### Session 57 · 2026-12-03 · The form maker (R213): forms made on a screen, checked, seen on a phone on a real project, drafted by Claude, saved or proposed
+Forms are made and changed in the Library, not in JSON: what they record, how they look when shared and what they can do, checked as they are made and seen on a phone on a real project. Claude drafts one from words. A firm's own are saved by its owner and admins; BuilderPluss's are proposed as pull requests. Merged at the owner's word.
+
+Done:
+- Loaded context; discussed the form maker: where it lives, its steps, who saves, how BuilderPluss's own forms reach every firm.
+- R213 noted with the owner's answers, then built (aec-studio#209, content#110): Library, Forms (a tile; Change and + New form on a project's Forms tab), the maker (draft from words or a copy; fields, options and colours, markers; layouts, tabs, blocks; sharing), the firm's look.
+- Checked as it is made with the version it would be (new 1.0.0; fields changed: minor; else patch); a phone frame shows the real shared page on a real project, a preview that records nothing.
+- Saving by the firm's owner and admins: the firm's own online; on a PC or BuilderPluss's own firm, proposed (proposals/forms/, proposals/looks/), which the content's proposals Action turns into a pull request.
+- 654 tests pass on main. Online, the Studio picks it up by itself.
+- Discussed what a form can do with the model (read it into fields, decide by rule, one record per thing, draw on the plan, propose changes, start work) and a status page for a PM (Status, Activity, Ask blocks; several projects): answers awaited.
+
+Decided:
+- Owner on who makes forms: "1. owner and admins".
+- Owner on BuilderPluss's own forms: "2. explain", then "A" (proposed: a pull request only the owner merges, as Library proposals; a firm may offer its own the same way).
+- Owner on the preview: "3. real proj"; on Claude drafting from words: "4. yes".
+- Owner: "build r213", then "merge".
+
 ### Session 56 · 2026-12-03 · Locks and record history (R197), shared pages (R204–R208) become Forms (R209), the online Studio loads faster (R211)
 A design option can be locked, and the As built copy is kept from site records only. People outside the app work in a project through a shared Form: its fields and its layouts, by a link or by sign-in, with exactly what it can do. Fixes made shared links open online and the Studio load faster. All merged at the owner's word.
 
@@ -184,25 +201,9 @@ Decided:
 - Rule kept: nothing in the Library changes in place. A piece changed where it is seen is a new version of it and of each template made with it; a piece or template with a change waiting goes first.
 - Owner: "Update first and wrap up": staging and the online preview brought to main, then this record.
 
-### Session 52 · 2026-11-27 · Templates in three parts and a placing engine (R150), Structure it, Doors and windows, the Workplace typology (R153), a programme always (R151), levels from below (R152)
-What the model defaults place became rules in the content, read by one placing engine. Templates are now a Typology, a Construction and Standards; Villa 2.0.0 builds an RCC frame house from lines and names. Scripts propose columns, doors and windows. A researched Workplace typology with variants and India codes followed, then a programme for every project and floors that start from the one below. All merged at the owner's word.
-
-Done:
-- R150 step 1 (aec-studio#162): the placing engine: rules.place on lines, edges, points, rooms, floor plates and hosts, run until nothing more follows; the 1.0.0 lines, faces, plates and beams kept as rules of the same kind.
-- R150 steps 2 and 3 (aec-studio#163, content#85): templates in three parts with sizes by name; Villa 2.0.0 = Villa + RCC frame with brick + BuilderPluss standards: walls on room lines, beams, parapets, railings, lintels in doors and windows, a span check.
-- R150 scripts (aec-studio#164, content#86): Structure it (column layouts that stack down) and Doors and windows (a way into every room, windows sized to the floor); a script reads the points.
-- R153 (aec-studio#165, content#87): Workplace typology and five variants (extends), people as desks times sharing, India NBC 2016 codes named by BuilderPluss standards 1.1.0, floor and building checks, an office fit-out, workplace templates 2.0.0.
-- R151, R152 (aec-studio#166, content#88): a programme always, as drawn until confirmed, saying its source; Villa 2.1.0 says what a house usually has; a new level starts from the floor below's outline and columns.
-- Tried on the live Studio through the connector: a two-storey house and a shop built from lines and names (in those projects' notes). 479 tests, smoke and canvas pass on main.
-
-Decided:
-- Owner: "Can we create a templete(a model default) that start from placing the wall upto finishing the structure", "Need to organize model defaults into more logical and structured way", then "Ok write the request".
-- Owner on R150's questions: "As u suggest. For doors, windows - scripts like structure it or by hand when manual"; "Ok" to build; "Merge and do that 2 steps"; "Ok do"; "Merge".
-- Owner on the Workplace typology: "1. variants 2. firm codes - may be india codes as rules or whichever fits 3. ok", then "ok" to the typology, a fit-out construction and the templates 2.0.0; "merge".
-- Owner: "any project should record a program even when the brief or starting prompt doesn not include one", then "agree", "quietly" and "ok" to a level starting from the floor below; "build r151 and 152"; "merge and wrap up".
-
 ## Earlier sessions
 
+- **52** · 2026-11-27 · Templates in three parts and a placing engine (R150), Structure it, Doors and windows, the Workplace typology (R153), a programme always (R151), levels from below (R152) — What the model defaults place became rules in the content, read by one placing engine. Templates are now a Typology, a Construction and Standards; Villa 2.0.0 builds an RCC frame house from lines and names. Scripts propose columns, doors and windows. A researched Workplace typology with variants and India codes followed, then a programme for every project and floors that start from the one below. All merged at the owner's word.
 - **51** · 2026-11-26 · The project page as a dashboard and its options (R135 to R141), checks and relationships as rules (R142, R144), setbacks, levels and naming (R143, R145, R146), beams and cantilever slab (R147 to R149) — The project page became a dashboard with design options per programme option, imports and exports. Design rules left the code: checks, relationships between Objects, setbacks and level naming are now in the content. The kernel reads only each Object's own parameters. Beams along walls, beams by default and cantilever slabs followed. All merged at the owner's word; staging and the preview updated.
 - **50** · 2026-11-25 · Programme and spaces side by side (R126), programme and design options with measures (R127 to R129), the canvas Programme tab (R130), dropped files and notes (R133, R134) — A floor drawn from claude.ai showed what checking against the programme lacked. Now the project page and the canvas light a programme line's rooms. A project holds programme options and design options, each measured on what its typology says. Files dropped in the chat say where they go, and every project keeps notes whoever works on it. All merged at the owner's word.
 - **49** · 2026-11-24 · The Studio connector (R81), hosted skills (R118), cloud sessions removed (R119), runs that never stop halfway (R121 to R124), files through the connector (R125) — Claude in claude.ai now works in the Studio as the person, through the connector. Cloud sessions were found never to start and were removed at the owner's word: Innowa makes scripts and skills in its own chat. A run whose app step fails now passes it to Innowa, never lands on newer work, and the test fit reads real floor shapes and columns.

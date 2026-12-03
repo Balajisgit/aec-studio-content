@@ -207,3 +207,7 @@ Every decision, newest last, with the session it was made in.
 - **2026-12-03 · Session 56** — Owner: "why forms and pages can be one - pages componenets into forms itself with share buttoon"; "ok" to the name Form and several layouts in one form.
 - **2026-12-03 · Session 56** — Owner on speed: "it is working. but loading very slow", then "ok" to the fix.
 - **2026-12-03 · Session 56** — Merges at the owner's word: "Merge" (R197, R204–R208, R209), "merge 205", "merge 206"; "Ok update" and "Update anyway" for staging and the preview.
+- **2026-12-03 · Session 57** — Owner on who makes forms: "1. owner and admins".
+- **2026-12-03 · Session 57** — Owner on BuilderPluss's own forms: "2. explain", then "A" (proposed: a pull request only the owner merges, as Library proposals; a firm may offer its own the same way).
+- **2026-12-03 · Session 57** — Owner on the preview: "3. real proj"; on Claude drafting from words: "4. yes".
+- **2026-12-03 · Session 57** — Owner: "build r213", then "merge".
