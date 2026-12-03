@@ -76,7 +76,7 @@ _The open requests (requests/ in the content repository)._
 - R202 · When a pack is complete: the checks in content, not the app · from project Residence – house pack 1
 - R203 · How a view looks: line weights, fills and colours in the Standards · from project Residence – house pack 1
 - R210 · Model · from project Residence – house pack 1
-- R212 · model · from project Residence – house pack 1
+- R212 · model (in aec-studio#212) · from project Residence – house pack 1
 - R214 · Separate the factory from the Studio: BuilderPluss's own factory, and a smaller one for each firm
 
 **A pipeline**
