@@ -80,7 +80,7 @@ _The open requests (requests/ in the content repository)._
 - R214 · Separate the factory from the Studio: BuilderPluss's own factory, and a smaller one for each firm
 - R215 · Innowa without playbook rails: MCP tools, skills by need, OK cards per change, chats auto-sorted into categories (planned)
 - R216 · Project brief from words and uploads, and Innowa's architect comments after changes (in aec-studio#211)
-- R217 · A home for outputs: renders, sheets and exports per design option, each saying what it was made from
+- R217 · A home for outputs: renders, sheets and exports per design option, each saying what it was made from (in aec-studio#211)
 - R218 · Lesson drill: mine chats, notes, logs and corrections offline into lessons, when the owner asks
 - R219 · Tool fixes for Innowa: remove a room in one step, shorter project reads, the 408 timeout, progress, more context
 
