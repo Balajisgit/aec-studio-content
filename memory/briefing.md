@@ -77,7 +77,6 @@ _The open requests (requests/ in the content repository)._
 - R203 · How a view looks: line weights, fills and colours in the Standards · from project Residence – house pack 1
 - R210 · Model · from project Residence – house pack 1
 - R212 · model · from project Residence – house pack 1
-- R213 · A form maker in the Studio: fields, layouts, sharing and look on a screen, with a live phone preview on a real project; Claude drafts a form from words; BuilderPluss's forms proposed by pull request (in aec-studio#209)
 - R214 · Separate the factory from the Studio: BuilderPluss's own factory, and a smaller one for each firm
 
 **A pipeline**
