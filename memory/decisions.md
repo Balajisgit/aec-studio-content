@@ -201,3 +201,9 @@ Every decision, newest last, with the session it was made in.
 - **2026-12-01 · Session 55** — Owner: "Playbook is to build as built model to maintain a living model against the chosen design option, model integration and clash detection. Not as single playbook, cab be divided as modular".
 - **2026-12-01 · Session 55** — Owner on the hotel: "Let's convert here in the claude and bring it as native json. No converters needed as it is one off."
 - **2026-12-01 · Session 55** — Owner: "merge all", "Merge", "Merge and build", "Merge all and do next", "Merge in orde and do r46", "Merge and say what has done till now for this outcome": each pull request merged at his word.
+- **2026-12-03 · Session 56** — Owner on locks: "it should not get edited manually by the user that updates the record"; "Every design option shud have a lock option. One copy is getting updated using site records". Two questions unanswered: assumed approval by the lead, and records never overwritten or deleted.
+- **2026-12-03 · Session 56** — Owner: "a shareable page with defined permissions that connects to the Studio. Can be used for any other similar kinda"; "Both, chosen per page" (sign-in or link).
+- **2026-12-03 · Session 56** — Owner: "the invitee can do anything if defined. No restrictions. The page layout and ui is a content thing changes as per firm and as per work type"; "Blocks plus custom code"; "a link-only page do anything its definition allows".
+- **2026-12-03 · Session 56** — Owner: "why forms and pages can be one - pages componenets into forms itself with share buttoon"; "ok" to the name Form and several layouts in one form.
+- **2026-12-03 · Session 56** — Owner on speed: "it is working. but loading very slow", then "ok" to the fix.
+- **2026-12-03 · Session 56** — Merges at the owner's word: "Merge" (R197, R204–R208, R209), "merge 205", "merge 206"; "Ok update" and "Update anyway" for staging and the preview.

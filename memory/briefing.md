@@ -1,6 +1,6 @@
 # Briefing
 
-_Generated from memory/core.md and memory/sessions/; do not edit by hand. Next session: 56._
+_Generated from memory/core.md and memory/sessions/; do not edit by hand. Next session: 57._
 
 ## What this is
 
@@ -89,6 +89,28 @@ _The open requests (requests/ in the content repository)._
 
 ## Recent sessions
 
+### Session 56 · 2026-12-03 · Locks and record history (R197), shared pages (R204–R208) become Forms (R209), the online Studio loads faster (R211)
+A design option can be locked, and the As built copy is kept from site records only. People outside the app work in a project through a shared Form: its fields and its layouts, by a link or by sign-in, with exactly what it can do. Fixes made shared links open online and the Studio load faster. All merged at the owner's word.
+
+Done:
+- R197 (aec-studio#202, content#106): every design option can be locked; one per project kept from site records (only accepted corrections from a fromRecords playbook change it); Site recorder role; locking and accepting are the lead's; records keep every version and are withdrawn, never deleted.
+- R204–R208 (aec-studio#204, content#108): shared pages by link or sign-in at /p/<token>, doing exactly what they can; nobody shares more than they have; locks hold; every action logged. Blocks, custom blocks after the owner's review, the firm's look; Site recording, Client review, Consultant files.
+- R209 (aec-studio#207, content#109): add-ons and pages are one Form (forms/): fields plus layouts, each with a Share button; sharing switches its forms on; the Forms tab replaces Add-ons and Shared pages; tools form_list, form_share, form_stop; links already sent keep working.
+- aec-studio#205: a shared page's script is served openly, so a link opens on the online Studio for someone with no account (it stayed at Opening…).
+- R211 (aec-studio#206): app files carry a version stamp and go compressed; the Projects page went from 854 KB every visit to 296 KB once and 37 KB after.
+- Staging put back on main (app and content; content by a new commit with main's tree, as a force push was refused). The claude.ai preview republished.
+- The online Studio's pages seemed not to open: it was running and healthy; it opened for the owner and was slow, hence R211.
+- Noted, not built: R187 IFC import and R188 clash detection with an Issues form remain open; a form maker in the Studio was suggested.
+- 650 tests pass on main.
+
+Decided:
+- Owner on locks: "it should not get edited manually by the user that updates the record"; "Every design option shud have a lock option. One copy is getting updated using site records". Two questions unanswered: assumed approval by the lead, and records never overwritten or deleted.
+- Owner: "a shareable page with defined permissions that connects to the Studio. Can be used for any other similar kinda"; "Both, chosen per page" (sign-in or link).
+- Owner: "the invitee can do anything if defined. No restrictions. The page layout and ui is a content thing changes as per firm and as per work type"; "Blocks plus custom code"; "a link-only page do anything its definition allows".
+- Owner: "why forms and pages can be one - pages componenets into forms itself with share buttoon"; "ok" to the name Form and several layouts in one form.
+- Owner on speed: "it is working. but loading very slow", then "ok" to the fix.
+- Merges at the owner's word: "Merge" (R197, R204–R208, R209), "merge 205", "merge 206"; "Ok update" and "Update anyway" for staging and the preview.
+
 ### Session 55 · 2026-12-01 · As-built work from first principles: grid lines (R180), beams column to column (R181), add-ons (R182), Site photos (R183), fittings (R184), reports (R185), playbooks (R186), IFC export (R46)
 A hotel's model browser page started the question of bringing a planned model to as built. The build order was agreed and built in one day: grid lines, beams column to column, add-ons with Site photos as the first, fitting Objects, the compare and as-built scripts, the As built and Living model playbooks, and IFC export. All merged at the owner's word.
 
@@ -171,32 +193,9 @@ Decided:
 - Owner on the Workplace typology: "1. variants 2. firm codes - may be india codes as rules or whichever fits 3. ok", then "ok" to the typology, a fit-out construction and the templates 2.0.0; "merge".
 - Owner: "any project should record a program even when the brief or starting prompt doesn not include one", then "agree", "quietly" and "ok" to a level starting from the floor below; "build r151 and 152"; "merge and wrap up".
 
-### Session 51 · 2026-11-26 · The project page as a dashboard and its options (R135 to R141), checks and relationships as rules (R142, R144), setbacks, levels and naming (R143, R145, R146), beams and cantilever slab (R147 to R149)
-The project page became a dashboard with design options per programme option, imports and exports. Design rules left the code: checks, relationships between Objects, setbacks and level naming are now in the content. The kernel reads only each Object's own parameters. Beams along walls, beams by default and cantilever slabs followed. All merged at the owner's word; staging and the preview updated.
-
-Done:
-- R135, R136: the project page as an analytical dashboard (programme and spaces combined); design options per programme option, an option's design able to start the next.
-- R137, R138: fixes found on the way (a design option's test fit had no programme: the store finds its programme's home).
-- R139, R140, R141: import a model.json as a design option; programme in and out as CSV, Excel or JSON; layouts Innowa makes kept as design options, asking where the first goes.
-- R142: the typology and design-sense checks are rules in library/templates/checks.json (a template's and a project's on top); sense.js gone, nothing hard-coded.
-- R144: relationships between Objects in library/templates/relationships.json, written by the Studio after every step (wall and column heights, a stair's opening above); the kernel no longer works out the slab above. Walls and column in new versions.
-- R143: Plot setbacks, a Library Object with front, rear and side, draws the buildable line (the kernel's inset); sides.js gone; Fit to plot 6.0.0 and its solver 4.0.0 read the line.
-- R145, R146: a level shown faint under the one drawn (the floor below by default); level names and room numbering from the template's naming, per firm.
-- R147: a beam goes on a wall (behaviour spans-host) along its whole length, cutting nothing, following the wall as it moves, splits or joins; the beam-under-slab rule sets its base and the wall stops under it.
-- R148: beams by default through the model defaults (rules.beams: outer or every wall; a project's own or off); the villa turns them on along outer walls. A click on a wall goes to the wall, not its beam.
-- R149: a cantilever slab: an area's inset measured from an edge and set out by a distance below 0; RCC slab 150 1.1.0 with an overhang at the edge labelled overhang.
-- 466 tests, smoke and canvas pass on main; staging and the online preview updated to app 82e49fd, content 4b4dbe0.
-
-Decided:
-- Owner on levels: "Let's keep kernel away from this. It should only reacts as per the object params"; "No object level relationships in the kernel, let's do it in studio thru model defaults or manual?"
-- Owner on rules: typology checks and design sense "no hard coded"; setbacks "objects params will do this"; relationships supplied "thru library thru relaionship js"; then "ok build".
-- Owner: "the floor system and numbering may differ from firm to firm"; a new level "has its lower floor(can be chosen) as undelay".
-- Owner: "Go as per ur suggestion" (heights written in on open; a stair's opening drawn above); "ya ok agree." to the kernel's inset for setbacks.
-- Owner on beams: "A beam hosted on the wall: that small kernel change … go with this"; beams by default "can be done as model defaults? rit?", then "ok" with the cantilever slab.
-- Owner: "merge in the order u suggested" (R142 to R146); "ok" (R147); "Merge" (R148, R149); "Update both and then wrap up".
-
 ## Earlier sessions
 
+- **51** · 2026-11-26 · The project page as a dashboard and its options (R135 to R141), checks and relationships as rules (R142, R144), setbacks, levels and naming (R143, R145, R146), beams and cantilever slab (R147 to R149) — The project page became a dashboard with design options per programme option, imports and exports. Design rules left the code: checks, relationships between Objects, setbacks and level naming are now in the content. The kernel reads only each Object's own parameters. Beams along walls, beams by default and cantilever slabs followed. All merged at the owner's word; staging and the preview updated.
 - **50** · 2026-11-25 · Programme and spaces side by side (R126), programme and design options with measures (R127 to R129), the canvas Programme tab (R130), dropped files and notes (R133, R134) — A floor drawn from claude.ai showed what checking against the programme lacked. Now the project page and the canvas light a programme line's rooms. A project holds programme options and design options, each measured on what its typology says. Files dropped in the chat say where they go, and every project keeps notes whoever works on it. All merged at the owner's word.
 - **49** · 2026-11-24 · The Studio connector (R81), hosted skills (R118), cloud sessions removed (R119), runs that never stop halfway (R121 to R124), files through the connector (R125) — Claude in claude.ai now works in the Studio as the person, through the connector. Cloud sessions were found never to start and were removed at the owner's word: Innowa makes scripts and skills in its own chat. A run whose app step fails now passes it to Innowa, never lands on newer work, and the test fit reads real floor shapes and columns.
 - **48** · 2026-11-24 · Script room-areas proposed — A no-token script that lists every room's net and gross area was written in the chat, tried on two projects and sent as a proposal for the owner to merge.
