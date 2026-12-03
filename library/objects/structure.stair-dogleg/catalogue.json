@@ -1,0 +1,21 @@
+{
+ "catalogue": 1,
+ "line": "Two flights with a half landing (U)",
+ "uses": [
+  "stair"
+ ],
+ "typology": [
+  "villa",
+  "workplace"
+ ],
+ "ifc": "IfcStair",
+ "keywords": [
+  "stair",
+  "staircase",
+  "dog-leg",
+  "dogleg",
+  "U stair",
+  "half landing",
+  "steps"
+ ]
+}

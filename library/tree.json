@@ -144,7 +144,8 @@
     "structure.column",
     "structure.beam",
     "structure.ground-beam",
-    "structure.stair"
+    "structure.stair",
+    "structure.stair-dogleg"
    ]
   },
   {
