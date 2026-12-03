@@ -21,6 +21,8 @@ export const KINDS = {
   // R213: a form from the Studio's form maker, with its custom blocks; the firm's look (its logo)
   forms: { one: "form", paths: (n, v) => [`forms/${n}/${v}.json`], also: (n) => new RegExp(`^forms/${n}/blocks/[a-z0-9][a-z0-9-]{0,40}\\.html$`), needs: (n, v) => [`forms/${n}/${v}.json`] },
   looks: { one: "look", paths: () => ["look/firm.json", "look/logo.svg"], needs: () => ["look/firm.json"], changes: true },
+  // R218: the lessons a drill distilled, added to the agents' lesson files (lessons/<agent>.md)
+  lessons: { one: "lesson set", paths: () => ["lessons/<agent>.md"], also: () => /^lessons\/[a-z][a-z0-9-]{0,40}\.md$/, changes: true },
 };
 /** What is wrong with a record. @param {string} kind @param {string} file @param {any} rec */
 export function recordProblems(kind, file, rec) {
@@ -44,6 +46,7 @@ function body(kind, rec) {
     kind === "scripts" ? "A script runs locked down (no files, network or processes); what it gives goes onto a run's draft or into its record, never straight into a project. Merge to add it; close to turn it down (the proposal is then removed)."
       : kind === "forms" ? "Made in the Studio's form maker. Once merged, every firm has this form (a newer version is offered to the projects using an earlier one). Merge to add it; close to turn it down (the proposal is then removed)."
       : kind === "looks" ? "The look shared forms wear (name, colours, font, logo). Merge to use it; close to turn it down."
+      : kind === "lessons" ? "Lessons a drill distilled from the owner's corrections, project decisions and chats (R218). Once merged, the agents are given them by their tags. Merge to keep them; close to turn them down (the proposal is then removed)."
       : `Once merged, Innowa can pick it. Merge to add it; close to turn it down (the proposal is then removed).`);
   return lines.join("\n");
 }
