@@ -7,7 +7,7 @@ import { settingProblem } from "./settings.mjs";
 import { KINDS as PROPOSAL_KINDS, recordProblems } from "../.github/scripts/proposals.mjs";
 
 const root = join(fileURLToPath(import.meta.url), "..", ".."), problems = [];
-const TOP = new Set(["pipelines", "agents", "skills", "checks", "solvers", "panels", "library", "canvases", "memory", "lessons", "requests", "docs", "scripts", "proposals", "addons", "settings.json", "README.md", "package.json", ".github", ".gitkeep"]);
+const TOP = new Set(["pipelines", "agents", "skills", "checks", "solvers", "panels", "library", "canvases", "memory", "lessons", "requests", "docs", "scripts", "proposals", "addons", "pages", "look", "settings.json", "README.md", "package.json", ".github", ".gitkeep"]);
 for (const n of readdirSync(root)) if (!n.startsWith(".git") && !TOP.has(n)) problems.push(`${n}: not part of the content layout (see README.md)`);
 const walk = (d) => { for (const n of readdirSync(d)) { if (n === ".git" || n === "node_modules") continue; const f = join(d, n); if (statSync(f).isDirectory()) walk(f); else if (n.endsWith(".json")) {
   try { JSON.parse(readFileSync(f, "utf8")); } catch (e) { problems.push(`${relative(root, f).split(sep).join("/")}: not valid JSON (${e.message})`); } } } };
@@ -370,4 +370,32 @@ for (const id of (() => { try { return readdirSync(join(root, "addons")); } catc
     const keys = new Set(); for (const fl of F) { if (!fl || !/^[a-z][a-z0-9_]{0,30}$/.test(String(fl.key || "")) || keys.has(fl.key)) problems.push(`${rel}: each field has its own short key`); else keys.add(fl.key);
       if (!FTYPES.includes(fl && fl.type)) problems.push(`${rel}: field ${fl && fl.key}: type is one of ${FTYPES.join(", ")}`);
       if (fl && fl.type === "choice" && (!Array.isArray(fl.options) || !fl.options.length || (fl.default != null && !fl.options.some((o) => o.id === fl.default)))) problems.push(`${rel}: field ${fl.key}: a choice lists its options, and its default is one of them`); } } }
+// pages/<id>/<version>.json (R204): shared pages, and their custom blocks pages/<id>/blocks/<name>.html (R206). The app checks a page
+// fully (managers/projects/pages.js); here the shape it relies on: its id, what it can do, how it is shared, its tabs and blocks
+const BLOCKS = { text: null, plan: "see", "3d": "see", sheets: "see", "record-form": "records", records: "see", report: "see", decisions: "decide", upload: "upload", comments: "comment", checklist: "records", files: "see", custom: null };
+const CANRE = /^(see|comment|upload|decide|edit|records(:[a-z][a-z0-9-]{1,40})?|run(:[a-z0-9-]{1,60})?)$/;
+const hasCan = (can, need, addon) => !need || (need === "records" ? can.includes("records") || (addon ? can.includes(`records:${addon}`) : can.some((c) => c.startsWith("records:"))) || (addon === "comments" && can.includes("comment")) : can.includes(need));
+for (const id of (() => { try { return readdirSync(join(root, "pages")); } catch { return []; } })()) { if (id === ".gitkeep" || id === "README.md") continue;
+  if (!/^[a-z][a-z0-9-]*$/.test(id)) { problems.push(`pages/${id}: a page's folder is its id, lower case with hyphens`); continue; }
+  const blocks = new Set((() => { try { return readdirSync(join(root, "pages", id, "blocks")); } catch { return []; } })());
+  for (const b of blocks) if (!/^[a-z0-9][a-z0-9-]{0,40}\.html$/.test(b)) problems.push(`pages/${id}/blocks/${b}: a custom block is <name>.html`);
+  for (const f of readdirSync(join(root, "pages", id))) { if (f === "blocks") continue; const rel = `pages/${id}/${f}`, m = /^(\d+\.\d+\.\d+)\.json$/.exec(f); if (!m) { problems.push(`${rel}: a page is kept as <version>.json`); continue; }
+    let p = null; try { p = JSON.parse(readFileSync(join(root, rel), "utf8")); } catch (e) { problems.push(`${rel}: not JSON (${e.message})`); continue; }
+    if (p.id !== `${id}@${m[1]}`) problems.push(`${rel}: its id is ${p.id}, kept as ${id}@${m[1]}`);
+    if (!p.name || !p.about) problems.push(`${rel}: name and about are required`);
+    const can = Array.isArray(p.can) ? p.can : []; if (!can.length || can.some((c) => !CANRE.test(String(c)))) problems.push(`${rel}: can lists see, comment, records(:<add-on>), upload, decide, run(:<playbook>), edit`);
+    if (!Array.isArray(p.access) || !p.access.length || p.access.some((a) => !["people", "link"].includes(a))) problems.push(`${rel}: access lists people and/or link`);
+    if (p.opens != null && !["shared", "kept-from-records", "preferred"].includes(p.opens)) problems.push(`${rel}: opens is shared, kept-from-records or preferred`);
+    const tabs = Array.isArray(p.tabs) ? p.tabs : []; if (!tabs.length) problems.push(`${rel}: tabs lists its tabs, each with its blocks`);
+    for (const t of tabs) if (!t || !/^[a-z][a-z0-9-]{0,30}$/.test(String(t.id || "")) || !t.name) problems.push(`${rel}: each tab has an id (a short word starting with a letter) and a name`);
+    for (const t of tabs) for (const b of (t && t.blocks) || []) { const k = b && b.block;
+      if (!(k in BLOCKS)) { problems.push(`${rel}: tab ${t.id}: block ${k} is not one the app gives`); continue; }
+      if (!hasCan(can, BLOCKS[k], k === "comments" ? "comments" : b.addon)) problems.push(`${rel}: tab ${t.id}: a ${k} block needs can ${BLOCKS[k]}`);
+      if (k === "custom" && !blocks.has(String(b.file || "").replace(/^blocks\//, ""))) problems.push(`${rel}: tab ${t.id}: its custom block ${b.file} is not in pages/${id}/blocks`);
+      if (["record-form", "checklist"].includes(k) && !existsSync(join(root, "addons", String(b.addon || "")))) problems.push(`${rel}: tab ${t.id}: ${k} keeps records in an add-on that is not in addons/: ${b.addon}`); } } }
+// look/firm.json (R207): how shared pages look; a logo is an SVG with no script
+for (const f of (() => { try { return readdirSync(join(root, "look")); } catch { return []; } })()) { const rel = `look/${f}`;
+  if (f === "firm.json") { try { const L = JSON.parse(readFileSync(join(root, rel), "utf8")); for (const k of ["accent", "ink", "paper", "chip"]) if (L[k] != null && !/^#[0-9a-f]{6}$/i.test(String(L[k]))) problems.push(`${rel}: ${k} is #rrggbb`); if (L.logo && !existsSync(join(root, L.logo))) problems.push(`${rel}: its logo ${L.logo} is not there`); } catch (e) { problems.push(`${rel}: not JSON (${e.message})`); } }
+  else if (/\.svg$/.test(f)) { const t = readFileSync(join(root, rel), "utf8"); if (/<script|\son\w+\s*=/i.test(t)) problems.push(`${rel}: a logo has no script`); }
+  else if (f !== "README.md") problems.push(`${rel}: look holds firm.json and SVG logos`); }
 console.log(`content: ${problems.length} problem${problems.length === 1 ? "" : "s"}`); process.exit(problems.length ? 1 : 0);
