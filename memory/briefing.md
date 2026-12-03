@@ -82,6 +82,7 @@ _The open requests (requests/ in the content repository)._
 - R216 · Project brief from words and uploads, and Innowa's architect comments after changes
 - R217 · A home for outputs: renders, sheets and exports per design option, each saying what it was made from
 - R218 · Lesson drill: mine chats, notes, logs and corrections offline into lessons, when the owner asks
+- R219 · Tool fixes for Innowa: remove a room in one step, shorter project reads, the 408 timeout, progress, more context
 
 **A pipeline**
 - R4 · Try Brief to Library on a real deck (planned)
