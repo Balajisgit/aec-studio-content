@@ -1,0 +1,14 @@
+{
+ "catalogue": 1,
+ "line": "6 A, 16 A or 20 A",
+ "uses": [],
+ "ifc": "IfcOutlet",
+ "keywords": [
+  "socket",
+  "power",
+  "outlet",
+  "s6a",
+  "s16a",
+  "s20a"
+ ]
+}

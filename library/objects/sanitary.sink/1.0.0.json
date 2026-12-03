@@ -1,0 +1,82 @@
+{
+  "id": "sanitary.sink@1.0.0",
+  "name": "Sink",
+  "contract": "sanitary.sink",
+  "kind": "sanitary",
+  "behaves": [],
+  "about": "A sink set in a counter: one bowl, its back to the wall; its rim at height.",
+  "params": {
+    "width": 600,
+    "depth": 450,
+    "height": 850,
+    "bowl": 200
+  },
+  "limits": {
+    "width": {
+      "min": 400,
+      "max": 1200,
+      "step": 5
+    },
+    "depth": {
+      "min": 350,
+      "max": 600,
+      "step": 5
+    },
+    "height": {
+      "min": 700,
+      "max": 1000,
+      "step": 5
+    },
+    "bowl": {
+      "min": 100,
+      "max": 300,
+      "step": 5
+    }
+  },
+  "symbol2d": [
+    {
+      "name": "top",
+      "shape": "rect",
+      "at": [
+        "0",
+        "0"
+      ],
+      "size": [
+        "width",
+        "depth"
+      ],
+      "style": "outline",
+      "slot": "metal"
+    },
+    {
+      "name": "bowl",
+      "shape": "rect",
+      "at": [
+        "0",
+        "-20"
+      ],
+      "size": [
+        "width - 100",
+        "depth - 120"
+      ],
+      "style": "thin"
+    }
+  ],
+  "primitive3d": [
+    {
+      "name": "sink",
+      "shape": "box",
+      "at": [
+        "0",
+        "0",
+        "height - bowl"
+      ],
+      "size": [
+        "width",
+        "depth",
+        "bowl"
+      ],
+      "slot": "metal"
+    }
+  ]
+}

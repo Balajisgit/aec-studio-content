@@ -1,0 +1,14 @@
+{
+  "id": "house-pack",
+  "name": "House pack",
+  "about": "Lays out a house's design pack (R201): each sheet of a stage on its paper, the views the app drew placed in a grid that lets every view fit at its scale (one, two, three or four across), the 3D view made to fit its place, the area statement, the schedule and the list of drawings as tables, the general notes, what is missing framed with what to do, and the title block down the right with the revisions. Gives the pack as one HTML page: print it at 100%, or Save as PDF for one PDF. The BuilderPluss standards for homes name it for their concept and working sets.",
+  "useWhen": "Making the concept or working drawings pack of a house: the Standards' sheet set names this script, so the pack export and Issue use it; try it in a run with settings.stage to see one stage.",
+  "gives": "files",
+  "scopes": ["project"],
+  "reads": ["pack"],
+  "settings": {
+    "stage": { "name": "The stage when tried in a run (concept, working)", "kind": "text", "default": "" },
+    "columns": { "name": "The most views across a sheet", "kind": "number", "default": 4 }
+  },
+  "timeoutSeconds": 30
+}

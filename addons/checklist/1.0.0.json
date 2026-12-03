@@ -1,0 +1,54 @@
+{
+  "id": "checklist@1.0.0",
+  "name": "Checklist",
+  "about": "An item of a checklist ticked or not, with who did it and when: a sign-off, a handover, a stage done. Each tick is a record, so the history of an item is kept (R197). Used by shared pages' checklist blocks (R205).",
+  "useWhen": "A shared page or a playbook asks people to confirm a list of things.",
+  "on": [
+    "project"
+  ],
+  "folder": "Checklists",
+  "fields": [
+    {
+      "key": "item",
+      "name": "Item",
+      "type": "text",
+      "required": true
+    },
+    {
+      "key": "done",
+      "name": "Done",
+      "type": "choice",
+      "default": "done",
+      "options": [
+        {
+          "id": "done",
+          "name": "Done",
+          "color": "#2e7d32"
+        },
+        {
+          "id": "not-done",
+          "name": "Not done",
+          "color": "#b3261e"
+        }
+      ]
+    },
+    {
+      "key": "note",
+      "name": "Note",
+      "type": "text"
+    },
+    {
+      "key": "by",
+      "name": "By",
+      "type": "person"
+    }
+  ],
+  "shows": {
+    "card": {
+      "by": "done"
+    }
+  },
+  "who": {
+    "add": "files.add"
+  }
+}

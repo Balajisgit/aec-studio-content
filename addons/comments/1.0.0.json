@@ -1,0 +1,34 @@
+{
+  "id": "comments@1.0.0",
+  "name": "Comments",
+  "about": "A comment on a project, a level or a thing of the model, from the Studio or a shared page (a client's review, a consultant's note), kept with who wrote it and when; never overwritten (R197). The comments of shared pages (R204).",
+  "useWhen": "A shared page lets people comment, or the team wants comments kept beside the model.",
+  "on": [
+    "element",
+    "level",
+    "project"
+  ],
+  "folder": "Comments",
+  "fields": [
+    {
+      "key": "text",
+      "name": "Comment",
+      "type": "longtext",
+      "required": true
+    },
+    {
+      "key": "by",
+      "name": "By",
+      "type": "person"
+    }
+  ],
+  "shows": {
+    "inspector": true,
+    "markers": {
+      "color": "#7b5ea7"
+    }
+  },
+  "who": {
+    "add": "files.add"
+  }
+}

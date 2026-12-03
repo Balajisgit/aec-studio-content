@@ -1,0 +1,124 @@
+{
+  "id": "as-built@1.1.0",
+  "name": "As built",
+  "playbook": true,
+  "fromRecords": true,
+  "about": "A playbook to record a building as built against its chosen design option. It runs on the project's As built design option (a full copy of the chosen design, locked as kept from site records, so nobody changes it by hand): the site is recorded with Site photos (on the canvas or from a phone), Innowa brings the model in step with what the records say, you accept the corrections, and the as-built report says how far the building is checked, what differs and what changed with no record. The chosen design is never touched. Run it again for each round of site visits; the living model playbook keeps it true after handover.",
+  "useWhen": "A building is being built or has been built, and its model should say what is there: site visits, progress checks, a handover. The project has its chosen design option marked preferred, and a copy of it named As built, locked as kept from site records.",
+  "scopes": [
+    "project"
+  ],
+  "input": {
+    "notes": true,
+    "files": true,
+    "about": "Start it on the As built design option (project page, design options: + New, a copy of the chosen design named As built, then its ⋯ menu: Lock: kept from site records) with Site photos switched on (project page, Add-ons). In the notes: which round of site visits this is, and since when (yyyy-mm-dd) when it is not the first."
+  },
+  "rules": [
+    {
+      "id": "R1",
+      "text": "The site decides. Change only what a record speaks of, as its verdict, measurement, note and photos say; ask the owner where they do not say enough."
+    },
+    {
+      "id": "R2",
+      "text": "Nothing reaches the As built model until the owner accepts the corrections: Innowa works on the run's draft. The As built option is kept from site records: only the accepted corrections change it, never a hand edit. The chosen design option is never changed."
+    },
+    {
+      "id": "R3",
+      "text": "Every correction is a step with a label and a why that names its record, so the log says why the building differs from the design."
+    },
+    {
+      "id": "R4",
+      "text": "Say what you did in a sentence or two at each step_done, and what you left for the owner."
+    }
+  ],
+  "steps": [
+    {
+      "kind": "stage",
+      "id": "ready",
+      "name": "Ready to record",
+      "by": "innowa",
+      "outcome": "The run is on the As built design option, Site photos is switched on, and the owner knows what is recorded so far.",
+      "instructions": [
+        "Check the run is on a copy of the chosen design, kept from site records (project_designs: its locked.records), and that Site photos is on (record_list gives its fields). If not, tell the owner what to do and stop here.",
+        "Say in a few lines how far the site is recorded: how many records, by verdict, and the date of the newest (record_list's tally)."
+      ],
+      "tools": [
+        "run_inputs",
+        "project_summary",
+        "record_list"
+      ],
+      "checks": [
+        "as-built-ready"
+      ]
+    },
+    {
+      "kind": "decision",
+      "id": "recorded",
+      "name": "Site recorded",
+      "question": "Is this round of the site recorded? Add Site photos on the canvas (select a thing, + Add) or from a phone in a Claude chat, then go on.",
+      "form": "confirm"
+    },
+    {
+      "kind": "stage",
+      "id": "correct",
+      "name": "Corrections from the site",
+      "by": "innowa",
+      "outcome": "The As built model, on the run's draft, says what the records found: things that differ changed to what was measured, things not built taken out, things added on site drawn in; what needs the owner's choice asked.",
+      "instructions": [
+        "Follow the skill as-built-corrections: read the records (since the last round when the notes say so), correct the draft one thing or small group at a time with project_edit, each step labelled with its record.",
+        "Show a picture of each level you changed (project_picture) and say what you changed, what you left and what you need decided."
+      ],
+      "skills": [
+        "as-built-corrections"
+      ],
+      "tools": [
+        "run_inputs",
+        "record_list",
+        "project_ops",
+        "project_model",
+        "project_look",
+        "project_at",
+        "project_section",
+        "project_picture",
+        "project_edit",
+        "library_list"
+      ],
+      "checks": [
+        "model-sound"
+      ]
+    },
+    {
+      "kind": "decision",
+      "id": "accept",
+      "name": "Accept the corrections",
+      "question": "Put these corrections into the As built model? Each is a step you can undo; send it back to Innowa with what to change.",
+      "form": "confirm",
+      "places": "draft",
+      "sendBack": "correct"
+    },
+    {
+      "kind": "stage",
+      "id": "report",
+      "name": "The as-built report",
+      "outcome": "How far the building is checked by level and kind, each thing that differs or is not built with its note and photos, and what changed against the chosen design with no record about it.",
+      "solver": "as-built-report",
+      "checks": [
+        "report-made"
+      ],
+      "retries": 0
+    },
+    {
+      "kind": "decision",
+      "id": "handover",
+      "name": "Complete for now",
+      "question": "Is the as-built record complete for this round (or for handover)? Look at the report; send it back to the corrections with what is still to do.",
+      "form": "confirm",
+      "sendBack": "correct"
+    }
+  ],
+  "output": {
+    "id": "as-built-model",
+    "name": "As-built model and report",
+    "about": "The As built design option in step with the site, each difference a step with its record, and the as-built report."
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "id": "electrical.mirror-light@1.0.0",
+  "name": "Mirror light",
+  "contract": "electrical.mirror-light",
+  "kind": "light",
+  "behaves": [],
+  "about": "A light over a mirror or wash basin, fixed on the wall. Its height is the Placement's: how far above the floor it is fixed (z).",
+  "params": {
+    "length": 600,
+    "width": 80,
+    "depth": 60
+  },
+  "limits": {
+    "length": {
+      "min": 200,
+      "max": 2000,
+      "step": 10
+    },
+    "width": {
+      "min": 30,
+      "max": 300,
+      "step": 5
+    },
+    "depth": {
+      "min": 20,
+      "max": 200,
+      "step": 5
+    }
+  },
+  "symbol2d": [
+    {
+      "name": "body",
+      "shape": "rect",
+      "at": [
+        "0",
+        "0"
+      ],
+      "size": [
+        "length",
+        "width"
+      ],
+      "style": "outline"
+    },
+    {
+      "name": "lamps",
+      "shape": "circle",
+      "count": "2",
+      "at": [
+        "(i == 0 ? -1 : 1) * length / 4",
+        "0"
+      ],
+      "r": "width / 3",
+      "style": "thin"
+    }
+  ],
+  "primitive3d": [
+    {
+      "name": "body",
+      "shape": "box",
+      "at": [
+        "0",
+        "0",
+        "0"
+      ],
+      "size": [
+        "length",
+        "width",
+        "depth"
+      ]
+    }
+  ]
+}

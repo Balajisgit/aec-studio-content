@@ -83,16 +83,23 @@
    "about": "Counters and appliances",
    "products": [
     "furniture.kitchen-counter",
-    "furniture.fridge"
+    "furniture.fridge",
+    "sanitary.sink"
    ]
   },
   {
    "id": "bathroom",
    "name": "Bathroom",
-   "about": "Showers and fittings",
+   "about": "Showers, WCs, basins and fittings; rainwater outlets and the overhead tank",
    "products": [
     "furniture.shower-cubicle",
-    "furniture.shower"
+    "furniture.shower",
+    "sanitary.wc",
+    "sanitary.wash-basin",
+    "sanitary.health-faucet",
+    "sanitary.floor-trap",
+    "sanitary.rainwater-outlet",
+    "sanitary.overhead-tank"
    ]
   },
   {
@@ -136,7 +143,23 @@
    "products": [
     "structure.column",
     "structure.beam",
+    "structure.ground-beam",
     "structure.stair"
+   ]
+  },
+  {
+   "id": "electrical",
+   "name": "Electrical",
+   "about": "Lights, fans, switches, sockets and CCTV",
+   "products": [
+    "electrical.downlight",
+    "electrical.linear-light",
+    "electrical.mirror-light",
+    "electrical.ceiling-fan",
+    "electrical.switch-board",
+    "electrical.socket",
+    "electrical.data-outlet",
+    "electrical.cctv-camera"
    ]
   },
   {

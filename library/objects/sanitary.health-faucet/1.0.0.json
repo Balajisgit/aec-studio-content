@@ -1,0 +1,56 @@
+{
+  "id": "sanitary.health-faucet@1.0.0",
+  "name": "Health faucet",
+  "contract": "sanitary.health-faucet",
+  "kind": "sanitary",
+  "behaves": [],
+  "about": "A health faucet (HF) beside a WC, on the wall. Its height is the Placement's (z).",
+  "params": {
+    "size": 80
+  },
+  "limits": {
+    "size": {
+      "min": 40,
+      "max": 200,
+      "step": 5
+    }
+  },
+  "symbol2d": [
+    {
+      "name": "body",
+      "shape": "circle",
+      "at": [
+        "0",
+        "0"
+      ],
+      "r": "size / 2",
+      "style": "outline"
+    },
+    {
+      "name": "mark",
+      "shape": "text",
+      "at": [
+        "0",
+        "size"
+      ],
+      "text": "HF",
+      "h": 70
+    }
+  ],
+  "primitive3d": [
+    {
+      "name": "body",
+      "shape": "box",
+      "at": [
+        "0",
+        "0",
+        "0"
+      ],
+      "size": [
+        "size",
+        "size",
+        "size"
+      ]
+    }
+  ]
+}

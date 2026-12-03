@@ -1,0 +1,16 @@
+{
+  "id": "as-built-report",
+  "name": "As-built report",
+  "about": "How far a building has been checked on site, from the records of Site photos (or another add-on with a verdict): for each level and kind of thing, how many there are, how many are checked and with which verdict (as planned, differs, not built, added on site), and how many are not yet; then each thing that differs or is not built, with its note and photos; and, against the chosen design option (the preferred one), each thing changed in this model with no record about it. Run it on the As built design option. Nothing is changed.",
+  "useWhen": "Recording a building as built: the owner wants the coverage of the site checks, the deviations found, or the report to hand over.",
+  "gives": "report",
+  "scopes": ["project"],
+  "reads": ["designs", "records"],
+  "settings": {
+    "addon": { "name": "The add-on its records are from", "kind": "text", "default": "site-photos" },
+    "field": { "name": "Its choice field to report by", "kind": "text", "default": "verdict" },
+    "report": { "name": "The verdicts listed one by one (comma between)", "kind": "text", "default": "differs,not-built,added-on-site" },
+    "leaveOut": { "name": "Kinds not counted (comma between)", "kind": "text", "default": "slab,stair-flight,lift-car,tank,raft" }
+  },
+  "timeoutSeconds": 30
+}

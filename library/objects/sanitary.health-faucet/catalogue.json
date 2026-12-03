@@ -1,0 +1,11 @@
+{
+ "catalogue": 1,
+ "line": "Beside a WC",
+ "uses": [],
+ "ifc": "IfcSanitaryTerminal",
+ "keywords": [
+  "health faucet",
+  "hf",
+  "bidet spray"
+ ]
+}

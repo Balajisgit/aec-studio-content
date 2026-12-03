@@ -1,6 +1,6 @@
 # Briefing
 
-_Generated from memory/core.md and memory/sessions/; do not edit by hand. Next session: 53._
+_Generated from memory/core.md and memory/sessions/; do not edit by hand. Next session: 56._
 
 ## What this is
 
@@ -58,19 +58,25 @@ _The open requests (requests/ in the content repository)._
 - R6 · Canvas13: online preview and its gaps
 - R21 · PC helper: desktop apps (Blender and others) for a server-hosted Studio
 - R22 · Studio for clients: accounts, each on their own Claude key
-- R46 · Python helper on the server for IFC export
 - R56 · RBAC from first principles: platform roles, organizations, workspaces, project roles, FDEs, agents
-- R57 · Export schedules (e.g. opening schedule) as PDF · from project test1
 - R80 · Blender jobs anywhere: on the owner's PC (Helper), in a Claude chat (through the Studio connector), or on the Studio's server when no PC is connected
 - R102 · Mixed use: several typologies in one project, and a programme in sections
-- R132 · chat
+- R171 · Fixes found while taking DLF 9A through the Office floor plan playbook: collect them, then do them all once the project is complete · from project DLF IT SEZ Block 9A – tech office
+- R173 · Inline canvas in a Claude chat: draw on it (walls, rooms, doors, moving things), each a logged step that can be undone
+- R174 · Cards in a Claude chat: a run's decision with buttons, design options side by side, the Library as a picker, the programme as a table
+- R176 · Progress for long work through the connector: a run or a script says how far it is, so a Claude chat does not look stuck
+- R187 · IFC import for model integration
+- R202 · When a pack is complete: the checks in content, not the app · from project Residence – house pack 1
+- R203 · How a view looks: line weights, fills and colours in the Standards · from project Residence – house pack 1
 
 **A pipeline**
 - R4 · Try Brief to Library on a real deck (planned)
 - R76 · Hybrid render: a quick Blender render and product mask, then Krea enhance as a firm script with the firm's own Krea key
+- R188 · Clash detection Script and an Issues add-on
 
 **The Library**
 - R1 · Propose test1's WC and basin to the Library when wanted · from project test1
+- R199 · A room line with no wall: an open kitchen or a living-dining edge · from project Residence – house pack 1
 
 **A setting**
 - R8 · Optional: COPY_DIR=D:\aec in .env for the folder copy
@@ -80,6 +86,71 @@ _The open requests (requests/ in the content repository)._
 - R9 · Fix or confirm the example model's P1 parameters; clean up the old app's runs/ helper files
 
 ## Recent sessions
+
+### Session 55 · 2026-12-01 · As-built work from first principles: grid lines (R180), beams column to column (R181), add-ons (R182), Site photos (R183), fittings (R184), reports (R185), playbooks (R186), IFC export (R46)
+A hotel's model browser page started the question of bringing a planned model to as built. The build order was agreed and built in one day: grid lines, beams column to column, add-ons with Site photos as the first, fitting Objects, the compare and as-built scripts, the As built and Living model playbooks, and IFC export. All merged at the owner's word.
+
+Done:
+- Loaded context. Reviewed the hotel's model browser page and how far it fits the Studio; its one-off conversion to a native project is project work, in that project's note.
+- R181 (aec-studio#189, content#98): a beam on a line of its own, column to column; Beam 1.2.0 and Ground beam 1.0.0.
+- R180 (aec-studio#190): dimension lines by category: kept, grid (labels in bubbles, snapping, Layers), and the grid's dimensions worked out. Built on R179 (#188, from another chat), merged first.
+- R182 (aec-studio#191): add-ons as content (addons/<id>/<version>.json): fields, on, shows; records beside the model, shared by design options; inspector, markers, an Add-ons tab, connector tools, exports.
+- R183 (content#99): Site photos, the first add-on: photos, date, by, measurement, verdict (as planned, differs, not built, added on site).
+- R184 (content#100): 13 fitting Objects (Electrical; WC, basin, faucet, floor trap, sink), covering R1.
+- R185 (aec-studio#192, content#101): scripts may read design options and records; Compare two design options; As-built report.
+- R186 (aec-studio#193, content#102): the As built and Living model playbooks, skill as-built-corrections, stage tool record_list, checks as-built-ready and model-sound.
+- R46 (aec-studio#194): IFC4 export in JavaScript (no Python helper): spaces, every Placement as its class, the grid, site records; Export IFC and project_export ifc. On the hotel: valid in IfcOpenShell.
+- 616 tests pass on main. Staging and the online preview were not updated.
+- Discussed locking the chosen and As built design options and a site recorder role (not built).
+
+Decided:
+- Owner: "Features like this may grow. How to accommodate as per the firms requirements. Not as general app."; "Start declared-only": add-ons as content.
+- Owner: "Let's have these lines as a category of dimensions lines"; dimension lines kept in the model: "Ok".
+- Owner: "Playbook is to build as built model to maintain a living model against the chosen design option, model integration and clash detection. Not as single playbook, cab be divided as modular".
+- Owner on the hotel: "Let's convert here in the claude and bring it as native json. No converters needed as it is one off."
+- Owner: "merge all", "Merge", "Merge and build", "Merge all and do next", "Merge in orde and do r46", "Merge and say what has done till now for this outcome": each pull request merged at his word.
+
+### Session 54 · 2026-12-01 · Drawing by hand with no model defaults (R177), the canvas panels tidied, Measure and Calibrate on the tool bar and the drawing scale chip (R178)
+Questions on where units and wall justify live showed gaps when drawing by hand, so units, scale and walls from the Library came to projects with no template. The canvas panels were tidied: folded groups, actions under the name. Measure and Calibrate joined the tool bar, with a kernel scale step and the drawing scale as a chip. All merged at the owner's word.
+
+Done:
+- Loaded context. Answered where units are set, where the wall tool is (the Line tool, Draw as) and why justify was missing (walls on Object versions before R156).
+- R177 (aec-studio#185): Units and Drawing scale shown with no template, the project's own (lookOf); the Line tool draws any line Object in the Library with Sits; library.list says sits; the inspector offers Move to the newest version for a wall with no justify.
+- Canvas panels tidied (aec-studio#186): Model defaults folded into Walls and beams, Units and drawing, Setting out; Print beside the drawing scale; Canvas picker last and only with a choice; Delete, Match, Done under the name; Arrange and Why folded; folds remembered per browser.
+- Explained Your layers: the project's own groups (an option, a phase, a trade); making and assigning them is a step, hiding and locking only this browser's view.
+- R178 (aec-studio#187): Measure (M) with lengths, angles, total and area, changing nothing; Calibrate (K) with the distance typed in the panel, for a traced plan or the drawing; a kernel scale operation; the drawing scale chip on the tool bar.
+- 581 tests and the GitHub browser checks pass on main. Staging and the online preview were not updated.
+
+Decided:
+- Owner on drawing by hand with no defaults: "Go ahead and build", then "Merge" (#185).
+- Owner: "analyse the right and left panelitems - and look for redinancy and tidy up"; nothing removed, only folded or moved.
+- Owner on Measure, Calibrate and the scale chip: "I ll go by ur suggestions on this": Calibrate scales a traced plan or the drawing, Measure stays temporary (keeping dimensions later), the 1:100 chip on the tool bar.
+- Owner: "merge": #186, then #187 (rebased onto #186 first).
+
+### Session 53 · 2026-11-29 · How walls sit and meet (R156), units, scale and tracing (R157, R159), the kernel study finished (R158, R160-R162), the Library as the firm's knowledge (R155), test fit for deep floors (R131)
+The kernel study was carried through: walls say where they sit and how they meet, design numbers left the kernel, an Object can stand on another. Projects got units, a drawing scale and plans to trace. The Library gained a page for every piece of the firm's knowledge, changed where it is seen. All merged at the owner's word; staging and the preview updated.
+
+Done:
+- R156, R120 (aec-studio#169, content#89): justify (centre, left, right), corner (mitre, butt), priority and align as Object parameters; doors and windows sit in the wall's body; a wall lines up over the wall below by a relationship.
+- R157, R159 (aec-studio#170, #172, content#90): lengths and areas in the project's units (mm, m, ft-in), a drawing scale and print sheet, a plan or PDF traced as a layer, calibrated, turned and straightened.
+- R158 (aec-studio#171): curves held to the no-crossing rule (I4), labels their own rule (I14), one rule list I1-I14.
+- R160 (aec-studio#174, content#92): design numbers out of the kernel into setOut (share 250, step 10, near 500); stands-on and lets-light; primers.js in parts (kernel/primers/); kernel/carry/ for what brings old models forward; cuts-floor-above and slab_above retired.
+- R161 (aec-studio#175, content#93): a Setting out row in Model defaults; furniture.table-lamp, the first Object that stands on another; workplace templates 2.2.0 and fit-out 1.2.0 with the glazed walls that say lets-light.
+- R162 (aec-studio#176, content#94): three walls meeting at angles honour butt; what stands on an Object starts at its top (lamp 1.1.0); Model defaults offers a newer version of the project's template.
+- R155 (aec-studio#168 step 1, #176 step 2): the Library opens on what we design; shelves for How we build, Our standards, Codes we follow, How we work; each piece's page with what it depends on and what is made with it.
+- R155 step 2, R163 (#176, content#94): change it where it is seen: floor to floor, the standards' sizes, module, setting out and scale, a building kind's rooms; one proposal makes the piece's next version and each template's, as one pull request.
+- R131 (aec-studio#173, content#91): workplace test fit 4.0.0 puts rooms round the cores as well as the facade; on a rebuilt 63 by 75 m floor all 93 rooms placed (3.0.0: 63). Not run on the owner's DLF 9A project.
+- Fixed on the way: a room's clear size was measured to the kernel's 230; it now reads the real wall the rules will put there (roomWallOf).
+- 539 tests, smoke and canvas pass on main; staging and the online preview updated to app 2ebb3b6, content 21fcee5.
+
+Decided:
+- Owner on wall joins: "Rather than replacing, give as configurations like centre , left and right justifications"; "Object params is ok as u suggest"; "When two different objects meets(either top or side), face orientation is the params as like justification for similar objects."; "Ok build".
+- Owner: "Ok build it. Also calibration, scale and uom settings are needed.", then "Yes. Build it"; on a traced plan: "Ok with it as a layer."
+- Owner: "Do section 1 and then section 4" and "Merge and do next": #169, #170, content#89, #90, then #171, #172 merged.
+- Owner on the five kernel items left: "Do 1,2,3,4,5"; then "Merge and build" (#174, content#92 merged; R161 built) and "Merge" (#175, content#93, #173, content#91).
+- Owner on R155 step 2 and the three gaps: "Do this"; "Ok" to room kinds and smallest sizes first; "Do Merges as per the order": content#94, then #176.
+- Rule kept: nothing in the Library changes in place. A piece changed where it is seen is a new version of it and of each template made with it; a piece or template with a change waiting goes first.
+- Owner: "Update first and wrap up": staging and the online preview brought to main, then this record.
 
 ### Session 52 · 2026-11-27 · Templates in three parts and a placing engine (R150), Structure it, Doors and windows, the Workplace typology (R153), a programme always (R151), levels from below (R152)
 What the model defaults place became rules in the content, read by one placing engine. Templates are now a Typology, a Construction and Standards; Villa 2.0.0 builds an RCC frame house from lines and names. Scripts propose columns, doors and windows. A researched Workplace typology with variants and India codes followed, then a programme for every project and floors that start from the one below. All merged at the owner's word.
@@ -122,65 +193,11 @@ Decided:
 - Owner on beams: "A beam hosted on the wall: that small kernel change … go with this"; beams by default "can be done as model defaults? rit?", then "ok" with the cantilever slab.
 - Owner: "merge in the order u suggested" (R142 to R146); "ok" (R147); "Merge" (R148, R149); "Update both and then wrap up".
 
-### Session 50 · 2026-11-25 · Programme and spaces side by side (R126), programme and design options with measures (R127 to R129), the canvas Programme tab (R130), dropped files and notes (R133, R134)
-A floor drawn from claude.ai showed what checking against the programme lacked. Now the project page and the canvas light a programme line's rooms. A project holds programme options and design options, each measured on what its typology says. Files dropped in the chat say where they go, and every project keeps notes whoever works on it. All merged at the owner's word.
-
-Done:
-- Loaded context; a tech office floor was drawn from claude.ai through the connector (project work: in that project's notes). The test fit left most rooms out on a deep floor with a central core: noted as R131.
-- R126 (aec-studio#144): the project page opens with Programme and Spaces side by side; a programme line or gap lights its rooms in the list and on the plan; the Faces card became Spaces; Undo and Redo are off the page.
-- R127 (aec-studio#145): programme options A, B, C…, one current, a tab each, compared side by side (the lines that differ, and the measures against each); tools for Innowa and the connector.
-- R129 (aec-studio#145, content#76): measures: a core set (programme met, rooms under size, net and gross area, efficiency), the typology's in its template (workplaces, villa; added to the 1.0.0 templates in place), the project's own in its overrides.
-- R128 (aec-studio#146): design options, each a full copy of the model as a project of its own under the project, answering a programme option; a Design options strip with plans, measures, the best marked, one preferred; roles and files are the project's.
-- R130 (aec-studio#147): a Programme tab on the canvas after Inspector and Run; a line selects its rooms on the plan, a picked room lights its line.
-- R133 (aec-studio#148): a chip says where dropped files go (the open project by default); a new-project message asks first; the project the chat makes takes them; Move to… on the Files card.
-- R134 (aec-studio#149): a note from the log for whoever made steps; connector steps logged as "Claude (claude.ai)"; the connector tells Claude to keep project notes; notes go out and back in with model.json, never in the model.
-- checks/syntax.js also catches a comment hiding a call further on its line (an R130 slip found when the four pull requests were tried together); their clashing changes were moved apart so they merged in order. 428 tests, smoke and canvas pass on main.
-
-Decided:
-- Owner: "put programm card first and spaces next to it. when i click a programm item it should highlight here. this is to chk against the program."
-- Owner: "undo/redo not needed in the project page"; "programme tab if available for a project - can be given as a tab in the canvas left side panal next to run".
-- Owner on options: "both. yes" (programme and design options, a layout tied to one programme option), "full copy per option", "ok canvas at second step".
-- Owner on measures: "can be declared in content as per the firm and also as per the project"; on the core set and the villa's measures: "so u decide this".
-- Owner on dropped files: "should they go into the open project by default, with the chip showing it? yes also if the chat has a new proj context, it should ask that too".
-- Owner on notes: "make notes recorded in the model json whoever creates", then "ok" to keeping them outside the model itself.
-- Owner: "merge" (#144); "merge" (#145, content#76); "lets merge together. so build wat left in the order", then "Merge first and wrap up" (#146 to #149).
-
-### Session 49 · 2026-11-24 · The Studio connector (R81), hosted skills (R118), cloud sessions removed (R119), runs that never stop halfway (R121 to R124), files through the connector (R125)
-Claude in claude.ai now works in the Studio as the person, through the connector. Cloud sessions were found never to start and were removed at the owner's word: Innowa makes scripts and skills in its own chat. A run whose app step fails now passes it to Innowa, never lands on newer work, and the test fit reads real floor shapes and columns.
-
-Done:
-- R117 built and merged (aec-studio#136, #137, #138; content#71, #72): skills load the way Claude loads them; drafts tried on the owner's work first.
-- R81: the Studio connector, OAuth and /mcp (aec-studio#139); never approves, merges or releases.
-- R118: skills in a chat on a PC's Helper on the hosted Studio, Helper 2h (aec-studio#140).
-- R119: cloud sessions never started (the CLI starts one only in a real terminal); removed (aec-studio#141, content#74). Innowa makes scripts and skills in its chat; app code goes to a claude.ai chat.
-- room-areas script merged (content#73), written by Innowa in its chat.
-- R121: a run checks its project has not moved on before its draft or pick goes in; offers to redo on the project as it is (aec-studio#142).
-- R122: an app step can fall back to Innowa inside the run; Office floor plan 1.2.0 uses it (aec-studio#142, content#75).
-- R123: workplace test fit 3.0.0 reads non-rectangular floors (voids, notches, bumps) and keeps desks, tables and booths off columns (content#75).
-- R124: runs worked by Claude through the connector say so in the Studio's chat and on the run page (aec-studio#142).
-- R125: files_put saves a file from a claude.ai chat into a project's files (aec-studio#143). 407 tests, smoke and canvas pass.
-
-Decided:
-- Owner on cloud sessions: "innowa will use claude.ai itself to write the script and proposes even the larger one too. even i wanted this only", then "ok" to removing them; and "merge".
-- Owner: "both are different connectors ... use BuilderPluss Studio tools" (the older BuilderPluss connector stays unused).
-- Owner: "ok make as requuests for ths fixes and do all in the order" (R121 to R124), then "merge".
-- Owner: "no need to update this all the time. will do once a while": staging and the online preview are updated only when he asks.
-- Owner: "dont square off": a floor is drawn with its real outline and its columns.
-- Owner on R125: "yes do now", then "merge".
-
-### Session 48 · 2026-11-24 · Script room-areas proposed
-A no-token script that lists every room's net and gross area was written in the chat, tried on two projects and sent as a proposal for the owner to merge.
-
-Done:
-- room-areas@1.0.0 proposed (report; project scope; reads project and library): level, room, use, net and gross m², totals; notes unnamed rooms and rooms with no use
-- Calculation tried on L-type office floor (19 rooms); final version tried in full on test1 (8 rooms)
-- Not tested: curved walls, several levels, plot/footprint/void left out, wall thickness set by hand
-
-Decided:
-- Owner: "start a cloud session to make a script that lists every room's area"; the session could not start (R119), so offered to write it in the chat: "A"
-
 ## Earlier sessions
 
+- **50** · 2026-11-25 · Programme and spaces side by side (R126), programme and design options with measures (R127 to R129), the canvas Programme tab (R130), dropped files and notes (R133, R134) — A floor drawn from claude.ai showed what checking against the programme lacked. Now the project page and the canvas light a programme line's rooms. A project holds programme options and design options, each measured on what its typology says. Files dropped in the chat say where they go, and every project keeps notes whoever works on it. All merged at the owner's word.
+- **49** · 2026-11-24 · The Studio connector (R81), hosted skills (R118), cloud sessions removed (R119), runs that never stop halfway (R121 to R124), files through the connector (R125) — Claude in claude.ai now works in the Studio as the person, through the connector. Cloud sessions were found never to start and were removed at the owner's word: Innowa makes scripts and skills in its own chat. A run whose app step fails now passes it to Innowa, never lands on newer work, and the test fit reads real floor shapes and columns.
+- **48** · 2026-11-24 · Script room-areas proposed — A no-token script that lists every room's net and gross area was written in the chat, tried on two projects and sent as a proposal for the owner to merge.
 - **47** · 2026-11-23 · R116 done: Innowa writes plans, skills and scripts stand alone, plans that work are saved as playbooks, the fixed pipelines retire — R116 steps 2 to 4 were built and merged at the owner's word. Innowa writes a plan for an ask from skills and scripts, or picks a playbook that suits; a plan that changes the project or the Library waits for his OK; a plan that worked is saved as a playbook; scripts give layouts, reports or files; the old fixed pipelines and lone agents are gone.
 - **46** · 2026-11-22 · R115 done (Innowa works playbook steps in the chat) and R116 begun: skills, scripts, tools and dynamic playbooks, with the owner's gates fixed in the app — Pipelines felt slow and narrow, so Innowa now works a playbook's steps itself in the chat, with the owner, instead of cold agents per stage. Office floor plan, Programme from a brief, Read a brief and Make an Object run this way. The owner then chose skills, scripts, tools and plans Innowa assembles over fixed pipelines (R116); step 1, the owner's gates in the app, is merged.
 - **45** · 2026-11-21 · R110, R111, R112 done: a dragged Object follows the pointer, a new project from the canvas, requests answer at once and can be edited — The three small fixes noted on the PC were built in one pull request and merged at the owner's word. Dragging an Object on the canvas no longer lags, a new project is made from the canvas's project list, and noting a request no longer holds the app while GitHub is reached; requests can now be edited.

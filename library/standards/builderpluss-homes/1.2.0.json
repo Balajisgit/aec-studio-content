@@ -1,0 +1,495 @@
+{
+  "id": "builderpluss-homes@1.2.0",
+  "name": "BuilderPluss standards: homes",
+  "about": "How BuilderPluss names levels and numbers rooms in a house, and its standard sizes, mm: what a Construction's rules and the relationships read by name ($column_width and so on). The same names and sizes as the BuilderPluss standards, without the codes for people at work (staff toilets, a crèche), which do not apply to a home. A firm's own standards replace these in its work. 1.1.0: the sheet sets of a house's design pack (R189), one per stage: concept and working drawings, each sheet with its number, name and the views on it (what each shows and at what scale), and the title block's fields. 1.2.0 (R195): the working drawings' general notes; each enlarged plan on its own sheet at 1:20; the terrace plan and the plumbing layout show the rainwater outlets and the overhead tank (sanitary).",
+  "naming": {
+    "levels": {
+      "names": [
+        "Ground floor",
+        "First floor",
+        "Second floor",
+        "Third floor",
+        "Fourth floor",
+        "Fifth floor"
+      ],
+      "then": "Floor {n}",
+      "below": "Basement {b}",
+      "codes": [
+        "G",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "codesThen": "{n}",
+      "codesBelow": "B{b}"
+    },
+    "rooms": {
+      "pattern": "{code}.{seq:02}"
+    }
+  },
+  "sizes": {
+    "column_width": 230,
+    "column_depth": 300,
+    "beam_width": 230,
+    "beam_depth": 450,
+    "lintel": 150,
+    "parapet": 1000
+  },
+  "sheets": {
+    "titleBlock": [
+      "firm",
+      "project",
+      "client",
+      "address",
+      "sheet",
+      "drawing",
+      "scale",
+      "stage",
+      "date",
+      "drawn",
+      "checked",
+      "revision"
+    ],
+    "numbering": "{stage}-{seq:02}",
+    "concept": {
+      "name": "Concept",
+      "code": "C",
+      "paper": "A3",
+      "about": "The house as an idea to agree with the client: furnished plans, elevations, a section, the area statement and views. Few dimensions; room names and areas; no construction notes.",
+      "sheets": [
+        {
+          "name": "Cover and list of drawings",
+          "views": [
+            {
+              "of": "list"
+            },
+            {
+              "of": "3d",
+              "note": "the house from the street"
+            }
+          ]
+        },
+        {
+          "name": "Site plan",
+          "views": [
+            {
+              "of": "site",
+              "scale": 200,
+              "shows": [
+                "plot",
+                "spaces",
+                "wall",
+                "gate",
+                "fence",
+                "north"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Floor plans",
+          "each": "level",
+          "views": [
+            {
+              "of": "plan",
+              "scale": 100,
+              "shows": [
+                "spaces",
+                "wall",
+                "door",
+                "window",
+                "structure",
+                "slab",
+                "parapet",
+                "railing",
+                "stair",
+                "furniture",
+                "sanitary",
+                "tags:room",
+                "dims:overall",
+                "north"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Terrace plan",
+          "views": [
+            {
+              "of": "plan",
+              "scale": 100,
+              "shows": [
+                "spaces",
+                "wall",
+                "door",
+                "window",
+                "structure",
+                "slab",
+                "parapet",
+                "railing",
+                "stair",
+                "tags:room",
+                "dims:overall",
+                "sanitary"
+              ],
+              "level": "top"
+            }
+          ]
+        },
+        {
+          "name": "Elevations",
+          "views": [
+            {
+              "of": "elevation",
+              "scale": 100,
+              "side": "front"
+            },
+            {
+              "of": "elevation",
+              "scale": 100,
+              "side": "rear"
+            },
+            {
+              "of": "elevation",
+              "scale": 100,
+              "side": "left"
+            },
+            {
+              "of": "elevation",
+              "scale": 100,
+              "side": "right"
+            }
+          ]
+        },
+        {
+          "name": "Section",
+          "views": [
+            {
+              "of": "section",
+              "scale": 100,
+              "cut": "A"
+            }
+          ]
+        },
+        {
+          "name": "Area statement",
+          "views": [
+            {
+              "of": "statement",
+              "script": "area-statement"
+            }
+          ]
+        },
+        {
+          "name": "Views",
+          "views": [
+            {
+              "of": "3d"
+            }
+          ]
+        }
+      ]
+    },
+    "working": {
+      "name": "Working drawings",
+      "code": "W",
+      "paper": "A1",
+      "about": "The house as it is to be built: every size, every opening, the structure and services, enlarged plans, revisions on each sheet. Built from a copy of the accepted concept.",
+      "sheets": [
+        {
+          "name": "List of drawings and general notes",
+          "views": [
+            {
+              "of": "list"
+            },
+            {
+              "of": "notes"
+            }
+          ]
+        },
+        {
+          "name": "Setting-out plan",
+          "views": [
+            {
+              "of": "site",
+              "scale": 100,
+              "shows": [
+                "plot",
+                "grid",
+                "dims:grid",
+                "wall",
+                "structure",
+                "north",
+                "dims:kept"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Working floor plans",
+          "each": "level",
+          "views": [
+            {
+              "of": "plan",
+              "scale": 50,
+              "shows": [
+                "spaces",
+                "wall",
+                "door",
+                "window",
+                "structure",
+                "slab",
+                "parapet",
+                "railing",
+                "stair",
+                "grid",
+                "dims:grid",
+                "dims:kept",
+                "tags:room",
+                "tags:door",
+                "tags:window",
+                "levels",
+                "notes",
+                "marks",
+                "north"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Terrace plan",
+          "views": [
+            {
+              "of": "plan",
+              "scale": 50,
+              "shows": [
+                "spaces",
+                "wall",
+                "door",
+                "window",
+                "structure",
+                "slab",
+                "parapet",
+                "railing",
+                "stair",
+                "roof",
+                "dims:kept",
+                "levels",
+                "notes",
+                "marks",
+                "sanitary"
+              ],
+              "level": "top"
+            }
+          ]
+        },
+        {
+          "name": "Elevations",
+          "views": [
+            {
+              "of": "elevation",
+              "scale": 50,
+              "side": "front"
+            },
+            {
+              "of": "elevation",
+              "scale": 50,
+              "side": "rear"
+            },
+            {
+              "of": "elevation",
+              "scale": 50,
+              "side": "left"
+            },
+            {
+              "of": "elevation",
+              "scale": 50,
+              "side": "right"
+            }
+          ]
+        },
+        {
+          "name": "Sections",
+          "views": [
+            {
+              "of": "section",
+              "scale": 50,
+              "cut": "A"
+            },
+            {
+              "of": "section",
+              "scale": 50,
+              "cut": "B"
+            }
+          ]
+        },
+        {
+          "name": "Door and window schedule",
+          "views": [
+            {
+              "of": "schedule",
+              "script": "door-window-schedule"
+            },
+            {
+              "of": "kinds",
+              "scale": 50,
+              "what": "door, window"
+            }
+          ]
+        },
+        {
+          "name": "Column and beam layout",
+          "each": "level",
+          "views": [
+            {
+              "of": "plan",
+              "scale": 100,
+              "shows": [
+                "grid",
+                "dims:grid",
+                "structure",
+                "notes"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Electrical layout",
+          "each": "level",
+          "views": [
+            {
+              "of": "plan",
+              "scale": 100,
+              "shows": [
+                "spaces",
+                "wall",
+                "door",
+                "window",
+                "electrical",
+                "legend:electrical",
+                "notes"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Plumbing and drainage layout",
+          "each": "level",
+          "views": [
+            {
+              "of": "plan",
+              "scale": 100,
+              "shows": [
+                "spaces",
+                "wall",
+                "door",
+                "window",
+                "sanitary",
+                "roof",
+                "legend:plumbing",
+                "notes"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Enlarged plan: stair",
+          "views": [
+            {
+              "of": "enlarged",
+              "scale": 20,
+              "shows": [
+                "spaces",
+                "wall",
+                "door",
+                "window",
+                "structure",
+                "slab",
+                "parapet",
+                "railing",
+                "stair",
+                "furniture",
+                "sanitary",
+                "electrical",
+                "dims:kept",
+                "notes"
+              ],
+              "what": "stair"
+            }
+          ]
+        },
+        {
+          "name": "Enlarged plan: kitchen",
+          "views": [
+            {
+              "of": "enlarged",
+              "scale": 20,
+              "shows": [
+                "spaces",
+                "wall",
+                "door",
+                "window",
+                "structure",
+                "slab",
+                "parapet",
+                "railing",
+                "stair",
+                "furniture",
+                "sanitary",
+                "electrical",
+                "dims:kept",
+                "notes"
+              ],
+              "what": "kitchen"
+            }
+          ]
+        },
+        {
+          "name": "Enlarged plan: toilets",
+          "views": [
+            {
+              "of": "enlarged",
+              "scale": 20,
+              "shows": [
+                "spaces",
+                "wall",
+                "door",
+                "window",
+                "structure",
+                "slab",
+                "parapet",
+                "railing",
+                "stair",
+                "furniture",
+                "sanitary",
+                "electrical",
+                "dims:kept",
+                "notes"
+              ],
+              "what": "toilets"
+            }
+          ]
+        },
+        {
+          "name": "Area statement",
+          "views": [
+            {
+              "of": "statement",
+              "script": "area-statement"
+            }
+          ]
+        }
+      ],
+      "notes": [
+        "All sizes are in millimetres and are to be checked on site before work begins; do not scale from the drawings.",
+        "Read these drawings with the structural and the services drawings; report any difference to the architect before going on.",
+        "Levels are in millimetres above the finished ground floor, ±0.",
+        "Walls are 230 mm brick outside and 115 mm brick inside unless shown otherwise; sizes are to the finished faces of the walls unless shown otherwise.",
+        "The terrace slab falls 1 in 100 towards its rainwater outlets; waterproofing goes 300 mm up the parapets.",
+        "Doors and windows are as the door and window schedule; their sizes are of the openings."
+      ]
+    }
+  }
+}

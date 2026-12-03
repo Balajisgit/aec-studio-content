@@ -1,0 +1,6 @@
+{
+  "id": "model-sound",
+  "name": "The model breaks no rule",
+  "about": "R186: after a stage that may or may not change the model (a round of corrections that finds nothing to correct), the model breaks none of the kernel's rules.",
+  "implementedBy": "app: managers/pipelines/checks.js"
+}

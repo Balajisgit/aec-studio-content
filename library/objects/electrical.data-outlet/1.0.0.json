@@ -1,0 +1,90 @@
+{
+  "id": "electrical.data-outlet@1.0.0",
+  "name": "Data or telephone outlet",
+  "contract": "electrical.data-outlet",
+  "kind": "socket",
+  "behaves": [],
+  "about": "A data or telephone outlet on the wall (DATA, TEL on drawings). Its height is the Placement's: how far above the floor it is fixed (z).",
+  "params": {
+    "service": "data",
+    "width": 80,
+    "depth": 50,
+    "height": 80
+  },
+  "limits": {
+    "service": {
+      "options": [
+        "data",
+        "tel"
+      ]
+    },
+    "width": {
+      "min": 40,
+      "max": 200,
+      "step": 5
+    },
+    "depth": {
+      "min": 20,
+      "max": 100,
+      "step": 5
+    },
+    "height": {
+      "min": 40,
+      "max": 200,
+      "step": 5
+    }
+  },
+  "symbol2d": [
+    {
+      "name": "plate",
+      "shape": "rect",
+      "at": [
+        "0",
+        "0"
+      ],
+      "size": [
+        "width",
+        "depth"
+      ],
+      "style": "outline"
+    },
+    {
+      "name": "D",
+      "shape": "text",
+      "when": "service == 'data'",
+      "at": [
+        "0",
+        "depth"
+      ],
+      "text": "D",
+      "h": 80
+    },
+    {
+      "name": "T",
+      "shape": "text",
+      "when": "service == 'tel'",
+      "at": [
+        "0",
+        "depth"
+      ],
+      "text": "T",
+      "h": 80
+    }
+  ],
+  "primitive3d": [
+    {
+      "name": "plate",
+      "shape": "box",
+      "at": [
+        "0",
+        "0",
+        "0"
+      ],
+      "size": [
+        "width",
+        "depth",
+        "height"
+      ]
+    }
+  ]
+}

@@ -185,3 +185,19 @@ Every decision, newest last, with the session it was made in.
 - **2026-11-27 · Session 52** — Owner on R150's questions: "As u suggest. For doors, windows - scripts like structure it or by hand when manual"; "Ok" to build; "Merge and do that 2 steps"; "Ok do"; "Merge".
 - **2026-11-27 · Session 52** — Owner on the Workplace typology: "1. variants 2. firm codes - may be india codes as rules or whichever fits 3. ok", then "ok" to the typology, a fit-out construction and the templates 2.0.0; "merge".
 - **2026-11-27 · Session 52** — Owner: "any project should record a program even when the brief or starting prompt doesn not include one", then "agree", "quietly" and "ok" to a level starting from the floor below; "build r151 and 152"; "merge and wrap up".
+- **2026-11-29 · Session 53** — Owner on wall joins: "Rather than replacing, give as configurations like centre , left and right justifications"; "Object params is ok as u suggest"; "When two different objects meets(either top or side), face orientation is the params as like justification for similar objects."; "Ok build".
+- **2026-11-29 · Session 53** — Owner: "Ok build it. Also calibration, scale and uom settings are needed.", then "Yes. Build it"; on a traced plan: "Ok with it as a layer."
+- **2026-11-29 · Session 53** — Owner: "Do section 1 and then section 4" and "Merge and do next": #169, #170, content#89, #90, then #171, #172 merged.
+- **2026-11-29 · Session 53** — Owner on the five kernel items left: "Do 1,2,3,4,5"; then "Merge and build" (#174, content#92 merged; R161 built) and "Merge" (#175, content#93, #173, content#91).
+- **2026-11-29 · Session 53** — Owner on R155 step 2 and the three gaps: "Do this"; "Ok" to room kinds and smallest sizes first; "Do Merges as per the order": content#94, then #176.
+- **2026-11-29 · Session 53** — Rule kept: nothing in the Library changes in place. A piece changed where it is seen is a new version of it and of each template made with it; a piece or template with a change waiting goes first.
+- **2026-11-29 · Session 53** — Owner: "Update first and wrap up": staging and the online preview brought to main, then this record.
+- **2026-12-01 · Session 54** — Owner on drawing by hand with no defaults: "Go ahead and build", then "Merge" (#185).
+- **2026-12-01 · Session 54** — Owner: "analyse the right and left panelitems - and look for redinancy and tidy up"; nothing removed, only folded or moved.
+- **2026-12-01 · Session 54** — Owner on Measure, Calibrate and the scale chip: "I ll go by ur suggestions on this": Calibrate scales a traced plan or the drawing, Measure stays temporary (keeping dimensions later), the 1:100 chip on the tool bar.
+- **2026-12-01 · Session 54** — Owner: "merge": #186, then #187 (rebased onto #186 first).
+- **2026-12-01 · Session 55** — Owner: "Features like this may grow. How to accommodate as per the firms requirements. Not as general app."; "Start declared-only": add-ons as content.
+- **2026-12-01 · Session 55** — Owner: "Let's have these lines as a category of dimensions lines"; dimension lines kept in the model: "Ok".
+- **2026-12-01 · Session 55** — Owner: "Playbook is to build as built model to maintain a living model against the chosen design option, model integration and clash detection. Not as single playbook, cab be divided as modular".
+- **2026-12-01 · Session 55** — Owner on the hotel: "Let's convert here in the claude and bring it as native json. No converters needed as it is one off."
+- **2026-12-01 · Session 55** — Owner: "merge all", "Merge", "Merge and build", "Merge all and do next", "Merge in orde and do r46", "Merge and say what has done till now for this outcome": each pull request merged at his word.
