@@ -1,6 +1,6 @@
 # Briefing
 
-_Generated from memory/core.md and memory/sessions/; do not edit by hand. Next session: 58._
+_Generated from memory/core.md and memory/sessions/; do not edit by hand. Next session: 59._
 
 ## What this is
 
@@ -78,7 +78,6 @@ _The open requests (requests/ in the content repository)._
 - R210 · Model · from project Residence – house pack 1
 - R212 · model · from project Residence – house pack 1
 - R214 · Separate the factory from the Studio: BuilderPluss's own factory, and a smaller one for each firm
-- R215 · Innowa without playbook rails: MCP tools, skills by need, OK cards per change, chats auto-sorted into categories (in aec-studio#211)
 - R216 · Project brief from words and uploads, and Innowa's architect comments after changes (in aec-studio#211)
 - R217 · A home for outputs: renders, sheets and exports per design option, each saying what it was made from (in aec-studio#211)
 - R218 · Lesson drill: mine chats, notes, logs and corrections offline into lessons, when the owner asks (in aec-studio#211)
@@ -101,6 +100,29 @@ _The open requests (requests/ in the content repository)._
 - R9 · Fix or confirm the example model's P1 parameters; clean up the old app's runs/ helper files
 
 ## Recent sessions
+
+### Session 58 · 2026-12-03 · Innowa without playbook rails (R215): tools first, OK per change, chats sorted with task lists; the brief (R216), outputs (R217), lesson drill (R218), tool fixes (R219)
+Playbooks felt limiting, so Innowa and Claude chats now work tools first, with playbooks as examples. A change waits for the owner's own words, chats are sorted with task lists, and every project has a brief filled from words and files. Outputs say what they were made from, a lesson drill runs on request, and tools were smoothed. All merged at the owner's word.
+
+Done:
+- Loaded context; a freestyle discussion on Innowa: playbooks fix the route before the problem is seen; skills, scripts and gates stay.
+- R215 noted. Step A (content#111): Innowa's instructions tools first; playbooks optional. Tried on test1 through the connector, tools only.
+- The trial showed the connector still said "playbooks first": fixed in the app (aec-studio#210), with the fallback chat text and the save-playbook hint.
+- Gaps reviewed with the owner; R216 brief, R217 outputs, R218 lesson drill, R219 tool fixes noted in his words.
+- Built (aec-studio#211, content#112): R215 B, OK per change (owner's words checked, OK buttons); C/D, chat kinds, task lists, playbooks as examples.
+- R216: a Brief tab and tools, facts with sources, assumed until confirmed, a confirmed fact changed only with the owner's words; files_get reads PDF text.
+- R217: outputs kept with the design option and step they came from, out of date when the model changes; exports and packs too.
+- R218: lessons_drill and lessons_propose, one pull request of lessons (content proposals kind lessons). R219: remove_room, remove_in, project_look in parts, slow connector calls logged, context 80k.
+- 668 tests and the GitHub checks pass. The new chat buttons, task list and Brief tab were not seen in a browser here. Staging and the preview were not updated.
+
+Decided:
+- Owner: "playbooks are seems to limiting the capabalities. just mcp tools and innowa should do a thing for a request - chat sessiosn and threads like in the claude - but auto classifed to the categories".
+- Owner on the brief: "it should get from the images and files uploaded too"; a file that contradicts a confirmed fact: "innowa asks".
+- Owner on design sense: "dont be specific. let claude use its general sense to start with. we might be wrong or limit the exploration at first".
+- Owner: "lets limit the typology to building types, spaces etc. not stages. we move stages thru direct innowa ask to create options, sheets and renders etc. renders don have home".
+- Owner: "lessons mining, we do offline as a background drill task once in a while to distill"; when it runs: "when asked".
+- Owner on tool fixes and long work (sorted chats, task lists): "good to go".
+- Owner: "ok" (R215 order A–D), "merge" (content#111), "merge" (aec-studio#210), "build all", then "Merge" (aec-studio#211, content#112).
 
 ### Session 57 · 2026-12-03 · The form maker (R213): forms made on a screen, checked, seen on a phone on a real project, drafted by Claude, saved or proposed
 Forms are made and changed in the Library, not in JSON: what they record, how they look when shared and what they can do, checked as they are made and seen on a phone on a real project. Claude drafts one from words. A firm's own are saved by its owner and admins; BuilderPluss's are proposed as pull requests. Merged at the owner's word.
@@ -181,33 +203,9 @@ Decided:
 - Owner on Measure, Calibrate and the scale chip: "I ll go by ur suggestions on this": Calibrate scales a traced plan or the drawing, Measure stays temporary (keeping dimensions later), the 1:100 chip on the tool bar.
 - Owner: "merge": #186, then #187 (rebased onto #186 first).
 
-### Session 53 · 2026-11-29 · How walls sit and meet (R156), units, scale and tracing (R157, R159), the kernel study finished (R158, R160-R162), the Library as the firm's knowledge (R155), test fit for deep floors (R131)
-The kernel study was carried through: walls say where they sit and how they meet, design numbers left the kernel, an Object can stand on another. Projects got units, a drawing scale and plans to trace. The Library gained a page for every piece of the firm's knowledge, changed where it is seen. All merged at the owner's word; staging and the preview updated.
-
-Done:
-- R156, R120 (aec-studio#169, content#89): justify (centre, left, right), corner (mitre, butt), priority and align as Object parameters; doors and windows sit in the wall's body; a wall lines up over the wall below by a relationship.
-- R157, R159 (aec-studio#170, #172, content#90): lengths and areas in the project's units (mm, m, ft-in), a drawing scale and print sheet, a plan or PDF traced as a layer, calibrated, turned and straightened.
-- R158 (aec-studio#171): curves held to the no-crossing rule (I4), labels their own rule (I14), one rule list I1-I14.
-- R160 (aec-studio#174, content#92): design numbers out of the kernel into setOut (share 250, step 10, near 500); stands-on and lets-light; primers.js in parts (kernel/primers/); kernel/carry/ for what brings old models forward; cuts-floor-above and slab_above retired.
-- R161 (aec-studio#175, content#93): a Setting out row in Model defaults; furniture.table-lamp, the first Object that stands on another; workplace templates 2.2.0 and fit-out 1.2.0 with the glazed walls that say lets-light.
-- R162 (aec-studio#176, content#94): three walls meeting at angles honour butt; what stands on an Object starts at its top (lamp 1.1.0); Model defaults offers a newer version of the project's template.
-- R155 (aec-studio#168 step 1, #176 step 2): the Library opens on what we design; shelves for How we build, Our standards, Codes we follow, How we work; each piece's page with what it depends on and what is made with it.
-- R155 step 2, R163 (#176, content#94): change it where it is seen: floor to floor, the standards' sizes, module, setting out and scale, a building kind's rooms; one proposal makes the piece's next version and each template's, as one pull request.
-- R131 (aec-studio#173, content#91): workplace test fit 4.0.0 puts rooms round the cores as well as the facade; on a rebuilt 63 by 75 m floor all 93 rooms placed (3.0.0: 63). Not run on the owner's DLF 9A project.
-- Fixed on the way: a room's clear size was measured to the kernel's 230; it now reads the real wall the rules will put there (roomWallOf).
-- 539 tests, smoke and canvas pass on main; staging and the online preview updated to app 2ebb3b6, content 21fcee5.
-
-Decided:
-- Owner on wall joins: "Rather than replacing, give as configurations like centre , left and right justifications"; "Object params is ok as u suggest"; "When two different objects meets(either top or side), face orientation is the params as like justification for similar objects."; "Ok build".
-- Owner: "Ok build it. Also calibration, scale and uom settings are needed.", then "Yes. Build it"; on a traced plan: "Ok with it as a layer."
-- Owner: "Do section 1 and then section 4" and "Merge and do next": #169, #170, content#89, #90, then #171, #172 merged.
-- Owner on the five kernel items left: "Do 1,2,3,4,5"; then "Merge and build" (#174, content#92 merged; R161 built) and "Merge" (#175, content#93, #173, content#91).
-- Owner on R155 step 2 and the three gaps: "Do this"; "Ok" to room kinds and smallest sizes first; "Do Merges as per the order": content#94, then #176.
-- Rule kept: nothing in the Library changes in place. A piece changed where it is seen is a new version of it and of each template made with it; a piece or template with a change waiting goes first.
-- Owner: "Update first and wrap up": staging and the online preview brought to main, then this record.
-
 ## Earlier sessions
 
+- **53** · 2026-11-29 · How walls sit and meet (R156), units, scale and tracing (R157, R159), the kernel study finished (R158, R160-R162), the Library as the firm's knowledge (R155), test fit for deep floors (R131) — The kernel study was carried through: walls say where they sit and how they meet, design numbers left the kernel, an Object can stand on another. Projects got units, a drawing scale and plans to trace. The Library gained a page for every piece of the firm's knowledge, changed where it is seen. All merged at the owner's word; staging and the preview updated.
 - **52** · 2026-11-27 · Templates in three parts and a placing engine (R150), Structure it, Doors and windows, the Workplace typology (R153), a programme always (R151), levels from below (R152) — What the model defaults place became rules in the content, read by one placing engine. Templates are now a Typology, a Construction and Standards; Villa 2.0.0 builds an RCC frame house from lines and names. Scripts propose columns, doors and windows. A researched Workplace typology with variants and India codes followed, then a programme for every project and floors that start from the one below. All merged at the owner's word.
 - **51** · 2026-11-26 · The project page as a dashboard and its options (R135 to R141), checks and relationships as rules (R142, R144), setbacks, levels and naming (R143, R145, R146), beams and cantilever slab (R147 to R149) — The project page became a dashboard with design options per programme option, imports and exports. Design rules left the code: checks, relationships between Objects, setbacks and level naming are now in the content. The kernel reads only each Object's own parameters. Beams along walls, beams by default and cantilever slabs followed. All merged at the owner's word; staging and the preview updated.
 - **50** · 2026-11-25 · Programme and spaces side by side (R126), programme and design options with measures (R127 to R129), the canvas Programme tab (R130), dropped files and notes (R133, R134) — A floor drawn from claude.ai showed what checking against the programme lacked. Now the project page and the canvas light a programme line's rooms. A project holds programme options and design options, each measured on what its typology says. Files dropped in the chat say where they go, and every project keeps notes whoever works on it. All merged at the owner's word.
