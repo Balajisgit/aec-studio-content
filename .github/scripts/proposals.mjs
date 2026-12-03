@@ -18,6 +18,9 @@ export const KINDS = {
   playbooks: { one: "playbook", paths: (n, v) => [`pipelines/${n}/${v}.json`] },
   scripts: { one: "script", paths: (n, v) => [`solvers/${n}/${v}.json`, `solvers/${n}/${v}.js`] },
   skills: { one: "skill", paths: (n) => [`skills/${n}/SKILL.md`] },
+  // R213: a form from the Studio's form maker, with its custom blocks; the firm's look (its logo)
+  forms: { one: "form", paths: (n, v) => [`forms/${n}/${v}.json`], also: (n) => new RegExp(`^forms/${n}/blocks/[a-z0-9][a-z0-9-]{0,40}\\.html$`), needs: (n, v) => [`forms/${n}/${v}.json`] },
+  looks: { one: "look", paths: () => ["look/firm.json", "look/logo.svg"], needs: () => ["look/firm.json"], changes: true },
 };
 /** What is wrong with a record. @param {string} kind @param {string} file @param {any} rec */
 export function recordProblems(kind, file, rec) {
@@ -26,7 +29,8 @@ export function recordProblems(kind, file, rec) {
   if (!rec || rec.name !== m[1] || rec.version !== m[2]) out.push(`proposals/${kind}/${file}: name and version must be ${m[1]} and ${m[2]}`);
   const allowed = k.paths(m[1], m[2]), files = rec && rec.files && typeof rec.files === "object" ? Object.keys(rec.files) : [];
   if (!files.length) out.push(`proposals/${kind}/${file}: files is missing`);
-  for (const f of files) { if (!allowed.includes(f)) out.push(`proposals/${kind}/${file}: a ${k.one} adds only ${allowed.join(" and ")}, not ${f}`); else if (typeof rec.files[f] !== "string") out.push(`proposals/${kind}/${file}: ${f} must be text`); }
+  for (const n of (k.needs ? k.needs(m[1], m[2]) : [])) if (!files.includes(n)) out.push(`proposals/${kind}/${file}: a ${k.one} has ${n}`);
+  for (const f of files) { if (!allowed.includes(f) && !(k.also && k.also(m[1]).test(f))) out.push(`proposals/${kind}/${file}: a ${k.one} adds only ${allowed.join(" and ")}, not ${f}`); else if (typeof rec.files[f] !== "string") out.push(`proposals/${kind}/${file}: ${f} must be text`); }
   if (kind === "scripts" && files.length !== 2) out.push(`proposals/${kind}/${file}: a script is its code and its manifest`);
   return out;
 }
@@ -38,6 +42,8 @@ function body(kind, rec) {
   const src = [f.plan ? `from the plan "${f.plan}"` : null, f.run ? `run ${f.run}` : null, f.by ? `by ${f.by}` : null].filter(Boolean); if (src.length) lines.push(`Made ${src.join(", ")}.`);
   if (f.said) lines.push(`In the owner's words: "${f.said}"`); lines.push("", `Adds: ${Object.keys(rec.files).map((x) => `\`${x}\``).join(", ")}.`, "",
     kind === "scripts" ? "A script runs locked down (no files, network or processes); what it gives goes onto a run's draft or into its record, never straight into a project. Merge to add it; close to turn it down (the proposal is then removed)."
+      : kind === "forms" ? "Made in the Studio's form maker. Once merged, every firm has this form (a newer version is offered to the projects using an earlier one). Merge to add it; close to turn it down (the proposal is then removed)."
+      : kind === "looks" ? "The look shared forms wear (name, colours, font, logo). Merge to use it; close to turn it down."
       : `Once merged, Innowa can pick it. Merge to add it; close to turn it down (the proposal is then removed).`);
   return lines.join("\n");
 }
@@ -53,7 +59,7 @@ if (cmd === "open") {
       const branch = `propose/${KINDS[kind].one}-${rec.name}-${rec.version}`;
       if (tryGit("ls-remote", "--exit-code", "--heads", "origin", branch) !== null) { console.log(`${file}: its pull request is already open (branch ${branch}).`); continue; }
       // a skill may be a better version of one already there; anything else is added only once
-      const there = Object.keys(rec.files).filter((f) => existsSync(f)), changes = kind === "skills" && there.length > 0; if (there.length && !changes) { console.log(`::warning file=${dir}/${file}::${there.join(", ")} is already there; this record can be removed.`); continue; }
+      const there = Object.keys(rec.files).filter((f) => existsSync(f)), changes = (kind === "skills" || KINDS[kind].changes || (kind === "forms" && there.every((f) => f.includes("/blocks/")))) && there.length > 0; if (there.length && !changes) { console.log(`::warning file=${dir}/${file}::${there.join(", ")} is already there; this record can be removed.`); continue; }
       git("checkout", "-q", "-B", branch, "origin/main");
       for (const [f, text] of Object.entries(rec.files)) { mkdirSync(dirname(f), { recursive: true }); writeFileSync(f, text.endsWith("\n") ? text : text + "\n"); }
       git("rm", "-q", join(dir, file)); git("add", ...Object.keys(rec.files));
@@ -66,7 +72,7 @@ if (cmd === "open") {
     } }
   console.log(`proposals: ${opened} opened, ${failed} with problems, ${seen} on main`); process.exit(failed ? 1 : 0);
 } else if (cmd === "closed") {
-  const m = /^propose\/(playbook|script|skill)-(.+)-(\d+\.\d+\.\d+)$/.exec(arg || ""); if (!m) { console.log(`${arg}: not a proposal branch`); process.exit(0); }
+  const m = /^propose\/(playbook|script|skill|form|look)-(.+)-(\d+\.\d+\.\d+)$/.exec(arg || ""); if (!m) { console.log(`${arg}: not a proposal branch`); process.exit(0); }
   git("config", "user.name", "github-actions[bot]"); git("config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com");
   const file = join("proposals", `${m[1]}s`, `${m[2]}@${m[3]}.json`);
   if (existsSync(file)) { rmSync(file); git("add", "-A", "proposals"); git("commit", "-q", "-m", `Proposal ${m[2]}@${m[3]} was not merged; its record is removed`); git("push", "-q", "origin", "HEAD:main"); console.log(`${file}: removed from main.`); }
