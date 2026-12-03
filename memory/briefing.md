@@ -70,7 +70,6 @@ _The open requests (requests/ in the content repository)._
 - R203 · How a view looks: line weights, fills and colours in the Standards · from project Residence – house pack 1
 - R209 · Add-ons become Forms; sharing a page switches its forms on; a page may ask its own one-off fields
 - R210 · Model · from project Residence – house pack 1
-- R211 · The online Studio loads faster: the browser keeps the app's files and downloads only those that changed (in aec-studio#206)
 - R212 · model · from project Residence – house pack 1
 
 **A pipeline**
