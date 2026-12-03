@@ -80,6 +80,7 @@ _The open requests (requests/ in the content repository)._
 - R214 · Separate the factory from the Studio: BuilderPluss's own factory, and a smaller one for each firm
 - R215 · Innowa without playbook rails: MCP tools, skills by need, OK cards per change, chats auto-sorted into categories (in aec-studio#210)
 - R216 · Project brief from words and uploads, and Innowa's architect comments after changes
+- R217 · A home for outputs: renders, sheets and exports per design option, each saying what it was made from
 
 **A pipeline**
 - R4 · Try Brief to Library on a real deck (planned)
