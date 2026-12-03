@@ -68,6 +68,7 @@ _The open requests (requests/ in the content repository)._
 - R187 · IFC import for model integration
 - R202 · When a pack is complete: the checks in content, not the app · from project Residence – house pack 1
 - R203 · How a view looks: line weights, fills and colours in the Standards · from project Residence – house pack 1
+- R209 · Add-ons become Forms; sharing a page switches its forms on; a page may ask its own one-off fields
 
 **A pipeline**
 - R4 · Try Brief to Library on a real deck (planned)
