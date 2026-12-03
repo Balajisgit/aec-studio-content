@@ -71,6 +71,7 @@ _The open requests (requests/ in the content repository)._
 - R209 · Add-ons become Forms; sharing a page switches its forms on; a page may ask its own one-off fields
 - R210 · Model · from project Residence – house pack 1
 - R211 · The online Studio loads faster: the browser keeps the app's files and downloads only those that changed (in aec-studio#206)
+- R212 · model · from project Residence – house pack 1
 
 **A pipeline**
 - R4 · Try Brief to Library on a real deck (planned)
