@@ -1,0 +1,220 @@
+{
+  "id": "structure.stair-dogleg@1.0.0",
+  "name": "Dog-leg stair",
+  "contract": "structure.stair-dogleg",
+  "kind": "stair",
+  "behaves": [],
+  "on": "node",
+  "about": "A dog-leg (U) stair of solid steps: the first flight goes up along +y on the left from its start at the bottom (y = -length / 2), a half landing across the far end, and the second flight comes back on the right. Length and width follow from the steps, the going, the landing and the gap. The floor above is opened over it by the project's relationships (R144), as for a straight stair.",
+  "params": {
+    "width": 1000,
+    "gap": 100,
+    "going": 250,
+    "landing": 1000,
+    "rise": 3000,
+    "steps": 18
+  },
+  "limits": {
+    "width": {
+      "min": 750,
+      "max": 1800,
+      "step": 25
+    },
+    "gap": {
+      "min": 0,
+      "max": 600,
+      "step": 10
+    },
+    "going": {
+      "min": 220,
+      "max": 350,
+      "step": 5
+    },
+    "landing": {
+      "min": 750,
+      "max": 2400,
+      "step": 25
+    },
+    "rise": {
+      "min": 1500,
+      "max": 5000,
+      "step": 25
+    },
+    "steps": {
+      "min": 8,
+      "max": 30,
+      "step": 1
+    }
+  },
+  "symbol2d": [
+    {
+      "name": "outline",
+      "shape": "rect",
+      "at": [
+        "0",
+        "0"
+      ],
+      "size": [
+        "2 * width + gap",
+        "landing + ceil(steps / 2) * going"
+      ],
+      "style": "fill",
+      "slot": "concrete"
+    },
+    {
+      "name": "landing edge",
+      "shape": "line",
+      "from": [
+        "-width - gap / 2",
+        "(landing + ceil(steps / 2) * going) / 2 - landing"
+      ],
+      "to": [
+        "width + gap / 2",
+        "(landing + ceil(steps / 2) * going) / 2 - landing"
+      ]
+    },
+    {
+      "name": "treads up",
+      "shape": "line",
+      "count": "ceil(steps / 2) - 1",
+      "from": [
+        "-width - gap / 2",
+        "-(landing + ceil(steps / 2) * going) / 2 + (i + 1) * going"
+      ],
+      "to": [
+        "-gap / 2",
+        "-(landing + ceil(steps / 2) * going) / 2 + (i + 1) * going"
+      ],
+      "style": "thin"
+    },
+    {
+      "name": "treads down",
+      "shape": "line",
+      "count": "steps - ceil(steps / 2)",
+      "from": [
+        "gap / 2",
+        "(landing + ceil(steps / 2) * going) / 2 - landing - (i + 1) * going"
+      ],
+      "to": [
+        "width + gap / 2",
+        "(landing + ceil(steps / 2) * going) / 2 - landing - (i + 1) * going"
+      ],
+      "style": "thin"
+    },
+    {
+      "name": "gap",
+      "shape": "line",
+      "from": [
+        "0",
+        "-(landing + ceil(steps / 2) * going) / 2"
+      ],
+      "to": [
+        "0",
+        "(landing + ceil(steps / 2) * going) / 2 - landing"
+      ]
+    },
+    {
+      "name": "walkline up",
+      "shape": "line",
+      "from": [
+        "-width / 2 - gap / 2",
+        "-(landing + ceil(steps / 2) * going) / 2 + going / 2"
+      ],
+      "to": [
+        "-width / 2 - gap / 2",
+        "(landing + ceil(steps / 2) * going) / 2 - landing / 2"
+      ]
+    },
+    {
+      "name": "walkline across",
+      "shape": "line",
+      "from": [
+        "-width / 2 - gap / 2",
+        "(landing + ceil(steps / 2) * going) / 2 - landing / 2"
+      ],
+      "to": [
+        "width / 2 + gap / 2",
+        "(landing + ceil(steps / 2) * going) / 2 - landing / 2"
+      ]
+    },
+    {
+      "name": "walkline down",
+      "shape": "line",
+      "from": [
+        "width / 2 + gap / 2",
+        "(landing + ceil(steps / 2) * going) / 2 - landing / 2"
+      ],
+      "to": [
+        "width / 2 + gap / 2",
+        "(landing + ceil(steps / 2) * going) / 2 - landing - (steps - ceil(steps / 2)) * going + going / 2"
+      ]
+    },
+    {
+      "name": "arrow",
+      "shape": "polyline",
+      "points": [
+        [
+          "width / 2 + gap / 2 - width / 6",
+          "(landing + ceil(steps / 2) * going) / 2 - landing - (steps - ceil(steps / 2)) * going + going / 2 + width / 5"
+        ],
+        [
+          "width / 2 + gap / 2",
+          "(landing + ceil(steps / 2) * going) / 2 - landing - (steps - ceil(steps / 2)) * going + going / 2"
+        ],
+        [
+          "width / 2 + gap / 2 + width / 6",
+          "(landing + ceil(steps / 2) * going) / 2 - landing - (steps - ceil(steps / 2)) * going + going / 2 + width / 5"
+        ]
+      ]
+    }
+  ],
+  "primitive3d": [
+    {
+      "name": "first flight",
+      "shape": "box",
+      "count": "ceil(steps / 2)",
+      "at": [
+        "-width / 2 - gap / 2",
+        "-(landing + ceil(steps / 2) * going) / 2 + (i + 0.5) * going",
+        "0"
+      ],
+      "size": [
+        "width",
+        "going",
+        "(i + 1) * rise / steps"
+      ],
+      "slot": "concrete"
+    },
+    {
+      "name": "landing",
+      "shape": "box",
+      "at": [
+        "0",
+        "(landing + ceil(steps / 2) * going) / 2 - landing / 2",
+        "ceil(steps / 2) * rise / steps - 150"
+      ],
+      "size": [
+        "2 * width + gap",
+        "landing",
+        "150"
+      ],
+      "slot": "concrete"
+    },
+    {
+      "name": "second flight",
+      "shape": "box",
+      "count": "steps - ceil(steps / 2)",
+      "at": [
+        "width / 2 + gap / 2",
+        "(landing + ceil(steps / 2) * going) / 2 - landing - (i + 0.5) * going",
+        "(ceil(steps / 2) + i) * rise / steps - 150"
+      ],
+      "size": [
+        "width",
+        "going",
+        "rise / steps + 150"
+      ],
+      "slot": "concrete"
+    }
+  ]
+}
