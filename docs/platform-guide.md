@@ -125,11 +125,17 @@ Knowledge files live in the content repository and change by pull request too:
 | Library Objects | `library/objects/<contract>/<version>.json` | A published version never changes; a new version for any change; it must pass the Library check |
 | Lessons | `lessons/<agent>.md` | One per line; tags (`[place, wall]`) so an agent gets it only when it is relevant |
 | Replayed briefs | `evals/briefs/` | The fixed briefs that measure every version |
+| Replayed drawings | `checks/drawings/<id>/` | A traced drawing kept as a test: its plan file and what the drawing shows (R226); `checks/validate.js` replays them with the newest trace-plan |
 | Scripts | `scripts/<name>/<version>.js` and `.json` | Run on PCs' Helpers, never on the server |
 | Guides | `docs/<id>.md` | This page and the firms' guide; each says its audience |
 
 **The gate:** the content repository's own check (`checks/validate.js`) and the replayed briefs. Replay before and after
 (Studio → *Replay now*); the score must not fall.
+
+**Drawing to model:** a drawn plan is read into a plan file by Claude or Innowa (skill `trace-a-drawing`), looked up in the
+Library with `library_find`, built by the script `trace-plan` and placed by the owner's pick. The method, what was measured
+and how to fix what goes wrong are in *Drawing to model* (`docs/drawing-to-model.md`). Claude reads and judges; scripts
+build; the owner approves.
 
 **From a firm to the platform:** a firm's offer arrives as a request with its file. If it is good for every firm: make it
 general (no firm names or private standards), give it a platform name and version, open the content pull request, and tell
