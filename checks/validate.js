@@ -4,6 +4,7 @@ import { readdirSync, readFileSync, statSync, existsSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { settingProblem } from "./settings.mjs";
+import { replayDrawings } from "./replay-drawings.mjs";
 import { KINDS as PROPOSAL_KINDS, recordProblems } from "../.github/scripts/proposals.mjs";
 
 const root = join(fileURLToPath(import.meta.url), "..", ".."), problems = [];
@@ -396,4 +397,6 @@ for (const f of (() => { try { return readdirSync(join(root, "look")); } catch {
   if (f === "firm.json") { try { const L = JSON.parse(readFileSync(join(root, rel), "utf8")); for (const k of ["accent", "ink", "paper", "chip"]) if (L[k] != null && !/^#[0-9a-f]{6}$/i.test(String(L[k]))) problems.push(`${rel}: ${k} is #rrggbb`); if (L.logo && !existsSync(join(root, L.logo))) problems.push(`${rel}: its logo ${L.logo} is not there`); } catch (e) { problems.push(`${rel}: not JSON (${e.message})`); } }
   else if (/\.svg$/.test(f)) { const t = readFileSync(join(root, rel), "utf8"); if (/<script|\son\w+\s*=/i.test(t)) problems.push(`${rel}: a logo has no script`); }
   else if (f !== "README.md") problems.push(`${rel}: look holds firm.json and SVG logos`); }
+// R226: the drawings traced so far, replayed with the newest trace-plan and scored against what each drawing shows
+{ const r = replayDrawings(root); for (const p of r.problems) problems.push(p); }
 console.log(`content: ${problems.length} problem${problems.length === 1 ? "" : "s"}`); process.exit(problems.length ? 1 : 0);

@@ -1,0 +1,15 @@
+{
+  "name": "House, 15 x 50 ft, ground and first floor with a terrace (freestyle checks new 2 and new 3)",
+  "about": "The first drawing traced with a plan file (session 60). The plan is as traced then; the counts and the room each door opens into were added in session 62 from the plan file itself, not read again from the drawing: the owner or the next trace confirms them.",
+  "numbers": { "levels": 3, "walls": 77, "openings": 13, "spaces": 26, "items": 2, "not placed": 0, "off the drawing": 0, "problems": 0 },
+  "spaces": {
+    "L0": ["Garden", "Parking", "Stair", "Verandah", "Living", "Kitchen", "Wash area", "Puja", "Dining", "Bedroom", "Common toilet", "Attached toilet", "Utility"],
+    "L1": ["Balcony", "Stair", "Living", "Kitchen", "Duct", "Puja", "Dining", "Bedroom", "Common toilet", "Attached toilet", "O.T.S."],
+    "L2": ["Mumty", "Terrace"]
+  },
+  "doors": [
+    { "level": "L0", "at": [3894, 3673], "into": "Living" },
+    { "level": "L1", "at": [3888, 2150], "into": "Living" },
+    { "level": "L2", "at": [2192, 4700], "into": "Terrace" }
+  ]
+}
