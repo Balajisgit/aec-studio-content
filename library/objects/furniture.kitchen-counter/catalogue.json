@@ -1,6 +1,6 @@
 {
  "catalogue": 1,
- "line": "Base cabinets with sink and hob",
+ "line": "Base cabinets with sink and hob; straight or L",
  "uses": [
   "kitchen",
   "pantry",
@@ -17,6 +17,10 @@
   "cabinets",
   "kitchen platform",
   "platform",
-  "cooking counter"
+  "cooking counter",
+  "L kitchen counter",
+  "L shaped kitchen",
+  "side counter",
+  "kitchen slab"
  ]
 }

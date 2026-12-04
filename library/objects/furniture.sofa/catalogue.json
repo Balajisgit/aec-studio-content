@@ -1,6 +1,6 @@
 {
  "catalogue": 1,
- "line": "Upholstered, 2 to 4 seats",
+ "line": "Upholstered, 2 to 4 seats; straight or L",
  "uses": [
   "living",
   "family-lounge",
@@ -17,6 +17,10 @@
   "couch",
   "seater",
   "lounge",
-  "settee"
+  "settee",
+  "L sofa",
+  "L shaped sofa",
+  "corner sofa",
+  "sectional"
  ]
 }

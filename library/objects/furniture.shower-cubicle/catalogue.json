@@ -1,6 +1,6 @@
 {
  "catalogue": 1,
- "line": "Glass enclosure on a tray",
+ "line": "Cubicle or open with a screen, on a tray",
  "uses": [
   "bathroom"
  ],
@@ -12,6 +12,10 @@
   "shower",
   "cubicle",
   "enclosure",
-  "wet area"
+  "wet area",
+  "shower cubicle",
+  "shower tray",
+  "glass screen",
+  "shower screen"
  ]
 }

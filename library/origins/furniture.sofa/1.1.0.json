@@ -1,0 +1,5 @@
+{
+  "id": "furniture.sofa@1.1.0",
+  "via": "starter",
+  "note": "R228 (L3): a return makes it an L (a corner sofa), in place of a separate Object. Owner: \"Yes to all\" (the Library audit) and \"Merge and continue\"."
+}

@@ -11,7 +11,10 @@
     "layout.dining-4",
     "layout.bedroom-double",
     "layout.kitchen-run",
-    "layout.manager-cabin"
+    "layout.manager-cabin",
+    "layout.toilet-set",
+    "layout.dining-6",
+    "layout.master-bedroom"
    ]
   },
   {
@@ -92,7 +95,8 @@
     "furniture.kitchen-counter",
     "furniture.fridge",
     "sanitary.sink",
-    "furniture.washing-machine"
+    "furniture.washing-machine",
+    "furniture.hob"
    ]
   },
   {
@@ -101,7 +105,6 @@
    "about": "Showers, WCs, basins and fittings; rainwater outlets and the overhead tank",
    "products": [
     "furniture.shower-cubicle",
-    "furniture.shower",
     "sanitary.wc",
     "sanitary.wash-basin",
     "sanitary.health-faucet",
@@ -214,6 +217,7 @@
   "room.carpet-tile",
   "room.polished-concrete",
   "room.generic",
-  "door.glass-single"
+  "door.glass-single",
+  "furniture.shower"
  ]
 }
