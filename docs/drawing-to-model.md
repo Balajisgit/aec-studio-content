@@ -154,3 +154,77 @@ Order to build in:
 - The template's model defaults can go back and forth within one step.
 - Room names sit outside the building or on furniture.
 - Edit replies are long.
+
+## 7. What this teaches about our firm knowledge
+
+Claude did best with the raw tools and exact scripts. Firm knowledge helped only where it was exact, fast and optional.
+
+| Area | What we have | What the freestyle checks showed | What it suggests |
+|---|---|---|---|
+| **Playbooks** | Fixed routes with stages, agents and gates | Not needed to do the work. The useful shape was a plan with one script step and one approval. Their value is the approval, the record and the one undo step, not the how. They are easy to wire wrongly (a confirm instead of a pick placed nothing) | Keep playbooks thin: approvals, record, limits. The how lives in scripts and skills. Catch bad wiring before a run |
+| **Scripts** | A few solvers | The real speed-up: trace-plan did in 3 s, exactly, what took Claude 10 minutes of typing | The most valuable firm knowledge is exact work written once as a script. Claude reads and judges; the script builds |
+| **Library** | About 80 Objects, versions, checks, catalogue, search | The bottleneck was finding items (slow search), missing everyday items and limits that forced wrong sizes, not the number of Objects | Organisation (section 4) over item count. A miss becomes a project-only item, never a quiet swap |
+| **Templates** | Villa and workplace: uses, automatic walls, floors, slabs, parapets | When reproducing a drawing the automatic building got in the way (it walled the open plan and went back and forth). With no template, the uses had to be given by hand | Two parts that can be taken apart: the vocabulary (uses, rules) and the automatic building |
+| **Skills** | Stage skills, standards, guides | The tracing know-how lived only in Claude's head; every gap on new 4 came from there | Write know-how as a skill. Know-how that keeps coming back becomes a script rule |
+| **Lessons** | Lessons from corrections, a drill | A lesson as text does not stop a bug recurring | A lesson travels: correction → lesson → script rule or Library setting → test case |
+| **Standards and checks** | Model and Library checks, replayed briefs | The model check passed while doors swung wrongly and items were missing: nothing compared the model with the drawing | Checks against the source (counts, sizes, swings) and replayed drawings beside replayed briefs |
+| **Model actions and tools** | Kernel operations, project tools | Large actions made it fast; one item at a time made it slow | Prefer large actions and batch tools; small ones for touch-ups |
+| **Docs** | Platform and firm guides | This work would have been lost without a doc | One short doc per method, like this one |
+
+**The lesson in three lines**
+1. Claude reads and judges; scripts build; the owner approves. Each kind of firm knowledge serves one of these.
+2. Exact beats elaborate. A script, a well-organised Library item or a test pays off every time; a long playbook or a lesson as prose mostly does not.
+3. Knowledge is optional and comes in layers: vocabulary without automatic building, playbooks as approvals without a set route, Library items found by the drawing's own words.
+
+## 8. The plan: fix, retire, promote, add
+
+Each line names its request.
+
+**Fix: what is there but wrong**
+| What | How | Request |
+|---|---|---|
+| Door swings | The plan file says which room a door opens into; trace-plan sets hinge and swing | R223 |
+| Stair direction | A mirror setting for any point Object; a stair placed by its start and which way is up | R224 |
+| Library size limits | Real-world ranges; trace-plan reports any size pulled back | R227 |
+| Room names on walls or furniture | Names in the room's largest clear area | R230 |
+| Stair openings above | No loose lines, no space or walls round them, redone when the stair changes | R236 |
+| Template going back and forth | The model defaults settle within one step | R237 |
+| Plan wiring | plan_propose refuses a candidates step without a pick | R233 |
+| Long edit answers | Counts and the ids that matter; full list on request | R238 |
+
+**Retire: stop using as the default (kept as examples, not deleted)**
+| What | Why | Instead | Request |
+|---|---|---|---|
+| Playbooks as the how | The how ages and duplicates scripts; the gates are what count | Thin playbooks: approvals, record, limits | R233 |
+| A template's automatic building for tracing | It fights a drawing | Vocabulary only | R232 |
+| Lessons that end as text | They do not stop bugs recurring | Lesson → rule → test | R234 |
+| One library_search per item | Slow, and misses go unseen | library_find, with misses listed | R221 (done), R229 |
+| Look-alike Library Objects | Many near-duplicates make misses and swaps | One Object with variants; the look-alikes retired once their variants exist | R228 |
+
+**Promote: make what worked the standard**
+| What | Becomes | Request |
+|---|---|---|
+| trace-plan with a plan file and a pick | The route for "model this drawing", in Innowa's instructions | R235 |
+| Claude reads, scripts build, owner approves | The rule in the agents' instructions and the platform guide | R235 |
+| The freestyle drawings | Replayed drawings, scored by code | R226 |
+| Project-only items made in traces | Library proposals when used again | R229 |
+| This doc | Linked from the platform guide | R235 |
+
+**Add: what is missing**
+| What | Request |
+|---|---|
+| Tracing skill with the symbol key; count and size checks in trace-plan | R225 |
+| The usual Indian house batch in the Library | R227 |
+| Library organisation: labels and other names, variants, presets, placement rules, room sets | R228 |
+| List of Library misses | R229 |
+| Drawing under the plan at the place step; pictures saved by upload link | R231 |
+| Template in two parts | R232 |
+| Lesson → rule → test | R234 |
+
+**Order**
+1. **First (content only, no restart):** R223 door swings, R225 skill and checks, R226 replayed drawings, R235 instructions. These stop most of what freestyle check new 4 showed and make it repeatable.
+2. **Next (app):** R224 mirror, R233 plan wiring, R236 stair openings, R238 shorter answers.
+3. **Then (Library):** R227 batch, R228 organisation, R229 misses list.
+4. **Last (app, larger):** R230 names, R231 drawing underlay, R232 template in two parts, R234 lessons to rules, R237 template back and forth.
+
+Measure each round on the replayed drawings: time, counts placed against counts drawn, swings and sizes within 50 mm.
