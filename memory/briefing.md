@@ -95,9 +95,6 @@ _The open requests (requests/ in the content repository)._
 **A setting**
 - R8 · Optional: COPY_DIR=D:\aec in .env for the folder copy
 
-**Something broken**
-- R237 · A template's model defaults go back and forth within one step (in aec-studio#229)
-
 **Other**
 - R5 · Archive the old app (AEC Agent Studio 2)
 - R9 · Fix or confirm the example model's P1 parameters; clean up the old app's runs/ helper files
