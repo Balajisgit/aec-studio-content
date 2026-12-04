@@ -81,7 +81,7 @@ _The open requests (requests/ in the content repository)._
 - R230 · Room names drawn in the largest clear area of the room
 - R231 · The drawing kept with the project and drawn under the plan at the place step; pictures saved to files by an upload link
 - R232 · A template in two parts that can be taken apart: its vocabulary (uses, rules) and its automatic building (walls, floors, slabs, parapets)
-- R233 · Thin playbooks: a plan's wiring checked before it runs; the how lives in scripts and skills (in aec-studio#217)
+- R233 · Thin playbooks: a plan's wiring checked before it runs; the how lives in scripts and skills
 - R234 · A lesson travels on to a rule and a test, not only text
 
 **A pipeline**
