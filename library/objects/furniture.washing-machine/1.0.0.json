@@ -1,0 +1,73 @@
+{
+  "id": "furniture.washing-machine@1.0.0",
+  "name": "Washing machine",
+  "contract": "furniture.washing-machine",
+  "kind": "furniture",
+  "behaves": [],
+  "about": "A front-loading washing machine; its door is on its front.",
+  "params": {
+    "width": 600,
+    "depth": 600,
+    "height": 850
+  },
+  "limits": {
+    "width": {
+      "min": 450,
+      "max": 700,
+      "step": 10
+    },
+    "depth": {
+      "min": 450,
+      "max": 700,
+      "step": 10
+    },
+    "height": {
+      "min": 800,
+      "max": 1000,
+      "step": 10
+    }
+  },
+  "symbol2d": [
+    {
+      "name": "body",
+      "shape": "rect",
+      "at": [
+        "0",
+        "0"
+      ],
+      "size": [
+        "width",
+        "depth"
+      ],
+      "style": "fill",
+      "slot": "metal"
+    },
+    {
+      "name": "drum",
+      "shape": "circle",
+      "at": [
+        "0",
+        "0"
+      ],
+      "r": "min(width, depth) / 2 - 80",
+      "style": "thin"
+    }
+  ],
+  "primitive3d": [
+    {
+      "name": "body",
+      "shape": "box",
+      "at": [
+        "0",
+        "0",
+        "0"
+      ],
+      "size": [
+        "width",
+        "depth",
+        "height"
+      ],
+      "slot": "metal"
+    }
+  ]
+}

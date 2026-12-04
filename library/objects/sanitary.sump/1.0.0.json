@@ -1,0 +1,96 @@
+{
+  "id": "sanitary.sump@1.0.0",
+  "name": "Sump",
+  "contract": "sanitary.sump",
+  "kind": "tank",
+  "behaves": [],
+  "about": "An underground water sump: a tank below the ground with a manhole cover at ground level. depth: how far down it goes.",
+  "params": {
+    "width": 2000,
+    "length": 1500,
+    "depth": 1500,
+    "cover": 600
+  },
+  "limits": {
+    "width": {
+      "min": 1000,
+      "max": 4000,
+      "step": 50
+    },
+    "length": {
+      "min": 1000,
+      "max": 4000,
+      "step": 50
+    },
+    "depth": {
+      "min": 1000,
+      "max": 3000,
+      "step": 50
+    },
+    "cover": {
+      "min": 450,
+      "max": 900,
+      "step": 50
+    }
+  },
+  "symbol2d": [
+    {
+      "name": "tank",
+      "shape": "rect",
+      "at": [
+        "0",
+        "0"
+      ],
+      "size": [
+        "width",
+        "length"
+      ],
+      "style": "hidden"
+    },
+    {
+      "name": "cover",
+      "shape": "rect",
+      "at": [
+        "width / 2 - cover / 2 - 150",
+        "length / 2 - cover / 2 - 150"
+      ],
+      "size": [
+        "cover",
+        "cover"
+      ],
+      "style": "outline"
+    }
+  ],
+  "primitive3d": [
+    {
+      "name": "tank",
+      "shape": "box",
+      "at": [
+        "0",
+        "0",
+        "-depth"
+      ],
+      "size": [
+        "width",
+        "length",
+        "depth"
+      ],
+      "slot": "concrete"
+    },
+    {
+      "name": "cover",
+      "shape": "box",
+      "at": [
+        "width / 2 - cover / 2 - 150",
+        "length / 2 - cover / 2 - 150",
+        "0"
+      ],
+      "size": [
+        "cover",
+        "cover",
+        "40"
+      ],
+      "slot": "metal"
+    }
+  ]
+}

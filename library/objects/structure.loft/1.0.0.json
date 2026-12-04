@@ -1,0 +1,81 @@
+{
+  "id": "structure.loft@1.0.0",
+  "name": "Loft",
+  "contract": "structure.loft",
+  "kind": "loft",
+  "behaves": [],
+  "about": "A storage loft: a thin slab fixed high across a room's end, a passage or a toilet, above door height. level: the height of its underside above the floor.",
+  "params": {
+    "width": 2000,
+    "depth": 600,
+    "level": 2100,
+    "thickness": 75
+  },
+  "limits": {
+    "width": {
+      "min": 600,
+      "max": 4000,
+      "step": 50
+    },
+    "depth": {
+      "min": 450,
+      "max": 1200,
+      "step": 50
+    },
+    "level": {
+      "min": 1800,
+      "max": 2700,
+      "step": 50
+    },
+    "thickness": {
+      "min": 50,
+      "max": 150,
+      "step": 5
+    }
+  },
+  "symbol2d": [
+    {
+      "name": "loft",
+      "shape": "rect",
+      "at": [
+        "0",
+        "0"
+      ],
+      "size": [
+        "width",
+        "depth"
+      ],
+      "style": "hidden"
+    },
+    {
+      "name": "diagonal",
+      "shape": "line",
+      "from": [
+        "-width / 2",
+        "-depth / 2"
+      ],
+      "to": [
+        "width / 2",
+        "depth / 2"
+      ],
+      "style": "hidden"
+    }
+  ],
+  "primitive3d": [
+    {
+      "name": "loft",
+      "shape": "box",
+      "at": [
+        "0",
+        "0",
+        "level"
+      ],
+      "size": [
+        "width",
+        "depth",
+        "thickness"
+      ],
+      "slot": "concrete"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+ "catalogue": 1,
+ "line": "Base cabinet with an open shrine",
+ "uses": [
+  "pooja",
+  "living",
+  "dining"
+ ],
+ "typology": [
+  "villa"
+ ],
+ "ifc": "IfcFurniture",
+ "keywords": [
+  "pooja",
+  "puja",
+  "pooja unit",
+  "puja unit",
+  "pooja shelf",
+  "puja shelf",
+  "mandir",
+  "temple",
+  "god idols shelf",
+  "idols shelf",
+  "shrine"
+ ]
+}

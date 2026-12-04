@@ -1,0 +1,18 @@
+{
+ "catalogue": 1,
+ "line": "Low cabinet by the entrance",
+ "uses": [
+  "passage",
+  "living",
+  "sit-out"
+ ],
+ "typology": [
+  "villa"
+ ],
+ "ifc": "IfcFurniture",
+ "keywords": [
+  "shoe rack",
+  "shoe cabinet",
+  "footwear"
+ ]
+}

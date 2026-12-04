@@ -1,0 +1,21 @@
+{
+ "catalogue": 1,
+ "line": "Lies flat on the floor",
+ "uses": [
+  "living",
+  "family-lounge",
+  "master-bedroom",
+  "bedroom",
+  "dining"
+ ],
+ "typology": [
+  "villa"
+ ],
+ "ifc": "IfcFurniture",
+ "keywords": [
+  "rug",
+  "carpet",
+  "durrie",
+  "mat"
+ ]
+}

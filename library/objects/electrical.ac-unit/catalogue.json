@@ -1,0 +1,16 @@
+{
+ "catalogue": 1,
+ "line": "Split AC, the indoor unit",
+ "uses": [],
+ "ifc": "IfcUnitaryEquipment",
+ "keywords": [
+  "ac",
+  "ac unit",
+  "air conditioner",
+  "split ac",
+  "aircon"
+ ],
+ "labels": [
+  "AC"
+ ]
+}

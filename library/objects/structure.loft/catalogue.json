@@ -1,0 +1,15 @@
+{
+ "catalogue": 1,
+ "line": "Storage slab above door height",
+ "uses": [],
+ "typology": [
+  "villa"
+ ],
+ "ifc": "IfcSlab",
+ "keywords": [
+  "loft",
+  "storage loft",
+  "attic",
+  "overhead storage"
+ ]
+}

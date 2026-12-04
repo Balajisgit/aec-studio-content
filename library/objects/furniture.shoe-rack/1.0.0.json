@@ -1,0 +1,110 @@
+{
+  "id": "furniture.shoe-rack@1.0.0",
+  "name": "Shoe rack",
+  "contract": "furniture.shoe-rack",
+  "kind": "furniture",
+  "behaves": [],
+  "about": "A shoe rack: a low cabinet with doors, to stand by the entrance; its front faces forward.",
+  "params": {
+    "width": 900,
+    "depth": 350,
+    "height": 1000,
+    "doors": 2
+  },
+  "limits": {
+    "width": {
+      "min": 600,
+      "max": 1500,
+      "step": 50
+    },
+    "depth": {
+      "min": 280,
+      "max": 450,
+      "step": 10
+    },
+    "height": {
+      "min": 400,
+      "max": 1800,
+      "step": 50
+    },
+    "doors": {
+      "min": 1,
+      "max": 4,
+      "step": 1
+    }
+  },
+  "symbol2d": [
+    {
+      "name": "body",
+      "shape": "rect",
+      "at": [
+        "0",
+        "0"
+      ],
+      "size": [
+        "width",
+        "depth"
+      ],
+      "style": "fill",
+      "slot": "wood"
+    },
+    {
+      "name": "front",
+      "shape": "line",
+      "from": [
+        "-width / 2",
+        "depth / 2 - 20"
+      ],
+      "to": [
+        "width / 2",
+        "depth / 2 - 20"
+      ]
+    },
+    {
+      "name": "door joints",
+      "shape": "line",
+      "from": [
+        "-width / 2 + width * (i + 1) / doors",
+        "depth / 2 - 20"
+      ],
+      "to": [
+        "-width / 2 + width * (i + 1) / doors",
+        "depth / 2"
+      ],
+      "count": "doors - 1"
+    }
+  ],
+  "primitive3d": [
+    {
+      "name": "body",
+      "shape": "box",
+      "at": [
+        "0",
+        "-10",
+        "0"
+      ],
+      "size": [
+        "width",
+        "depth - 20",
+        "height"
+      ],
+      "slot": "wood"
+    },
+    {
+      "name": "doors",
+      "shape": "box",
+      "at": [
+        "-width / 2 + (i + 0.5) * width / doors",
+        "depth / 2 - 10",
+        "20"
+      ],
+      "size": [
+        "width / doors - 4",
+        "20",
+        "height - 40"
+      ],
+      "slot": "frame",
+      "count": "doors"
+    }
+  ]
+}

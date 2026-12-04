@@ -1,0 +1,109 @@
+{
+  "id": "furniture.crockery-unit@1.0.0",
+  "name": "Crockery unit",
+  "contract": "furniture.crockery-unit",
+  "kind": "furniture",
+  "behaves": [],
+  "about": "A crockery unit: a base cabinet with a glazed display cabinet above it, to stand against a dining room wall; its front faces forward.",
+  "params": {
+    "width": 1200,
+    "depth": 450,
+    "height": 2000,
+    "base": 850
+  },
+  "limits": {
+    "width": {
+      "min": 800,
+      "max": 2400,
+      "step": 50
+    },
+    "depth": {
+      "min": 350,
+      "max": 600,
+      "step": 10
+    },
+    "height": {
+      "min": 1200,
+      "max": 2400,
+      "step": 50
+    },
+    "base": {
+      "min": 700,
+      "max": 950,
+      "step": 50
+    }
+  },
+  "symbol2d": [
+    {
+      "name": "unit",
+      "shape": "rect",
+      "at": [
+        "0",
+        "0"
+      ],
+      "size": [
+        "width",
+        "depth"
+      ],
+      "style": "fill",
+      "slot": "wood"
+    },
+    {
+      "name": "front",
+      "shape": "line",
+      "from": [
+        "-width / 2",
+        "depth / 2 - 20"
+      ],
+      "to": [
+        "width / 2",
+        "depth / 2 - 20"
+      ]
+    },
+    {
+      "name": "upper",
+      "shape": "line",
+      "from": [
+        "-width / 2",
+        "-depth / 2 + 320"
+      ],
+      "to": [
+        "width / 2",
+        "-depth / 2 + 320"
+      ],
+      "style": "hidden"
+    }
+  ],
+  "primitive3d": [
+    {
+      "name": "base",
+      "shape": "box",
+      "at": [
+        "0",
+        "0",
+        "0"
+      ],
+      "size": [
+        "width",
+        "depth",
+        "base"
+      ],
+      "slot": "wood"
+    },
+    {
+      "name": "display",
+      "shape": "box",
+      "at": [
+        "0",
+        "-depth / 2 + 160",
+        "base + 300"
+      ],
+      "size": [
+        "width",
+        "320",
+        "height - base - 300"
+      ],
+      "slot": "glass"
+    }
+  ]
+}

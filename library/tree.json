@@ -23,7 +23,8 @@
     "furniture.armchair",
     "furniture.chair",
     "furniture.task-chair",
-    "furniture.phone-booth-pod"
+    "furniture.phone-booth-pod",
+    "furniture.swing-seat"
    ]
   },
   {
@@ -55,7 +56,8 @@
     },
     "furniture.training-desk-2",
     "furniture.cafe-table-4",
-    "furniture.reception-desk"
+    "furniture.reception-desk",
+    "furniture.console-table"
    ]
   },
   {
@@ -63,7 +65,9 @@
    "name": "Beds",
    "about": "Beds for every bedroom",
    "products": [
-    "furniture.bed"
+    "furniture.bed",
+    "furniture.bedside-table",
+    "furniture.dresser"
    ]
   },
   {
@@ -74,7 +78,10 @@
     "furniture.wardrobe",
     "furniture.storage-unit",
     "furniture.locker-bank",
-    "furniture.entertainment-unit"
+    "furniture.entertainment-unit",
+    "furniture.pooja-unit",
+    "furniture.shoe-rack",
+    "furniture.crockery-unit"
    ]
   },
   {
@@ -84,7 +91,8 @@
    "products": [
     "furniture.kitchen-counter",
     "furniture.fridge",
-    "sanitary.sink"
+    "sanitary.sink",
+    "furniture.washing-machine"
    ]
   },
   {
@@ -99,7 +107,9 @@
     "sanitary.health-faucet",
     "sanitary.floor-trap",
     "sanitary.rainwater-outlet",
-    "sanitary.overhead-tank"
+    "sanitary.overhead-tank",
+    "sanitary.wc-indian",
+    "sanitary.sump"
    ]
   },
   {
@@ -144,7 +154,8 @@
     "structure.beam",
     "structure.ground-beam",
     "structure.stair",
-    "structure.stair-dogleg"
+    "structure.stair-dogleg",
+    "structure.loft"
    ]
   },
   {
@@ -159,7 +170,8 @@
     "electrical.switch-board",
     "electrical.socket",
     "electrical.data-outlet",
-    "electrical.cctv-camera"
+    "electrical.cctv-camera",
+    "electrical.ac-unit"
    ]
   },
   {
@@ -168,7 +180,11 @@
    "about": "Lights, art and the finishing touch",
    "products": [
     "furniture.interlock-ceiling-light",
-    "furniture.deer-wall-art"
+    "furniture.deer-wall-art",
+    "furniture.floor-lamp",
+    "furniture.rug",
+    "furniture.planter",
+    "furniture.table-lamp"
    ]
   },
   {
@@ -180,7 +196,8 @@
     "fence.mesh",
     "gate.swing",
     "railing.generic",
-    "parapet.brick-115"
+    "parapet.brick-115",
+    "fence.compound-wall"
    ]
   }
  ],
