@@ -15,5 +15,8 @@
   "console table",
   "hall table",
   "entrance table"
- ]
+ ],
+ "stands": {
+  "against": "wall"
+ }
 }

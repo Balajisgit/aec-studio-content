@@ -14,5 +14,8 @@
   "shoe rack",
   "shoe cabinet",
   "footwear"
- ]
+ ],
+ "stands": {
+  "against": "wall"
+ }
 }

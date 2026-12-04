@@ -22,5 +22,8 @@
   "L shaped kitchen",
   "side counter",
   "kitchen slab"
- ]
+ ],
+ "stands": {
+  "against": "wall"
+ }
 }

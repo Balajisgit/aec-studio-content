@@ -22,5 +22,8 @@
   "L shaped sofa",
   "corner sofa",
   "sectional"
- ]
+ ],
+ "stands": {
+  "against": "wall"
+ }
 }

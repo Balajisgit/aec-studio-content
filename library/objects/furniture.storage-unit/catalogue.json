@@ -18,5 +18,8 @@
   "cabinet",
   "pedestal",
   "credenza"
- ]
+ ],
+ "stands": {
+  "against": "wall"
+ }
 }

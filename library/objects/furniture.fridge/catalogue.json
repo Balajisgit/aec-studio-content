@@ -17,5 +17,8 @@
  ],
  "labels": [
   "FR"
- ]
+ ],
+ "stands": {
+  "against": "wall"
+ }
 }

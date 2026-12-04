@@ -11,5 +11,8 @@
  "keywords": [
   "locker",
   "storage"
- ]
+ ],
+ "stands": {
+  "against": "wall"
+ }
 }

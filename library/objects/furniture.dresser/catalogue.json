@@ -15,5 +15,8 @@
   "dressing table",
   "vanity",
   "mirror"
- ]
+ ],
+ "stands": {
+  "against": "wall"
+ }
 }

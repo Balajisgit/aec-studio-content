@@ -16,5 +16,8 @@
   "display cabinet",
   "sideboard",
   "buffet"
- ]
+ ],
+ "stands": {
+  "against": "wall"
+ }
 }

@@ -55,8 +55,9 @@ One JSON object, in drawing terms: mm, x across, y up, the origin at the plot's 
     "walls":    [{ "pts": [[x, y], …], "closed": true, "as": "W" }, { "pts": […] }],        no "as": a bare line
     "openings": [{ "at": [x, y], "width": 900, "as": "D", "opensInto": "Bedroom", "hingeAt": [x, y] }, …],
     "spaces":   [{ "name": "Bedroom", "use": "bedroom", "at": [x, y], "size": [3050, 3810] }, { …, "void": true }],
-    "items":    [{ "as": "BED", "at": [x, y], "rotation": 90, "params": { … } },
+    "items":    [{ "as": "BED", "at": [x, y], "params": { … } },
                  { "as": "STAIR", "start": [x, y], "up": "north", "turn": "left", "params": { "width": 900, "gap": 100, "going": 250, "landing": 1000, "steps": 18, "rise": 3000 } }],
+    "sets":     [{ "as": "layout.toilet-set", "at": [x, y], "rotation": 90 }],
     "counts":   { "doors": 6, "windows": 8, "items": 14 },
     "dims":     [{ "a": [x, y], "b": [x, y], "is": 3050 }] }] }
 ```
@@ -64,6 +65,9 @@ One JSON object, in drawing terms: mm, x across, y up, the origin at the plot's 
 - **Walls** are runs of points along centre lines. Where two rooms are open to each other (a living-dining edge, an arch), trace the line with no `as`: the rooms stay two spaces with nothing built between them.
 - **One Door and one Window, with choices.** The Library's Door takes `"params": {"type": "single" | "double" | "sliding" | "folding", "leaf": "timber" | "glass"}`: a main door drawn with two leaves is `double`; a French door or French window is `double` with a `glass` leaf. Its Window takes `"type": "casement" | "sliding" | "fixed" | "louvre" | "ventilator"` and `"grill": true`. A ventilator (V) is the Window with `"type": "ventilator"` and its own small `height` and high `sill` (about 450 at 2100, or as the schedule says).
 - **Openings** sit at a point on their wall, centred there, with their width. Every door says `opensInto` (the room's name exactly as in `spaces`, or `"outside"`); give `hingeAt` (any point nearer the hinge end) when the drawing shows which end. A sliding or folding door: `"swing": false`.
+- **Furniture against a wall needs no rotation.** Give only `at`, roughly where it is drawn: when its Object stands against a wall (beds, wardrobes, sofas, counters, cabinets, the WC, the AC unit) and the point is at a wall, the script turns its back to that wall and moves it to touch the wall's face. Give a `rotation` only for a thing that stands free or differently from that; `"free": true` leaves an item exactly as given.
+- **Room sets in one line.** `"sets": [{ "as": "layout.toilet-set", "at": [x, y], "rotation": 0, "mirror": true }]` places a whole set (Toilet set, Master bedroom, Dining for 6, Dining for 4, Living set, Kitchen run, Double bedroom) as its Objects. `at` is the set's origin: for the Toilet set, a point on the wall face behind it. Use a set when the drawing shows the usual arrangement; write the items one by one when it differs.
+- **Sizes that do not fit.** A size outside an Object's limits is pulled back to the limit and listed in the report, and an opening wider or narrower than its Object fits is listed. Read those lines: either the drawing's size was misread, or the Library needs a wider range (tell the owner).
 - **Items** stand at a point (`at`: the item's middle) turned by `rotation` (degrees, counter-clockwise). `"mirror": true` flips an item left to right: a left-hand unit, an L-shaped sofa the other way round.
 - **Beds** take `"params": {"size": "single" | "double" | "queen" | "king"}` when the drawing names one, or `custom` with the drawn `width` and `depth`.
 - **L shapes.** A corner sofa and an L kitchen counter are the Sofa and the Kitchen counter with `"params": {"return": mm}`: the return runs forward from the right end, that long from the back; `"mirror": true` puts it on the left. A shower with no cubicle is the Shower with `"enclosure": "screen"`.

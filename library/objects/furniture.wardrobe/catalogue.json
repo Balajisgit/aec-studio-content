@@ -17,5 +17,8 @@
   "closet",
   "almirah",
   "built-in wardrobe"
- ]
+ ],
+ "stands": {
+  "against": "wall"
+ }
 }

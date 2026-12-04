@@ -14,5 +14,8 @@
   "entertainment",
   "media unit",
   "tv cabinet"
- ]
+ ],
+ "stands": {
+  "against": "wall"
+ }
 }
