@@ -1,0 +1,28 @@
+{
+  "id": "trace-plan",
+  "name": "Trace a plan",
+  "about": "Makes a floor plan read from a drawing into the model in one step, with no tokens (R220). Claude or Innowa reads the drawing and writes a short plan file: for each level its wall runs (with the Object on each, or none for a bare line), its doors and windows (a point on the wall and a width), its spaces (a name, a use and a point inside) and its items (an Object at a point). The script splits the lines where they meet, puts the walls on them, centres the openings where said, names the spaces, lays a floor on every space that is not a void with a slab under it above the lowest level, and stands the items. Library Objects are named by id; a Project Object made for the plan is given whole.",
+  "useWhen": "The owner gives a drawn floor plan (an image or a PDF) to be modelled as it is, line for line: read it into the plan file and run this, rather than drawing it with many edit steps.",
+  "gives": "candidates",
+  "scopes": [
+    "project"
+  ],
+  "reads": [
+    "library"
+  ],
+  "settings": {
+    "plan": {
+      "name": "The plan file (its JSON)",
+      "kind": "text",
+      "default": ""
+    },
+    "snap": {
+      "name": "Points this close are one",
+      "kind": "mm",
+      "default": 5,
+      "min": 1,
+      "max": 50
+    }
+  },
+  "timeoutSeconds": 20
+}
