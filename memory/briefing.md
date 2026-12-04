@@ -99,7 +99,7 @@ _The open requests (requests/ in the content repository)._
 - R8 · Optional: COPY_DIR=D:\aec in .env for the folder copy
 
 **Something broken**
-- R236 · A stair's opening above: no loose lines, no space or walls round it, redone when the stair changes
+- R236 · A stair's opening above: no loose lines, no space or walls round it, redone when the stair changes (in aec-studio#220)
 - R237 · A template's model defaults go back and forth within one step
 
 **Other**
