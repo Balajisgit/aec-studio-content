@@ -1,0 +1,274 @@
+{
+  "id": "door.single-leaf@1.3.0",
+  "name": "Door",
+  "contract": "door.single-leaf",
+  "kind": "door",
+  "behaves": [
+    "opening",
+    "way-through"
+  ],
+  "on": "segment",
+  "about": "A door filling its line, by its type: single (one hinged leaf and its swing), double (two leaves, each half the width, meeting in the middle: a main door, a French door when glazed), sliding (two panels passing each other) or folding (panels folding to both sides). Its leaf is timber or glass. hinge says which end a single leaf hangs from and swing which side it opens to (left or right of its line); the wall it stands in is carried on above it, with an RCC lintel over it, lintel deep (0: none). align says where its leaf sits in the wall's depth: in the middle, or at the wall's left or right face (R156). One Door with choices, in place of look-alikes (R228).",
+  "length": {
+    "default": 900,
+    "min": 600,
+    "max": 2400
+  },
+  "params": {
+    "height": 2100,
+    "type": "single",
+    "leaf": "timber",
+    "hinge": "start",
+    "swing": "left",
+    "lintel": 150,
+    "align": "centre"
+  },
+  "limits": {
+    "height": {
+      "min": 1800,
+      "max": 3000,
+      "step": 50
+    },
+    "type": {
+      "options": [
+        "single",
+        "double",
+        "sliding",
+        "folding"
+      ]
+    },
+    "leaf": {
+      "options": [
+        "timber",
+        "glass"
+      ]
+    },
+    "hinge": {
+      "options": [
+        "start",
+        "end"
+      ]
+    },
+    "swing": {
+      "options": [
+        "left",
+        "right"
+      ]
+    },
+    "lintel": {
+      "min": 0,
+      "max": 450,
+      "step": 25
+    },
+    "align": {
+      "options": [
+        "centre",
+        "left",
+        "right"
+      ]
+    }
+  },
+  "symbol2d": [
+    {
+      "name": "leaf",
+      "shape": "line",
+      "from": [
+        "hinge == 'start' ? -length / 2 : length / 2",
+        "align == 'left' ? max(0, (host_thickness - 40) / 2) : align == 'right' ? -max(0, (host_thickness - 40) / 2) : 0"
+      ],
+      "to": [
+        "hinge == 'start' ? -length / 2 : length / 2",
+        "(align == 'left' ? max(0, (host_thickness - 40) / 2) : align == 'right' ? -max(0, (host_thickness - 40) / 2) : 0) + (swing == 'left' ? length : -length)"
+      ],
+      "when": "type == 'single'"
+    },
+    {
+      "name": "swing",
+      "shape": "arc",
+      "style": "thin",
+      "at": [
+        "hinge == 'start' ? -length / 2 : length / 2",
+        "align == 'left' ? max(0, (host_thickness - 40) / 2) : align == 'right' ? -max(0, (host_thickness - 40) / 2) : 0"
+      ],
+      "r": "length",
+      "start": "hinge == 'start' ? (swing == 'left' ? 0 : 270) : (swing == 'left' ? 90 : 180)",
+      "end": "(hinge == 'start' ? (swing == 'left' ? 0 : 270) : (swing == 'left' ? 90 : 180)) + 90",
+      "when": "type == 'single'"
+    },
+    {
+      "name": "leaf at the start",
+      "shape": "line",
+      "when": "type == 'double'",
+      "from": [
+        "-length / 2",
+        "(align == 'left' ? max(0, (host_thickness - 40) / 2) : align == 'right' ? -max(0, (host_thickness - 40) / 2) : 0)"
+      ],
+      "to": [
+        "-length / 2",
+        "(align == 'left' ? max(0, (host_thickness - 40) / 2) : align == 'right' ? -max(0, (host_thickness - 40) / 2) : 0) + (swing == 'left' ? 1 : -1) * length / 2"
+      ]
+    },
+    {
+      "name": "swing at the start",
+      "shape": "arc",
+      "style": "thin",
+      "when": "type == 'double'",
+      "at": [
+        "-length / 2",
+        "(align == 'left' ? max(0, (host_thickness - 40) / 2) : align == 'right' ? -max(0, (host_thickness - 40) / 2) : 0)"
+      ],
+      "r": "length / 2",
+      "start": "swing == 'left' ? 0 : 270",
+      "end": "(swing == 'left' ? 0 : 270) + 90"
+    },
+    {
+      "name": "leaf at the end",
+      "shape": "line",
+      "when": "type == 'double'",
+      "from": [
+        "length / 2",
+        "(align == 'left' ? max(0, (host_thickness - 40) / 2) : align == 'right' ? -max(0, (host_thickness - 40) / 2) : 0)"
+      ],
+      "to": [
+        "length / 2",
+        "(align == 'left' ? max(0, (host_thickness - 40) / 2) : align == 'right' ? -max(0, (host_thickness - 40) / 2) : 0) + (swing == 'left' ? 1 : -1) * length / 2"
+      ]
+    },
+    {
+      "name": "swing at the end",
+      "shape": "arc",
+      "style": "thin",
+      "when": "type == 'double'",
+      "at": [
+        "length / 2",
+        "(align == 'left' ? max(0, (host_thickness - 40) / 2) : align == 'right' ? -max(0, (host_thickness - 40) / 2) : 0)"
+      ],
+      "r": "length / 2",
+      "start": "swing == 'left' ? 90 : 180",
+      "end": "(swing == 'left' ? 90 : 180) + 90"
+    },
+    {
+      "name": "panel at the start",
+      "shape": "line",
+      "when": "type == 'sliding'",
+      "from": [
+        "-length / 2",
+        "(align == 'left' ? max(0, (host_thickness - 40) / 2) : align == 'right' ? -max(0, (host_thickness - 40) / 2) : 0) + 20"
+      ],
+      "to": [
+        "40",
+        "(align == 'left' ? max(0, (host_thickness - 40) / 2) : align == 'right' ? -max(0, (host_thickness - 40) / 2) : 0) + 20"
+      ]
+    },
+    {
+      "name": "panel at the end",
+      "shape": "line",
+      "when": "type == 'sliding'",
+      "from": [
+        "-40",
+        "(align == 'left' ? max(0, (host_thickness - 40) / 2) : align == 'right' ? -max(0, (host_thickness - 40) / 2) : 0) - 20"
+      ],
+      "to": [
+        "length / 2",
+        "(align == 'left' ? max(0, (host_thickness - 40) / 2) : align == 'right' ? -max(0, (host_thickness - 40) / 2) : 0) - 20"
+      ]
+    },
+    {
+      "name": "folded panels",
+      "shape": "polyline",
+      "when": "type == 'folding'",
+      "points": [
+        [
+          "-length / 2",
+          "(align == 'left' ? max(0, (host_thickness - 40) / 2) : align == 'right' ? -max(0, (host_thickness - 40) / 2) : 0)"
+        ],
+        [
+          "-length * 3 / 8",
+          "(align == 'left' ? max(0, (host_thickness - 40) / 2) : align == 'right' ? -max(0, (host_thickness - 40) / 2) : 0) + (swing == 'left' ? 1 : -1) * length / 4"
+        ],
+        [
+          "-length / 4",
+          "(align == 'left' ? max(0, (host_thickness - 40) / 2) : align == 'right' ? -max(0, (host_thickness - 40) / 2) : 0)"
+        ],
+        [
+          "length / 4",
+          "(align == 'left' ? max(0, (host_thickness - 40) / 2) : align == 'right' ? -max(0, (host_thickness - 40) / 2) : 0)"
+        ],
+        [
+          "length * 3 / 8",
+          "(align == 'left' ? max(0, (host_thickness - 40) / 2) : align == 'right' ? -max(0, (host_thickness - 40) / 2) : 0) + (swing == 'left' ? 1 : -1) * length / 4"
+        ],
+        [
+          "length / 2",
+          "(align == 'left' ? max(0, (host_thickness - 40) / 2) : align == 'right' ? -max(0, (host_thickness - 40) / 2) : 0)"
+        ]
+      ]
+    }
+  ],
+  "primitive3d": [
+    {
+      "name": "leaf",
+      "shape": "box",
+      "slot": "wood",
+      "at": [
+        "0",
+        "align == 'left' ? max(0, (host_thickness - 40) / 2) : align == 'right' ? -max(0, (host_thickness - 40) / 2) : 0",
+        "0"
+      ],
+      "size": [
+        "length",
+        "40",
+        "height"
+      ],
+      "when": "leaf != 'glass'"
+    },
+    {
+      "name": "glazed leaf",
+      "shape": "box",
+      "slot": "glass",
+      "at": [
+        "0",
+        "align == 'left' ? max(0, (host_thickness - 40) / 2) : align == 'right' ? -max(0, (host_thickness - 40) / 2) : 0",
+        "0"
+      ],
+      "size": [
+        "length",
+        "12",
+        "height"
+      ],
+      "when": "leaf == 'glass'"
+    },
+    {
+      "name": "lintel",
+      "shape": "box",
+      "slot": "concrete",
+      "when": "lintel > 0 && host_thickness > 0",
+      "at": [
+        "0",
+        "0",
+        "height"
+      ],
+      "size": [
+        "length",
+        "host_thickness",
+        "lintel"
+      ]
+    },
+    {
+      "name": "wall above",
+      "shape": "box",
+      "slot": "host",
+      "when": "host_thickness > 0 && host_height > height + lintel",
+      "at": [
+        "0",
+        "0",
+        "height + lintel"
+      ],
+      "size": [
+        "length",
+        "host_thickness",
+        "host_height - height - lintel"
+      ]
+    }
+  ]
+}

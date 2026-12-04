@@ -108,7 +108,6 @@
    "about": "What goes in a wall",
    "products": [
     "door.single-leaf",
-    "door.glass-single",
     "window.casement"
    ]
   },
@@ -197,6 +196,7 @@
   "room.vinyl-floor",
   "room.carpet-tile",
   "room.polished-concrete",
-  "room.generic"
+  "room.generic",
+  "door.glass-single"
  ]
 }
