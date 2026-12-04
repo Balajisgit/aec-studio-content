@@ -83,7 +83,6 @@ _The open requests (requests/ in the content repository)._
 - R232 · A template in two parts that can be taken apart: its vocabulary (uses, rules) and its automatic building (walls, floors, slabs, parapets)
 - R233 · Thin playbooks: a plan's wiring checked before it runs; the how lives in scripts and skills (in aec-studio#217)
 - R234 · A lesson travels on to a rule and a test, not only text
-- R238 · Shorter answers from project_edit (in aec-studio#218)
 
 **A pipeline**
 - R4 · Try Brief to Library on a real deck (planned)
