@@ -77,7 +77,7 @@ _The open requests (requests/ in the content repository)._
 - R203 · How a view looks: line weights, fills and colours in the Standards · from project Residence – house pack 1
 - R214 · Separate the factory from the Studio: BuilderPluss's own factory, and a smaller one for each firm
 - R229 · A list of Library misses kept from every trace (in aec-studio#223)
-- R230 · Room names drawn in the largest clear area of the room
+- R230 · Room names drawn in the largest clear area of the room (in aec-studio#224)
 - R231 · The drawing kept with the project and drawn under the plan at the place step; pictures saved to files by an upload link
 - R232 · A template in two parts that can be taken apart: its vocabulary (uses, rules) and its automatic building (walls, floors, slabs, parapets)
 - R233 · Thin playbooks: a plan's wiring checked before it runs; the how lives in scripts and skills
