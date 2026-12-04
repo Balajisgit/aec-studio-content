@@ -77,7 +77,7 @@ _The open requests (requests/ in the content repository)._
 - R203 · How a view looks: line weights, fills and colours in the Standards · from project Residence – house pack 1
 - R214 · Separate the factory from the Studio: BuilderPluss's own factory, and a smaller one for each firm
 - R224 · A mirror setting for any Object at a point, and stairs placed by where they start and which way is up
-- R226 · Replayed drawings: the freestyle drawings kept as test cases, scored by plain code
+- R226 · Replayed drawings: the freestyle drawings kept as test cases, scored by plain code (in aec-studio-content#118)
 - R229 · A list of Library misses kept from every trace
 - R230 · Room names drawn in the largest clear area of the room
 - R231 · The drawing kept with the project and drawn under the plan at the place step; pictures saved to files by an upload link
