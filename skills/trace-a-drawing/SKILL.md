@@ -83,8 +83,9 @@ One JSON object, in drawing terms: mm, x across, y up, the origin at the plot's 
    - **Counts:** the drawing has more or fewer than were placed. Find the missing ones.
    - **Sizes:** a room or a dimension more than 50 mm off the drawing. A coordinate is wrong; fix it from the dimension chain.
    - **Doors:** a door that names no room, or a room it does not touch.
-3. Look at the plan picture beside the drawing before the owner picks: the outline, each room's place, the swing of each door, the way the stair turns, the furniture.
-4. Tell the owner what is different from the drawing, if anything, in a few lines. He picks; the whole building goes in as one step he can undo.
+3. Lay the drawing under the plan, so the owner sees the model over it when he picks: save the picture into the project (`files_put`, folder Underlays), then `underlay_put` with two points you know in both, far apart: the two ends of the overall dimension line, each as its pixel in the picture and its place in the model. One drawing per level.
+4. Look at the plan picture beside the drawing before the owner picks: the outline, each room's place, the swing of each door, the way the stair turns, the furniture.
+5. Tell the owner what is different from the drawing, if anything, in a few lines. He picks; the whole building goes in as one step he can undo.
 
 ## What not to do
 
