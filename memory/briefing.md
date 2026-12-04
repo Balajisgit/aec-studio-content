@@ -1,6 +1,6 @@
 # Briefing
 
-_Generated from memory/core.md and memory/sessions/; do not edit by hand. Next session: 61._
+_Generated from memory/core.md and memory/sessions/; do not edit by hand. Next session: 62._
 
 ## What this is
 
@@ -113,6 +113,17 @@ _The open requests (requests/ in the content repository)._
 
 ## Recent sessions
 
+### Session 61 · 2026-12-04 · The build order for R223-R238 starts: all four rounds, Round 1 first
+Context was loaded and the build order agreed in session 60 was read back to the owner. He asked for it to be noted as started and for all of it to be built, round by round. Nothing was built in this session; the building is the next session's work.
+
+Done:
+- Loaded context (session 61); both repositories on main. content#117 (the three docs) and aec-studio#208 (Architecture: the Studio and the factory) were open.
+- Read the build order for R223-R238 back to the owner, as agreed in session 60.
+- Noted the start of the build order: all four rounds, in order.
+
+Decided:
+- Owner: "build order?", then "wrap up again with a note of starting the build order and then start building all".
+
 ### Session 60 · 2026-12-04 · Drawing to model in five minutes: plan file + trace-plan script (R220), batch Library lookup (R221), follow a merge now (R222), and the plans that follow
 Four freestyle checks traced the owner's drawings through the connector. Hand-written edit steps took 18.5 minutes. A plan file written by Claude, turned into the model by the trace-plan script with one pick, took 5 min 7 s on a new drawing with furniture. The lessons are written up in three docs (content#117) and requests R223 to R238.
 
@@ -189,30 +200,9 @@ Decided:
 - Owner on the preview: "3. real proj"; on Claude drafting from words: "4. yes".
 - Owner: "build r213", then "merge".
 
-### Session 56 · 2026-12-03 · Locks and record history (R197), shared pages (R204–R208) become Forms (R209), the online Studio loads faster (R211)
-A design option can be locked, and the As built copy is kept from site records only. People outside the app work in a project through a shared Form: its fields and its layouts, by a link or by sign-in, with exactly what it can do. Fixes made shared links open online and the Studio load faster. All merged at the owner's word.
-
-Done:
-- R197 (aec-studio#202, content#106): every design option can be locked; one per project kept from site records (only accepted corrections from a fromRecords playbook change it); Site recorder role; locking and accepting are the lead's; records keep every version and are withdrawn, never deleted.
-- R204–R208 (aec-studio#204, content#108): shared pages by link or sign-in at /p/<token>, doing exactly what they can; nobody shares more than they have; locks hold; every action logged. Blocks, custom blocks after the owner's review, the firm's look; Site recording, Client review, Consultant files.
-- R209 (aec-studio#207, content#109): add-ons and pages are one Form (forms/): fields plus layouts, each with a Share button; sharing switches its forms on; the Forms tab replaces Add-ons and Shared pages; tools form_list, form_share, form_stop; links already sent keep working.
-- aec-studio#205: a shared page's script is served openly, so a link opens on the online Studio for someone with no account (it stayed at Opening…).
-- R211 (aec-studio#206): app files carry a version stamp and go compressed; the Projects page went from 854 KB every visit to 296 KB once and 37 KB after.
-- Staging put back on main (app and content; content by a new commit with main's tree, as a force push was refused). The claude.ai preview republished.
-- The online Studio's pages seemed not to open: it was running and healthy; it opened for the owner and was slow, hence R211.
-- Noted, not built: R187 IFC import and R188 clash detection with an Issues form remain open; a form maker in the Studio was suggested.
-- 650 tests pass on main.
-
-Decided:
-- Owner on locks: "it should not get edited manually by the user that updates the record"; "Every design option shud have a lock option. One copy is getting updated using site records". Two questions unanswered: assumed approval by the lead, and records never overwritten or deleted.
-- Owner: "a shareable page with defined permissions that connects to the Studio. Can be used for any other similar kinda"; "Both, chosen per page" (sign-in or link).
-- Owner: "the invitee can do anything if defined. No restrictions. The page layout and ui is a content thing changes as per firm and as per work type"; "Blocks plus custom code"; "a link-only page do anything its definition allows".
-- Owner: "why forms and pages can be one - pages componenets into forms itself with share buttoon"; "ok" to the name Form and several layouts in one form.
-- Owner on speed: "it is working. but loading very slow", then "ok" to the fix.
-- Merges at the owner's word: "Merge" (R197, R204–R208, R209), "merge 205", "merge 206"; "Ok update" and "Update anyway" for staging and the preview.
-
 ## Earlier sessions
 
+- **56** · 2026-12-03 · Locks and record history (R197), shared pages (R204–R208) become Forms (R209), the online Studio loads faster (R211) — A design option can be locked, and the As built copy is kept from site records only. People outside the app work in a project through a shared Form: its fields and its layouts, by a link or by sign-in, with exactly what it can do. Fixes made shared links open online and the Studio load faster. All merged at the owner's word.
 - **55** · 2026-12-01 · As-built work from first principles: grid lines (R180), beams column to column (R181), add-ons (R182), Site photos (R183), fittings (R184), reports (R185), playbooks (R186), IFC export (R46) — A hotel's model browser page started the question of bringing a planned model to as built. The build order was agreed and built in one day: grid lines, beams column to column, add-ons with Site photos as the first, fitting Objects, the compare and as-built scripts, the As built and Living model playbooks, and IFC export. All merged at the owner's word.
 - **54** · 2026-12-01 · Drawing by hand with no model defaults (R177), the canvas panels tidied, Measure and Calibrate on the tool bar and the drawing scale chip (R178) — Questions on where units and wall justify live showed gaps when drawing by hand, so units, scale and walls from the Library came to projects with no template. The canvas panels were tidied: folded groups, actions under the name. Measure and Calibrate joined the tool bar, with a kernel scale step and the drawing scale as a chip. All merged at the owner's word.
 - **53** · 2026-11-29 · How walls sit and meet (R156), units, scale and tracing (R157, R159), the kernel study finished (R158, R160-R162), the Library as the firm's knowledge (R155), test fit for deep floors (R131) — The kernel study was carried through: walls say where they sit and how they meet, design numbers left the kernel, an Object can stand on another. Projects got units, a drawing scale and plans to trace. The Library gained a page for every piece of the firm's knowledge, changed where it is seen. All merged at the owner's word; staging and the preview updated.

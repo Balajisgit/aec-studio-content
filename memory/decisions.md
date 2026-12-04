@@ -225,3 +225,4 @@ Every decision, newest last, with the session it was made in.
 - **2026-12-04 · Session 60** — Owner on the route: "Let the claude/innowa do this. No converter needed?", answered with a converter as a content script, not app code. Then "Let's go 2 ND way".
 - **2026-12-04 · Session 60** — Owner: "Merge 115 and 114 and build 220", "Merge 116 and build next in the order", "merge 215 and 216" "Go".
 - **2026-12-04 · Session 60** — Owner on the docs: "add a doc abt these methods in the app/factory content for future ref", "Give a spl and separate plan for lib and firm things", "ur suggestion" (separate docs).
+- **2026-12-04 · Session 61** — Owner: "build order?", then "wrap up again with a note of starting the build order and then start building all".
