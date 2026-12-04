@@ -228,3 +228,7 @@ Each line names its request.
 4. **Last (app, larger):** R230 names, R231 drawing underlay, R232 template in two parts, R234 lessons to rules, R237 template back and forth.
 
 Measure each round on the replayed drawings: time, counts placed against counts drawn, swings and sizes within 50 mm.
+
+Two plans carry this on in detail:
+- *The Library plan* (`docs/library-plan.md`): phases L1 to L8.
+- *The firm knowledge plan* (`docs/firm-knowledge-plan.md`): phases F1 to F8.
