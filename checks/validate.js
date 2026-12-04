@@ -289,6 +289,14 @@ try { for (const p of readdirSync(join(root, "pipelines"))) { const pd = join(ro
     // R197: a playbook that keeps a design option from site records puts its accepted draft into the one kept from them
     if (d.fromRecords !== undefined && !(d.fromRecords === true && (Array.isArray(d.steps) ? d.steps : []).some((s) => s && s.kind === "decision" && s.places === "draft"))) problems.push(`${rel}: fromRecords is true, in a playbook with a decision that places its draft (places: "draft")`);
     const steps = Array.isArray(d.steps) ? d.steps : []; if (!steps.some((s) => s.kind === "stage")) problems.push(`${rel}: needs at least one stage`);
+    // R233: a playbook's wiring. A script that gives candidates is followed by the owner's pick (form: pick-candidate), or by a
+    // stage that puts one on the draft (script_apply): a confirm that places the draft straight after it would place nothing
+    { const gives = (ref) => { const sid = String(ref).split("@")[0], dir = join(root, "solvers", sid); let g = "candidates"; try { const f = readdirSync(dir).filter((x) => /^\d+\.\d+\.\d+\.json$/.test(x)).sort((x, y) => x.localeCompare(y, undefined, { numeric: true })).pop(); if (f) g = JSON.parse(readFileSync(join(dir, f), "utf8")).gives || "candidates"; } catch { g = null; } return g; };
+      for (const [k, st] of steps.entries()) { if (!(st.kind === "stage" && st.solver) || gives(st.solver) !== "candidates") continue; let taken = false;
+        for (const t of steps.slice(k + 1)) { if (t.kind === "decision" && t.form === "pick-candidate") { taken = true; break; } if (t.kind === "stage" && (t.tools || []).includes("script_apply")) { taken = true; break; }
+          if (t.kind === "stage" && t.solver && gives(t.solver) === "candidates") break;
+          if (t.kind === "decision" && t.form === "confirm" && t.places === "draft") { problems.push(`${rel}: decision ${t.id} places the draft, but stage ${st.id} gives candidates and a candidate is never put on the draft by itself: make it form pick-candidate (R233)`); taken = true; break; } }
+        if (!taken) problems.push(`${rel}: stage ${st.id} gives candidates, but no step after it picks one: follow it with a decision with form pick-candidate (R233)`); } }
     const ids = new Set(); for (const s of steps) { if (ids.has(s.id)) problems.push(`${rel}: step id ${s.id} is used twice`); ids.add(s.id);
       if (s.when !== undefined && !/^[a-z][a-z0-9-]*$/.test(String(s.when))) problems.push(`${rel}: step ${s.id}: when names a condition, like review-wanted`);
       if (s.kind === "decision" && s.sendBack !== undefined && !(typeof s.sendBack === "string" && steps.findIndex((x) => x.id === s.sendBack) >= 0 && steps.findIndex((x) => x.id === s.sendBack) < steps.indexOf(s))) problems.push(`${rel}: decision ${s.id}: sendBack names a stage before it, like make`);

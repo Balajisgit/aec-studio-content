@@ -83,12 +83,12 @@ One JSON object, in drawing terms: mm, x across, y up, the origin at the plot's 
    - **Counts:** the drawing has more or fewer than were placed. Find the missing ones.
    - **Sizes:** a room or a dimension more than 50 mm off the drawing. A coordinate is wrong; fix it from the dimension chain.
    - **Doors:** a door that names no room, or a room it does not touch.
-3. Lay the drawing under the plan, so the owner sees the model over it when he picks: save the picture into the project (`files_put`, folder Underlays), then `underlay_put` with two points you know in both, far apart: the two ends of the overall dimension line, each as its pixel in the picture and its place in the model. One drawing per level.
+3. Lay the drawing under the plan, so the owner sees the model over it when he picks: save the picture into the project (`files_put`, folder Underlays), then `underlay_put` with two points you know in both, far apart: the two ends of the overall dimension line, each as its pixel in the picture and its place in the model. One drawing per level. A picture too large to send from a chat: share the project's Consultant files form as a link (`form_share`, mode link), give the owner the link, and he drops the picture there; it lands in the project's files.
 4. Look at the plan picture beside the drawing before the owner picks: the outline, each room's place, the swing of each door, the way the stair turns, the furniture.
 5. Tell the owner what is different from the drawing, if anything, in a few lines. He picks; the whole building goes in as one step he can undo.
 
 ## What not to do
 
-- Do not use a template's automatic building (walls, floors and slabs by rule) on a traced plan: it walls open plans and fights the drawing.
+- Do not use a template's automatic building (walls, floors and slabs by rule) on a traced plan: it walls open plans and fights the drawing. Start the project with its template and `building: false` (`project_create`): it then has the template's uses and rules, and builds nothing by rule. On a project that exists, the owner unticks **Build walls, floors and slabs by rule** in the canvas's Model defaults.
 - Do not correct a wrong swing or a wrong size by hand after placing: fix the plan file and run again, so the fix is in the record.
 - Do not round the drawing to a module. The script keeps the mm you give it.
