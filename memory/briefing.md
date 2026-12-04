@@ -1,6 +1,6 @@
 # Briefing
 
-_Generated from memory/core.md and memory/sessions/; do not edit by hand. Next session: 63._
+_Generated from memory/core.md and memory/sessions/; do not edit by hand. Next session: 64._
 
 ## What this is
 
@@ -40,7 +40,7 @@ The model stores intent, never triangles: nodes, segments (walls and others), op
 
 ## Drawing to model (sessions 60 to 62)
 
-- **The route:** Claude or Innowa reads a drawing into a short plan file (skill `trace-a-drawing`), looks every Object up in one call (`library_find`: labels like D, MD, W, V and whole words only), the script `trace-plan` builds it with no tokens, and the owner picks it. Claude reads and judges; scripts build; the owner approves. The method is `docs/drawing-to-model.md`; the Library's side is `docs/library-plan.md` and `docs/library-audit.md`.
+- **The route:** Claude or Innowa reads a drawing into a short plan file (skill `trace-a-drawing`), looks every Object up in one call (`library_find`: labels like D, MD, W, V and whole words only), the script `trace-plan` builds it with no tokens, and the owner picks it. Claude reads and judges; scripts build; the owner approves. A traced project follows its template for uses and rules only (`building: false`: nothing built by rule), and the drawing is laid under the plan (`underlay_put`) before the owner picks. The method is `docs/drawing-to-model.md`; the Library's side is `docs/library-plan.md` and `docs/library-audit.md`.
 - **Kept right by tests:** traced drawings are test cases (`checks/drawings/`, replayed by `checks/validate.js`); the Library learns its gaps from use (`library_misses`).
 - **One Object with choices, not look-alikes:** the Door and the Window carry a `type`, the bed a `size`, the sofa and kitchen counter a `return`; a card says an Object's `labels` and how it `stands`.
 
@@ -103,6 +103,23 @@ _The open requests (requests/ in the content repository)._
 - R9 · Fix or confirm the example model's P1 parameters; clean up the old app's runs/ helper files
 
 ## Recent sessions
+
+### Session 63 · 2026-12-04 · The build order finished: templates in two parts, lessons that become rules, playbook wiring checked (R231-R234); only R237 left
+The rest of the build order for R223 to R238 was built and merged at the owner's word, with the small gaps noted in session 62. Every request of the order is done except R237, which needs the Studio's log. The owner then asked to check a new plan; this chat cannot reach the Studio, so that check starts in a fresh chat.
+
+Done:
+- R232 (aec-studio#226): a project can follow a template for its uses and rules only (overrides.building: false; project_create building: false; a tick in the canvas's Model defaults). Tried on the real Villa: nine rooms in one step, nothing placed by rule.
+- R234 (aec-studio#227): the lesson drill marks a correction that keeps coming back; a proposed lesson may say its home (a script rule, a Library setting or a check) and its test, and is then noted as a request as well as kept as text.
+- R233, second half (content#127): all sixteen playbooks measured (1 to 7 KB each, thin already, wired right); checks/validate.js now checks that a candidates script is followed by a pick.
+- R231, second half (content#127): no new feature; the Consultant files form shared as a link already takes files into a project, and the tracing skill now says to use it for a picture too large for a chat.
+- aec-studio#228: the requests tool's settle sees squash merges (a first line ending "(#N)"); mirroring a selection sets each point Object's mirror and turns it to match.
+- content#128: docs/drawing-to-model.md brought up to date; the wash basin and sink stand with their backs to a wall (their +y side, as the WC's); layout.toilet-set 1.0.1 turns the basin to match.
+- With all of it on main: 704 app tests pass, the content check has 0 problems, the house replays 14 of 14.
+
+Decided:
+- Owner: "Continue the rounds" (after session 62's wrap-up).
+- Owner: "Merge and continue building" (aec-studio#226, #227, content#127), then "Merge" (aec-studio#228, content#128).
+- Owner: "Shall we chk a new plan now?", then "Wrapup": the check of a new plan is next, in a chat that can reach the Studio.
 
 ### Session 62 · 2026-12-04 · The build order built: tracing rounds 1 and 3, the Library audit and its rebuild (R223-R231, R233, R236, R238)
 Most of the build order for R223 to R238 was built and merged at the owner's word: nine app and nine content pull requests. The trace-plan script now sets door swings, places stairs by their start, stands furniture against walls and places room sets. The Library was audited and rebuilt for house drawings: right answers on 92 names went from 44 to 90.
@@ -175,31 +192,9 @@ Decided:
 - Owner on where the plot grouping lives: "Content or studio?"; answered: the grouping is the Studio's code; which uses are not rooms is the typology's (room: false).
 - Owner: "Ok do. Switched" (build R210 and move the house project to the new template), then "Merge" (#212, #213, content#113) and "Merge 214".
 
-### Session 58 · 2026-12-03 · Innowa without playbook rails (R215): tools first, OK per change, chats sorted with task lists; the brief (R216), outputs (R217), lesson drill (R218), tool fixes (R219)
-Playbooks felt limiting, so Innowa and Claude chats now work tools first, with playbooks as examples. A change waits for the owner's own words, chats are sorted with task lists, and every project has a brief filled from words and files. Outputs say what they were made from, a lesson drill runs on request, and tools were smoothed. All merged at the owner's word.
-
-Done:
-- Loaded context; a freestyle discussion on Innowa: playbooks fix the route before the problem is seen; skills, scripts and gates stay.
-- R215 noted. Step A (content#111): Innowa's instructions tools first; playbooks optional. Tried on test1 through the connector, tools only.
-- The trial showed the connector still said "playbooks first": fixed in the app (aec-studio#210), with the fallback chat text and the save-playbook hint.
-- Gaps reviewed with the owner; R216 brief, R217 outputs, R218 lesson drill, R219 tool fixes noted in his words.
-- Built (aec-studio#211, content#112): R215 B, OK per change (owner's words checked, OK buttons); C/D, chat kinds, task lists, playbooks as examples.
-- R216: a Brief tab and tools, facts with sources, assumed until confirmed, a confirmed fact changed only with the owner's words; files_get reads PDF text.
-- R217: outputs kept with the design option and step they came from, out of date when the model changes; exports and packs too.
-- R218: lessons_drill and lessons_propose, one pull request of lessons (content proposals kind lessons). R219: remove_room, remove_in, project_look in parts, slow connector calls logged, context 80k.
-- 668 tests and the GitHub checks pass. The new chat buttons, task list and Brief tab were not seen in a browser here. Staging and the preview were not updated.
-
-Decided:
-- Owner: "playbooks are seems to limiting the capabalities. just mcp tools and innowa should do a thing for a request - chat sessiosn and threads like in the claude - but auto classifed to the categories".
-- Owner on the brief: "it should get from the images and files uploaded too"; a file that contradicts a confirmed fact: "innowa asks".
-- Owner on design sense: "dont be specific. let claude use its general sense to start with. we might be wrong or limit the exploration at first".
-- Owner: "lets limit the typology to building types, spaces etc. not stages. we move stages thru direct innowa ask to create options, sheets and renders etc. renders don have home".
-- Owner: "lessons mining, we do offline as a background drill task once in a while to distill"; when it runs: "when asked".
-- Owner on tool fixes and long work (sorted chats, task lists): "good to go".
-- Owner: "ok" (R215 order A–D), "merge" (content#111), "merge" (aec-studio#210), "build all", then "Merge" (aec-studio#211, content#112).
-
 ## Earlier sessions
 
+- **58** · 2026-12-03 · Innowa without playbook rails (R215): tools first, OK per change, chats sorted with task lists; the brief (R216), outputs (R217), lesson drill (R218), tool fixes (R219) — Playbooks felt limiting, so Innowa and Claude chats now work tools first, with playbooks as examples. A change waits for the owner's own words, chats are sorted with task lists, and every project has a brief filled from words and files. Outputs say what they were made from, a lesson drill runs on request, and tools were smoothed. All merged at the owner's word.
 - **57** · 2026-12-03 · The form maker (R213): forms made on a screen, checked, seen on a phone on a real project, drafted by Claude, saved or proposed — Forms are made and changed in the Library, not in JSON: what they record, how they look when shared and what they can do, checked as they are made and seen on a phone on a real project. Claude drafts one from words. A firm's own are saved by its owner and admins; BuilderPluss's are proposed as pull requests. Merged at the owner's word.
 - **56** · 2026-12-03 · Locks and record history (R197), shared pages (R204–R208) become Forms (R209), the online Studio loads faster (R211) — A design option can be locked, and the As built copy is kept from site records only. People outside the app work in a project through a shared Form: its fields and its layouts, by a link or by sign-in, with exactly what it can do. Fixes made shared links open online and the Studio load faster. All merged at the owner's word.
 - **55** · 2026-12-01 · As-built work from first principles: grid lines (R180), beams column to column (R181), add-ons (R182), Site photos (R183), fittings (R184), reports (R185), playbooks (R186), IFC export (R46) — A hotel's model browser page started the question of bringing a planned model to as built. The build order was agreed and built in one day: grid lines, beams column to column, add-ons with Site photos as the first, fitting Objects, the compare and as-built scripts, the As built and Living model playbooks, and IFC export. All merged at the owner's word.

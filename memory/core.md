@@ -36,7 +36,7 @@ The model stores intent, never triangles: nodes, segments (walls and others), op
 
 ## Drawing to model (sessions 60 to 62)
 
-- **The route:** Claude or Innowa reads a drawing into a short plan file (skill `trace-a-drawing`), looks every Object up in one call (`library_find`: labels like D, MD, W, V and whole words only), the script `trace-plan` builds it with no tokens, and the owner picks it. Claude reads and judges; scripts build; the owner approves. The method is `docs/drawing-to-model.md`; the Library's side is `docs/library-plan.md` and `docs/library-audit.md`.
+- **The route:** Claude or Innowa reads a drawing into a short plan file (skill `trace-a-drawing`), looks every Object up in one call (`library_find`: labels like D, MD, W, V and whole words only), the script `trace-plan` builds it with no tokens, and the owner picks it. Claude reads and judges; scripts build; the owner approves. A traced project follows its template for uses and rules only (`building: false`: nothing built by rule), and the drawing is laid under the plan (`underlay_put`) before the owner picks. The method is `docs/drawing-to-model.md`; the Library's side is `docs/library-plan.md` and `docs/library-audit.md`.
 - **Kept right by tests:** traced drawings are test cases (`checks/drawings/`, replayed by `checks/validate.js`); the Library learns its gaps from use (`library_misses`).
 - **One Object with choices, not look-alikes:** the Door and the Window carry a `type`, the bed a `size`, the sofa and kitchen counter a `return`; a card says an Object's `labels` and how it `stands`.
 
