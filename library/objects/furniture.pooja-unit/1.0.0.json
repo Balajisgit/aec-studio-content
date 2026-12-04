@@ -1,0 +1,137 @@
+{
+  "id": "furniture.pooja-unit@1.0.0",
+  "name": "Pooja unit",
+  "contract": "furniture.pooja-unit",
+  "kind": "furniture",
+  "behaves": [],
+  "about": "A pooja unit: a base cabinet, an open shrine above it for the idols and a small canopy on top; its front faces forward. For a pooja room or a niche in a hall.",
+  "params": {
+    "width": 900,
+    "depth": 450,
+    "height": 1800,
+    "base": 750
+  },
+  "limits": {
+    "width": {
+      "min": 600,
+      "max": 1800,
+      "step": 50
+    },
+    "depth": {
+      "min": 300,
+      "max": 600,
+      "step": 10
+    },
+    "height": {
+      "min": 1200,
+      "max": 2400,
+      "step": 50
+    },
+    "base": {
+      "min": 450,
+      "max": 900,
+      "step": 50
+    }
+  },
+  "symbol2d": [
+    {
+      "name": "unit",
+      "shape": "rect",
+      "at": [
+        "0",
+        "0"
+      ],
+      "size": [
+        "width",
+        "depth"
+      ],
+      "style": "fill",
+      "slot": "wood"
+    },
+    {
+      "name": "front",
+      "shape": "line",
+      "from": [
+        "-width / 2",
+        "depth / 2 - 20"
+      ],
+      "to": [
+        "width / 2",
+        "depth / 2 - 20"
+      ]
+    },
+    {
+      "name": "lamp",
+      "shape": "circle",
+      "at": [
+        "0",
+        "0"
+      ],
+      "r": "60",
+      "style": "thin"
+    }
+  ],
+  "primitive3d": [
+    {
+      "name": "base",
+      "shape": "box",
+      "at": [
+        "0",
+        "0",
+        "0"
+      ],
+      "size": [
+        "width",
+        "depth",
+        "base"
+      ],
+      "slot": "wood"
+    },
+    {
+      "name": "back",
+      "shape": "box",
+      "at": [
+        "0",
+        "-depth / 2 + 10",
+        "base"
+      ],
+      "size": [
+        "width",
+        "20",
+        "height - base - 60"
+      ],
+      "slot": "wood"
+    },
+    {
+      "name": "side",
+      "shape": "box",
+      "at": [
+        "(i == 0 ? -1 : 1) * (width / 2 - 10)",
+        "0",
+        "base"
+      ],
+      "size": [
+        "20",
+        "depth",
+        "height - base - 60"
+      ],
+      "slot": "wood",
+      "count": "2"
+    },
+    {
+      "name": "canopy",
+      "shape": "box",
+      "at": [
+        "0",
+        "0",
+        "height - 60"
+      ],
+      "size": [
+        "width",
+        "depth",
+        "60"
+      ],
+      "slot": "wood"
+    }
+  ]
+}

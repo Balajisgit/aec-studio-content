@@ -1,0 +1,96 @@
+{
+  "id": "furniture.floor-lamp@1.0.0",
+  "name": "Floor lamp",
+  "contract": "furniture.floor-lamp",
+  "kind": "furniture",
+  "behaves": [],
+  "about": "A floor lamp: a round base on the floor, a tall slim stem and a drum shade.",
+  "params": {
+    "height": 1600,
+    "shade": 400,
+    "foot": 300
+  },
+  "limits": {
+    "height": {
+      "min": 1200,
+      "max": 2000,
+      "step": 10
+    },
+    "shade": {
+      "min": 250,
+      "max": 600,
+      "step": 10
+    },
+    "foot": {
+      "min": 200,
+      "max": 450,
+      "step": 10
+    }
+  },
+  "symbol2d": [
+    {
+      "name": "shade",
+      "shape": "circle",
+      "at": [
+        "0",
+        "0"
+      ],
+      "r": "shade / 2",
+      "style": "outline"
+    },
+    {
+      "name": "foot",
+      "shape": "circle",
+      "at": [
+        "0",
+        "0"
+      ],
+      "r": "foot / 2",
+      "style": "thin"
+    }
+  ],
+  "primitive3d": [
+    {
+      "name": "foot",
+      "shape": "cylinder",
+      "at": [
+        "0",
+        "0",
+        "0"
+      ],
+      "size": [
+        "foot",
+        "30"
+      ],
+      "slot": "metal"
+    },
+    {
+      "name": "stem",
+      "shape": "cylinder",
+      "at": [
+        "0",
+        "0",
+        "30"
+      ],
+      "size": [
+        "30",
+        "height - 30 - 350"
+      ],
+      "slot": "metal"
+    },
+    {
+      "name": "shade",
+      "shape": "cylinder",
+      "at": [
+        "0",
+        "0",
+        "height - 350"
+      ],
+      "size": [
+        "shade",
+        "350"
+      ],
+      "slot": "fabric"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+ "catalogue": 1,
+ "line": "A masonry wall along a boundary",
+ "uses": [
+  "plot"
+ ],
+ "typology": [
+  "villa"
+ ],
+ "ifc": "IfcWall",
+ "keywords": [
+  "compound wall",
+  "boundary wall",
+  "plot wall",
+  "brick fence"
+ ]
+}

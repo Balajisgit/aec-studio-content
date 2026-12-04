@@ -1,0 +1,18 @@
+{
+ "catalogue": 1,
+ "line": "Beside a bed, one drawer",
+ "uses": [
+  "master-bedroom",
+  "bedroom"
+ ],
+ "typology": [
+  "villa"
+ ],
+ "ifc": "IfcFurniture",
+ "keywords": [
+  "bedside table",
+  "side table",
+  "nightstand",
+  "night table"
+ ]
+}

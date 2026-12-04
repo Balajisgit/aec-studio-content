@@ -1,0 +1,19 @@
+{
+ "catalogue": 1,
+ "line": "Lamp that stands on the floor",
+ "uses": [
+  "living",
+  "family-lounge",
+  "master-bedroom",
+  "bedroom"
+ ],
+ "typology": [
+  "villa"
+ ],
+ "ifc": "IfcFurniture",
+ "keywords": [
+  "floor lamp",
+  "standing lamp",
+  "lamp"
+ ]
+}

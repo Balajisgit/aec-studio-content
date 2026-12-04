@@ -1,0 +1,19 @@
+{
+ "catalogue": 1,
+ "line": "Narrow table against a wall",
+ "uses": [
+  "living",
+  "passage",
+  "family-lounge"
+ ],
+ "typology": [
+  "villa"
+ ],
+ "ifc": "IfcFurniture",
+ "keywords": [
+  "console",
+  "console table",
+  "hall table",
+  "entrance table"
+ ]
+}

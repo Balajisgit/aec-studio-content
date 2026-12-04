@@ -1,0 +1,22 @@
+{
+ "catalogue": 1,
+ "line": "Underground water tank",
+ "uses": [
+  "plot",
+  "car-porch"
+ ],
+ "typology": [
+  "villa"
+ ],
+ "ifc": "IfcTank",
+ "keywords": [
+  "sump",
+  "underground tank",
+  "ugt",
+  "water sump",
+  "underground water tank"
+ ],
+ "labels": [
+  "UGT"
+ ]
+}

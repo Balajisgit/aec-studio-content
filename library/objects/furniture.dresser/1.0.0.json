@@ -1,0 +1,96 @@
+{
+  "id": "furniture.dresser@1.0.0",
+  "name": "Dressing table",
+  "contract": "furniture.dresser",
+  "kind": "furniture",
+  "behaves": [],
+  "about": "A dressing table with drawers and a tall mirror standing on its back edge; its front faces forward.",
+  "params": {
+    "width": 1000,
+    "depth": 450,
+    "height": 750,
+    "mirror": 900
+  },
+  "limits": {
+    "width": {
+      "min": 700,
+      "max": 1500,
+      "step": 50
+    },
+    "depth": {
+      "min": 350,
+      "max": 600,
+      "step": 10
+    },
+    "height": {
+      "min": 700,
+      "max": 800,
+      "step": 10
+    },
+    "mirror": {
+      "min": 500,
+      "max": 1400,
+      "step": 10
+    }
+  },
+  "symbol2d": [
+    {
+      "name": "top",
+      "shape": "rect",
+      "at": [
+        "0",
+        "0"
+      ],
+      "size": [
+        "width",
+        "depth"
+      ],
+      "style": "fill",
+      "slot": "wood"
+    },
+    {
+      "name": "mirror",
+      "shape": "line",
+      "from": [
+        "-width / 2 + 100",
+        "-depth / 2 + 30"
+      ],
+      "to": [
+        "width / 2 - 100",
+        "-depth / 2 + 30"
+      ]
+    }
+  ],
+  "primitive3d": [
+    {
+      "name": "body",
+      "shape": "box",
+      "at": [
+        "0",
+        "0",
+        "0"
+      ],
+      "size": [
+        "width",
+        "depth",
+        "height"
+      ],
+      "slot": "wood"
+    },
+    {
+      "name": "mirror",
+      "shape": "box",
+      "at": [
+        "0",
+        "-depth / 2 + 30",
+        "height"
+      ],
+      "size": [
+        "width - 200",
+        "20",
+        "mirror"
+      ],
+      "slot": "glass"
+    }
+  ]
+}

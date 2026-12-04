@@ -1,0 +1,91 @@
+{
+  "id": "furniture.bedside-table@1.0.0",
+  "name": "Bedside table",
+  "contract": "furniture.bedside-table",
+  "kind": "furniture",
+  "behaves": [],
+  "about": "A small bedside table with one drawer, to stand beside a bed's head; its front faces forward.",
+  "params": {
+    "width": 450,
+    "depth": 400,
+    "height": 500
+  },
+  "limits": {
+    "width": {
+      "min": 350,
+      "max": 600,
+      "step": 10
+    },
+    "depth": {
+      "min": 300,
+      "max": 500,
+      "step": 10
+    },
+    "height": {
+      "min": 400,
+      "max": 650,
+      "step": 10
+    }
+  },
+  "symbol2d": [
+    {
+      "name": "top",
+      "shape": "rect",
+      "at": [
+        "0",
+        "0"
+      ],
+      "size": [
+        "width",
+        "depth"
+      ],
+      "style": "fill",
+      "slot": "wood"
+    },
+    {
+      "name": "drawer",
+      "shape": "line",
+      "from": [
+        "-width / 2",
+        "depth / 2 - 20"
+      ],
+      "to": [
+        "width / 2",
+        "depth / 2 - 20"
+      ],
+      "style": "thin"
+    }
+  ],
+  "primitive3d": [
+    {
+      "name": "body",
+      "shape": "box",
+      "at": [
+        "0",
+        "-10",
+        "0"
+      ],
+      "size": [
+        "width",
+        "depth - 20",
+        "height"
+      ],
+      "slot": "wood"
+    },
+    {
+      "name": "drawer front",
+      "shape": "box",
+      "at": [
+        "0",
+        "depth / 2 - 10",
+        "height - 180"
+      ],
+      "size": [
+        "width - 20",
+        "20",
+        "150"
+      ],
+      "slot": "frame"
+    }
+  ]
+}

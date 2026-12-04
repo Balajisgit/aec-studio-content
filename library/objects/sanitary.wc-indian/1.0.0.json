@@ -1,0 +1,91 @@
+{
+  "id": "sanitary.wc-indian@1.0.0",
+  "name": "Indian WC",
+  "contract": "sanitary.wc-indian",
+  "kind": "sanitary",
+  "behaves": [],
+  "about": "An Indian (squatting) WC: an oval pan set in a raised platform, with a foot rest each side; the back of the pan is to the wall. rise: how high the platform stands above the floor.",
+  "params": {
+    "width": 500,
+    "depth": 650,
+    "rise": 150
+  },
+  "limits": {
+    "width": {
+      "min": 400,
+      "max": 600,
+      "step": 5
+    },
+    "depth": {
+      "min": 500,
+      "max": 750,
+      "step": 5
+    },
+    "rise": {
+      "min": 20,
+      "max": 300,
+      "step": 10
+    }
+  },
+  "symbol2d": [
+    {
+      "name": "platform",
+      "shape": "rect",
+      "at": [
+        "0",
+        "0"
+      ],
+      "size": [
+        "width",
+        "depth"
+      ],
+      "style": "fill",
+      "slot": "ceramic"
+    },
+    {
+      "name": "pan",
+      "shape": "rect",
+      "at": [
+        "0",
+        "0"
+      ],
+      "size": [
+        "width * 0.4",
+        "depth * 0.7"
+      ],
+      "radius": "width * 0.2",
+      "style": "outline"
+    },
+    {
+      "name": "foot rests",
+      "shape": "rect",
+      "at": [
+        "(i == 0 ? -1 : 1) * width * 0.34",
+        "0"
+      ],
+      "size": [
+        "width * 0.16",
+        "depth * 0.4"
+      ],
+      "count": "2",
+      "style": "thin"
+    }
+  ],
+  "primitive3d": [
+    {
+      "name": "platform",
+      "shape": "box",
+      "at": [
+        "0",
+        "0",
+        "0"
+      ],
+      "size": [
+        "width",
+        "depth",
+        "rise"
+      ],
+      "slot": "ceramic"
+    }
+  ]
+}

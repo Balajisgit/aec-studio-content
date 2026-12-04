@@ -1,0 +1,62 @@
+{
+  "id": "furniture.planter@1.0.0",
+  "name": "Planter",
+  "contract": "furniture.planter",
+  "kind": "furniture",
+  "behaves": [],
+  "about": "A round planter pot standing on the floor.",
+  "params": {
+    "diameter": 400,
+    "height": 450
+  },
+  "limits": {
+    "diameter": {
+      "min": 200,
+      "max": 1000,
+      "step": 10
+    },
+    "height": {
+      "min": 200,
+      "max": 900,
+      "step": 10
+    }
+  },
+  "symbol2d": [
+    {
+      "name": "pot",
+      "shape": "circle",
+      "at": [
+        "0",
+        "0"
+      ],
+      "r": "diameter / 2",
+      "style": "outline"
+    },
+    {
+      "name": "soil",
+      "shape": "circle",
+      "at": [
+        "0",
+        "0"
+      ],
+      "r": "diameter / 2 - 30",
+      "style": "thin"
+    }
+  ],
+  "primitive3d": [
+    {
+      "name": "pot",
+      "shape": "cylinder",
+      "at": [
+        "0",
+        "0",
+        "0"
+      ],
+      "size": [
+        "diameter",
+        "height"
+      ],
+      "slot": "ceramic"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "id": "fence.compound-wall@1.0.0",
+  "name": "Compound wall",
+  "contract": "fence.compound-wall",
+  "kind": "fence",
+  "behaves": [
+    "band",
+    "holds-openings"
+  ],
+  "on": "segment",
+  "about": "A masonry compound wall along a plot's boundary, one thickness from the ground to its height; a gate goes in it. Where it meets other compound walls and fences the Studio joins them. justify says where it sits on its line as drawn: centre, or wholly to its left or its right (the line is then one of its faces). corner (mitre or butt) and priority (the higher carries on) say how it meets others of its kind (R156).",
+  "length": {
+    "default": 3000,
+    "min": 100,
+    "max": 100000
+  },
+  "params": {
+    "height": 1500,
+    "thickness": 230,
+    "justify": "centre",
+    "corner": "mitre",
+    "priority": 0
+  },
+  "limits": {
+    "height": {
+      "min": 600,
+      "max": 3000,
+      "step": 50
+    },
+    "thickness": {
+      "min": 100,
+      "max": 450,
+      "step": 5
+    },
+    "justify": {
+      "options": [
+        "centre",
+        "left",
+        "right"
+      ]
+    },
+    "corner": {
+      "options": [
+        "mitre",
+        "butt"
+      ]
+    },
+    "priority": {
+      "min": 0,
+      "max": 9,
+      "step": 1
+    }
+  },
+  "symbol2d": [
+    {
+      "name": "wall",
+      "shape": "band",
+      "style": "fill",
+      "across": [
+        "justify == 'left' ? 0 : justify == 'right' ? -thickness : -thickness / 2",
+        "justify == 'left' ? thickness : justify == 'right' ? 0 : thickness / 2"
+      ]
+    }
+  ],
+  "primitive3d": [
+    {
+      "name": "wall",
+      "shape": "band",
+      "across": [
+        "justify == 'left' ? 0 : justify == 'right' ? -thickness : -thickness / 2",
+        "justify == 'left' ? thickness : justify == 'right' ? 0 : thickness / 2"
+      ],
+      "z": "0",
+      "height": "height",
+      "slot": "wall"
+    }
+  ]
+}

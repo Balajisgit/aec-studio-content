@@ -1,0 +1,20 @@
+{
+ "catalogue": 1,
+ "line": "Base cabinet with glazed display above",
+ "uses": [
+  "dining",
+  "living",
+  "kitchen"
+ ],
+ "typology": [
+  "villa"
+ ],
+ "ifc": "IfcFurniture",
+ "keywords": [
+  "crockery",
+  "crockery unit",
+  "display cabinet",
+  "sideboard",
+  "buffet"
+ ]
+}

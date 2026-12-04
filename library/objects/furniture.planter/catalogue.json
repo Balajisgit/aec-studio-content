@@ -1,0 +1,21 @@
+{
+ "catalogue": 1,
+ "line": "Round pot for a plant",
+ "uses": [
+  "living",
+  "balcony",
+  "terrace",
+  "sit-out",
+  "courtyard"
+ ],
+ "typology": [
+  "villa"
+ ],
+ "ifc": "IfcFurniture",
+ "keywords": [
+  "planter",
+  "plant",
+  "pot",
+  "flower pot"
+ ]
+}

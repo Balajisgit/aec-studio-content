@@ -1,0 +1,21 @@
+{
+ "catalogue": 1,
+ "line": "Front loading",
+ "uses": [
+  "utility",
+  "bathroom",
+  "kitchen"
+ ],
+ "typology": [
+  "villa"
+ ],
+ "ifc": "IfcFurniture",
+ "keywords": [
+  "washing machine",
+  "washer",
+  "appliance"
+ ],
+ "labels": [
+  "WM"
+ ]
+}

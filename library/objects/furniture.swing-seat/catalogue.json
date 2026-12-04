@@ -1,0 +1,22 @@
+{
+ "catalogue": 1,
+ "line": "A bench hung on chains",
+ "uses": [
+  "living",
+  "balcony",
+  "sit-out",
+  "family-lounge"
+ ],
+ "typology": [
+  "villa"
+ ],
+ "ifc": "IfcFurniture",
+ "keywords": [
+  "swing",
+  "swing seat",
+  "jhoola",
+  "jhula",
+  "oonjal",
+  "porch swing"
+ ]
+}

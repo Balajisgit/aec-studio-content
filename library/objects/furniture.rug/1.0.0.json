@@ -1,0 +1,75 @@
+{
+  "id": "furniture.rug@1.0.0",
+  "name": "Rug",
+  "contract": "furniture.rug",
+  "kind": "furniture",
+  "behaves": [],
+  "about": "A rug lying flat on the floor, under a seating group, a dining table or beside a bed.",
+  "params": {
+    "width": 2000,
+    "depth": 1400,
+    "pile": 10
+  },
+  "limits": {
+    "width": {
+      "min": 600,
+      "max": 4000,
+      "step": 50
+    },
+    "depth": {
+      "min": 600,
+      "max": 4000,
+      "step": 50
+    },
+    "pile": {
+      "min": 5,
+      "max": 40,
+      "step": 5
+    }
+  },
+  "symbol2d": [
+    {
+      "name": "rug",
+      "shape": "rect",
+      "at": [
+        "0",
+        "0"
+      ],
+      "size": [
+        "width",
+        "depth"
+      ],
+      "style": "thin"
+    },
+    {
+      "name": "border",
+      "shape": "rect",
+      "at": [
+        "0",
+        "0"
+      ],
+      "size": [
+        "width - 200",
+        "depth - 200"
+      ],
+      "style": "hidden"
+    }
+  ],
+  "primitive3d": [
+    {
+      "name": "rug",
+      "shape": "box",
+      "at": [
+        "0",
+        "0",
+        "0"
+      ],
+      "size": [
+        "width",
+        "depth",
+        "pile"
+      ],
+      "slot": "fabric"
+    }
+  ]
+}

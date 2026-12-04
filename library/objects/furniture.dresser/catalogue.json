@@ -1,0 +1,19 @@
+{
+ "catalogue": 1,
+ "line": "Drawers and a tall mirror",
+ "uses": [
+  "master-bedroom",
+  "bedroom",
+  "dressing"
+ ],
+ "typology": [
+  "villa"
+ ],
+ "ifc": "IfcFurniture",
+ "keywords": [
+  "dresser",
+  "dressing table",
+  "vanity",
+  "mirror"
+ ]
+}

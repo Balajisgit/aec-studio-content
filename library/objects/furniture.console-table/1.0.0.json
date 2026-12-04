@@ -1,0 +1,99 @@
+{
+  "id": "furniture.console-table@1.0.0",
+  "name": "Console table",
+  "contract": "furniture.console-table",
+  "kind": "furniture",
+  "behaves": [],
+  "about": "A narrow console table on four legs, to stand against a wall in an entrance, a hall or behind a sofa.",
+  "params": {
+    "width": 1200,
+    "depth": 350,
+    "height": 800,
+    "leg": 40
+  },
+  "limits": {
+    "width": {
+      "min": 800,
+      "max": 1800,
+      "step": 50
+    },
+    "depth": {
+      "min": 250,
+      "max": 450,
+      "step": 10
+    },
+    "height": {
+      "min": 700,
+      "max": 900,
+      "step": 10
+    },
+    "leg": {
+      "min": 30,
+      "max": 80,
+      "step": 10
+    }
+  },
+  "symbol2d": [
+    {
+      "name": "top",
+      "shape": "rect",
+      "at": [
+        "0",
+        "0"
+      ],
+      "size": [
+        "width",
+        "depth"
+      ],
+      "style": "fill",
+      "slot": "wood"
+    },
+    {
+      "name": "legs",
+      "shape": "rect",
+      "at": [
+        "(i % 2 == 0 ? -1 : 1) * (width / 2 - leg / 2 - 20)",
+        "(i < 2 ? -1 : 1) * (depth / 2 - leg / 2 - 20)"
+      ],
+      "size": [
+        "leg",
+        "leg"
+      ],
+      "count": "4",
+      "style": "hidden"
+    }
+  ],
+  "primitive3d": [
+    {
+      "name": "legs",
+      "shape": "box",
+      "at": [
+        "(i % 2 == 0 ? -1 : 1) * (width / 2 - leg / 2 - 20)",
+        "(i < 2 ? -1 : 1) * (depth / 2 - leg / 2 - 20)",
+        "0"
+      ],
+      "size": [
+        "leg",
+        "leg",
+        "height - 30"
+      ],
+      "slot": "wood",
+      "count": "4"
+    },
+    {
+      "name": "top",
+      "shape": "box",
+      "at": [
+        "0",
+        "0",
+        "height - 30"
+      ],
+      "size": [
+        "width",
+        "depth",
+        "30"
+      ],
+      "slot": "wood"
+    }
+  ]
+}

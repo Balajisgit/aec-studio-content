@@ -1,0 +1,122 @@
+{
+  "id": "furniture.swing-seat@1.0.0",
+  "name": "Swing seat",
+  "contract": "furniture.swing-seat",
+  "kind": "furniture",
+  "behaves": [],
+  "about": "A swing seat (jhoola): a bench with a back, hung by four chains from the ceiling or a beam above. hang: the height the chains are fixed at.",
+  "params": {
+    "width": 1500,
+    "depth": 600,
+    "seat_height": 450,
+    "hang": 2700
+  },
+  "limits": {
+    "width": {
+      "min": 900,
+      "max": 2100,
+      "step": 50
+    },
+    "depth": {
+      "min": 450,
+      "max": 750,
+      "step": 10
+    },
+    "seat_height": {
+      "min": 350,
+      "max": 550,
+      "step": 10
+    },
+    "hang": {
+      "min": 1800,
+      "max": 3600,
+      "step": 50
+    }
+  },
+  "symbol2d": [
+    {
+      "name": "seat",
+      "shape": "rect",
+      "at": [
+        "0",
+        "0"
+      ],
+      "size": [
+        "width",
+        "depth"
+      ],
+      "style": "fill",
+      "slot": "wood"
+    },
+    {
+      "name": "back",
+      "shape": "line",
+      "from": [
+        "-width / 2",
+        "-depth / 2 + 40"
+      ],
+      "to": [
+        "width / 2",
+        "-depth / 2 + 40"
+      ]
+    },
+    {
+      "name": "chains",
+      "shape": "circle",
+      "count": "4",
+      "at": [
+        "(i % 2 == 0 ? -1 : 1) * (width / 2 - 40)",
+        "(i < 2 ? -1 : 1) * (depth / 2 - 40)"
+      ],
+      "r": "20",
+      "style": "thin"
+    }
+  ],
+  "primitive3d": [
+    {
+      "name": "seat",
+      "shape": "box",
+      "at": [
+        "0",
+        "0",
+        "seat_height - 40"
+      ],
+      "size": [
+        "width",
+        "depth",
+        "40"
+      ],
+      "slot": "wood"
+    },
+    {
+      "name": "back",
+      "shape": "box",
+      "at": [
+        "0",
+        "-depth / 2 + 20",
+        "seat_height"
+      ],
+      "size": [
+        "width",
+        "40",
+        "400"
+      ],
+      "slot": "wood"
+    },
+    {
+      "name": "chains",
+      "shape": "cylinder",
+      "at": [
+        "(i % 2 == 0 ? -1 : 1) * (width / 2 - 40)",
+        "(i < 2 ? -1 : 1) * (depth / 2 - 40)",
+        "seat_height"
+      ],
+      "size": [
+        "20",
+        "hang - seat_height"
+      ],
+      "slot": "metal",
+      "count": "4"
+    }
+  ]
+}
