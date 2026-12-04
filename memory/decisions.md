@@ -221,3 +221,7 @@ Every decision, newest last, with the session it was made in.
 - **2026-12-03 · Session 59** — Owner on R210: "Room, floor and slab are separate objects".
 - **2026-12-03 · Session 59** — Owner on where the plot grouping lives: "Content or studio?"; answered: the grouping is the Studio's code; which uses are not rooms is the typology's (room: false).
 - **2026-12-03 · Session 59** — Owner: "Ok do. Switched" (build R210 and move the house project to the new template), then "Merge" (#212, #213, content#113) and "Merge 214".
+- **2026-12-04 · Session 60** — Owner on tracing: "Trace the lines, form spaces as it is, place the doors and windows, walld as same" and "Let claude trace it. Let it consumes token. Shud get what is in the plan."
+- **2026-12-04 · Session 60** — Owner on the route: "Let the claude/innowa do this. No converter needed?", answered with a converter as a content script, not app code. Then "Let's go 2 ND way".
+- **2026-12-04 · Session 60** — Owner: "Merge 115 and 114 and build 220", "Merge 116 and build next in the order", "merge 215 and 216" "Go".
+- **2026-12-04 · Session 60** — Owner on the docs: "add a doc abt these methods in the app/factory content for future ref", "Give a spl and separate plan for lib and firm things", "ur suggestion" (separate docs).

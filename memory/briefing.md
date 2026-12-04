@@ -1,6 +1,6 @@
 # Briefing
 
-_Generated from memory/core.md and memory/sessions/; do not edit by hand. Next session: 60._
+_Generated from memory/core.md and memory/sessions/; do not edit by hand. Next session: 61._
 
 ## What this is
 
@@ -76,24 +76,61 @@ _The open requests (requests/ in the content repository)._
 - R202 · When a pack is complete: the checks in content, not the app · from project Residence – house pack 1
 - R203 · How a view looks: line weights, fills and colours in the Standards · from project Residence – house pack 1
 - R214 · Separate the factory from the Studio: BuilderPluss's own factory, and a smaller one for each firm
+- R224 · A mirror setting for any Object at a point, and stairs placed by where they start and which way is up
+- R226 · Replayed drawings: the freestyle drawings kept as test cases, scored by plain code
+- R229 · A list of Library misses kept from every trace
+- R230 · Room names drawn in the largest clear area of the room
+- R231 · The drawing kept with the project and drawn under the plan at the place step; pictures saved to files by an upload link
+- R232 · A template in two parts that can be taken apart: its vocabulary (uses, rules) and its automatic building (walls, floors, slabs, parapets)
+- R233 · Thin playbooks: a plan's wiring checked before it runs; the how lives in scripts and skills
+- R234 · A lesson travels on to a rule and a test, not only text
+- R238 · Shorter answers from project_edit
 
 **A pipeline**
 - R4 · Try Brief to Library on a real deck (planned)
 - R76 · Hybrid render: a quick Blender render and product mask, then Krea enhance as a firm script with the firm's own Krea key
 - R188 · Clash detection Script and an Issues add-on
+- R223 · Doors swing into the room the drawing shows: the plan file says which room each door opens into, trace-plan sets the hinge and swing
+- R225 · A skill for tracing a drawing (the symbol key), and trace-plan checks counts and sizes against the drawing
+- R235 · Innowa's instructions: drawing to model by plan file, library_find and trace-plan; the doc linked from the platform guide
 
 **The Library**
 - R1 · Propose test1's WC and basin to the Library when wanted · from project test1
 - R199 · A room line with no wall: an open kitchen or a living-dining edge · from project Residence – house pack 1
+- R227 · A Library batch for the usual Indian house, with real-world size ranges
+- R228 · Library organisation: drawing labels and other names, variants, size presets, placement rules and room sets
 
 **A setting**
 - R8 · Optional: COPY_DIR=D:\aec in .env for the folder copy
+
+**Something broken**
+- R236 · A stair's opening above: no loose lines, no space or walls round it, redone when the stair changes
+- R237 · A template's model defaults go back and forth within one step
 
 **Other**
 - R5 · Archive the old app (AEC Agent Studio 2)
 - R9 · Fix or confirm the example model's P1 parameters; clean up the old app's runs/ helper files
 
 ## Recent sessions
+
+### Session 60 · 2026-12-04 · Drawing to model in five minutes: plan file + trace-plan script (R220), batch Library lookup (R221), follow a merge now (R222), and the plans that follow
+Four freestyle checks traced the owner's drawings through the connector. Hand-written edit steps took 18.5 minutes. A plan file written by Claude, turned into the model by the trace-plan script with one pick, took 5 min 7 s on a new drawing with furniture. The lessons are written up in three docs (content#117) and requests R223 to R238.
+
+Done:
+- Freestyle check new 1 (Villa template) and new 2 (traced by hand, no template, 18.5 min) showed the gaps: stair openings, a walled open plan, slow Library search, about 60 KB of edit steps.
+- Dog-leg stair item (content#114). R220: trace-plan turns a plan file into one candidate (content#115), keeping exact mm since 1.0.1 (content#116).
+- R220 built live: freestyle check new 3 matched the hand build, about 2 min in the Studio. A run must end with a pick step; a confirm step placed nothing.
+- R221 (aec-studio#215): the Library is read once per change, library_find looks up many names at once, and items are pinned automatically.
+- R222 (aec-studio#216): studio_follow picks up a merge at once.
+- Freestyle check new 4 (a new drawing): 5 min 7 s, 236 operations, none refused. A side-by-side with the drawing found door swings, the stair's turn, missing items, an oversized bed and room names on walls.
+- content#117 (open): docs Drawing to model, the Library plan (L1-L8) and the firm knowledge plan (F1-F8).
+- Requests R223-R238 noted; R220, R221, R222 done.
+
+Decided:
+- Owner on tracing: "Trace the lines, form spaces as it is, place the doors and windows, walld as same" and "Let claude trace it. Let it consumes token. Shud get what is in the plan."
+- Owner on the route: "Let the claude/innowa do this. No converter needed?", answered with a converter as a content script, not app code. Then "Let's go 2 ND way".
+- Owner: "Merge 115 and 114 and build 220", "Merge 116 and build next in the order", "merge 215 and 216" "Go".
+- Owner on the docs: "add a doc abt these methods in the app/factory content for future ref", "Give a spl and separate plan for lib and firm things", "ur suggestion" (separate docs).
 
 ### Session 59 · 2026-12-03 · Room, floor and slab as separate Objects (R210), the plot in Layers (R212), and two fixes found on the way
 The two requests the owner noted in the app on the first house project were worked through. The plot is its own group in the canvas's Layers. Floors are their own kind of Library Object, placed by new constructions and templates, apart from the room and the slab. A room's floors no longer count a plot's setbacks. All merged at the owner's word.
@@ -174,31 +211,9 @@ Decided:
 - Owner on speed: "it is working. but loading very slow", then "ok" to the fix.
 - Merges at the owner's word: "Merge" (R197, R204–R208, R209), "merge 205", "merge 206"; "Ok update" and "Update anyway" for staging and the preview.
 
-### Session 55 · 2026-12-01 · As-built work from first principles: grid lines (R180), beams column to column (R181), add-ons (R182), Site photos (R183), fittings (R184), reports (R185), playbooks (R186), IFC export (R46)
-A hotel's model browser page started the question of bringing a planned model to as built. The build order was agreed and built in one day: grid lines, beams column to column, add-ons with Site photos as the first, fitting Objects, the compare and as-built scripts, the As built and Living model playbooks, and IFC export. All merged at the owner's word.
-
-Done:
-- Loaded context. Reviewed the hotel's model browser page and how far it fits the Studio; its one-off conversion to a native project is project work, in that project's note.
-- R181 (aec-studio#189, content#98): a beam on a line of its own, column to column; Beam 1.2.0 and Ground beam 1.0.0.
-- R180 (aec-studio#190): dimension lines by category: kept, grid (labels in bubbles, snapping, Layers), and the grid's dimensions worked out. Built on R179 (#188, from another chat), merged first.
-- R182 (aec-studio#191): add-ons as content (addons/<id>/<version>.json): fields, on, shows; records beside the model, shared by design options; inspector, markers, an Add-ons tab, connector tools, exports.
-- R183 (content#99): Site photos, the first add-on: photos, date, by, measurement, verdict (as planned, differs, not built, added on site).
-- R184 (content#100): 13 fitting Objects (Electrical; WC, basin, faucet, floor trap, sink), covering R1.
-- R185 (aec-studio#192, content#101): scripts may read design options and records; Compare two design options; As-built report.
-- R186 (aec-studio#193, content#102): the As built and Living model playbooks, skill as-built-corrections, stage tool record_list, checks as-built-ready and model-sound.
-- R46 (aec-studio#194): IFC4 export in JavaScript (no Python helper): spaces, every Placement as its class, the grid, site records; Export IFC and project_export ifc. On the hotel: valid in IfcOpenShell.
-- 616 tests pass on main. Staging and the online preview were not updated.
-- Discussed locking the chosen and As built design options and a site recorder role (not built).
-
-Decided:
-- Owner: "Features like this may grow. How to accommodate as per the firms requirements. Not as general app."; "Start declared-only": add-ons as content.
-- Owner: "Let's have these lines as a category of dimensions lines"; dimension lines kept in the model: "Ok".
-- Owner: "Playbook is to build as built model to maintain a living model against the chosen design option, model integration and clash detection. Not as single playbook, cab be divided as modular".
-- Owner on the hotel: "Let's convert here in the claude and bring it as native json. No converters needed as it is one off."
-- Owner: "merge all", "Merge", "Merge and build", "Merge all and do next", "Merge in orde and do r46", "Merge and say what has done till now for this outcome": each pull request merged at his word.
-
 ## Earlier sessions
 
+- **55** · 2026-12-01 · As-built work from first principles: grid lines (R180), beams column to column (R181), add-ons (R182), Site photos (R183), fittings (R184), reports (R185), playbooks (R186), IFC export (R46) — A hotel's model browser page started the question of bringing a planned model to as built. The build order was agreed and built in one day: grid lines, beams column to column, add-ons with Site photos as the first, fitting Objects, the compare and as-built scripts, the As built and Living model playbooks, and IFC export. All merged at the owner's word.
 - **54** · 2026-12-01 · Drawing by hand with no model defaults (R177), the canvas panels tidied, Measure and Calibrate on the tool bar and the drawing scale chip (R178) — Questions on where units and wall justify live showed gaps when drawing by hand, so units, scale and walls from the Library came to projects with no template. The canvas panels were tidied: folded groups, actions under the name. Measure and Calibrate joined the tool bar, with a kernel scale step and the drawing scale as a chip. All merged at the owner's word.
 - **53** · 2026-11-29 · How walls sit and meet (R156), units, scale and tracing (R157, R159), the kernel study finished (R158, R160-R162), the Library as the firm's knowledge (R155), test fit for deep floors (R131) — The kernel study was carried through: walls say where they sit and how they meet, design numbers left the kernel, an Object can stand on another. Projects got units, a drawing scale and plans to trace. The Library gained a page for every piece of the firm's knowledge, changed where it is seen. All merged at the owner's word; staging and the preview updated.
 - **52** · 2026-11-27 · Templates in three parts and a placing engine (R150), Structure it, Doors and windows, the Workplace typology (R153), a programme always (R151), levels from below (R152) — What the model defaults place became rules in the content, read by one placing engine. Templates are now a Typology, a Construction and Standards; Villa 2.0.0 builds an RCC frame house from lines and names. Scripts propose columns, doors and windows. A researched Workplace typology with variants and India codes followed, then a programme for every project and floors that start from the one below. All merged at the owner's word.
