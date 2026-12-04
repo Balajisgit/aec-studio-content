@@ -1,6 +1,6 @@
 {
  "catalogue": 1,
- "line": "A glazed casement window",
+ "line": "Casement, sliding, fixed, louvre or ventilator",
  "uses": [],
  "typology": [
   "villa",
@@ -12,9 +12,17 @@
   "casement",
   "glass",
   "openable window",
-  "shutter"
+  "shutter",
+  "sliding window",
+  "fixed window",
+  "louvre",
+  "louvre window",
+  "ventilator",
+  "grill",
+  "window grill"
  ],
  "labels": [
-  "W"
+  "W",
+  "V"
  ]
 }

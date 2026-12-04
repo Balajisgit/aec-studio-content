@@ -1,0 +1,165 @@
+{
+  "id": "furniture.bed@1.1.0",
+  "name": "Bed",
+  "contract": "furniture.bed",
+  "kind": "furniture",
+  "behaves": [],
+  "about": "A bed with headboard, mattress and one or two pillows; the head is at the back. size: a standard mattress (single 915 x 1905, double 1220 x 1905, queen 1525 x 1980, king 1830 x 1980 mm) with its frame round it, or custom: its own width and depth, from 1850 long (a 72 inch mattress).",
+  "params": {
+    "size": "custom",
+    "width": 1600,
+    "depth": 2100,
+    "height": 500,
+    "headboard": 1000
+  },
+  "limits": {
+    "size": {
+      "options": [
+        "custom",
+        "single",
+        "double",
+        "queen",
+        "king"
+      ]
+    },
+    "width": {
+      "min": 900,
+      "max": 2000,
+      "step": 50
+    },
+    "depth": {
+      "min": 1850,
+      "max": 2300,
+      "step": 10
+    },
+    "height": {
+      "min": 350,
+      "max": 650,
+      "step": 10
+    },
+    "headboard": {
+      "min": 700,
+      "max": 1400,
+      "step": 10
+    }
+  },
+  "symbol2d": [
+    {
+      "name": "frame",
+      "shape": "rect",
+      "at": [
+        "0",
+        "0"
+      ],
+      "size": [
+        "(size == 'single' ? 955 : size == 'double' ? 1260 : size == 'queen' ? 1565 : size == 'king' ? 1870 : width)",
+        "(size == 'single' || size == 'double' ? 2025 : size == 'queen' || size == 'king' ? 2100 : depth)"
+      ],
+      "style": "fill",
+      "slot": "fabric"
+    },
+    {
+      "name": "headboard",
+      "shape": "line",
+      "from": [
+        "-(size == 'single' ? 955 : size == 'double' ? 1260 : size == 'queen' ? 1565 : size == 'king' ? 1870 : width) / 2",
+        "-(size == 'single' || size == 'double' ? 2025 : size == 'queen' || size == 'king' ? 2100 : depth) / 2 + 60"
+      ],
+      "to": [
+        "(size == 'single' ? 955 : size == 'double' ? 1260 : size == 'queen' ? 1565 : size == 'king' ? 1870 : width) / 2",
+        "-(size == 'single' || size == 'double' ? 2025 : size == 'queen' || size == 'king' ? 2100 : depth) / 2 + 60"
+      ]
+    },
+    {
+      "name": "pillows",
+      "shape": "rect",
+      "count": "(size == 'single' ? 955 : size == 'double' ? 1260 : size == 'queen' ? 1565 : size == 'king' ? 1870 : width) >= 1300 ? 2 : 1",
+      "at": [
+        "-(size == 'single' ? 955 : size == 'double' ? 1260 : size == 'queen' ? 1565 : size == 'king' ? 1870 : width) / 2 + (i + 0.5) * (size == 'single' ? 955 : size == 'double' ? 1260 : size == 'queen' ? 1565 : size == 'king' ? 1870 : width) / n",
+        "-(size == 'single' || size == 'double' ? 2025 : size == 'queen' || size == 'king' ? 2100 : depth) / 2 + 260"
+      ],
+      "size": [
+        "(size == 'single' ? 955 : size == 'double' ? 1260 : size == 'queen' ? 1565 : size == 'king' ? 1870 : width) / n - 120",
+        "300"
+      ],
+      "radius": "60",
+      "style": "thin"
+    },
+    {
+      "name": "turn-down",
+      "shape": "line",
+      "from": [
+        "-(size == 'single' ? 955 : size == 'double' ? 1260 : size == 'queen' ? 1565 : size == 'king' ? 1870 : width) / 2 + 20",
+        "-(size == 'single' || size == 'double' ? 2025 : size == 'queen' || size == 'king' ? 2100 : depth) / 2 + 650"
+      ],
+      "to": [
+        "(size == 'single' ? 955 : size == 'double' ? 1260 : size == 'queen' ? 1565 : size == 'king' ? 1870 : width) / 2 - 20",
+        "-(size == 'single' || size == 'double' ? 2025 : size == 'queen' || size == 'king' ? 2100 : depth) / 2 + 650"
+      ],
+      "style": "thin"
+    }
+  ],
+  "primitive3d": [
+    {
+      "name": "base",
+      "shape": "box",
+      "at": [
+        "0",
+        "30",
+        "0"
+      ],
+      "size": [
+        "(size == 'single' ? 955 : size == 'double' ? 1260 : size == 'queen' ? 1565 : size == 'king' ? 1870 : width)",
+        "(size == 'single' || size == 'double' ? 2025 : size == 'queen' || size == 'king' ? 2100 : depth) - 60",
+        "height - 200"
+      ],
+      "slot": "frame"
+    },
+    {
+      "name": "headboard",
+      "shape": "box",
+      "at": [
+        "0",
+        "-(size == 'single' || size == 'double' ? 2025 : size == 'queen' || size == 'king' ? 2100 : depth) / 2 + 30",
+        "0"
+      ],
+      "size": [
+        "(size == 'single' ? 955 : size == 'double' ? 1260 : size == 'queen' ? 1565 : size == 'king' ? 1870 : width)",
+        "60",
+        "headboard"
+      ],
+      "slot": "fabric"
+    },
+    {
+      "name": "mattress",
+      "shape": "box",
+      "at": [
+        "0",
+        "40",
+        "height - 200"
+      ],
+      "size": [
+        "(size == 'single' ? 955 : size == 'double' ? 1260 : size == 'queen' ? 1565 : size == 'king' ? 1870 : width) - 40",
+        "(size == 'single' || size == 'double' ? 2025 : size == 'queen' || size == 'king' ? 2100 : depth) - 120",
+        "200"
+      ],
+      "slot": "mattress"
+    },
+    {
+      "name": "pillows",
+      "shape": "box",
+      "count": "(size == 'single' ? 955 : size == 'double' ? 1260 : size == 'queen' ? 1565 : size == 'king' ? 1870 : width) >= 1300 ? 2 : 1",
+      "at": [
+        "-(size == 'single' ? 955 : size == 'double' ? 1260 : size == 'queen' ? 1565 : size == 'king' ? 1870 : width) / 2 + (i + 0.5) * (size == 'single' ? 955 : size == 'double' ? 1260 : size == 'queen' ? 1565 : size == 'king' ? 1870 : width) / n",
+        "-(size == 'single' || size == 'double' ? 2025 : size == 'queen' || size == 'king' ? 2100 : depth) / 2 + 260",
+        "height"
+      ],
+      "size": [
+        "(size == 'single' ? 955 : size == 'double' ? 1260 : size == 'queen' ? 1565 : size == 'king' ? 1870 : width) / n - 120",
+        "300",
+        "120"
+      ],
+      "slot": "mattress"
+    }
+  ]
+}

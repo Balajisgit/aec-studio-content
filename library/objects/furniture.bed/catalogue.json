@@ -16,6 +16,10 @@
   "single",
   "king",
   "queen",
-  "cot"
+  "cot",
+  "single bed",
+  "double bed",
+  "queen bed",
+  "king bed"
  ]
 }

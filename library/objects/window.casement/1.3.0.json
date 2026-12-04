@@ -1,0 +1,235 @@
+{
+  "id": "window.casement@1.3.0",
+  "name": "Window",
+  "contract": "window.casement",
+  "kind": "window",
+  "behaves": [
+    "opening"
+  ],
+  "on": "segment",
+  "about": "A window filling its line between its sill and head, by its type: casement (hinged shutters), sliding (two panes passing each other), fixed (one pane), louvre (slats) or ventilator (a small louvred opening set high: give it its own height and sill, about 450 high at a 2100 sill). grill: a metal grill on its left face. An RCC lintel over it, lintel deep (0: none); the wall it stands in carries on below and above. One Window with choices, in place of look-alikes (R228).",
+  "length": {
+    "default": 1200,
+    "min": 300,
+    "max": 4000
+  },
+  "params": {
+    "height": 1200,
+    "sill": 900,
+    "type": "casement",
+    "grill": false,
+    "lintel": 150,
+    "align": "centre"
+  },
+  "limits": {
+    "height": {
+      "min": 300,
+      "max": 3000,
+      "step": 50
+    },
+    "sill": {
+      "min": 0,
+      "max": 2400,
+      "step": 50
+    },
+    "type": {
+      "options": [
+        "casement",
+        "sliding",
+        "fixed",
+        "louvre",
+        "ventilator"
+      ]
+    },
+    "lintel": {
+      "min": 0,
+      "max": 450,
+      "step": 25
+    },
+    "align": {
+      "options": [
+        "centre",
+        "left",
+        "right"
+      ]
+    }
+  },
+  "symbol2d": [
+    {
+      "name": "frame",
+      "shape": "rect",
+      "style": "thin",
+      "at": [
+        "0",
+        "0"
+      ],
+      "size": [
+        "length",
+        "host_thickness > 0 ? host_thickness : 100"
+      ]
+    },
+    {
+      "name": "glass",
+      "shape": "line",
+      "from": [
+        "-length / 2",
+        "align == 'left' ? max(0, (host_thickness - 20) / 2) : align == 'right' ? -max(0, (host_thickness - 20) / 2) : 0"
+      ],
+      "to": [
+        "length / 2",
+        "align == 'left' ? max(0, (host_thickness - 20) / 2) : align == 'right' ? -max(0, (host_thickness - 20) / 2) : 0"
+      ],
+      "when": "type == 'casement' || type == 'fixed'"
+    },
+    {
+      "name": "mullion",
+      "shape": "line",
+      "style": "thin",
+      "when": "type == 'casement' && length >= 900",
+      "from": [
+        "0",
+        "(align == 'left' ? max(0, (host_thickness - 20) / 2) : align == 'right' ? -max(0, (host_thickness - 20) / 2) : 0) - 25"
+      ],
+      "to": [
+        "0",
+        "(align == 'left' ? max(0, (host_thickness - 20) / 2) : align == 'right' ? -max(0, (host_thickness - 20) / 2) : 0) + 25"
+      ]
+    },
+    {
+      "name": "pane at the start",
+      "shape": "line",
+      "when": "type == 'sliding'",
+      "from": [
+        "-length / 2",
+        "(align == 'left' ? max(0, (host_thickness - 20) / 2) : align == 'right' ? -max(0, (host_thickness - 20) / 2) : 0) + 12"
+      ],
+      "to": [
+        "40",
+        "(align == 'left' ? max(0, (host_thickness - 20) / 2) : align == 'right' ? -max(0, (host_thickness - 20) / 2) : 0) + 12"
+      ]
+    },
+    {
+      "name": "pane at the end",
+      "shape": "line",
+      "when": "type == 'sliding'",
+      "from": [
+        "-40",
+        "(align == 'left' ? max(0, (host_thickness - 20) / 2) : align == 'right' ? -max(0, (host_thickness - 20) / 2) : 0) - 12"
+      ],
+      "to": [
+        "length / 2",
+        "(align == 'left' ? max(0, (host_thickness - 20) / 2) : align == 'right' ? -max(0, (host_thickness - 20) / 2) : 0) - 12"
+      ]
+    },
+    {
+      "name": "slats",
+      "shape": "line",
+      "style": "thin",
+      "when": "(type == 'louvre' || type == 'ventilator')",
+      "count": "max(2, floor(length / 150))",
+      "from": [
+        "-length / 2 + (i + 0.5) * length / n - 30",
+        "(align == 'left' ? max(0, (host_thickness - 20) / 2) : align == 'right' ? -max(0, (host_thickness - 20) / 2) : 0) - 25"
+      ],
+      "to": [
+        "-length / 2 + (i + 0.5) * length / n + 30",
+        "(align == 'left' ? max(0, (host_thickness - 20) / 2) : align == 'right' ? -max(0, (host_thickness - 20) / 2) : 0) + 25"
+      ]
+    },
+    {
+      "name": "grill",
+      "shape": "line",
+      "style": "hidden",
+      "when": "grill",
+      "from": [
+        "-length / 2",
+        "(host_thickness > 0 ? host_thickness : 100) / 2 - 15"
+      ],
+      "to": [
+        "length / 2",
+        "(host_thickness > 0 ? host_thickness : 100) / 2 - 15"
+      ]
+    }
+  ],
+  "primitive3d": [
+    {
+      "name": "glass",
+      "shape": "box",
+      "slot": "glass",
+      "at": [
+        "0",
+        "align == 'left' ? max(0, (host_thickness - 20) / 2) : align == 'right' ? -max(0, (host_thickness - 20) / 2) : 0",
+        "sill"
+      ],
+      "size": [
+        "length",
+        "20",
+        "height"
+      ]
+    },
+    {
+      "name": "grill",
+      "shape": "box",
+      "slot": "metal",
+      "when": "grill",
+      "at": [
+        "0",
+        "(host_thickness > 0 ? host_thickness : 100) / 2 - 15",
+        "sill"
+      ],
+      "size": [
+        "length",
+        "10",
+        "height"
+      ]
+    },
+    {
+      "name": "wall below",
+      "shape": "box",
+      "slot": "host",
+      "when": "host_thickness > 0 && sill > 0",
+      "at": [
+        "0",
+        "0",
+        "0"
+      ],
+      "size": [
+        "length",
+        "host_thickness",
+        "sill"
+      ]
+    },
+    {
+      "name": "lintel",
+      "shape": "box",
+      "slot": "concrete",
+      "when": "lintel > 0 && host_thickness > 0",
+      "at": [
+        "0",
+        "0",
+        "sill + height"
+      ],
+      "size": [
+        "length",
+        "host_thickness",
+        "lintel"
+      ]
+    },
+    {
+      "name": "wall above",
+      "shape": "box",
+      "slot": "host",
+      "when": "host_thickness > 0 && host_height > sill + height + lintel",
+      "at": [
+        "0",
+        "0",
+        "sill + height + lintel"
+      ],
+      "size": [
+        "length",
+        "host_thickness",
+        "host_height - sill - height - lintel"
+      ]
+    }
+  ]
+}

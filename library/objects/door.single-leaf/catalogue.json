@@ -1,6 +1,6 @@
 {
  "catalogue": 1,
- "line": "A hinged timber door",
+ "line": "Single, double, sliding or folding; timber or glass",
  "uses": [],
  "typology": [
   "villa",
@@ -15,10 +15,19 @@
   "bedroom door",
   "wooden door",
   "flush door",
-  "panel door"
+  "panel door",
+  "double door",
+  "sliding door",
+  "folding door",
+  "french door",
+  "french window",
+  "pooja door",
+  "glass door",
+  "toilet door"
  ],
  "labels": [
   "D",
-  "MD"
+  "MD",
+  "PD"
  ]
 }
