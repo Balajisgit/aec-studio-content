@@ -91,7 +91,7 @@ _The open requests (requests/ in the content repository)._
 **The Library**
 - R1 · Propose test1's WC and basin to the Library when wanted · from project test1
 - R199 · A room line with no wall: an open kitchen or a living-dining edge · from project Residence – house pack 1
-- R228 · Library organisation: drawing labels and other names, variants, size presets, placement rules and room sets
+- R228 · Library organisation: drawing labels and other names, variants, size presets, placement rules and room sets (in aec-studio#222)
 
 **A setting**
 - R8 · Optional: COPY_DIR=D:\aec in .env for the folder copy
