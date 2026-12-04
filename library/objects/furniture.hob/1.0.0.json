@@ -1,0 +1,96 @@
+{
+  "id": "furniture.hob@1.0.0",
+  "name": "Hob",
+  "contract": "furniture.hob",
+  "kind": "furniture",
+  "behaves": [
+    "stands-on"
+  ],
+  "about": "A cooking hob with two to four burners. It stands on another Object at a point (a kitchen counter, a table): it starts at the top of what it stands on by itself and moves, turns and goes with it; base lifts it further (0: straight on it).",
+  "params": {
+    "width": 600,
+    "depth": 520,
+    "burners": 4,
+    "base": 0
+  },
+  "limits": {
+    "width": {
+      "min": 300,
+      "max": 900,
+      "step": 10
+    },
+    "depth": {
+      "min": 350,
+      "max": 600,
+      "step": 10
+    },
+    "burners": {
+      "min": 2,
+      "max": 4,
+      "step": 1
+    },
+    "base": {
+      "min": 0,
+      "max": 1200,
+      "step": 10
+    }
+  },
+  "symbol2d": [
+    {
+      "name": "hob",
+      "shape": "rect",
+      "at": [
+        "0",
+        "0"
+      ],
+      "size": [
+        "width",
+        "depth"
+      ],
+      "style": "outline"
+    },
+    {
+      "name": "burners",
+      "shape": "circle",
+      "count": "burners",
+      "at": [
+        "-width / 2 + (i % 2 + 0.5) * width / 2",
+        "(burners <= 2 ? 0 : (i < 2 ? -1 : 1) * depth / 4)"
+      ],
+      "r": "min(width, depth) / 6",
+      "style": "thin"
+    }
+  ],
+  "primitive3d": [
+    {
+      "name": "hob",
+      "shape": "box",
+      "at": [
+        "0",
+        "0",
+        "base"
+      ],
+      "size": [
+        "width",
+        "depth",
+        "50"
+      ],
+      "slot": "metal"
+    },
+    {
+      "name": "burners",
+      "shape": "cylinder",
+      "count": "burners",
+      "at": [
+        "-width / 2 + (i % 2 + 0.5) * width / 2",
+        "(burners <= 2 ? 0 : (i < 2 ? -1 : 1) * depth / 4)",
+        "base + 50"
+      ],
+      "size": [
+        "min(width, depth) / 3",
+        "20"
+      ],
+      "slot": "metal"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+ "catalogue": 1,
+ "line": "Stands on a counter, 2 to 4 burners",
+ "uses": [
+  "kitchen",
+  "pantry"
+ ],
+ "typology": [
+  "villa"
+ ],
+ "ifc": "IfcFurniture",
+ "keywords": [
+  "hob",
+  "stove",
+  "cooktop",
+  "gas stove",
+  "burner"
+ ]
+}
