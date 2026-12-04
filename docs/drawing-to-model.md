@@ -1,10 +1,10 @@
 ---
-title: Tracing a drawing into a model, and the ways to fix what goes wrong (for the platform)
+title: Drawing to model: the tracing method, how to fix what goes wrong, and how the Library should be organised (for the platform)
 audience: platform
 order: 3
-about: How a drawn floor plan becomes a model fast and exactly (plan file, Library lookup, script), what was learned on four test houses, and the methods for fixing speed, accuracy and Library placement.
+about: How a drawn floor plan becomes a model fast and exactly (plan file, Library lookup, script), what was learned on four test houses, the methods for fixing speed, accuracy and Library placement, and how organising the Library helps all three.
 ---
-# Tracing a drawing into a model, and the ways to fix what goes wrong
+# Drawing to model: the tracing method, how to fix what goes wrong, and how the Library should be organised
 
 For BuilderPluss's own people and for Claude or Innowa doing the work. It records what was learned in session 60 (December 2026) on the freestyle checks:
 - how a drawn plan (an image or a PDF) becomes a model in about five minutes;
@@ -99,7 +99,34 @@ Which methods to reach for first:
 
 **Rule of thumb:** fix a bug where it starts. A wrong swing is missing input (method 1) that the script should turn into settings (method 2). It is not something to correct by hand after placing. Every bug fixed also becomes a test (method 9), so it cannot come back.
 
-## 4. Bugs seen on freestyle check new 4, and the fixes for them
+## 4. Library organisation
+
+Method 4 has two halves:
+- **what** is in the Library: new items and kits;
+- **how it is organised:** names, variants, presets, placement rules, sets.
+
+The organisation multiplies the other methods:
+- Names make `library_find` sharper.
+- Placement rules let the script stand an item right without more detail in the plan file.
+- Room sets shorten the plan file.
+- The list of misses tells the Library batch what to make first.
+
+| # | Library organisation | What it adds | Speed | Accuracy | Placement |
+|---|---|---|---|---|---|
+| 1 | **Drawing labels and other names on each item** (D, MD, PD, W, V, LW, FR, MG; pooja/puja, ventilator/louvre, sit-out, loft) | `library_find` matches the drawing's own labels; fewer "some words" guesses | ✓ | ✓✓ | ✓✓ |
+| 2 | **One item with variants, not many look-alikes** (one door: single, double, sliding, French; one window: casement, sliding, louvre) | Fewer misses; changing a variant is a setting, not a swap | ✓ | ✓ | ✓✓ |
+| 3 | **Standard sizes as presets** (beds: single, double, queen, king; doors 750, 900, 1000, 1200) within real-world ranges | The drawing's size fits without being forced up | — | ✓✓ | ✓ |
+| 4 | **Placement rules in the item** (back to a wall, which way it faces, clearance, a door's hinge side, whether it can be mirrored) | The script stands items against the nearest wall, facing the right way, with no guessed rotations | ✓ | ✓✓ | ✓✓ |
+| 5 | **Room sets** (toilet: WC, basin, faucet; master bedroom: bed, bedside tables, wardrobe; kitchen L-run; living set; theatre set) | One line in the plan file places a room's whole set, already arranged | ✓✓ | ✓ | ✓✓ |
+| 6 | **Regional kits by building kind** (the usual Indian house: openings, pooja unit, loft, sump, overhead tank, compound wall, gate, portico post) | The drawing's whole vocabulary is in the Library before tracing starts | ✓ | ✓ | ✓✓ |
+| 7 | **Links between items and room uses** (partly there) | `library_find` ranks by the room an item is in: a counter in the kitchen, a console in the hall | ✓ | ✓ | ✓ |
+| 8 | **Plan symbols drawn the way drawings usually draw them** | The model's plan reads like the drawing, so the visual check is quicker | — | ✓ | — |
+| 9 | **A list of misses, kept automatically** | Every "none" from a trace goes onto the Library's to-do list, and the commonest gaps are filled first | — | — | ✓✓ |
+| 10 | **Stable ids and versions** (there) | Old plan files keep working when items get new versions | ✓ | ✓ | — |
+
+The biggest gains for the least work are drawing labels and other names (1), placement rules (4) and room sets (5). Together they would have caught most of the misses and wrong turns on freestyle check new 4.
+
+## 5. Bugs seen on freestyle check new 4, and the fixes for them
 
 | Bug | Fix | Methods | Where | Size |
 |---|---|---|---|---|
@@ -120,7 +147,7 @@ Order to build in:
 4. the Library batch and the size ranges;
 5. name placement and the overlay.
 
-## 5. Other bugs still open from the freestyle checks
+## 6. Other bugs still open from the freestyle checks
 
 - A stair's opening in the floor above adds two loose lines, and its outline can form a space that gets walls.
 - The opening is not redone when a stair is replaced.
