@@ -6,5 +6,9 @@
  "keywords": [
   "sink",
   "kitchen sink"
- ]
+ ],
+ "stands": {
+  "against": "wall",
+  "back": "+y"
+ }
 }
