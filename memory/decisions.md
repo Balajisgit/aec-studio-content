@@ -226,3 +226,8 @@ Every decision, newest last, with the session it was made in.
 - **2026-12-04 · Session 60** — Owner: "Merge 115 and 114 and build 220", "Merge 116 and build next in the order", "merge 215 and 216" "Go".
 - **2026-12-04 · Session 60** — Owner on the docs: "add a doc abt these methods in the app/factory content for future ref", "Give a spl and separate plan for lib and firm things", "ur suggestion" (separate docs).
 - **2026-12-04 · Session 61** — Owner: "build order?", then "wrap up again with a note of starting the build order and then start building all".
+- **2026-12-04 · Session 62** — Owner: "merge and continue building" (aec-studio-content#118, aec-studio#217, #218), then "Merge" (aec-studio#219, aec-studio-content#119, aec-studio#220).
+- **2026-12-04 · Session 62** — Owner: "Round 2 start", then "Yes to all" to the Library audit's six questions: one Door and one Window with choices; retire the five older room finishes; move the fridge, showers and lights to their right kinds; widen the limits; leave the office merges for later; the missing list as it is.
+- **2026-12-04 · Session 62** — Owner: "Merge and continue" (aec-studio#221, aec-studio-content#120, #121), then "merge for content#122 and continue for the missing items".
+- **2026-12-04 · Session 62** — Owner: "Merge and continue" (aec-studio-content#123, then #124), then "Merge in order and continue" (aec-studio#222, aec-studio-content#125).
+- **2026-12-04 · Session 62** — Owner: "Merge and continue" (aec-studio#223, #224), then "Merge and wrap up" (aec-studio#225, aec-studio-content#126).

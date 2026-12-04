@@ -1,6 +1,6 @@
 # Briefing
 
-_Generated from memory/core.md and memory/sessions/; do not edit by hand. Next session: 62._
+_Generated from memory/core.md and memory/sessions/; do not edit by hand. Next session: 63._
 
 ## What this is
 
@@ -37,6 +37,12 @@ A template names a Typology (uses, sizes, ratios, measures; a variant extends a 
 ## The kernel (mesh-light)
 
 The model stores intent, never triangles: nodes, segments (walls and others), openings on a segment at a station in mm, spaces as cycles of segments, Placements at a level, a segment or a node, analytical primitives, rare escapes. Integer mm, snap 5 mm, nothing stores a coordinate it can derive, provenance on every element, GlobalIds as uuid5 in IFC's form. Invariants I1–I11 run after every operation; a step that adds a failure is refused. Exchange format `model.json`, schema 2.0 (`kernel/model.schema.json`). JavaScript kernel; a Python helper comes later for IFC export. The kernel works each Object out from its own parameters only and holds no design rules (Session 51): how Objects stand on one another (relationships), the checks on a design, a plot's setbacks (an Object) and level naming are in the content, applied by the Studio.
+
+## Drawing to model (sessions 60 to 62)
+
+- **The route:** Claude or Innowa reads a drawing into a short plan file (skill `trace-a-drawing`), looks every Object up in one call (`library_find`: labels like D, MD, W, V and whole words only), the script `trace-plan` builds it with no tokens, and the owner picks it. Claude reads and judges; scripts build; the owner approves. The method is `docs/drawing-to-model.md`; the Library's side is `docs/library-plan.md` and `docs/library-audit.md`.
+- **Kept right by tests:** traced drawings are test cases (`checks/drawings/`, replayed by `checks/validate.js`); the Library learns its gaps from use (`library_misses`).
+- **One Object with choices, not look-alikes:** the Door and the Window carry a `type`, the bed a `size`, the sofa and kitchen counter a `return`; a card says an Object's `labels` and how it `stands`.
 
 ## How changes happen
 
@@ -101,6 +107,30 @@ _The open requests (requests/ in the content repository)._
 - R9 · Fix or confirm the example model's P1 parameters; clean up the old app's runs/ helper files
 
 ## Recent sessions
+
+### Session 62 · 2026-12-04 · The build order built: tracing rounds 1 and 3, the Library audit and its rebuild (R223-R231, R233, R236, R238)
+Most of the build order for R223 to R238 was built and merged at the owner's word: nine app and nine content pull requests. The trace-plan script now sets door swings, places stairs by their start, stands furniture against walls and places room sets. The Library was audited and rebuilt for house drawings: right answers on 92 names went from 44 to 90.
+
+Done:
+- Round 1 (content#118): trace-plan 1.1.0 sets door swings from the room a door opens into (R223) and checks counts and sizes against the drawing (R225); skill trace-a-drawing; the 15 x 50 ft house kept as a replayed drawing in checks/validate.js (R226); Innowa's instructions (R235).
+- R233, first half (aec-studio#217): a plan with a candidates script followed by a confirm instead of a pick is refused before it runs. R238 (aec-studio#218): a long edit step answers short; the traced house went from 49 KB to 3 KB.
+- R224 (aec-studio#219, content#119): mirror: true flips any Object at a point, with a Mirrored tick on the canvas; trace-plan 1.2.0 places a stair by its start, the way up and its turn.
+- R236 (aec-studio#220): a stair's opening goes in the slab over the stair, as lines that form no space, and follows the stair; the two loose lines were reproduced on the house and are cleaned up at a project's next step.
+- The Library audit (content#120, docs/library-audit.md): 80 Objects and 5 Layouts; of 92 names from a house drawing, 44 found right, 12 "all words" but wrong, 18 near, 18 none.
+- R228 names and labels (aec-studio#221, content#121): library_find matches a label (D, MD, W, FR) only to labels on cards and words only as whole words of an Object's own names; misleading other names taken out.
+- Variants (content#122): door.single-leaf 1.3.0 "Door" (single, double, sliding, folding; timber or glass), window.casement 1.3.0 "Window" (casement, sliding, fixed, louvre, ventilator; grill), bed sizes from 1850 long, wardrobe to 3600.
+- R227 (content#123): sixteen Objects: bedside table, dressing table, console table, floor lamp, rug, pooja unit, washing machine, Indian WC, shoe rack, swing seat, planter, crockery unit, AC unit, compound wall, sump, loft.
+- content#124: a return makes the sofa and the kitchen counter an L; one Shower (cubicle or screen); a hob; room sets Toilet set, Dining for 6, Master bedroom.
+- R228 placement rules (aec-studio#222, content#125): scripts are given each Object's limits and how it stands, and the room sets; trace-plan 1.3.0 stands furniture with its back to a wall, places a room set by one line and lists a size that does not fit.
+- R229 (aec-studio#223): what the lookup does not find is kept and listed (library_misses, the Library's dashboard). R230 (aec-studio#224): a room's name is drawn clear of walls and furniture; the test house's sheet C-02 approved with it.
+- R231, first half (aec-studio#225, content#126): underlay_put lays the traced drawing under a level by two known points, so the owner sees the model over it when he picks.
+
+Decided:
+- Owner: "merge and continue building" (content#118, aec-studio#217, #218), then "Merge" (aec-studio#219, content#119, aec-studio#220).
+- Owner: "Round 2 start", then "Yes to all" to the audit's six questions: one Door and one Window with choices; retire the five older room finishes; move the fridge, showers and lights to their right kinds; widen the limits; leave the office merges for later; the missing list as it is.
+- Owner: "Merge and continue" (aec-studio#221, content#120, #121), then "merge for content#122 and continue for the missing items".
+- Owner: "Merge and continue" (content#123, then content#124), then "Merge in order and continue" (aec-studio#222, content#125).
+- Owner: "Merge and continue" (aec-studio#223, #224), then "Merge and wrap up" (aec-studio#225, content#126).
 
 ### Session 61 · 2026-12-04 · The build order for R223-R238 starts: all four rounds, Round 1 first
 Context was loaded and the build order agreed in session 60 was read back to the owner. He asked for it to be noted as started and for all of it to be built, round by round. Nothing was built in this session; the building is the next session's work.
@@ -172,25 +202,9 @@ Decided:
 - Owner on tool fixes and long work (sorted chats, task lists): "good to go".
 - Owner: "ok" (R215 order A–D), "merge" (content#111), "merge" (aec-studio#210), "build all", then "Merge" (aec-studio#211, content#112).
 
-### Session 57 · 2026-12-03 · The form maker (R213): forms made on a screen, checked, seen on a phone on a real project, drafted by Claude, saved or proposed
-Forms are made and changed in the Library, not in JSON: what they record, how they look when shared and what they can do, checked as they are made and seen on a phone on a real project. Claude drafts one from words. A firm's own are saved by its owner and admins; BuilderPluss's are proposed as pull requests. Merged at the owner's word.
-
-Done:
-- Loaded context; discussed the form maker: where it lives, its steps, who saves, how BuilderPluss's own forms reach every firm.
-- R213 noted with the owner's answers, then built (aec-studio#209, content#110): Library, Forms (a tile; Change and + New form on a project's Forms tab), the maker (draft from words or a copy; fields, options and colours, markers; layouts, tabs, blocks; sharing), the firm's look.
-- Checked as it is made with the version it would be (new 1.0.0; fields changed: minor; else patch); a phone frame shows the real shared page on a real project, a preview that records nothing.
-- Saving by the firm's owner and admins: the firm's own online; on a PC or BuilderPluss's own firm, proposed (proposals/forms/, proposals/looks/), which the content's proposals Action turns into a pull request.
-- 654 tests pass on main. Online, the Studio picks it up by itself.
-- Discussed what a form can do with the model (read it into fields, decide by rule, one record per thing, draw on the plan, propose changes, start work) and a status page for a PM (Status, Activity, Ask blocks; several projects): answers awaited.
-
-Decided:
-- Owner on who makes forms: "1. owner and admins".
-- Owner on BuilderPluss's own forms: "2. explain", then "A" (proposed: a pull request only the owner merges, as Library proposals; a firm may offer its own the same way).
-- Owner on the preview: "3. real proj"; on Claude drafting from words: "4. yes".
-- Owner: "build r213", then "merge".
-
 ## Earlier sessions
 
+- **57** · 2026-12-03 · The form maker (R213): forms made on a screen, checked, seen on a phone on a real project, drafted by Claude, saved or proposed — Forms are made and changed in the Library, not in JSON: what they record, how they look when shared and what they can do, checked as they are made and seen on a phone on a real project. Claude drafts one from words. A firm's own are saved by its owner and admins; BuilderPluss's are proposed as pull requests. Merged at the owner's word.
 - **56** · 2026-12-03 · Locks and record history (R197), shared pages (R204–R208) become Forms (R209), the online Studio loads faster (R211) — A design option can be locked, and the As built copy is kept from site records only. People outside the app work in a project through a shared Form: its fields and its layouts, by a link or by sign-in, with exactly what it can do. Fixes made shared links open online and the Studio load faster. All merged at the owner's word.
 - **55** · 2026-12-01 · As-built work from first principles: grid lines (R180), beams column to column (R181), add-ons (R182), Site photos (R183), fittings (R184), reports (R185), playbooks (R186), IFC export (R46) — A hotel's model browser page started the question of bringing a planned model to as built. The build order was agreed and built in one day: grid lines, beams column to column, add-ons with Site photos as the first, fitting Objects, the compare and as-built scripts, the As built and Living model playbooks, and IFC export. All merged at the owner's word.
 - **54** · 2026-12-01 · Drawing by hand with no model defaults (R177), the canvas panels tidied, Measure and Calibrate on the tool bar and the drawing scale chip (R178) — Questions on where units and wall justify live showed gaps when drawing by hand, so units, scale and walls from the Library came to projects with no template. The canvas panels were tidied: folded groups, actions under the name. Measure and Calibrate joined the tool bar, with a kernel scale step and the drawing scale as a chip. All merged at the owner's word.
