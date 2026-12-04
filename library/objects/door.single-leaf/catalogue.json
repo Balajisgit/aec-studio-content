@@ -10,6 +10,15 @@
  "keywords": [
   "door",
   "hinged",
-  "timber"
+  "timber",
+  "main door",
+  "bedroom door",
+  "wooden door",
+  "flush door",
+  "panel door"
+ ],
+ "labels": [
+  "D",
+  "MD"
  ]
 }

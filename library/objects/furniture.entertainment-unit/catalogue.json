@@ -1,6 +1,6 @@
 {
  "catalogue": 1,
- "line": "Low TV console",
+ "line": "Low TV unit",
  "uses": [
   "living",
   "family-lounge"
@@ -11,7 +11,8 @@
  "ifc": "IfcFurniture",
  "keywords": [
   "tv unit",
-  "media console",
-  "entertainment"
+  "entertainment",
+  "media unit",
+  "tv cabinet"
  ]
 }

@@ -14,5 +14,8 @@
   "fridge",
   "refrigerator",
   "appliance"
+ ],
+ "labels": [
+  "FR"
  ]
 }
