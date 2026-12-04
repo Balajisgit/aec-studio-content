@@ -55,13 +55,16 @@ One JSON object, in drawing terms: mm, x across, y up, the origin at the plot's 
     "walls":    [{ "pts": [[x, y], …], "closed": true, "as": "W" }, { "pts": […] }],        no "as": a bare line
     "openings": [{ "at": [x, y], "width": 900, "as": "D", "opensInto": "Bedroom", "hingeAt": [x, y] }, …],
     "spaces":   [{ "name": "Bedroom", "use": "bedroom", "at": [x, y], "size": [3050, 3810] }, { …, "void": true }],
-    "items":    [{ "as": "BED", "at": [x, y], "rotation": 90, "params": { … } }],
+    "items":    [{ "as": "BED", "at": [x, y], "rotation": 90, "params": { … } },
+                 { "as": "STAIR", "start": [x, y], "up": "north", "turn": "left", "params": { "width": 900, "gap": 100, "going": 250, "landing": 1000, "steps": 18, "rise": 3000 } }],
     "counts":   { "doors": 6, "windows": 8, "items": 14 },
     "dims":     [{ "a": [x, y], "b": [x, y], "is": 3050 }] }] }
 ```
 
 - **Walls** are runs of points along centre lines. Where two rooms are open to each other (a living-dining edge, an arch), trace the line with no `as`: the rooms stay two spaces with nothing built between them.
 - **Openings** sit at a point on their wall, centred there, with their width. Every door says `opensInto` (the room's name exactly as in `spaces`, or `"outside"`); give `hingeAt` (any point nearer the hinge end) when the drawing shows which end. A sliding or folding door: `"swing": false`.
+- **Items** stand at a point (`at`: the item's middle) turned by `rotation` (degrees, counter-clockwise). `"mirror": true` flips an item left to right: a left-hand unit, an L-shaped sofa the other way round.
+- **Stairs** are given as the drawing shows them, not by their middle: `start` is the middle of the first step's front edge, `up` is the way the arrow points (`north`, `south`, `east`, `west`, degrees, or `[dx, dy]`), and for a dog-leg `turn` is the side the second flight comes back on, seen walking up (`left` or `right`). Give the stair's `params` (width, gap, going, landing, steps, rise) from the drawing. The script works out the point, the turn and the mirror.
 - **Spaces** are a name, a use and one point inside. Give `size` as written on the drawing. A stair well, a duct or a courtyard open to the sky above the lowest level is `"void": true`.
 - **Counts and dims** are what you counted and read in step 1, not what you ended up writing. They are how the script catches what you left out.
 
