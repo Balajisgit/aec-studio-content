@@ -92,7 +92,7 @@ _The open requests (requests/ in the content repository)._
 - R188 · Clash detection Script and an Issues add-on
 - R223 · Doors swing into the room the drawing shows: the plan file says which room each door opens into, trace-plan sets the hinge and swing (in aec-studio-content#118)
 - R225 · A skill for tracing a drawing (the symbol key), and trace-plan checks counts and sizes against the drawing (in aec-studio-content#118)
-- R235 · Innowa's instructions: drawing to model by plan file, library_find and trace-plan; the doc linked from the platform guide
+- R235 · Innowa's instructions: drawing to model by plan file, library_find and trace-plan; the doc linked from the platform guide (in aec-studio-content#118)
 
 **The Library**
 - R1 · Propose test1's WC and basin to the Library when wanted · from project test1
