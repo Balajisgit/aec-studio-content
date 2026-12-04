@@ -85,7 +85,7 @@ _The open requests (requests/ in the content repository)._
 - R231 · The drawing kept with the project and drawn under the plan at the place step; pictures saved to files by an upload link
 - R232 · A template in two parts that can be taken apart: its vocabulary (uses, rules) and its automatic building (walls, floors, slabs, parapets) (in aec-studio#226)
 - R233 · Thin playbooks: a plan's wiring checked before it runs; the how lives in scripts and skills (in aec-studio-content#127)
-- R234 · A lesson travels on to a rule and a test, not only text
+- R234 · A lesson travels on to a rule and a test, not only text (in aec-studio#227)
 
 **A pipeline**
 - R4 · Try Brief to Library on a real deck (planned)
