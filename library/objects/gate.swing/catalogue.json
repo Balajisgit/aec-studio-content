@@ -12,6 +12,13 @@
  "keywords": [
   "gate",
   "swing",
-  "boundary"
+  "boundary",
+  "main gate",
+  "entrance gate",
+  "compound gate"
+ ],
+ "labels": [
+  "MG",
+  "G"
  ]
 }

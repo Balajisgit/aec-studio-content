@@ -179,11 +179,11 @@ try { for (const c of readdirSync(join(root, "library", "origins"))) { const cd 
     if (o.via === "pipeline" && !o.pipeline) problems.push(`${rel}: a pipeline origin names the pipeline`);
   } } } catch (e) { if (e.code !== "ENOENT") problems.push(`library/origins: ${e.message}`); }
 // R114: the Library as a catalogue. library/objects/<contract>/catalogue.json is an entry's card (how people find it; not
-// versioned: an Object never changes, how it is found may): line, uses (template uses), typology, ifc, keywords.
+// versioned: an Object never changes, how it is found may): line, uses (template uses), typology, ifc, keywords (its other names), labels (the letters drawings put on it, R228).
 // library/tree.json is the browse tree: categories by what a thing is for, each listing its products (a contract, or
 // {name, line?, choices: [contracts]} shown as one product with choices); unlisted keeps entries out (the generic ones).
 // Every entry named is in the Library, and in one place only. The app reads the same rules (managers/library/catalogue.js).
-const CARD = ["catalogue", "line", "uses", "typology", "ifc", "keywords"], TYPOLOGIES = ["villa", "workplace"];
+const CARD = ["catalogue", "line", "uses", "typology", "ifc", "keywords", "labels"], TYPOLOGIES = ["villa", "workplace"];
 const contracts = (() => { try { return readdirSync(objDir).filter((c) => c !== ".gitkeep" && statSync(join(objDir, c)).isDirectory()); } catch { return []; } })();
 // R114 step 3: library/layouts/<contract>/<version>.json, several Objects arranged together (Objects only, each at a point):
 // {id, name, contract, about?, items: [{object: id@version, at: {x, y}, rotation?, z?, params?}]}; every Object it names is
@@ -214,6 +214,7 @@ for (const c of [...contracts, ...layouts]) { const rel = cardOf(c); if (!exists
   if (d.typology !== undefined && (!Array.isArray(d.typology) || d.typology.some((t) => !TYPOLOGIES.includes(t)))) problems.push(`${rel}: typology lists ${TYPOLOGIES.join(" or ")}`);
   if (d.ifc !== undefined && !/^Ifc[A-Z][A-Za-z]+$/.test(String(d.ifc))) problems.push(`${rel}: ifc is an IFC class, like IfcFurniture or IfcDoor`);
   if (d.keywords !== undefined && (!Array.isArray(d.keywords) || d.keywords.some((k) => typeof k !== "string" || !k.trim()))) problems.push(`${rel}: keywords lists words people search with`);
+  if (d.labels !== undefined && (!Array.isArray(d.labels) || d.labels.some((k) => typeof k !== "string" || !/^[A-Za-z]{1,4}$/.test(k)))) problems.push(`${rel}: labels lists the letters drawings put on it (D, MD, W: one to four letters; R228)`);
   for (const k of Object.keys(d)) if (!CARD.includes(k)) problems.push(`${rel}: ${k} is not something a card says`); }
 if (existsSync(join(root, "library", "tree.json"))) { let t = null; try { t = JSON.parse(readFileSync(join(root, "library", "tree.json"), "utf8")); } catch (e) { problems.push(`library/tree.json: not valid JSON (${e.message})`); }
   if (t) { const seen = new Map(), ids = new Set(), P = (m) => problems.push(`library/tree.json: ${m}`);

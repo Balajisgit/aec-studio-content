@@ -10,6 +10,11 @@
  "keywords": [
   "column",
   "pillar",
-  "rcc"
+  "rcc",
+  "post",
+  "portico post"
+ ],
+ "labels": [
+  "C"
  ]
 }
