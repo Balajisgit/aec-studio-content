@@ -22,5 +22,8 @@
   "god idols shelf",
   "idols shelf",
   "shrine"
- ]
+ ],
+ "stands": {
+  "against": "wall"
+ }
 }

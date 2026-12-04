@@ -17,5 +17,8 @@
  ],
  "labels": [
   "WM"
- ]
+ ],
+ "stands": {
+  "against": "wall"
+ }
 }

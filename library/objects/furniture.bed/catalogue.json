@@ -21,5 +21,8 @@
   "double bed",
   "queen bed",
   "king bed"
- ]
+ ],
+ "stands": {
+  "against": "wall"
+ }
 }
