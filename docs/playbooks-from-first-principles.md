@@ -10,6 +10,8 @@ A proposal written after a discussion with the owner (a claude.ai chat, 6 Dec 20
 
 - Owner: "need to overhaul the playbook from the first principle."
 - Owner, on giving scripts a proper place in the Studio as part of it: "yes".
+- Owner, on the words (outcome, proof, and Decision kept for a gate): "as u suggest".
+- Owner, on who a playbook is for: "innowa is going to use the playbooks - not projects - innowa runs logs in the project may hsow which playbook it used". So a playbook is not attached to a project and is not started.
 
 ## Where playbooks stand today
 
@@ -53,8 +55,10 @@ Beside an outcome a playbook may name the skills and scripts that usually help. 
 
 ## What changes for the owner
 
-- **A project says where it stands.** Open a project, pick the playbook it follows, and see each outcome as reached, not yet, or waiting for you. It is read from the model each time, so it is right after work by hand, in another chat, or on another PC.
-- **Innowa plans from what is not yet proved.** It reads the playbook as the job's goals, looks at which proofs fail, and proposes the next move. Nothing forces the order.
+- **A playbook is Innowa's, not a project's.** Innowa (or a Claude chat) reads the playbook that suits the ask. Nothing is attached to the project and nothing is started.
+- **Innowa plans from what is not yet proved.** It reads the playbook as the job's goals, runs the proofs on the project as it is now, and proposes the next move. Nothing forces the order, and work done by hand or in another chat counts, because the proofs read the model.
+- **The project's log says which playbook was used.** A step Innowa takes while working to a playbook carries its name and the outcome it was for, so the log and "Why is this here?" (R165) can show it.
+- **Asked "where does this stand?", Innowa answers from the proofs:** each outcome reached, not yet, or waiting for you.
 - **The owner's own work is a task, not a gate.** "Draw the floors" is an outcome with a proof (every level has rooms), shown as yours to do. A gate is kept for a real yes or no.
 - **Fewer, shorter playbooks.** A playbook that is one script and a pick, or one skill and a keep, stops being a playbook (see the audit).
 
@@ -114,7 +118,7 @@ Still to be written, because the freestyle route has none: an outcome list for *
 
 1. **This doc, corrected by the owner.**
 2. **Pages and Run for scripts and skills** (app). Useful by itself, and nothing else depends on the new format.
-3. **Proofs on the project** (app): checks that today read a run's draft read any project; a playbook's outcomes are shown on the project page as reached, not yet, waiting for you. Old playbooks still run as they do.
+3. **Proofs on the project** (app): checks that today read a run's draft read any project, through one tool Innowa calls with a playbook's name (each outcome: reached, not yet, waiting for the owner); a step taken to a playbook carries its name in the log. Old playbooks still run as they do.
 4. **House concept pack rewritten** (content) and tried on a real house, by hand and through a chat.
 5. **The other four written, the eleven retired** (content), each wrapper going only once its script or skill page stands in for it.
 6. **The old step-by-step run retired** (app), except where work runs with nobody watching (a plan, as R215 left it).
@@ -123,8 +127,5 @@ Each is its own pull request to main.
 
 ## For the owner to settle
 
-- **The words.** "Outcome" and "proof" are used here; Stage, Decision and Output are the words today. Keep "Decision" for a gate?
-- **Does a project follow one playbook or several?** A house would follow concept, then working drawings, then as built.
-- **Who may tick an outcome that has no proof yet** (some cannot be read from the model, such as "the site is recorded")? The owner only, or a project's lead?
-- **Is a playbook still started?** Or is it simply picked for a project, with nothing to start?
-- **Are the five the right five**, and is Views from a deck wanted now?
+- **Whose word proves an outcome the model cannot show** (such as "the site is recorded")?
+- **Are the five the right five**, and is Views from a deck written now or when such a job next runs?
