@@ -1,6 +1,6 @@
 # Briefing
 
-_Generated from memory/core.md and memory/sessions/; do not edit by hand. Next session: 64._
+_Generated from memory/core.md and memory/sessions/; do not edit by hand. Next session: 65._
 
 ## What this is
 
@@ -101,6 +101,22 @@ _The open requests (requests/ in the content repository)._
 
 ## Recent sessions
 
+### Session 64 · 2026-12-05 · R237 fixed and merged: the model defaults settle once within a step; a fifth freestyle check (20 x 40 ft house) traced into the Studio in one step
+R237, the last request of the build order R223 to R238, was reproduced on the kept 15 x 50 ft house, fixed and merged at the owner's word. A new drawing (a 20 x 40 ft two-floor house) was then traced with the trace-plan script through the connector: about 12 minutes to read it, 2 minutes and no tokens to build it in the Studio.
+
+Done:
+- R237 (aec-studio#229): the rounds of the model defaults, with the relationships inside them, are worked out on a copy and come back as the fewest steps that give the same model (netSteps); if the shorter list does not give exactly the same model, the rounds are kept as they ran.
+- Checked on the 15 x 50 ft house drawn one operation at a time on Villa 2.7.0: things touched more than once in a step went from 160 to 13 (a wall replaced by a parapet or railing on its line); the log holds 590 operations, not 744; the finished model is the same.
+- App tests: 706 of 706 pass (two new, r237-settle-once); GitHub's checks passed; about 3.5 ms more per step on that house.
+- Freestyle check new 5 (a 20 x 40 ft house, two floors), in a chat that reaches the Studio: one plan file, one run of trace-plan 1.3.0, one pick. 19 spaces, 56 walls and parapets, 25 doors and windows with all 10 swings set, 35 items, nothing unplaced, no rule broken.
+- The plan file was tried first on a local copy of the app with the same script and the Library as scripts get it (forScripts); the Studio's run then gave the same numbers. Three things were put right before it was sent: a hob's side, a sofa's direction, a stair's length.
+- The project's own notes (what was read into the drawing, what differs) are kept in the project, not here.
+
+Decided:
+- Owner: "Do this and then ll chk new plan" (R237), then "Merge" (aec-studio#229).
+- Owner: "Do this" (the 20 x 40 ft drawing), then "create this plan in studio using connector": taken as his OK to the plan and to placing it, with his words kept on both.
+- Owner: "Why not kept at studio": a plan that changes a project waits for his OK even after he asked for the work in the chat.
+
 ### Session 63 · 2026-12-04 · The build order finished: templates in two parts, lessons that become rules, playbook wiring checked (R231-R234); only R237 left
 The rest of the build order for R223 to R238 was built and merged at the owner's word, with the small gaps noted in session 62. Every request of the order is done except R237, which needs the Studio's log. The owner then asked to check a new plan; this chat cannot reach the Studio, so that check starts in a fresh chat.
 
@@ -172,25 +188,9 @@ Decided:
 - Owner: "Merge 115 and 114 and build 220", "Merge 116 and build next in the order", "merge 215 and 216" "Go".
 - Owner on the docs: "add a doc abt these methods in the app/factory content for future ref", "Give a spl and separate plan for lib and firm things", "ur suggestion" (separate docs).
 
-### Session 59 · 2026-12-03 · Room, floor and slab as separate Objects (R210), the plot in Layers (R212), and two fixes found on the way
-The two requests the owner noted in the app on the first house project were worked through. The plot is its own group in the canvas's Layers. Floors are their own kind of Library Object, placed by new constructions and templates, apart from the room and the slab. A room's floors no longer count a plot's setbacks. All merged at the owner's word.
-
-Done:
-- Loaded context (session 59); found the two requests noted in the app today (R210, R212); none others were waiting.
-- R212 (aec-studio#212): a space whose use is not a room (plot, footprint, void) is its own group in Layers with its bare outline; sheets draw as before.
-- R210 (content#113): floor.tiled, vinyl, carpet-tile, polished-concrete and generic, kind floor; the room.* finishes stay, unlisted.
-- R210 (content#113): rcc-frame-brick 1.2.0 and fit-out-rcc-shell 1.3.0 place a floor on each room; Villa 2.7.0 and the five workplace templates 2.3.0 use them.
-- R210 (aec-studio#213, #214): a room's floors are what covers it, not a plot's setbacks (told by lines that bound no room); new templates start with a floor.
-- R219 fix (aec-studio#214): project_look's only taken as JSON text too, as Claude chats send it.
-- 670 tests pass. At wrap-up the Studio had not yet followed #214 (the slow follow noted in R171).
-
-Decided:
-- Owner on R210: "Room, floor and slab are separate objects".
-- Owner on where the plot grouping lives: "Content or studio?"; answered: the grouping is the Studio's code; which uses are not rooms is the typology's (room: false).
-- Owner: "Ok do. Switched" (build R210 and move the house project to the new template), then "Merge" (#212, #213, content#113) and "Merge 214".
-
 ## Earlier sessions
 
+- **59** · 2026-12-03 · Room, floor and slab as separate Objects (R210), the plot in Layers (R212), and two fixes found on the way — The two requests the owner noted in the app on the first house project were worked through. The plot is its own group in the canvas's Layers. Floors are their own kind of Library Object, placed by new constructions and templates, apart from the room and the slab. A room's floors no longer count a plot's setbacks. All merged at the owner's word.
 - **58** · 2026-12-03 · Innowa without playbook rails (R215): tools first, OK per change, chats sorted with task lists; the brief (R216), outputs (R217), lesson drill (R218), tool fixes (R219) — Playbooks felt limiting, so Innowa and Claude chats now work tools first, with playbooks as examples. A change waits for the owner's own words, chats are sorted with task lists, and every project has a brief filled from words and files. Outputs say what they were made from, a lesson drill runs on request, and tools were smoothed. All merged at the owner's word.
 - **57** · 2026-12-03 · The form maker (R213): forms made on a screen, checked, seen on a phone on a real project, drafted by Claude, saved or proposed — Forms are made and changed in the Library, not in JSON: what they record, how they look when shared and what they can do, checked as they are made and seen on a phone on a real project. Claude drafts one from words. A firm's own are saved by its owner and admins; BuilderPluss's are proposed as pull requests. Merged at the owner's word.
 - **56** · 2026-12-03 · Locks and record history (R197), shared pages (R204–R208) become Forms (R209), the online Studio loads faster (R211) — A design option can be locked, and the As built copy is kept from site records only. People outside the app work in a project through a shared Form: its fields and its layouts, by a link or by sign-in, with exactly what it can do. Fixes made shared links open online and the Studio load faster. All merged at the owner's word.
