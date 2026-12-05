@@ -1,0 +1,82 @@
+{
+  "id": "house-working-drawings@2.0.0",
+  "name": "House working drawings",
+  "playbook": true,
+  "about": "The working drawings of a house whose concept is accepted, as the outcomes it must reach on a copy of that concept: the grid and structure, openings and services, sizes, tags and marks, and the Standards' working set made from the model, issued with its revision. The accepted concept is never changed: a change to the plan the concept agreed goes back to the lead. 2.0.0 (R242): outcomes with proofs in place of steps.",
+  "useWhen": "A house whose concept is accepted (House concept pack) is to be taken to working drawings: structure, openings, services, dimensions and the working set, issued with a revision.",
+  "scopes": [
+    "project"
+  ],
+  "needs": "The accepted concept: a design option locked as accepted. This works on a copy of it (project page, design options: a new one from the concept), never on the concept itself.",
+  "gives": "The working set made from the model, issued with its revision.",
+  "outcomes": [
+    {
+      "id": "copy-sound",
+      "name": "The working copy of the accepted concept breaks no rule",
+      "by": "innowa",
+      "proof": {
+        "check": "model-sound"
+      },
+      "notes": "Check the work is on a copy of the locked concept, not on the concept."
+    },
+    {
+      "id": "structure-set",
+      "name": "The grid and the structure are drawn: columns on the grid, beams where they carry",
+      "by": "anyone",
+      "proof": {
+        "word": "anyone"
+      },
+      "scripts": [
+        "structure-it"
+      ]
+    },
+    {
+      "id": "services-placed",
+      "name": "Every door and window is checked, and the electrical points, sanitary fittings and services are placed",
+      "by": "anyone",
+      "proof": {
+        "word": "anyone"
+      },
+      "scripts": [
+        "doors-and-windows"
+      ]
+    },
+    {
+      "id": "annotated",
+      "name": "The sizes to keep, the tags, the level marks and the notes are on the model",
+      "by": "anyone",
+      "proof": {
+        "word": "anyone"
+      },
+      "notes": "Every size is on the model in whole millimetres, never typed on a sheet."
+    },
+    {
+      "id": "set-complete",
+      "name": "The working set is complete and the model breaks no rule",
+      "by": "innowa",
+      "proof": {
+        "checks": [
+          "working-set-complete",
+          "model-sound"
+        ]
+      },
+      "skills": [
+        "residential-pack"
+      ],
+      "scripts": [
+        "house-pack",
+        "room-areas"
+      ]
+    },
+    {
+      "id": "issued",
+      "name": "The set is issued with its revision",
+      "decision": true,
+      "question": "Issue this working set with its revision?",
+      "proof": {
+        "word": "lead"
+      },
+      "notes": "Issuing is done on the project page (its sheets: Issue), which keeps the revision."
+    }
+  ]
+}

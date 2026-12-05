@@ -1,0 +1,6 @@
+{
+  "id": "floors-drawn",
+  "name": "Every floor is drawn",
+  "about": "R242: each level that has lines on it has at least one room (a space that is not the plot), and some level has one. Read from the project as it is, so floors drawn by hand, traced from a drawing or laid out by a script all count.",
+  "implementedBy": "app: managers/pipelines/checks.js"
+}

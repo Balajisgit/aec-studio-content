@@ -12,7 +12,11 @@ See `docs/architecture.md` in the app repository for the whole design.
 ## Layout
 
 ```
-pipelines/<id>/<version>.json     pipelines: the scopes they run in, stages (an agent or code), outcomes, checks and decisions
+pipelines/<id>/<version>.json     playbooks (R242): a playbook of outcomes says when to use it (useWhen), what it needs and gives, and its outcomes
+                                  in order: {id, name, proof, by?, decision?, question?, skills?, scripts?, notes?}; a proof is checks read from the
+                                  project ({check} or {checks}) or a person's word ({word: anyone | lead}); it is not started: Innowa works to it.
+                                  routine: "skill:<name>" marks a file that is the way one skill is run (a session on a PC, the owner's keep), not a playbook.
+                                  Playbooks of steps (As built, Living model, the routines) are the older shape: the scopes they run in, stages (an agent or code), outcomes, checks and decisions
 agents/  skills/  solvers/  panels/
 checks/definitions/               check definitions with their pass and fail cases
 library/objects/<contract>/<version>.json   Library Objects: their kind (a word), what they do (behaves: band, holds-openings, opening, way-through, stops-bands, cuts-floor-above; R113), parameters and limits, 2D symbol, 3D primitive (formulas of the parameters); <kind>.generic is the one a Placement gets until it is swapped

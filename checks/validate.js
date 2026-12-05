@@ -323,6 +323,32 @@ try { for (const p of readdirSync(join(root, "pipelines"))) { const pd = join(ro
     if (d.scopes !== undefined && (!Array.isArray(d.scopes) || !d.scopes.length || d.scopes.some((x) => !SCOPES.includes(x)))) problems.push(`${rel}: scopes must be a list of ${SCOPES.join(", ")}`);
     // R197: a playbook that keeps a design option from site records puts its accepted draft into the one kept from them
     if (d.fromRecords !== undefined && !(d.fromRecords === true && (Array.isArray(d.steps) ? d.steps : []).some((s) => s && s.kind === "decision" && s.places === "draft"))) problems.push(`${rel}: fromRecords is true, in a playbook with a decision that places its draft (places: "draft")`);
+    // R242: a routine is the way one skill or script is run (a session on a PC, the owner's keep), not a playbook
+    if (d.routine !== undefined) { const m = /^(skill|script|app):([a-z][a-z0-9-]*)$/.exec(String(d.routine));
+      if (!m) problems.push(`${rel}: routine names what it runs, like skill:blender-detail or script:room-areas`);
+      else if (m[1] === "skill" && !existsSync(join(root, "skills", m[2], "SKILL.md"))) problems.push(`${rel}: routine names skill ${m[2]}, which is not in skills/`);
+      else if (m[1] === "script" && !existsSync(join(root, "solvers", m[2]))) problems.push(`${rel}: routine names script ${m[2]}, which is not in solvers/`); }
+    // R242: a playbook of outcomes has no steps: when to use it, its outcomes in order, a proof for each (checks read from the
+    // project, or a person's word: anyone who works on it, or the lead at a decision), and what helps (skills, scripts)
+    if (Array.isArray(d.outcomes)) {
+      if (d.steps !== undefined) problems.push(`${rel}: a playbook of outcomes has no steps`);
+      if (!(typeof d.useWhen === "string" && d.useWhen.trim())) problems.push(`${rel}: a playbook says when to use it (useWhen)`);
+      if (!d.outcomes.length || d.outcomes.length > 16) problems.push(`${rel}: 1 to 16 outcomes`);
+      const seen = new Set(); for (const o of d.outcomes) { const id = String((o && o.id) || "");
+        if (!/^[a-z][a-z0-9-]*$/.test(id)) { problems.push(`${rel}: an outcome's id is lower case, like floors-drawn`); continue; }
+        if (seen.has(id)) problems.push(`${rel}: outcome ${id} is there twice`); seen.add(id);
+        if (!(typeof o.name === "string" && o.name.trim())) problems.push(`${rel}: outcome ${id} has no name`);
+        if (o.by !== undefined && !["innowa", "owner", "anyone", "script"].includes(o.by)) problems.push(`${rel}: outcome ${id}: by is innowa, owner, anyone or script`);
+        const pr = o.proof || {}, cs = [...(typeof pr.check === "string" ? [pr.check] : []), ...(Array.isArray(pr.checks) ? pr.checks : [])], word = typeof pr.word === "string" ? pr.word : !cs.length && o.decision ? "lead" : null;
+        if (!cs.length && !word) problems.push(`${rel}: outcome ${id} has no proof (proof.check, proof.checks or proof.word)`);
+        if (word && !["anyone", "lead"].includes(word)) problems.push(`${rel}: outcome ${id}: proof.word is anyone or lead`);
+        if (word && cs.length) problems.push(`${rel}: outcome ${id}: its proof is checks or a word, not both`);
+        if (o.decision && word === "anyone") problems.push(`${rel}: outcome ${id}: a decision is the lead's`);
+        if (o.decision && !(typeof o.question === "string" && o.question.trim())) problems.push(`${rel}: outcome ${id}: a decision says its question`);
+        for (const c of cs) if (!checks.has(c)) problems.push(`${rel}: outcome ${id} names check ${c}, which is not in checks/definitions/`);
+        for (const k of Array.isArray(o.skills) ? o.skills : []) if (!existsSync(join(root, "skills", String(k), "SKILL.md"))) problems.push(`${rel}: outcome ${id} names skill ${k}, which is not in skills/`);
+        for (const k of Array.isArray(o.scripts) ? o.scripts : []) if (!existsSync(join(root, "solvers", String(k).split("@")[0]))) problems.push(`${rel}: outcome ${id} names script ${k}, which is not in solvers/`); }
+      continue; }
     const steps = Array.isArray(d.steps) ? d.steps : []; if (!steps.some((s) => s.kind === "stage")) problems.push(`${rel}: needs at least one stage`);
     // R233: a playbook's wiring. A script that gives candidates is followed by the owner's pick (form: pick-candidate), or by a
     // stage that puts one on the draft (script_apply): a confirm that places the draft straight after it would place nothing
@@ -387,6 +413,7 @@ for (const id of (() => { try { return readdirSync(join(root, "solvers")); } cat
       if ((j.gives || "candidates") === "candidates" && j.scopes !== undefined && j.scopes.join() !== "project") problems.push(`${rel}: a script that gives candidates works in a project`);
       if (j.reads !== undefined && !(Array.isArray(j.reads) && j.reads.every((x) => ["project", "library", "library-checks", "given", "designs", "records", "pack"].includes(x)))) problems.push(`${rel}: reads lists project, library, library-checks, given, designs, records or pack`);
       if (j.useWhen !== undefined && !String(j.useWhen).trim()) problems.push(`${rel}: useWhen, when given, says when to use it`);
+      if (j.needs !== undefined && !(Array.isArray(j.needs) && j.needs.every((x) => checks.has(String(x))))) problems.push(`${rel}: needs lists checks in checks/definitions/ that the project must pass before the script runs (R242)`);
       if (j.roles !== undefined && !(Array.isArray(j.roles) && j.roles.every((r) => /^[a-z][a-z0-9-]*$/.test(r)))) problems.push(`${rel}: roles lists role ids`); // a solver for a model before 4.2
       if (j.uses !== undefined && !(Array.isArray(j.uses) && j.uses.every((r) => /^[a-z][a-z0-9-]*$/.test(r)))) problems.push(`${rel}: uses lists the space uses and Placement kinds it reads`); }
     else if (!/function solve\s*\(/.test(readFileSync(join(root, rel), "utf8"))) problems.push(`${rel}: it must define function solve(input, geo)`); } }

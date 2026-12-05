@@ -1,0 +1,113 @@
+{
+  "id": "house-concept-pack@2.0.0",
+  "name": "House concept pack",
+  "playbook": true,
+  "about": "The concept design of a house on its own plot, as the outcomes it must reach: the programme from the brief, the plot with its setbacks, every floor drawn and furnished, the plans meeting the programme, and the concept set of sheets made from the model (the BuilderPluss standards for homes: furnished plans, terrace plan, elevations, a section, the area statement, views). It ends when the lead accepts the concept and locks that design option; House working drawings starts from a copy of it. 2.0.0 (R242): outcomes with proofs in place of steps; the floors may be drawn by hand, by Innowa or traced from a drawing.",
+  "useWhen": "A house on its own plot (a villa, an independent house) to design from a brief up to a concept the client agrees: plans, elevations, a section, areas and views. Flat roof. Best in a project made from the Villa template 2.4.0 or later.",
+  "scopes": [
+    "project"
+  ],
+  "needs": "A project made from the Villa template, and the brief: in the chat, the project's Brief or its files (for example \"30 x 40 ft plot facing east, G+1, 3 bedrooms, a home office, parking for one car\"); the plot's setbacks if known; a drawing of the plan to trace, if there is one.",
+  "gives": "The concept pack made from the model, and the design option locked as the accepted concept.",
+  "outcomes": [
+    {
+      "id": "programme-written",
+      "name": "The programme is written from the brief",
+      "by": "innowa",
+      "proof": {
+        "check": "programme-set"
+      },
+      "skills": [
+        "write-programme"
+      ],
+      "notes": "Only what the brief asks for; ask where it is silent on something that changes the plan (floors, bedrooms, parking, setbacks)."
+    },
+    {
+      "id": "programme-agreed",
+      "name": "The programme is agreed",
+      "decision": true,
+      "question": "Is this the house's programme?",
+      "proof": {
+        "word": "lead"
+      }
+    },
+    {
+      "id": "plot-set",
+      "name": "The plot is drawn, with its road edge and its setbacks",
+      "by": "anyone",
+      "proof": {
+        "check": "plot-set"
+      },
+      "skills": [
+        "read-site"
+      ],
+      "notes": "Never assume a setback: from the brief or the rules it cites, or ask."
+    },
+    {
+      "id": "floors-drawn",
+      "name": "Every floor is drawn: walls, rooms with their names, the stair, doors and windows, and furniture",
+      "by": "anyone",
+      "proof": {
+        "checks": [
+          "floors-drawn",
+          "model-sound"
+        ]
+      },
+      "skills": [
+        "trace-a-drawing"
+      ],
+      "scripts": [
+        "trace-plan",
+        "structure-it",
+        "doors-and-windows"
+      ],
+      "notes": "By hand on the canvas, by Innowa a step at a time, or traced from a drawing. The terrace is the top level with its parapet. Rooms open to each other have the line between them marked open, so no wall is built there."
+    },
+    {
+      "id": "programme-met",
+      "name": "The plans meet the programme",
+      "by": "innowa",
+      "proof": {
+        "check": "programme-met"
+      },
+      "scripts": [
+        "room-areas"
+      ],
+      "notes": "Say what the plans meet and miss against the programme and the Villa typology; wishes and sizes a little off are noted, not held back."
+    },
+    {
+      "id": "plans-accepted",
+      "name": "The plans are accepted for the concept",
+      "decision": true,
+      "question": "Are the plans right for the concept?",
+      "proof": {
+        "word": "lead"
+      }
+    },
+    {
+      "id": "pack-complete",
+      "name": "The concept pack is complete",
+      "by": "innowa",
+      "proof": {
+        "check": "concept-pack-complete"
+      },
+      "skills": [
+        "residential-pack"
+      ],
+      "scripts": [
+        "house-pack"
+      ],
+      "notes": "Sheets come from the model and the Standards' concept set: nothing is drawn on a sheet that is not in the model."
+    },
+    {
+      "id": "concept-accepted",
+      "name": "The concept is accepted: this design option is locked",
+      "decision": true,
+      "question": "Is this the concept to take to working drawings? Locking it as accepted keeps this design option as it is.",
+      "proof": {
+        "check": "design-locked"
+      },
+      "notes": "The lead locks it on the project page (the design option's menu: Lock as accepted)."
+    }
+  ]
+}
