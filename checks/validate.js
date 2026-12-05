@@ -72,6 +72,37 @@ try { for (const c of readdirSync(objDir)) { if (c === ".gitkeep") continue; con
 // for: spaces, measures, checks), library/constructions (how it is built: presets, rules, openings, levels, relationships,
 // checks) and library/standards (naming, module, sizes). A part's "$name" is a standards size. Each part file is checked
 // here; a template that names parts is put together and checked like any other.
+/** R202: a sheet set's complete rules: [{id, of: view | pack, when, say}] (the app reads the formulas; here their shape). @param {any} rules @param {string} at */
+function completeProblems(rules, at) {
+  if (!Array.isArray(rules)) return [`${at} is a list of rules: {id, of: view or pack, when, say} (R202)`];
+  const out = [], seen = new Set();
+  rules.forEach((r, i) => { const a = `${at}[${i}]`; if (!r || !/^[a-z][a-z0-9-]*$/.test(String(r.id || ""))) { out.push(`${a} needs an id in lower case (R202)`); return; }
+    if (seen.has(r.id)) out.push(`${a}: the id ${r.id} is used twice`); seen.add(r.id);
+    if (!["view", "pack"].includes(r.of)) out.push(`${a} (${r.id}): of is view or pack`);
+    if (typeof r.when !== "string" || !r.when.trim()) out.push(`${a} (${r.id}): when is a formula over the facts (made, missing, empty, fits…)`);
+    if (typeof r.say !== "string" || !r.say.trim()) out.push(`${a} (${r.id}): say is the finding, in words`); });
+  return out;
+}
+/** R203: the looks of a Standards' drawing: {scale?, text?, looks?: [{of, weight?, colour?, fill?, hatch?, dash?}], scales?: [{from, text?, looks?}]}. @param {any} d @param {string} at */
+function looksProblems(d, at) {
+  if (!d || typeof d !== "object" || Array.isArray(d)) return [`${at} is {scale?, text?, looks?, scales?}`];
+  const out = [], text = (t, a) => { if (t != null && !(typeof t === "number" && t >= 1 && t <= 10)) out.push(`${a} is a label's height on paper, from 1 to 10 mm (R203)`); };
+  const list = (L, a) => { if (L == null) return; if (!Array.isArray(L)) { out.push(`${a} is a list of looks (R203)`); return; } const seen = new Set();
+    L.forEach((l, i) => { const x = `${a}[${i}]`; if (!l || !/^[a-z][a-z0-9-]*$/.test(String(l.of || ""))) { out.push(`${x}: of says what it is the look of (a kind of Object, or room, item, line, open-edge, cut, beyond, ground)`); return; }
+      if (seen.has(l.of)) out.push(`${x}: ${l.of} has a look already in this list`); seen.add(l.of);
+      for (const k of Object.keys(l)) if (!["of", "weight", "colour", "fill", "hatch", "dash", "about"].includes(k)) out.push(`${x} (${l.of}): ${k} is not something a look has`);
+      if (l.weight != null && !(typeof l.weight === "number" && l.weight >= 0.05 && l.weight <= 2)) out.push(`${x} (${l.of}): weight is the line's width on paper, from 0.05 to 2 mm`);
+      if (l.colour != null && !/^#[0-9a-fA-F]{6}$/.test(String(l.colour))) out.push(`${x} (${l.of}): colour is #rrggbb`);
+      if (l.fill != null && l.fill !== "none" && !/^#[0-9a-fA-F]{6}$/.test(String(l.fill))) out.push(`${x} (${l.of}): fill is #rrggbb or none`);
+      if (l.hatch != null && !["diagonal", "cross", "none"].includes(l.hatch)) out.push(`${x} (${l.of}): hatch is diagonal, cross or none`);
+      if (l.dash != null && !(Array.isArray(l.dash) && l.dash.length >= 2 && l.dash.length <= 6 && l.dash.every((n) => typeof n === "number" && n > 0 && n <= 20))) out.push(`${x} (${l.of}): dash is [mm on, mm off, …] on paper`); }); };
+  if (d.scale != null && !(Number.isInteger(d.scale) && d.scale >= 1 && d.scale <= 5000)) out.push(`${at}.scale is a whole number from 1 to 5000`);
+  text(d.text, `${at}.text`); list(d.looks, `${at}.looks`);
+  if (d.scales != null && !Array.isArray(d.scales)) out.push(`${at}.scales is a list of {from, text?, looks?} (R203)`);
+  (Array.isArray(d.scales) ? d.scales : []).forEach((b, i) => { const a = `${at}.scales[${i}]`; if (!b || !(Number.isInteger(b.from) && b.from >= 1 && b.from <= 5000)) { out.push(`${a}: from is the scale it starts at, a whole number`); return; } text(b.text, `${a}.text`); list(b.looks, `${a}.looks`); });
+  for (const k of Object.keys(d)) if (!["scale", "text", "looks", "scales", "about"].includes(k)) out.push(`${at}: ${k} is not something a drawing has`);
+  return out;
+}
 const PARTS = { typology: ["typologies", ["spaces", "measures", "checks", "module", "extends"]], construction: ["constructions", ["presets", "rules", "openings", "levels", "relationships", "checks"]], standards: ["standards", ["naming", "module", "sizes", "codes", "units", "drawing", "setOut", "sheets", "areas"]], codes: ["codes", ["checks", "ratios", "values"]] };
 // R153: a typology may extend another (its uses by id on top, off: true takes one out; ratios by name; measures by id; pairs
 // kept apart added); codes (library/codes) are named by the standards or the template: their ratios join the typology's.
@@ -88,10 +119,13 @@ for (const [kind, [folder, keys]] of Object.entries(PARTS)) { const pd = join(ro
       if (d.id !== `${id}@${v.slice(0, -5)}`) problems.push(`${rel}: id must be ${id}@${v.slice(0, -5)}`); if (!String(d.name || "").trim()) problems.push(`${rel}: it needs a name`);
       for (const k of Object.keys(d)) if (!["id", "name", "about", ...keys].includes(k)) problems.push(`${rel}: a ${kind} holds ${keys.join(", ")} (not ${k})`);
       if (kind === "standards" && d.sheets != null) for (const [k, set] of Object.entries(d.sheets)) { if (["titleBlock", "numbering"].includes(k)) continue; // a design pack's sheet sets (R189)
+        if (k === "complete") { problems.push(...completeProblems(set, `${rel}: sheets.complete`)); continue; } // R202: what makes a pack complete, for every stage
+        if (set && set.complete != null) problems.push(...completeProblems(set.complete, `${rel}: sheets.${k}.complete`)); // and a stage's own
         if (k === "script") { if (!/^[a-z0-9-]+(@\d+\.\d+\.\d+)?$/.test(String(set)) || !existsSync(join(root, "solvers", String(set).split("@")[0]))) problems.push(`${rel}: sheets.script names a script in solvers/ (R201): ${set}`); continue; }
         if (set && set.script != null && !existsSync(join(root, "solvers", String(set.script).split("@")[0]))) problems.push(`${rel}: sheets.${k}.script names a script in solvers/ (R201): ${set.script}`);
         if (!set || !String(set.name || "").trim() || !Array.isArray(set.sheets) || !set.sheets.length) { problems.push(`${rel}: sheets.${k} needs a name and a list of sheets (R189)`); continue; }
         for (const [i, sh] of set.sheets.entries()) if (!sh || !String(sh.name || "").trim() || !Array.isArray(sh.views) || !sh.views.length || sh.views.some((v) => !v || typeof v.of !== "string" || (v.scale !== undefined && !(Number.isInteger(v.scale) && v.scale > 0)))) problems.push(`${rel}: sheets.${k}.sheets[${i}] needs a name and views, each with of and a whole scale (R189)`); }
+      if (kind === "standards" && d.drawing != null) problems.push(...looksProblems(d.drawing, `${rel}: drawing`)); // R203: how a view looks on a sheet
       if (kind === "standards" && d.areas != null) { const A = d.areas, M = ["carpet", "builtUp", "far"]; // R200: how much each kind of space counts
         if (!A || !Array.isArray(A.rules)) problems.push(`${rel}: areas is {about?, rules: [...]} (R200)`);
         else A.rules.forEach((r, i) => { const at = `${rel}: areas.rules[${i}]`; if (!r || (r.use == null && r.open == null)) problems.push(`${at} says which spaces: use (an id or a list) or open (semi or open)`);
