@@ -1,0 +1,227 @@
+{
+  "id": "find-floor-plans@1.1.0",
+  "name": "Find floor plans",
+  "about": "Finds drawn floor plans of Indian houses on the web, keeps each picture on this PC with where it came from, reads them for the doors, windows, fittings, furniture and rooms they show, counts what the Library does not have yet, and traces the plans the owner chooses into projects as test cases.",
+  "useWhen": "Growing the Library from how houses are really drawn, and collecting whole plans to test tracing against. Houses only: no flats.",
+  "skills": [
+    "find-floor-plans",
+    "trace-a-drawing"
+  ],
+  "instructions": "instructions.md",
+  "page": {
+    "blocks": [
+      "chat",
+      "grid",
+      "finds",
+      "gaps"
+    ]
+  },
+  "web": {
+    "search": true,
+    "fetch": true,
+    "blocked": [
+      "youtube.com",
+      "youtu.be",
+      "pinterest.com",
+      "instagram.com",
+      "facebook.com",
+      "amazon.in",
+      "amazon.com",
+      "flipkart.com",
+      "meesho.com",
+      "indiamart.com",
+      "etsy.com"
+    ],
+    "caps": {
+      "searches": 10,
+      "pages": 30,
+      "saves": 60
+    }
+  },
+  "finds": {
+    "what": "floor plan",
+    "min": {
+      "width": 600,
+      "height": 450
+    },
+    "grid": [
+      {
+        "key": "plot",
+        "name": "Plot (feet)",
+        "values": [
+          {
+            "id": "15x50",
+            "says": [
+              "15x50",
+              "15 by 50",
+              "750 sq ft"
+            ]
+          },
+          {
+            "id": "20x30",
+            "says": [
+              "20x30",
+              "20 by 30",
+              "600 sq ft"
+            ]
+          },
+          {
+            "id": "20x40",
+            "says": [
+              "20x40",
+              "20 by 40",
+              "800 sq ft"
+            ]
+          },
+          {
+            "id": "25x50",
+            "says": [
+              "25x50",
+              "25 by 50",
+              "1250 sq ft"
+            ]
+          },
+          {
+            "id": "30x40",
+            "says": [
+              "30x40",
+              "30 by 40",
+              "1200 sq ft"
+            ]
+          },
+          {
+            "id": "30x50",
+            "says": [
+              "30x50",
+              "30 by 50",
+              "1500 sq ft"
+            ]
+          },
+          {
+            "id": "40x60",
+            "says": [
+              "40x60",
+              "40 by 60",
+              "2400 sq ft"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "facing",
+        "name": "Facing",
+        "values": [
+          {
+            "id": "east",
+            "says": [
+              "east facing"
+            ]
+          },
+          {
+            "id": "west",
+            "says": [
+              "west facing"
+            ]
+          },
+          {
+            "id": "north",
+            "says": [
+              "north facing"
+            ]
+          },
+          {
+            "id": "south",
+            "says": [
+              "south facing"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "bedrooms",
+        "name": "Bedrooms",
+        "values": [
+          {
+            "id": "2bhk",
+            "says": [
+              "2BHK",
+              "2 bedroom"
+            ]
+          },
+          {
+            "id": "1bhk",
+            "says": [
+              "1BHK",
+              "1 bedroom"
+            ]
+          },
+          {
+            "id": "3bhk",
+            "says": [
+              "3BHK",
+              "3 bedroom"
+            ]
+          },
+          {
+            "id": "4bhk",
+            "says": [
+              "4BHK",
+              "4 bedroom"
+            ]
+          }
+        ]
+      },
+      {
+        "key": "floors",
+        "name": "Floors",
+        "values": [
+          {
+            "id": "ground",
+            "says": [
+              "ground floor",
+              "single floor"
+            ]
+          },
+          {
+            "id": "g1",
+            "says": [
+              "G+1",
+              "ground floor and first floor"
+            ]
+          },
+          {
+            "id": "duplex",
+            "says": [
+              "duplex"
+            ]
+          }
+        ]
+      }
+    ],
+    "query": {
+      "base": [
+        "house plan",
+        "floor plan",
+        "ghar ka naksha"
+      ],
+      "with": [
+        "with dimensions",
+        "2D furniture layout",
+        "vastu"
+      ],
+      "without": [
+        "3D",
+        "elevation",
+        "front design",
+        "interior"
+      ]
+    },
+    "bars": {
+      "label": 1,
+      "room": 2,
+      "size": 2,
+      "choice": 2,
+      "object": 3
+    }
+  }
+}
