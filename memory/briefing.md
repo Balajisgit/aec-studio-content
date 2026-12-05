@@ -82,6 +82,7 @@ _The open requests (requests/ in the content repository)._
 - R202 · When a pack is complete: the checks in content, not the app · from project Residence – house pack 1
 - R203 · How a view looks: line weights, fills and colours in the Standards · from project Residence – house pack 1
 - R214 · Separate the factory from the Studio: BuilderPluss's own factory, and a smaller one for each firm
+- R239 · Find floor plans: an app where Innowa searches the web for Indian house plans, reads them for Library gaps and traces the chosen ones
 
 **A pipeline**
 - R4 · Try Brief to Library on a real deck (planned)
