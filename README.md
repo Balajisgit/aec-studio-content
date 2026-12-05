@@ -41,6 +41,12 @@ forms/<id>/<version>.json         Forms (R209, were addons/ and pages/): what is
                                   pages from before R209 whose shares it opens). Records are kept beside the model.
 forms/<id>/blocks/<name>.html     a form's custom block (R206): its own HTML and script, run apart, calling the form's actions only;
                                   used once the owner accepts that version in the Studio
+apps/<id>/<version>.json          Apps (R239): a job set up for Innowa, declared here, with no code of its own. What it is for; skills (in
+                                  skills/); instructions (a .md in its folder); web: whether Claude's own web search and page fetch may be
+                                  used in the app's chats, the sites not read (blocked) and the limits on one piece of work (caps); finds:
+                                  what it collects from the web (what; the grid a find is filed on, each entry's values with how people
+                                  write them; the words every search ends with, takes in turn and leaves out; the smallest picture kept;
+                                  bars: how many finds a gap is seen in before it is proposed). Finds are kept on the PC, never here.
 look/firm.json, look/<logo>.svg   how shared pages look (R207): name, accent, ink, paper, chip, font, logo; a page may change it
 requests/R<4 digits>.md   the owner's requests for the shared work (the app, a pipeline, the Library, a setting), noted from any page; files added to one in requests/files/R<n>/
 library/proposals/<contract>@<version>.json   Project Objects the owner proposed (records from the app); an Action opens a pull request for each
