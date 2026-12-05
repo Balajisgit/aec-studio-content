@@ -2,11 +2,11 @@
 title: Apps on the Studio: task harnesses as declared apps, starting with Forms as an offline web app (for the platform)
 audience: platform
 order: 6
-about: A discussion record (a claude.ai chat, 4 Dec 2026). A task harness is an app built on the Studio; apps are declared, not coded; the first step is Forms as an installable web app with the firm's icon that works offline for a few hours. WhatsApp comes later.
+about: A discussion record (a claude.ai chat, 4 and 5 Dec 2026). A task harness is an app built on the Studio; apps are declared, not coded; the first step is Forms as an installable web app with the firm's icon that works offline for a few hours. WhatsApp comes later.
 ---
 # Apps on the Studio
 
-A record of a discussion with the owner (a claude.ai chat, 4 Dec 2026). **Nothing here is built, and nothing is a request yet.** It says what was decided, what the first step is, and what was left for later.
+A record of a discussion with the owner (a claude.ai chat, 4 Dec 2026). **It began as discussion only. Since then the first declared app has been built (R239, 5 Dec 2026: the Apps page, and Find floor plans in `apps/`); the phone side below is still not built and not a request.** It says what was decided, what the first step is, and what was left for later.
 
 ## The idea in one page
 
@@ -102,7 +102,13 @@ The installable web app is the first move. A wrap reuses all of it, and is worth
 - **Good on a phone:** site photos, forms, an OK at a gate, status for a PM, a snag list, looking at a plan or a render, a photo of a drawing.
 - **Desk work:** drawing walls, the canvas, the Library maker.
 
-On 4 Dec 2026 the app repository had no install file and no offline worker, so this is new work.
+What exists and what is new (checked in the app on 5 Dec 2026):
+
+| | Today | New work |
+|---|---|---|
+| Writing without signal | A shared Form already keeps a new record or an upload on the device and sends it when the signal is back ("waiting on this device") | Photos shrunk and sent one at a time; two phones on one record |
+| Reading without signal | No: the page itself does not open without signal | Keeping the Form, the plan and earlier records on the phone |
+| An icon on the home screen | No install file | "Add to home screen" with the firm's name and logo |
 
 ## The first step: Forms as an offline web app
 
@@ -112,7 +118,7 @@ Forms already exist, already work by link, and already have a phone layout. The 
 
 1. **Installable.** The hosted Studio offers "Add to home screen" with the firm's own name and logo. It opens to that firm's Forms for the person's projects.
 2. **Reads without signal.** Once opened with signal, the Forms, the plan and the earlier records the person may see are kept on the phone, good for a few hours.
-3. **Writes without signal.** Answers and photos are queued on the phone, shown as "waiting to send", and go by themselves when signal returns.
+3. **Writes without signal.** Already there for a shared Form: a new record or an upload waits on the device, is shown as waiting, and goes by itself when signal returns. To add: the same from the installed icon, and for changes to a record as well as new ones.
 4. **The firm confirms.** What arrives is a record; nothing changes the model directly.
 
 **The hard parts**
@@ -153,4 +159,4 @@ Kept for later at the owner's word. What was found on 4 Dec 2026, to be checked 
 - What an app file says, exactly (the table of parts above is a first draft).
 - Which three apps come first. The guess: Drawing to model (desk), Site photos and snags (phone), Approvals and status (phone).
 - Whether an app shows as its own tile on the project page, as Forms do in the Library.
-- None of this is a request yet. The owner asked for a doc, not a request.
+- The phone side is not a request yet: the owner asked for a doc, not a request. The first declared app is (R239, done): see *Apps* in the app's `docs/architecture.md`.
