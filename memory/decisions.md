@@ -246,3 +246,7 @@ Every decision, newest last, with the session it was made in.
 - **2026-12-05 · Session 65** — Owner on search: "open web search needed", then "no new services - claude itself has web search - lets use this for innowa".
 - **2026-12-05 · Session 65** — Owner: "make it as req and build it as an app" (R239), then "merge" (aec-studio#230, content#130).
 - **2026-12-05 · Session 65** — Owner: "make the app page - say for this app as a fresh shareable page with easily loadable componenets - so that loads withpout other things of the studio" (R240), then "merge" (aec-studio#231, content#131).
+- **2026-12-05 · Session 66** — Owner: "the whole studio is running dead slow - takes minutes to get loaded. betting on claude for making this studio should not become the bug of my lifetime."
+- **2026-12-05 · Session 66** — Owner on the speed log and a speed check in the tests: "ok do. feeling slow at studio.builderpluss.com".
+- **2026-12-05 · Session 66** — Owner: "merge" (aec-studio#232), "Merge" (aec-studio#233), "merge" (aec-studio#234).
+- **2026-12-05 · Session 66** — Owner on the PM2 apps admin and customer on the server: "I don't want those two apps anymore"; on uat_manage_tools_api: "dont need this anymore".

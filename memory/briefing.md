@@ -1,6 +1,6 @@
 # Briefing
 
-_Generated from memory/core.md and memory/sessions/; do not edit by hand. Next session: 66._
+_Generated from memory/core.md and memory/sessions/; do not edit by hand. Next session: 67._
 
 ## What this is
 
@@ -108,6 +108,28 @@ _The open requests (requests/ in the content repository)._
 
 ## Recent sessions
 
+### Session 66 · 2026-12-05 · The hosted Studio was dead slow: a speed log named the cause, the Library's files are walked once per request, and following GitHub no longer holds the server
+studio.builderpluss.com took minutes to load. A speed log built into the Studio named the cause within minutes: one request walked the Library's files a hundred times over and held the server for two minutes. The server was also throttled by Hostinger for three other apps in crash loops. Both were fixed, and pages now open in about 1.3 s.
+
+Done:
+- Timed a clean copy of main with 30 house projects: every request under a second. So the cause was in what a clean copy lacks, and the Studio recorded nothing about how long anything took.
+- aec-studio#232: the speed log (server/speed.js), kept in the database. Anything that takes a second or more is kept with its name: a request, a connector tool, a page or file, the server's own work, and a hold (the server answered nobody). Waiting for Claude is not counted.
+- aec-studio#232: every page says once how long it took to open, in parts; Studio > Speed shows it to the platform's people. The tests hold a speed check: a Studio with 8 projects, started again, answers a page's first requests within 2.5 s each.
+- The log on the hosted server named apps.gaps (Find floor plans, R239): 121 s and 131 s, holding the server each time; and studio.status at 3 to 5 s.
+- Cause, counted in file calls: the key that says whether the Library's files changed walks every file (about 1,900 calls) and was worked out once per Object inside one request. apps.gaps made 371,387 file calls, forScripts 182,679, the Library's pictures 188,995.
+- aec-studio#233: inside a request that only reads the Library the key is worked out once (forScripts 3,035, pictures 9,351). With nothing read off a find, the gaps skip the Library (11). A repository's state is kept 15 seconds, so opening a page no longer starts git 14 times.
+- The hosted server (Hostinger KVM 4) was under a CPU limit, set after sustained use. It also runs the owner's other apps under PM2 as root. Two of them (admin, customer) were in a crash loop every 8 s and a test copy ran Uvicorn with --reload at 90%. None is part of the Studio.
+- The owner deleted the three from PM2 in the web console and had Hostinger remove the limit (one removal per 7 days). After that: apps.gaps 0.16 s, pages open in 1.2 to 1.4 s, nothing over a second but the follow.
+- The log then showed each round of following GitHub holding the server 7.5 s every 10 minutes (the memory's sync and two fetches). aec-studio#234: a round reaches GitHub beside the server, then the check is local. Update now works as before.
+- The Helper failed a run in Find floor plans: Claude's sign-in on the PC had expired. Claude sits in %USERPROFILE%\.local\bin, which a plain Command Prompt does not search; the owner was given the full path for auth login.
+- 726 app tests pass (10 new). All three pull requests passed GitHub's checks and were merged at the owner's word.
+
+Decided:
+- Owner: "the whole studio is running dead slow - takes minutes to get loaded. betting on claude for making this studio should not become the bug of my lifetime."
+- Owner on the speed log and a speed check in the tests: "ok do. feeling slow at studio.builderpluss.com".
+- Owner: "merge" (aec-studio#232), "Merge" (aec-studio#233), "merge" (aec-studio#234).
+- Owner on the PM2 apps admin and customer on the server: "I don't want those two apps anymore"; on uat_manage_tools_api: "dont need this anymore".
+
 ### Session 65 · 2026-12-05 · Apps on the Studio: a task harness as a declared app; Find floor plans built with web search for Innowa (R239) and a page of its own (R240)
 A discussion on task harnesses became a doc and then the first declared app. Find floor plans lets Innowa search the web inside the app only, keeps the pictures on the PC, counts what they hold against the Library, and leaves the ticks to the owner. It also has a page of its own. All merged at the owner's word; no real web search has run through it yet.
 
@@ -192,19 +214,9 @@ Decided:
 - Owner: "Merge and continue" (content#123, then content#124), then "Merge in order and continue" (aec-studio#222, content#125).
 - Owner: "Merge and continue" (aec-studio#223, #224), then "Merge and wrap up" (aec-studio#225, content#126).
 
-### Session 61 · 2026-12-04 · The build order for R223-R238 starts: all four rounds, Round 1 first
-Context was loaded and the build order agreed in session 60 was read back to the owner. He asked for it to be noted as started and for all of it to be built, round by round. Nothing was built in this session; the building is the next session's work.
-
-Done:
-- Loaded context (session 61); both repositories on main. content#117 (the three docs) and aec-studio#208 (Architecture: the Studio and the factory) were open.
-- Read the build order for R223-R238 back to the owner, as agreed in session 60.
-- Noted the start of the build order: all four rounds, in order.
-
-Decided:
-- Owner: "build order?", then "wrap up again with a note of starting the build order and then start building all".
-
 ## Earlier sessions
 
+- **61** · 2026-12-04 · The build order for R223-R238 starts: all four rounds, Round 1 first — Context was loaded and the build order agreed in session 60 was read back to the owner. He asked for it to be noted as started and for all of it to be built, round by round. Nothing was built in this session; the building is the next session's work.
 - **60** · 2026-12-04 · Drawing to model in five minutes: plan file + trace-plan script (R220), batch Library lookup (R221), follow a merge now (R222), and the plans that follow — Four freestyle checks traced the owner's drawings through the connector. Hand-written edit steps took 18.5 minutes. A plan file written by Claude, turned into the model by the trace-plan script with one pick, took 5 min 7 s on a new drawing with furniture. The lessons are written up in three docs (content#117) and requests R223 to R238.
 - **59** · 2026-12-03 · Room, floor and slab as separate Objects (R210), the plot in Layers (R212), and two fixes found on the way — The two requests the owner noted in the app on the first house project were worked through. The plot is its own group in the canvas's Layers. Floors are their own kind of Library Object, placed by new constructions and templates, apart from the room and the slab. A room's floors no longer count a plot's setbacks. All merged at the owner's word.
 - **58** · 2026-12-03 · Innowa without playbook rails (R215): tools first, OK per change, chats sorted with task lists; the brief (R216), outputs (R217), lesson drill (R218), tool fixes (R219) — Playbooks felt limiting, so Innowa and Claude chats now work tools first, with playbooks as examples. A change waits for the owner's own words, chats are sorted with task lists, and every project has a brief filled from words and files. Outputs say what they were made from, a lesson drill runs on request, and tools were smoothed. All merged at the owner's word.
