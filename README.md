@@ -47,6 +47,7 @@ apps/<id>/<version>.json          Apps (R239): a job set up for Innowa, declared
                                   what it collects from the web (what; the grid a find is filed on, each entry's values with how people
                                   write them; the words every search ends with, takes in turn and leaves out; the smallest picture kept;
                                   bars: how many finds a gap is seen in before it is proposed). Finds are kept on the PC, never here.
+                                  page (R240): the blocks of the app's own page (/app/<id> in the Studio), in order: grid, finds, gaps, chat.
 look/firm.json, look/<logo>.svg   how shared pages look (R207): name, accent, ink, paper, chip, font, logo; a page may change it
 requests/R<4 digits>.md   the owner's requests for the shared work (the app, a pipeline, the Library, a setting), noted from any page; files added to one in requests/files/R<n>/
 library/proposals/<contract>@<version>.json   Project Objects the owner proposed (records from the app); an Action opens a pull request for each

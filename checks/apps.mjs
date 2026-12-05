@@ -3,6 +3,8 @@
 // used in it, and what it collects (finds, filed on a grid). Keep in step with the app's managers/apps/apps.js.
 const ID = /^[a-z][a-z0-9-]{1,40}@\d+\.\d+\.\d+$/, KEY = /^[a-z][a-z0-9_]{0,30}$/, SITE = /^[a-z0-9-]+(\.[a-z0-9-]+)+$/;
 const BARS = { label: 1, room: 2, size: 2, choice: 2, object: 3 }, CAPS = { searches: 10, pages: 30, saves: 60 };
+/** R240: the blocks an app's page may have. */
+const BLOCKS = ["grid", "finds", "gaps", "chat"];
 
 /** What is wrong with an app's definition, in words (empty: it is fine). @param {any} a */
 export function appProblems(a) {
@@ -20,6 +22,9 @@ export function appProblems(a) {
       for (const [k, v] of Object.entries(w.caps || {})) if (!(k in CAPS) || !Number.isInteger(v) || /** @type {number} */ (v) < 1 || /** @type {number} */ (v) > 500) out.push(`web.caps.${k}: one of ${Object.keys(CAPS).join(", ")}, a whole number from 1 to 500.`);
     }
   }
+  if (a.page != null) { const B = a.page && a.page.blocks; // R240
+    if (typeof a.page !== "object" || Array.isArray(a.page) || !Array.isArray(B) || !B.length || B.some((b) => !BLOCKS.includes(b)) || new Set(B).size !== B.length) out.push(`page.blocks lists the blocks of the app's page, each once: ${BLOCKS.join(", ")}.`);
+    else if (!a.finds && B.some((b) => b !== "chat")) out.push("page.blocks: an app that collects nothing has only the chat block."); }
   const f = a.finds;
   if (f != null) {
     if (typeof f !== "object" || Array.isArray(f)) return [...out, "finds is an object: what, grid, query, min, bars."];
