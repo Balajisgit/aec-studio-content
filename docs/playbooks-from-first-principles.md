@@ -6,6 +6,12 @@ about: A proposal from a claude.ai chat (6 Dec 2026), not built and not yet agre
 ---
 # Playbooks from first principles
 
+> **Built as R242 (6 Dec 2026): aec-studio#239 and content#136.** What differs from the plan below:
+> - **Three playbooks are outcomes now**, not four: House concept pack, House working drawings, Office floor plan. **As built and Living model stay playbooks of steps**: their accepted draft is the only way into the design kept from site records (R197), and that gate lives in a run.
+> - **The wrappers round one skill are kept as routines**, listed apart from playbooks: a session on a PC and the owner's keep still need a run. The three round one script (Test fit, Fit to plot, Library check-up) are gone; the script's page and Run stand in.
+> - **The step-by-step run is not retired** (build order, step 6): scripts, routines, As built and plans for unattended work still use it.
+> - **In House working drawings three outcomes are proved by a word** (structure, services, sizes and tags): no check reads them from the model yet.
+
 A proposal written after a discussion with the owner (a claude.ai chat, 6 Dec 2026). **Nothing here is built, and nothing is decided except the two lines quoted below.** It is here for the owner to correct before anything is noted as a request.
 
 - Owner: "need to overhaul the playbook from the first principle."
