@@ -250,3 +250,10 @@ Every decision, newest last, with the session it was made in.
 - **2026-12-05 · Session 66** — Owner on the speed log and a speed check in the tests: "ok do. feeling slow at studio.builderpluss.com".
 - **2026-12-05 · Session 66** — Owner: "merge" (aec-studio#232), "Merge" (aec-studio#233), "merge" (aec-studio#234).
 - **2026-12-05 · Session 66** — Owner on the PM2 apps admin and customer on the server: "I don't want those two apps anymore"; on uat_manage_tools_api: "dont need this anymore".
+- **2026-12-06 · Session 67** — Owner on Find floor plans: "tried. what abt trace it. and why tick boxes in gaps sections. what use"; on the two buttons: "ok".
+- **2026-12-06 · Session 67** — Owner on R199: "what plan to build", then "go".
+- **2026-12-06 · Session 67** — Owner on R202 and R203: "explain", then "go".
+- **2026-12-06 · Session 67** — Owner: "merge and attend r241" (aec-studio#235, #236, #237, content#132, #133).
+- **2026-12-06 · Session 67** — Owner in R241: "why portico is separate layer - it is also a space rit?"
+- **2026-12-06 · Session 67** — Owner: "merge" (aec-studio#238, content#134).
+- **2026-12-06 · Session 67** — Owner: "try again the connector": taken as his yes to the offered check and change of the portico's use in his project.

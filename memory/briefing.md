@@ -1,6 +1,6 @@
 # Briefing
 
-_Generated from memory/core.md and memory/sessions/; do not edit by hand. Next session: 67._
+_Generated from memory/core.md and memory/sessions/; do not edit by hand. Next session: 68._
 
 ## What this is
 
@@ -105,6 +105,32 @@ _The open requests (requests/ in the content repository)._
 
 ## Recent sessions
 
+### Session 67 · 2026-12-06 · Find floor plans buttons, a room line with no wall (R199), a complete pack and how a view looks in the Standards (R202, R203), and why a portico sat apart in Layers (R241)
+Four pieces of shared work were built and merged at the owner's word. Ticks in Find floor plans now have buttons that start the work. A room line can be marked open so no wall is built. The Standards say what makes a pack complete and how a view looks on a sheet. A portico marked not a room by a traced plan file is explained in Layers and caught by the tracing script.
+
+Done:
+- Explained Find floor plans to the owner: Trace it and the gap ticks are only marks, and Innowa acts on them when told. aec-studio#235: Finds has Trace the ticked (N) and Gaps has Propose the ticked (N); each says it to Innowa as the person's own message, in the app's chat.
+- R199 (aec-studio#236): set_label takes own: true, a line's own label of no space; a selected room line has an Open: no wall on this line tick; a bare line marked open is drawn thin and dashed. The constructions' rules already left such a line bare.
+- R199 tried on the real Villa 2.7.0 in a browser: 7 walls to 6 and back; the kitchen and dining stay two rooms and are read as open to each other, so the no-door note no longer fires for them.
+- R199 (content#132): Innowa marks the line between rooms that are open to each other as open; House concept pack 1.2.0 tells the owner to tick it and its plans check looks for it.
+- R202 (aec-studio#237): the app reports each view of a stage's set as facts (made, missing, empty, fits, why); rules in the Standards (sheets.complete, or a stage's own) decide what is complete. With none, the app's usual rules apply; a rule that cannot be read is a finding.
+- R203 (aec-studio#237): the Standards' drawing says a text height and a look for each thing drawn (weight in mm on paper, colour, fill, hatch, dash), with bands by scale. Plans, elevations and sections on sheets are drawn with them; the canvas keeps the app's own look.
+- R202, R203 (content#133): BuilderPluss standards for homes 1.4.0 holds the six rules the app had built in and a first set of looks close to today's; Villa 2.8.0 follows it. The Library's Standards page says both in words. Hatches so far: diagonal and cross.
+- R241 cause, confirmed through the connector: the plan file a drawing was traced from marked the use Portico room: false, and Layers lists such a space apart (R212). The kept 15 x 50 ft test plan had the same mistake on Parking and Garden.
+- R241 (aec-studio#238): a Layers group for a use that is not a room reads not a room, with a tip saying why and how to change the use.
+- R241 (content#134): trace-plan 1.3.1 says when a floor is laid on a space marked not a room; the tracing skill says open: semi for a portico, sit-out, balcony or car porch; the kept plan is corrected and replays 14 of 14; the content check prints the problems its later checks find.
+- All seven pull requests passed GitHub's checks and were merged at the owner's word. 734 app tests pass (8 new); the content check has 0 problems. The buttons were tried with stand-in finds and the stand-in Claude, not a real Claude run.
+- The owner's project where the portico was noticed was put right through the connector; that is in the project's own note, not here.
+
+Decided:
+- Owner on Find floor plans: "tried. what abt trace it. and why tick boxes in gaps sections. what use"; on the two buttons: "ok".
+- Owner on R199: "what plan to build", then "go".
+- Owner on R202 and R203: "explain", then "go".
+- Owner: "merge and attend r241" (aec-studio#235, #236, #237, content#132, #133).
+- Owner in R241: "why portico is separate layer - it is also a space rit?"
+- Owner: "merge" (aec-studio#238, content#134).
+- Owner: "try again the connector": taken as his yes to the offered check and change of the portico's use in his project.
+
 ### Session 66 · 2026-12-05 · The hosted Studio was dead slow: a speed log named the cause, the Library's files are walked once per request, and following GitHub no longer holds the server
 studio.builderpluss.com took minutes to load. A speed log built into the Studio named the cause within minutes: one request walked the Library's files a hundred times over and held the server for two minutes. The server was also throttled by Hostinger for three other apps in crash loops. Both were fixed, and pages now open in about 1.3 s.
 
@@ -187,32 +213,9 @@ Decided:
 - Owner: "Merge and continue building" (aec-studio#226, #227, content#127), then "Merge" (aec-studio#228, content#128).
 - Owner: "Shall we chk a new plan now?", then "Wrapup": the check of a new plan is next, in a chat that can reach the Studio.
 
-### Session 62 · 2026-12-04 · The build order built: tracing rounds 1 and 3, the Library audit and its rebuild (R223-R231, R233, R236, R238)
-Most of the build order for R223 to R238 was built and merged at the owner's word: nine app and nine content pull requests. The trace-plan script now sets door swings, places stairs by their start, stands furniture against walls and places room sets. The Library was audited and rebuilt for house drawings: right answers on 92 names went from 44 to 90.
-
-Done:
-- Round 1 (content#118): trace-plan 1.1.0 sets door swings from the room a door opens into (R223) and checks counts and sizes against the drawing (R225); skill trace-a-drawing; the 15 x 50 ft house kept as a replayed drawing in checks/validate.js (R226); Innowa's instructions (R235).
-- R233, first half (aec-studio#217): a plan with a candidates script followed by a confirm instead of a pick is refused before it runs. R238 (aec-studio#218): a long edit step answers short; the traced house went from 49 KB to 3 KB.
-- R224 (aec-studio#219, content#119): mirror: true flips any Object at a point, with a Mirrored tick on the canvas; trace-plan 1.2.0 places a stair by its start, the way up and its turn.
-- R236 (aec-studio#220): a stair's opening goes in the slab over the stair, as lines that form no space, and follows the stair; the two loose lines were reproduced on the house and are cleaned up at a project's next step.
-- The Library audit (content#120, docs/library-audit.md): 80 Objects and 5 Layouts; of 92 names from a house drawing, 44 found right, 12 "all words" but wrong, 18 near, 18 none.
-- R228 names and labels (aec-studio#221, content#121): library_find matches a label (D, MD, W, FR) only to labels on cards and words only as whole words of an Object's own names; misleading other names taken out.
-- Variants (content#122): door.single-leaf 1.3.0 "Door" (single, double, sliding, folding; timber or glass), window.casement 1.3.0 "Window" (casement, sliding, fixed, louvre, ventilator; grill), bed sizes from 1850 long, wardrobe to 3600.
-- R227 (content#123): sixteen Objects: bedside table, dressing table, console table, floor lamp, rug, pooja unit, washing machine, Indian WC, shoe rack, swing seat, planter, crockery unit, AC unit, compound wall, sump, loft.
-- content#124: a return makes the sofa and the kitchen counter an L; one Shower (cubicle or screen); a hob; room sets Toilet set, Dining for 6, Master bedroom.
-- R228 placement rules (aec-studio#222, content#125): scripts are given each Object's limits and how it stands, and the room sets; trace-plan 1.3.0 stands furniture with its back to a wall, places a room set by one line and lists a size that does not fit.
-- R229 (aec-studio#223): what the lookup does not find is kept and listed (library_misses, the Library's dashboard). R230 (aec-studio#224): a room's name is drawn clear of walls and furniture; the test house's sheet C-02 approved with it.
-- R231, first half (aec-studio#225, content#126): underlay_put lays the traced drawing under a level by two known points, so the owner sees the model over it when he picks.
-
-Decided:
-- Owner: "merge and continue building" (content#118, aec-studio#217, #218), then "Merge" (aec-studio#219, content#119, aec-studio#220).
-- Owner: "Round 2 start", then "Yes to all" to the audit's six questions: one Door and one Window with choices; retire the five older room finishes; move the fridge, showers and lights to their right kinds; widen the limits; leave the office merges for later; the missing list as it is.
-- Owner: "Merge and continue" (aec-studio#221, content#120, #121), then "merge for content#122 and continue for the missing items".
-- Owner: "Merge and continue" (content#123, then content#124), then "Merge in order and continue" (aec-studio#222, content#125).
-- Owner: "Merge and continue" (aec-studio#223, #224), then "Merge and wrap up" (aec-studio#225, content#126).
-
 ## Earlier sessions
 
+- **62** · 2026-12-04 · The build order built: tracing rounds 1 and 3, the Library audit and its rebuild (R223-R231, R233, R236, R238) — Most of the build order for R223 to R238 was built and merged at the owner's word: nine app and nine content pull requests. The trace-plan script now sets door swings, places stairs by their start, stands furniture against walls and places room sets. The Library was audited and rebuilt for house drawings: right answers on 92 names went from 44 to 90.
 - **61** · 2026-12-04 · The build order for R223-R238 starts: all four rounds, Round 1 first — Context was loaded and the build order agreed in session 60 was read back to the owner. He asked for it to be noted as started and for all of it to be built, round by round. Nothing was built in this session; the building is the next session's work.
 - **60** · 2026-12-04 · Drawing to model in five minutes: plan file + trace-plan script (R220), batch Library lookup (R221), follow a merge now (R222), and the plans that follow — Four freestyle checks traced the owner's drawings through the connector. Hand-written edit steps took 18.5 minutes. A plan file written by Claude, turned into the model by the trace-plan script with one pick, took 5 min 7 s on a new drawing with furniture. The lessons are written up in three docs (content#117) and requests R223 to R238.
 - **59** · 2026-12-03 · Room, floor and slab as separate Objects (R210), the plot in Layers (R212), and two fixes found on the way — The two requests the owner noted in the app on the first house project were worked through. The plot is its own group in the canvas's Layers. Floors are their own kind of Library Object, placed by new constructions and templates, apart from the room and the slab. A room's floors no longer count a plot's setbacks. All merged at the owner's word.
