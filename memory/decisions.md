@@ -231,3 +231,8 @@ Every decision, newest last, with the session it was made in.
 - **2026-12-04 · Session 62** — Owner: "Merge and continue" (aec-studio#221, aec-studio-content#120, #121), then "merge for content#122 and continue for the missing items".
 - **2026-12-04 · Session 62** — Owner: "Merge and continue" (aec-studio-content#123, then #124), then "Merge in order and continue" (aec-studio#222, aec-studio-content#125).
 - **2026-12-04 · Session 62** — Owner: "Merge and continue" (aec-studio#223, #224), then "Merge and wrap up" (aec-studio#225, aec-studio-content#126).
+- **2026-12-04 · Session 63** — Owner: "Continue the rounds", then "Merge and continue building" (aec-studio#226, #227, aec-studio-content#127), then "Merge" (aec-studio#228, aec-studio-content#128).
+- **2026-12-04 · Session 63** — Owner: "Shall we chk a new plan now?", then "Wrapup": a new plan is checked next, in a chat that can reach the Studio.
+- **2026-12-05 · Session 64** — Owner: "Do this and then ll chk new plan" (R237), then "Merge" (aec-studio#229).
+- **2026-12-05 · Session 64** — Owner: "Do this" (the 20 x 40 ft drawing), then "create this plan in studio using connector": taken as his OK to the plan and to placing it, with his words kept on both.
+- **2026-12-05 · Session 64** — Owner: "Why not kept at studio": a plan that changes a project waits for his OK even after he asked for the work in the chat.

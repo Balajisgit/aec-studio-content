@@ -1,0 +1,32 @@
+{
+ "id": "layout.toilet-set@1.0.1",
+ "name": "Toilet set",
+ "contract": "layout.toilet-set",
+ "about": "A wash basin, a WC and a health faucet beside it, backs in one line: the origin is on the wall behind them, between the basin and the WC. (1.0.1: the basin turned so its back, not its front, is to the wall.)",
+ "items": [
+  {
+   "object": "sanitary.wash-basin@1.0.0",
+   "at": {
+    "x": -450,
+    "y": 225
+   },
+   "rotation": 180
+  },
+  {
+   "object": "sanitary.wc@1.0.0",
+   "at": {
+    "x": 350,
+    "y": 350
+   },
+   "rotation": 180
+  },
+  {
+   "object": "sanitary.health-faucet@1.0.0",
+   "at": {
+    "x": 700,
+    "y": 40
+   },
+   "z": 500
+  }
+ ]
+}

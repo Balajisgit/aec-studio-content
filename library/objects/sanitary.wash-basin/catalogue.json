@@ -8,5 +8,9 @@
   "wash basin",
   "wb",
   "lavatory"
- ]
+ ],
+ "stands": {
+  "against": "wall",
+  "back": "+y"
+ }
 }

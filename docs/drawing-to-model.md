@@ -25,21 +25,29 @@ Owner's words that set the direction:
    |---|---|
    | `objects` | Short names for the Library ids used; a missing item is given whole as a project-only item |
    | `uses` | The room uses, when the project has no typology |
+   | `sizes`, `thickness` | How room sizes are measured (clear or centre) and each wall's thickness, so written sizes can be checked |
    | `levels[]` | `id`, `name`, `elevation`, `height`, and the `floor` and `slab` items |
    | `walls` | Runs of points, each with the item on it, or none for a bare line (an opening with nothing in it) |
-   | `openings` | A point on the wall, a width, the item and its settings |
-   | `spaces` | A name, a use and a point inside; `void: true` for a shaft or a stair well |
-   | `items` | An item at a point, with rotation and settings |
+   | `openings` | A point on the wall, a width, the item and its settings; for a door, `opensInto` (the room it swings into) and, when shown, `hingeAt` |
+   | `spaces` | A name, a use, a point inside and the `size` written on the drawing; `void: true` for a shaft or a stair well |
+   | `items` | An item at a point. Furniture that stands against a wall needs no rotation. A stair is given by its `start`, the way `up` and its `turn`. `mirror: true` flips an item |
+   | `sets` | A room set (Toilet set, Master bedroom, Dining for 6…) placed by one line: its origin, rotation and mirror |
+   | `counts`, `dims` | What was counted on the drawing (doors, windows, items) and the dimensions written on it, for the script to check itself against |
+
+   The full format, with the symbol key and how to read a drawing, is the skill `trace-a-drawing`.
 
 4. **Run the script.** `solvers/trace-plan` takes the plan file and does the rest, with no tokens:
    - splits the lines where they meet;
-   - puts the walls on and the doors and windows in;
+   - puts the walls on and the doors and windows in, each door swinging into its room;
    - names the spaces;
    - lays a floor on every space that is not a void, and a slab under it on the levels above the lowest;
-   - stands the items at their points.
+   - stands the items: furniture with its back to the wall it is drawn at, a stair from its first step, a room set as its items;
+   - reports what it could not place, counts that differ from the drawing, any written size more than 50 mm off, and any size pulled back to an item's limits.
 
    It gives one candidate. Run it as a plan with an app step (`script: trace-plan`, `settings.plan`) followed by an owner step with `form: pick-candidate`. A confirm step with `places: draft` places nothing here, because the candidate is never put on the draft.
-5. **Check, then place.** Compare the model's plan picture with the drawing before the owner picks it. Once picked, the whole house goes in as one step that can be undone.
+5. **Check, then place.** Read the script's report until it is clean. Lay the drawing under the plan (`underlay_put`, by the two ends of the overall dimension line), so the owner sees the model over the drawing. Once he picks it, the whole house goes in as one step that can be undone.
+
+**Start the project** with its template and `building: false` (`project_create`): it has the template's uses and rules, and builds nothing by rule, so an open plan stays open.
 
 **After a merge,** call `studio_follow`. The Studio otherwise picks up a merge only at its 10-minute check.
 
