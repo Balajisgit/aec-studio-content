@@ -5,10 +5,11 @@ import { join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { settingProblem } from "./settings.mjs";
 import { replayDrawings } from "./replay-drawings.mjs";
+import { appProblems } from "./apps.mjs";
 import { KINDS as PROPOSAL_KINDS, recordProblems } from "../.github/scripts/proposals.mjs";
 
 const root = join(fileURLToPath(import.meta.url), "..", ".."), problems = [];
-const TOP = new Set(["pipelines", "agents", "skills", "checks", "solvers", "panels", "library", "canvases", "memory", "lessons", "requests", "docs", "scripts", "proposals", "forms", "look", "settings.json", "README.md", "package.json", ".github", ".gitkeep"]);
+const TOP = new Set(["pipelines", "agents", "skills", "checks", "solvers", "panels", "library", "canvases", "memory", "lessons", "requests", "docs", "scripts", "proposals", "forms", "apps", "look", "settings.json", "README.md", "package.json", ".github", ".gitkeep"]);
 for (const n of readdirSync(root)) if (!n.startsWith(".git") && !TOP.has(n)) problems.push(`${n}: not part of the content layout (see README.md)`);
 const walk = (d) => { for (const n of readdirSync(d)) { if (n === ".git" || n === "node_modules") continue; const f = join(d, n); if (statSync(f).isDirectory()) walk(f); else if (n.endsWith(".json")) {
   try { JSON.parse(readFileSync(f, "utf8")); } catch (e) { problems.push(`${relative(root, f).split(sep).join("/")}: not valid JSON (${e.message})`); } } } };
@@ -407,6 +408,16 @@ for (const f of (() => { try { return readdirSync(join(root, "look")); } catch {
   if (f === "firm.json") { try { const L = JSON.parse(readFileSync(join(root, rel), "utf8")); for (const k of ["accent", "ink", "paper", "chip"]) if (L[k] != null && !/^#[0-9a-f]{6}$/i.test(String(L[k]))) problems.push(`${rel}: ${k} is #rrggbb`); if (L.logo && !existsSync(join(root, L.logo))) problems.push(`${rel}: its logo ${L.logo} is not there`); } catch (e) { problems.push(`${rel}: not JSON (${e.message})`); } }
   else if (/\.svg$/.test(f)) { const t = readFileSync(join(root, rel), "utf8"); if (/<script|\son\w+\s*=/i.test(t)) problems.push(`${rel}: a logo has no script`); }
   else if (f !== "README.md") problems.push(`${rel}: look holds firm.json and SVG logos`); }
+// apps/<id>/<version>.json (R239): an app, a job set up for Innowa; its skills are in skills/, its instructions in its own folder
+for (const id of (() => { try { return readdirSync(join(root, "apps")); } catch { return []; } })()) { if (id === ".gitkeep" || id === "README.md") continue;
+  if (!/^[a-z][a-z0-9-]*$/.test(id)) { problems.push(`apps/${id}: an app's folder is its id, lower case with hyphens`); continue; }
+  for (const f of readdirSync(join(root, "apps", id))) { const rel = `apps/${id}/${f}`;
+    if (/^[a-z0-9-]+\.md$/.test(f)) continue; const m = /^(\d+\.\d+\.\d+)\.json$/.exec(f); if (!m) { problems.push(`${rel}: an app's folder holds <version>.json and its instructions (.md)`); continue; }
+    let a = null; try { a = JSON.parse(readFileSync(join(root, rel), "utf8")); } catch { continue; } // not JSON: said above
+    for (const p of appProblems(a)) problems.push(`${rel}: ${p}`);
+    if (a && a.id && a.id !== `${id}@${m[1]}`) problems.push(`${rel}: its id is ${a.id}, but it is kept as ${id}@${m[1]}`);
+    for (const k of (a && Array.isArray(a.skills) ? a.skills : [])) if (!existsSync(join(root, "skills", String(k), "SKILL.md"))) problems.push(`${rel}: names skill ${k}, which is not in skills/`);
+    if (a && a.instructions && !existsSync(join(root, "apps", id, String(a.instructions)))) problems.push(`${rel}: its instructions ${a.instructions} are not in its folder`); } }
 // R226: the drawings traced so far, replayed with the newest trace-plan and scored against what each drawing shows
 { const r = replayDrawings(root); for (const p of r.problems) problems.push(p); }
 console.log(`content: ${problems.length} problem${problems.length === 1 ? "" : "s"}`); process.exit(problems.length ? 1 : 0);
