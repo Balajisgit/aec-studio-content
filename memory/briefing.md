@@ -86,7 +86,7 @@ _The open requests (requests/ in the content repository)._
 - R174 · Cards in a Claude chat: a run's decision with buttons, design options side by side, the Library as a picker, the programme as a table
 - R176 · Progress for long work through the connector: a run or a script says how far it is, so a Claude chat does not look stuck
 - R187 · IFC import for model integration
-- R202 · When a pack is complete: the checks in content, not the app · from project Residence – house pack 1
+- R202 · When a pack is complete: the checks in content, not the app (in aec-studio#237) · from project Residence – house pack 1
 - R203 · How a view looks: line weights, fills and colours in the Standards · from project Residence – house pack 1
 - R214 · Separate the factory from the Studio: BuilderPluss's own factory, and a smaller one for each firm
 - R241 · canvas - layers · from project freestyle check new 4
