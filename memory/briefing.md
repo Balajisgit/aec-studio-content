@@ -87,6 +87,7 @@ _The open requests (requests/ in the content repository)._
 - R176 · Progress for long work through the connector: a run or a script says how far it is, so a Claude chat does not look stuck
 - R187 · IFC import for model integration
 - R214 · Separate the factory from the Studio: BuilderPluss's own factory, and a smaller one for each firm
+- R242 · Playbooks from first principles: outcomes with proofs for Innowa, pages and Run for scripts and skills, sixteen playbooks become four
 
 **A pipeline**
 - R4 · Try Brief to Library on a real deck (planned)
