@@ -391,6 +391,7 @@ for (const id of (() => { try { return readdirSync(join(root, "solvers")); } cat
       if (j.uses !== undefined && !(Array.isArray(j.uses) && j.uses.every((r) => /^[a-z][a-z0-9-]*$/.test(r)))) problems.push(`${rel}: uses lists the space uses and Placement kinds it reads`); }
     else if (!/function solve\s*\(/.test(readFileSync(join(root, rel), "utf8"))) problems.push(`${rel}: it must define function solve(input, geo)`); } }
 for (const p of problems) console.log("FAIL", p);
+const said = problems.length; // the checks below add to the list: theirs are said at the end
 // skills/<name>/SKILL.md (R82): front matter with name (matching the folder) and about; the text a session stage is given
 for (const n of (() => { try { return readdirSync(join(root, "skills")); } catch { return []; } })()) { if (n === ".gitkeep" || n === "README.md") continue;
   const f = join(root, "skills", n, "SKILL.md"); if (!/^[a-z][a-z0-9-]*$/.test(n)) { problems.push(`skills/${n}: a skill's folder name is lower case, like blender-detail`); continue; }
@@ -454,4 +455,5 @@ for (const id of (() => { try { return readdirSync(join(root, "apps")); } catch 
     if (a && a.instructions && !existsSync(join(root, "apps", id, String(a.instructions)))) problems.push(`${rel}: its instructions ${a.instructions} are not in its folder`); } }
 // R226: the drawings traced so far, replayed with the newest trace-plan and scored against what each drawing shows
 { const r = replayDrawings(root); for (const p of r.problems) problems.push(p); }
+for (const p of problems.slice(said)) console.log("FAIL", p);
 console.log(`content: ${problems.length} problem${problems.length === 1 ? "" : "s"}`); process.exit(problems.length ? 1 : 0);

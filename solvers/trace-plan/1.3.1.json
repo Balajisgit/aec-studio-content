@@ -1,0 +1,35 @@
+{
+  "id": "trace-plan",
+  "name": "Trace a plan",
+  "about": "Makes a floor plan read from a drawing into the model in one step, with no tokens (R220). Claude or Innowa reads the drawing and writes a short plan file: for each level its wall runs (with the Object on each, or none for a bare line), its doors and windows (a point on the wall, a width and, for a door, the room it opens into), its spaces (a name, a use, a point inside and the size written on the drawing) and its items (an Object at a point), with the counts and the dimensions read off the drawing. The script splits the lines where they meet, puts the walls on them, centres the openings where said, sets each door's hinge and swing from the room it opens into (R223), names the spaces, lays a floor on every space that is not a void with a slab under it above the lowest level, and stands the items; an item can be mirrored; one whose Object stands against a wall is turned and moved so its back is to the wall it is drawn at; a room set is placed by one line; a setting outside its Object's limits is pulled back and said (R228); and a stair is given by where it starts, which way is up and which way it turns (R224). It then compares what it traced with the drawing (R225): what it could not place, counts that differ, and any written dimension or room size more than the tolerance off. Library Objects are named by id; a Project Object made for the plan is given whole. 1.3.1 (R241): a space with a floor whose use the plan file marks as not a room (room: false) is said, so a portico or a sit-out is not filed apart from the rooms.",
+  "useWhen": "The owner gives a drawn floor plan (an image or a PDF) to be modelled as it is, line for line: read it into the plan file and run this, rather than drawing it with many edit steps.",
+  "gives": "candidates",
+  "scopes": [
+    "project"
+  ],
+  "reads": [
+    "library"
+  ],
+  "settings": {
+    "plan": {
+      "name": "The plan file (its JSON)",
+      "kind": "text",
+      "default": ""
+    },
+    "snap": {
+      "name": "Points this close are one",
+      "kind": "mm",
+      "default": 5,
+      "min": 1,
+      "max": 50
+    },
+    "tolerance": {
+      "name": "A size this far off the drawing is reported",
+      "kind": "mm",
+      "default": 50,
+      "min": 0,
+      "max": 500
+    }
+  },
+  "timeoutSeconds": 20
+}
