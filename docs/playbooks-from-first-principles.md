@@ -12,6 +12,7 @@ A proposal written after a discussion with the owner (a claude.ai chat, 6 Dec 20
 - Owner, on giving scripts a proper place in the Studio as part of it: "yes".
 - Owner, on the words (outcome, proof, and Decision kept for a gate): "as u suggest".
 - Owner, on who a playbook is for: "innowa is going to use the playbooks - not projects - innowa runs logs in the project may hsow which playbook it used". So a playbook is not attached to a project and is not started.
+- Owner, on whose word proves what the model cannot show, on the playbooks to keep, and on building it: "go as per ur suggestions and build the request and build it".
 
 ## Where playbooks stand today
 
@@ -110,7 +111,7 @@ Tools first makes scripts and skills carry the work, so they need to be seen and
 | Render views | 1 PC session and a review | One outcome of **Views from a deck**: slides kept, Objects detailed, scene kept, views reviewed |
 | Propose to Library | The app's code, a review, a send | **The app's own operation**, as it nearly is; not a playbook |
 
-Sixteen become **five**: House concept pack, House working drawings, Office floor plan, As built, Views from a deck. Three become scripts with a page and Run, five become skills with a page, one is the app's.
+Sixteen become **five**: House concept pack, House working drawings, Office floor plan, As built, Views from a deck. Three become scripts with a page and Run, five become skills with a page, one is the app's. (Settled below: four now; Views from a deck waits, and its two pieces stay as skills until then.)
 
 Still to be written, because the freestyle route has none: an outcome list for **Drawing to model** (plan file read, Objects found, model built and picked, replayed as a test). It may be an outcome inside the house playbooks rather than one of its own.
 
@@ -125,7 +126,7 @@ Still to be written, because the freestyle route has none: an outcome list for *
 
 Each is its own pull request to main.
 
-## For the owner to settle
+## Settled with the owner
 
-- **Whose word proves an outcome the model cannot show** (such as "the site is recorded")?
-- **Are the five the right five**, and is Views from a deck written now or when such a job next runs?
+- **An outcome the model cannot show** ("the site is recorded", "the client agreed", "the consultant's files are in") is proved by a person's word: Innowa asks in the chat, and the answer goes in the project's log with their name. A Decision (accept, lock, issue) is the project lead's; "this work is done" is anyone's who may work on the project, a site recorder's too for site records.
+- **Four playbooks now:** House concept pack, House working drawings, Office floor plan, As built. Views from a deck waits: the four render pieces stay as skills, and a playbook is saved the next time such a job runs and works.
