@@ -1,6 +1,6 @@
 # Briefing
 
-_Generated from memory/core.md and memory/sessions/; do not edit by hand. Next session: 65._
+_Generated from memory/core.md and memory/sessions/; do not edit by hand. Next session: 66._
 
 ## What this is
 
@@ -21,7 +21,7 @@ BuilderPluss Studio (formerly AEC Studio 6), owned by Balaji (BuilderPluss): a l
 
 ## Managers and build phases
 
-Studio (phase 1: versions, updates, settings, Claude runtime) · Memory & Discussion (phase 2: the chat, sessions, briefing, decisions) · Projects and Canvas (phase 3) · Library (phase 4) · Pipelines, now Playbooks (phase 5; since R116: playbooks, plans, skills, scripts) · Files and Storage (phase 6, ready for hosting). All six phases are built (2 Nov 2026).
+Studio (phase 1: versions, updates, settings, Claude runtime) · Memory & Discussion (phase 2: the chat, sessions, briefing, decisions) · Projects and Canvas (phase 3) · Library (phase 4) · Pipelines, now Playbooks (phase 5; since R116: playbooks, plans, skills, scripts) · Files and Storage (phase 6, ready for hosting) · Apps (R239, 5 Dec 2026) · Docs. All six phases are built (2 Nov 2026).
 
 - **Online preview:** artifact "BuilderPluss Studio" (claude.ai/artifact/TeL8fLtYta3eXyqe1jVMt6), built from both repositories with the app's tools/online/build.mjs and republished only when the owner asks (staging.studio.builderpluss.com likewise: not after every merge; owner, 24 Nov 2026); projects there are a sandbox in the browser, and chat, runs, files and storage need the PC.
 - **Pull requests always target main** (no stacked PRs).
@@ -43,6 +43,13 @@ The model stores intent, never triangles: nodes, segments (walls and others), op
 - **The route:** Claude or Innowa reads a drawing into a short plan file (skill `trace-a-drawing`), looks every Object up in one call (`library_find`: labels like D, MD, W, V and whole words only), the script `trace-plan` builds it with no tokens, and the owner picks it. Claude reads and judges; scripts build; the owner approves. A traced project follows its template for uses and rules only (`building: false`: nothing built by rule), and the drawing is laid under the plan (`underlay_put`) before the owner picks. The method is `docs/drawing-to-model.md`; the Library's side is `docs/library-plan.md` and `docs/library-audit.md`.
 - **Kept right by tests:** traced drawings are test cases (`checks/drawings/`, replayed by `checks/validate.js`); the Library learns its gaps from use (`library_misses`).
 - **One Object with choices, not look-alikes:** the Door and the Window carry a `type`, the bed a `size`, the sofa and kitchen counter a `return`; a card says an Object's `labels` and how it `stands`.
+
+## Apps (session 65)
+
+- **An app is a task harness declared in the content** (`apps/<id>/<version>.json`), not built into the Studio: what it is for, its skills and instructions, whether Claude's own web search and page fetch may be used in it, what it collects, and the blocks of its page. No code of an app's own runs. The Studio keeps one seam for all (the Apps manager); the thinking is `docs/apps-on-the-studio.md` (declared apps first; on a phone, Forms as a web app that works offline first, WhatsApp later).
+- **A chat works in an app:** it belongs to the Library, takes the app's instructions, and is the only kind of chat given Claude's own WebSearch and WebFetch, with the app's blocked sites and its limits on one piece of work.
+- **Finds:** pictures the Studio fetches from their links and keeps on the PC with their source, never in the shared content. Innowa looks at a find and says what it holds; plain code counts that against the Library (a label, a room name, a size, a choice, a new Object, each with its bar). The owner ticks which finds are kept, dropped or traced whole and which gaps are proposed.
+- **The first app is Find floor plans** (Indian houses, no flats): searches built from a grid of plot, facing, bedrooms and floors. An app also has a page of its own (`/app/<id>`), the app alone, made of blocks loaded one by one, for anyone who signs in.
 
 ## How changes happen
 
@@ -100,6 +107,33 @@ _The open requests (requests/ in the content repository)._
 - R9 · Fix or confirm the example model's P1 parameters; clean up the old app's runs/ helper files
 
 ## Recent sessions
+
+### Session 65 · 2026-12-05 · Apps on the Studio: a task harness as a declared app; Find floor plans built with web search for Innowa (R239) and a page of its own (R240)
+A discussion on task harnesses became a doc and then the first declared app. Find floor plans lets Innowa search the web inside the app only, keeps the pictures on the PC, counts what they hold against the Library, and leaves the ticks to the owner. It also has a page of its own. All merged at the owner's word; no real web search has run through it yet.
+
+Done:
+- Loaded context twice (as session 62, then 65, the other threads having recorded 62 to 64); merged content#117 (the three docs) and aec-studio#208 (Architecture: the Studio and the factory) at the owner's word.
+- Discussion: a task harness as an app on the Studio; declared apps before coded ones; an installable web app before a wrapped or native Android app; WhatsApp as the door for people who open nothing.
+- docs/apps-on-the-studio.md (content#129): the idea, the owner's decisions, Forms as an offline web app as the first step, WhatsApp for later. Corrected before the merge: shared Forms already keep records without signal.
+- First-app ideas talked through, none chosen: a snag list, a test fit and a budget for office interiors; My kitchen in a minute, decor from shop items, Your flat furnished and a TV wall for homes.
+- Sample searches in the chat for Indian house plans, with a keyword list: plot size matched well, facing loosely; videos, shop listings and article pages were the usual misses.
+- R239 (aec-studio#230, content#130): the Apps manager and page; apps declared in apps/; a chat that works in an app is the only one given Claude's own WebSearch and WebFetch (Helper 2i).
+- R239: finds. The Studio fetches a picture from its link (never from inside the PC or its network), keeps it on the PC with its source, and refuses repeats, small pictures and blocked sites. Seven finds_ tools, for Innowa and the connector.
+- R239: gaps counted by plain code (label 1, room 2, size 2, choice 2, new Object 3); the owner ticks finds (keep, drop, trace it) and gaps on the page. The Find floor plans app, its instructions and the find-floor-plans skill.
+- R240 (aec-studio#231, content#131): an app's own page at /app/<id>, the app alone, made of four blocks loaded one by one; 7 files and 73 KB where the Studio's page took 59 files and 693 KB. Find floor plans 1.1.0 names its blocks.
+- 716 app tests pass and the content check has 0 problems. Tried in a browser with the stand-in Claude only: this chat's Claude was not signed in, so no real web search has run through the app.
+
+Decided:
+- Owner: "merge now" (content#117, aec-studio#208).
+- Owner: "what if a task harness is an app built on the studio/meta?", then "declared app. agree."
+- Owner on the phone: "declared apps, firm icon, offline, someone who never opens a lap or any app even on the phone"; offline for "Few hrs"; reading and writing "Both"; what an outsider sends is confirmed by the firm ("Yes").
+- Owner: "Let's first stick to form as webapp with offline capabilities. Whatsapp see later".
+- Owner: "Write this app discussion as a doc not request", then "merge" (content#129), after "do" (the correction).
+- Owner on a first app: "Suggest one task, one vertical, less token, clean outcome, always", "Commercial office interiors sector", "Task should be a generative in nature"; then "consumer grade, insta friendly campaign, one task, one output, primer/lead for a transaction. Residential sector".
+- Owner on the Library app: "test cases and to enrich lib", "indian houses and flats", "a separate declared app with innowa", then "do only floorplan search - no flat search. also first list key words".
+- Owner on search: "open web search needed", then "no new services - claude itself has web search - lets use this for innowa".
+- Owner: "make it as req and build it as an app" (R239), then "merge" (aec-studio#230, content#130).
+- Owner: "make the app page - say for this app as a fresh shareable page with easily loadable componenets - so that loads withpout other things of the studio" (R240), then "merge" (aec-studio#231, content#131).
 
 ### Session 64 · 2026-12-05 · R237 fixed and merged: the model defaults settle once within a step; a fifth freestyle check (20 x 40 ft house) traced into the Studio in one step
 R237, the last request of the build order R223 to R238, was reproduced on the kept 15 x 50 ft house, fixed and merged at the owner's word. A new drawing (a 20 x 40 ft two-floor house) was then traced with the trace-plan script through the connector: about 12 minutes to read it, 2 minutes and no tokens to build it in the Studio.
@@ -169,27 +203,9 @@ Done:
 Decided:
 - Owner: "build order?", then "wrap up again with a note of starting the build order and then start building all".
 
-### Session 60 · 2026-12-04 · Drawing to model in five minutes: plan file + trace-plan script (R220), batch Library lookup (R221), follow a merge now (R222), and the plans that follow
-Four freestyle checks traced the owner's drawings through the connector. Hand-written edit steps took 18.5 minutes. A plan file written by Claude, turned into the model by the trace-plan script with one pick, took 5 min 7 s on a new drawing with furniture. The lessons are written up in three docs (content#117) and requests R223 to R238.
-
-Done:
-- Freestyle check new 1 (Villa template) and new 2 (traced by hand, no template, 18.5 min) showed the gaps: stair openings, a walled open plan, slow Library search, about 60 KB of edit steps.
-- Dog-leg stair item (content#114). R220: trace-plan turns a plan file into one candidate (content#115), keeping exact mm since 1.0.1 (content#116).
-- R220 built live: freestyle check new 3 matched the hand build, about 2 min in the Studio. A run must end with a pick step; a confirm step placed nothing.
-- R221 (aec-studio#215): the Library is read once per change, library_find looks up many names at once, and items are pinned automatically.
-- R222 (aec-studio#216): studio_follow picks up a merge at once.
-- Freestyle check new 4 (a new drawing): 5 min 7 s, 236 operations, none refused. A side-by-side with the drawing found door swings, the stair's turn, missing items, an oversized bed and room names on walls.
-- content#117 (open): docs Drawing to model, the Library plan (L1-L8) and the firm knowledge plan (F1-F8).
-- Requests R223-R238 noted; R220, R221, R222 done.
-
-Decided:
-- Owner on tracing: "Trace the lines, form spaces as it is, place the doors and windows, walld as same" and "Let claude trace it. Let it consumes token. Shud get what is in the plan."
-- Owner on the route: "Let the claude/innowa do this. No converter needed?", answered with a converter as a content script, not app code. Then "Let's go 2 ND way".
-- Owner: "Merge 115 and 114 and build 220", "Merge 116 and build next in the order", "merge 215 and 216" "Go".
-- Owner on the docs: "add a doc abt these methods in the app/factory content for future ref", "Give a spl and separate plan for lib and firm things", "ur suggestion" (separate docs).
-
 ## Earlier sessions
 
+- **60** · 2026-12-04 · Drawing to model in five minutes: plan file + trace-plan script (R220), batch Library lookup (R221), follow a merge now (R222), and the plans that follow — Four freestyle checks traced the owner's drawings through the connector. Hand-written edit steps took 18.5 minutes. A plan file written by Claude, turned into the model by the trace-plan script with one pick, took 5 min 7 s on a new drawing with furniture. The lessons are written up in three docs (content#117) and requests R223 to R238.
 - **59** · 2026-12-03 · Room, floor and slab as separate Objects (R210), the plot in Layers (R212), and two fixes found on the way — The two requests the owner noted in the app on the first house project were worked through. The plot is its own group in the canvas's Layers. Floors are their own kind of Library Object, placed by new constructions and templates, apart from the room and the slab. A room's floors no longer count a plot's setbacks. All merged at the owner's word.
 - **58** · 2026-12-03 · Innowa without playbook rails (R215): tools first, OK per change, chats sorted with task lists; the brief (R216), outputs (R217), lesson drill (R218), tool fixes (R219) — Playbooks felt limiting, so Innowa and Claude chats now work tools first, with playbooks as examples. A change waits for the owner's own words, chats are sorted with task lists, and every project has a brief filled from words and files. Outputs say what they were made from, a lesson drill runs on request, and tools were smoothed. All merged at the owner's word.
 - **57** · 2026-12-03 · The form maker (R213): forms made on a screen, checked, seen on a phone on a real project, drafted by Claude, saved or proposed — Forms are made and changed in the Library, not in JSON: what they record, how they look when shared and what they can do, checked as they are made and seen on a phone on a real project. Claude drafts one from words. A firm's own are saved by its owner and admins; BuilderPluss's are proposed as pull requests. Merged at the owner's word.

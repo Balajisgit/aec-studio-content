@@ -236,3 +236,13 @@ Every decision, newest last, with the session it was made in.
 - **2026-12-05 · Session 64** — Owner: "Do this and then ll chk new plan" (R237), then "Merge" (aec-studio#229).
 - **2026-12-05 · Session 64** — Owner: "Do this" (the 20 x 40 ft drawing), then "create this plan in studio using connector": taken as his OK to the plan and to placing it, with his words kept on both.
 - **2026-12-05 · Session 64** — Owner: "Why not kept at studio": a plan that changes a project waits for his OK even after he asked for the work in the chat.
+- **2026-12-05 · Session 65** — Owner: "merge now" (content#117, aec-studio#208).
+- **2026-12-05 · Session 65** — Owner: "what if a task harness is an app built on the studio/meta?", then "declared app. agree."
+- **2026-12-05 · Session 65** — Owner on the phone: "declared apps, firm icon, offline, someone who never opens a lap or any app even on the phone"; offline for "Few hrs"; reading and writing "Both"; what an outsider sends is confirmed by the firm ("Yes").
+- **2026-12-05 · Session 65** — Owner: "Let's first stick to form as webapp with offline capabilities. Whatsapp see later".
+- **2026-12-05 · Session 65** — Owner: "Write this app discussion as a doc not request", then "merge" (content#129), after "do" (the correction).
+- **2026-12-05 · Session 65** — Owner on a first app: "Suggest one task, one vertical, less token, clean outcome, always", "Commercial office interiors sector", "Task should be a generative in nature"; then "consumer grade, insta friendly campaign, one task, one output, primer/lead for a transaction. Residential sector".
+- **2026-12-05 · Session 65** — Owner on the Library app: "test cases and to enrich lib", "indian houses and flats", "a separate declared app with innowa", then "do only floorplan search - no flat search. also first list key words".
+- **2026-12-05 · Session 65** — Owner on search: "open web search needed", then "no new services - claude itself has web search - lets use this for innowa".
+- **2026-12-05 · Session 65** — Owner: "make it as req and build it as an app" (R239), then "merge" (aec-studio#230, content#130).
+- **2026-12-05 · Session 65** — Owner: "make the app page - say for this app as a fresh shareable page with easily loadable componenets - so that loads withpout other things of the studio" (R240), then "merge" (aec-studio#231, content#131).

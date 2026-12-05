@@ -17,7 +17,7 @@ BuilderPluss Studio (formerly AEC Studio 6), owned by Balaji (BuilderPluss): a l
 
 ## Managers and build phases
 
-Studio (phase 1: versions, updates, settings, Claude runtime) · Memory & Discussion (phase 2: the chat, sessions, briefing, decisions) · Projects and Canvas (phase 3) · Library (phase 4) · Pipelines, now Playbooks (phase 5; since R116: playbooks, plans, skills, scripts) · Files and Storage (phase 6, ready for hosting). All six phases are built (2 Nov 2026).
+Studio (phase 1: versions, updates, settings, Claude runtime) · Memory & Discussion (phase 2: the chat, sessions, briefing, decisions) · Projects and Canvas (phase 3) · Library (phase 4) · Pipelines, now Playbooks (phase 5; since R116: playbooks, plans, skills, scripts) · Files and Storage (phase 6, ready for hosting) · Apps (R239, 5 Dec 2026) · Docs. All six phases are built (2 Nov 2026).
 
 - **Online preview:** artifact "BuilderPluss Studio" (claude.ai/artifact/TeL8fLtYta3eXyqe1jVMt6), built from both repositories with the app's tools/online/build.mjs and republished only when the owner asks (staging.studio.builderpluss.com likewise: not after every merge; owner, 24 Nov 2026); projects there are a sandbox in the browser, and chat, runs, files and storage need the PC.
 - **Pull requests always target main** (no stacked PRs).
@@ -39,6 +39,13 @@ The model stores intent, never triangles: nodes, segments (walls and others), op
 - **The route:** Claude or Innowa reads a drawing into a short plan file (skill `trace-a-drawing`), looks every Object up in one call (`library_find`: labels like D, MD, W, V and whole words only), the script `trace-plan` builds it with no tokens, and the owner picks it. Claude reads and judges; scripts build; the owner approves. A traced project follows its template for uses and rules only (`building: false`: nothing built by rule), and the drawing is laid under the plan (`underlay_put`) before the owner picks. The method is `docs/drawing-to-model.md`; the Library's side is `docs/library-plan.md` and `docs/library-audit.md`.
 - **Kept right by tests:** traced drawings are test cases (`checks/drawings/`, replayed by `checks/validate.js`); the Library learns its gaps from use (`library_misses`).
 - **One Object with choices, not look-alikes:** the Door and the Window carry a `type`, the bed a `size`, the sofa and kitchen counter a `return`; a card says an Object's `labels` and how it `stands`.
+
+## Apps (session 65)
+
+- **An app is a task harness declared in the content** (`apps/<id>/<version>.json`), not built into the Studio: what it is for, its skills and instructions, whether Claude's own web search and page fetch may be used in it, what it collects, and the blocks of its page. No code of an app's own runs. The Studio keeps one seam for all (the Apps manager); the thinking is `docs/apps-on-the-studio.md` (declared apps first; on a phone, Forms as a web app that works offline first, WhatsApp later).
+- **A chat works in an app:** it belongs to the Library, takes the app's instructions, and is the only kind of chat given Claude's own WebSearch and WebFetch, with the app's blocked sites and its limits on one piece of work.
+- **Finds:** pictures the Studio fetches from their links and keeps on the PC with their source, never in the shared content. Innowa looks at a find and says what it holds; plain code counts that against the Library (a label, a room name, a size, a choice, a new Object, each with its bar). The owner ticks which finds are kept, dropped or traced whole and which gaps are proposed.
+- **The first app is Find floor plans** (Indian houses, no flats): searches built from a grid of plot, facing, bedrooms and floors. An app also has a page of its own (`/app/<id>`), the app alone, made of blocks loaded one by one, for anyone who signs in.
 
 ## How changes happen
 
