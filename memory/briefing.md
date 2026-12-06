@@ -87,7 +87,6 @@ _The open requests (requests/ in the content repository)._
 - R176 · Progress for long work through the connector: a run or a script says how far it is, so a Claude chat does not look stuck
 - R187 · IFC import for model integration
 - R214 · Separate the factory from the Studio: BuilderPluss's own factory, and a smaller one for each firm
-- R245 · An error shown to the owner is recorded as a request by itself: one per kind of error, noted again when it comes back (in aec-studio#243)
 
 **A pipeline**
 - R4 · Try Brief to Library on a real deck (planned)
