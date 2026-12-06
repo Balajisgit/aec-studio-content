@@ -1,0 +1,6 @@
+{
+  "id": "design-locked",
+  "name": "The design option is locked as accepted",
+  "about": "R242: this design option is locked as accepted (R194): nothing changes it, and the next stage starts from a copy. The project's lead locks it on the project page.",
+  "implementedBy": "app: managers/pipelines/checks.js"
+}

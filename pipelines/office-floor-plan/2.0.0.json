@@ -1,0 +1,75 @@
+{
+  "id": "office-floor-plan@2.0.0",
+  "name": "Office floor plan",
+  "playbook": true,
+  "about": "An office floor from its brief, as the outcomes it must reach: the programme, the empty floor (outer walls, core, entrance), and a furnished layout that meets the programme, accepted by the lead. First layouts come from the script Test fit a workplace floor; the owner picks one and it is tidied against the programme. Variants are kept as design options. 2.0.0 (R242): outcomes with proofs in place of steps.",
+  "useWhen": "An office floor to plan from a brief (how many people, which rooms) on a floor plate that is drawn or can be traced: up to a furnished plan the client accepts.",
+  "scopes": [
+    "project"
+  ],
+  "needs": "A project made from a Workplace template, the brief (people and rooms), and the floor plate: drawn, or a drawing of it to trace.",
+  "gives": "A furnished floor plan that meets the programme, accepted by the lead.",
+  "outcomes": [
+    {
+      "id": "programme-written",
+      "name": "The programme is written from the brief",
+      "by": "innowa",
+      "proof": {
+        "check": "programme-set"
+      },
+      "skills": [
+        "write-programme"
+      ],
+      "notes": "Only what the brief asks for; ask where it is silent on something that changes the plan."
+    },
+    {
+      "id": "programme-agreed",
+      "name": "The programme is agreed",
+      "decision": true,
+      "question": "Is this the programme to plan to?",
+      "proof": {
+        "word": "lead"
+      }
+    },
+    {
+      "id": "floor-drawn",
+      "name": "The floor is drawn: its outer walls, the core's rooms and the entrance door",
+      "by": "anyone",
+      "proof": {
+        "checks": [
+          "floors-drawn",
+          "model-sound"
+        ]
+      },
+      "skills": [
+        "trace-a-drawing"
+      ],
+      "scripts": [
+        "trace-plan"
+      ],
+      "notes": "The floor to fit out is the level's largest room; the core's rooms stay as they are; a door in the outer wall is the entrance."
+    },
+    {
+      "id": "layout-meets-programme",
+      "name": "The layout meets the programme: every room asked for is drawn and everyone has a seat",
+      "by": "anyone",
+      "proof": {
+        "check": "programme-met"
+      },
+      "scripts": [
+        "workplace-test-fit",
+        "room-areas"
+      ],
+      "notes": "Run Test fit a workplace floor for first layouts; the owner picks one, then tidy it against the programme. Before redoing a floor that has a layout, ask whether it goes into the open design or a new design option."
+    },
+    {
+      "id": "plan-accepted",
+      "name": "The floor plan is accepted",
+      "decision": true,
+      "question": "Is this the floor plan?",
+      "proof": {
+        "word": "lead"
+      }
+    }
+  ]
+}
