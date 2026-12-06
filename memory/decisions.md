@@ -257,3 +257,10 @@ Every decision, newest last, with the session it was made in.
 - **2026-12-06 · Session 67** — Owner in R241: "why portico is separate layer - it is also a space rit?"
 - **2026-12-06 · Session 67** — Owner: "merge" (aec-studio#238, content#134).
 - **2026-12-06 · Session 67** — Owner: "try again the connector": taken as his yes to the offered check and change of the portico's use in his project.
+- **2026-12-06 · Session 68** — Owner: "need to overhaul the playbook from the first principle."; on scripts inside it: "yes"; on the words: "as u suggest".
+- **2026-12-06 · Session 68** — Owner: "innowa is going to use the playbooks - not projects - innowa runs logs in the project may hsow which playbook it used"; then "go as per ur suggestions and build the request and build it".
+- **2026-12-06 · Session 68** — Owner on the chat: "Annoying thing. How it's window looks. It should have all the ui things that claude chat has. Also how the history is organized. What if I start a suddenly a chat abt new things."
+- **2026-12-06 · Session 68** — Owner after the chat mockup: "Note and build"; on the proposal card: "Build next".
+- **2026-12-06 · Session 68** — Owner: "Need a dashboard screen of the firm as home screen."
+- **2026-12-06 · Session 68** — Owner: "Also make error message auto record as requests to attend effortlessly".
+- **2026-12-06 · Session 68** — Owner said "Merge" for each: aec-studio#239, #240, #241, #242, #243 and content#135, #136, #137.

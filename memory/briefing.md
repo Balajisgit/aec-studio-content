@@ -1,6 +1,6 @@
 # Briefing
 
-_Generated from memory/core.md and memory/sessions/; do not edit by hand. Next session: 68._
+_Generated from memory/core.md and memory/sessions/; do not edit by hand. Next session: 69._
 
 ## What this is
 
@@ -105,6 +105,30 @@ _The open requests (requests/ in the content repository)._
 
 ## Recent sessions
 
+### Session 68 · 2026-12-06 · Playbooks as outcomes with proofs (R242), the chat from first principles with a proposal card (R243), the firm's home (R244), errors recorded as requests (R245), and Trace a plan 1.3.2
+Four requests and a script fix were built and merged at the owner's word. Playbooks are now outcomes with a proof each, read by Innowa, and scripts and skills have pages. The chat has its own page, a history by day and a proposal card. The app opens on the firm's home. An error shown becomes a request by itself.
+
+Done:
+- R242 (aec-studio#239, content#136, content#135): a playbook may hold outcomes with proofs and decisions; never started; playbook_proofs, outcome_done, outcome_decide; project_edit names its playbook in the log; script pages with Run; skill pages; routines listed apart.
+- R242 content: House concept pack, House working drawings and Office floor plan 2.0.0 are outcomes; Test fit, Fit to plot and Library check-up removed (their scripts' pages stand in); eight routines marked; checks floors-drawn and design-locked.
+- R242 fix on the way: the run engine held the project store, which makes no sheets, so the pack checks never passed in a real run; it now has the Projects manager.
+- R243 (aec-studio#240): a chat page (#/chat, first in the panel) with the history by day, search, labels, star, rename and titles from Innowa; the chat stays when the page changes (R154's follow and pin taken back); a new chat has no label and takes the first project it works on.
+- R243 (aec-studio#240): Stop, Copy, Edit the last message and Retry the last reply (both refused when the answer changed something); Innowa can offer a new chat for a new subject. A mockup came first: https://claude.ai/artifact/TqT3cBEF68vyU56V3oEAbz
+- R243 (aec-studio#241): project_propose: a change tried, never taken, shown as a card with the plan as it would be and Yes, Change, No; on Yes the app takes it exactly as proposed, keeps the note and wakes Innowa; a project that moved on is not changed.
+- R244 (aec-studio#242): the app opens on the firm's home: what waits (decisions, proposal cards, merges, open requests), projects with a small plan and where each stands, in motion, chats lately, the week and the Library in numbers; the canvas has its own entry.
+- Trace a plan 1.3.2 (content#137): the owner's error (Step 141 add_node refused: TN22 is there already) came from an item drawn at a wall's corner; a point already there is now used; two items on one point and a level traced twice are said.
+- R245 (aec-studio#243): an error shown (a notice or message box after a failed call, a page that breaks, a failed chat reply, a run that could not run) is a request of kind bug by the app, one per kind, told again once a day, opened again after done.
+- All of it tried in a browser with a stand-in for Claude (the proposal card through the Studio's real tools), on a computer and a phone. App tests 754 pass; the content check has 0 problems; every pull request passed GitHub's checks.
+
+Decided:
+- Owner: "need to overhaul the playbook from the first principle."; on scripts inside it: "yes"; on the words: "as u suggest".
+- Owner: "innowa is going to use the playbooks - not projects - innowa runs logs in the project may hsow which playbook it used"; then "go as per ur suggestions and build the request and build it".
+- Owner on the chat: "Annoying thing. How it's window looks. It should have all the ui things that claude chat has. Also how the history is organized. What if I start a suddenly a chat abt new things."
+- Owner after the chat mockup: "Note and build"; on the proposal card: "Build next".
+- Owner: "Need a dashboard screen of the firm as home screen."
+- Owner: "Also make error message auto record as requests to attend effortlessly".
+- Owner said "Merge" for each: aec-studio#239, #240, #241, #242, #243 and content#135, #136, #137.
+
 ### Session 67 · 2026-12-06 · Find floor plans buttons, a room line with no wall (R199), a complete pack and how a view looks in the Standards (R202, R203), and why a portico sat apart in Layers (R241)
 Four pieces of shared work were built and merged at the owner's word. Ticks in Find floor plans now have buttons that start the work. A room line can be marked open so no wall is built. The Standards say what makes a pack complete and how a view looks on a sheet. A portico marked not a room by a traced plan file is explained in Layers and caught by the tracing script.
 
@@ -196,25 +220,9 @@ Decided:
 - Owner: "Do this" (the 20 x 40 ft drawing), then "create this plan in studio using connector": taken as his OK to the plan and to placing it, with his words kept on both.
 - Owner: "Why not kept at studio": a plan that changes a project waits for his OK even after he asked for the work in the chat.
 
-### Session 63 · 2026-12-04 · The build order finished: templates in two parts, lessons that become rules, playbook wiring checked (R231-R234); only R237 left
-The rest of the build order for R223 to R238 was built and merged at the owner's word, with the small gaps noted in session 62. Every request of the order is done except R237, which needs the Studio's log. The owner then asked to check a new plan; this chat cannot reach the Studio, so that check starts in a fresh chat.
-
-Done:
-- R232 (aec-studio#226): a project can follow a template for its uses and rules only (overrides.building: false; project_create building: false; a tick in the canvas's Model defaults). Tried on the real Villa: nine rooms in one step, nothing placed by rule.
-- R234 (aec-studio#227): the lesson drill marks a correction that keeps coming back; a proposed lesson may say its home (a script rule, a Library setting or a check) and its test, and is then noted as a request as well as kept as text.
-- R233, second half (content#127): all sixteen playbooks measured (1 to 7 KB each, thin already, wired right); checks/validate.js now checks that a candidates script is followed by a pick.
-- R231, second half (content#127): no new feature; the Consultant files form shared as a link already takes files into a project, and the tracing skill now says to use it for a picture too large for a chat.
-- aec-studio#228: the requests tool's settle sees squash merges (a first line ending "(#N)"); mirroring a selection sets each point Object's mirror and turns it to match.
-- content#128: docs/drawing-to-model.md brought up to date; the wash basin and sink stand with their backs to a wall (their +y side, as the WC's); layout.toilet-set 1.0.1 turns the basin to match.
-- With all of it on main: 704 app tests pass, the content check has 0 problems, the house replays 14 of 14.
-
-Decided:
-- Owner: "Continue the rounds" (after session 62's wrap-up).
-- Owner: "Merge and continue building" (aec-studio#226, #227, content#127), then "Merge" (aec-studio#228, content#128).
-- Owner: "Shall we chk a new plan now?", then "Wrapup": the check of a new plan is next, in a chat that can reach the Studio.
-
 ## Earlier sessions
 
+- **63** · 2026-12-04 · The build order finished: templates in two parts, lessons that become rules, playbook wiring checked (R231-R234); only R237 left — The rest of the build order for R223 to R238 was built and merged at the owner's word, with the small gaps noted in session 62. Every request of the order is done except R237, which needs the Studio's log. The owner then asked to check a new plan; this chat cannot reach the Studio, so that check starts in a fresh chat.
 - **62** · 2026-12-04 · The build order built: tracing rounds 1 and 3, the Library audit and its rebuild (R223-R231, R233, R236, R238) — Most of the build order for R223 to R238 was built and merged at the owner's word: nine app and nine content pull requests. The trace-plan script now sets door swings, places stairs by their start, stands furniture against walls and places room sets. The Library was audited and rebuilt for house drawings: right answers on 92 names went from 44 to 90.
 - **61** · 2026-12-04 · The build order for R223-R238 starts: all four rounds, Round 1 first — Context was loaded and the build order agreed in session 60 was read back to the owner. He asked for it to be noted as started and for all of it to be built, round by round. Nothing was built in this session; the building is the next session's work.
 - **60** · 2026-12-04 · Drawing to model in five minutes: plan file + trace-plan script (R220), batch Library lookup (R221), follow a merge now (R222), and the plans that follow — Four freestyle checks traced the owner's drawings through the connector. Hand-written edit steps took 18.5 minutes. A plan file written by Claude, turned into the model by the trace-plan script with one pick, took 5 min 7 s on a new drawing with furniture. The lessons are written up in three docs (content#117) and requests R223 to R238.
