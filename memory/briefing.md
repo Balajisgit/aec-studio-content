@@ -87,6 +87,7 @@ _The open requests (requests/ in the content repository)._
 - R176 · Progress for long work through the connector: a run or a script says how far it is, so a Claude chat does not look stuck
 - R187 · IFC import for model integration
 - R214 · Separate the factory from the Studio: BuilderPluss's own factory, and a smaller one for each firm
+- R244 · A dashboard of the firm as the home screen: what waits for you, the projects with their plans, what is in motion, the chats, the week and the Library in numbers
 
 **A pipeline**
 - R4 · Try Brief to Library on a real deck (planned)
