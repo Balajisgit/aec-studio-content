@@ -99,6 +99,9 @@ _The open requests (requests/ in the content repository)._
 **A setting**
 - R8 · Optional: COPY_DIR=D:\aec in .env for the folder copy
 
+**Something broken**
+- R246 · Error: The project has changed since this run copied it (3 steps: Trace a plan: The plan as traced: 10 spaces, 34 walls, 13 openings, 4 to look at; Tidy furn…
+
 **Other**
 - R5 · Archive the old app (AEC Agent Studio 2)
 - R9 · Fix or confirm the example model's P1 parameters; clean up the old app's runs/ helper files
