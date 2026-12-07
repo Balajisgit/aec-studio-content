@@ -1,0 +1,31 @@
+{
+  "id": "furniture-tidy-1-0-1",
+  "name": "Furniture tidy-up, clash free",
+  "about": "Finds furniture and fittings that stand in a wall, on another piece or in a door's swing, and moves each the smallest way that clears it (at most 600 mm, never through a wall into another room). Raises a window sill that is lower than a counter in front of it to 1200 mm. A tall piece in front of a window, or one with no free spot near, is left and listed. 1.0.1: reports what it read (pieces, walls, doors) so a run that finds nothing can be trusted; nothing to tidy gives no step.",
+  "useWhen": "After a trace or a first layout, when furniture stands in walls, on other furniture or in door swings, and the owner wants it tidied in one step.",
+  "gives": "candidates",
+  "scopes": [
+    "project"
+  ],
+  "reads": [
+    "project",
+    "library"
+  ],
+  "settings": {
+    "maxMove": {
+      "name": "Furthest a piece is moved",
+      "kind": "mm",
+      "default": 600,
+      "min": 50,
+      "max": 2000
+    },
+    "gap": {
+      "name": "Clear gap kept round a piece",
+      "kind": "mm",
+      "default": 20,
+      "min": 0,
+      "max": 200
+    }
+  },
+  "timeoutSeconds": 20
+}
