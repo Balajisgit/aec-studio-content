@@ -264,3 +264,7 @@ Every decision, newest last, with the session it was made in.
 - **2026-12-06 · Session 68** — Owner: "Need a dashboard screen of the firm as home screen."
 - **2026-12-06 · Session 68** — Owner: "Also make error message auto record as requests to attend effortlessly".
 - **2026-12-06 · Session 68** — Owner said "Merge" for each: aec-studio#239, #240, #241, #242, #243 and content#135, #136, #137.
+- **2026-12-07 · Session 69** — Owner: "I have open claw in my hostinger vps in separate container. How can we use it"; then "How we can power our apps using it?"
+- **2026-12-07 · Session 69** — Owner: "If I need to test the Studio and apps at the client's remotely, instead of Helper, let's try hosted openclaw which is again powered thru claude api", "we need to configure openclaw for Innowa actions and security."
+- **2026-12-07 · Session 69** — Owner: "Open claw as worker. It has its own end points."
+- **2026-12-07 · Session 69** — Owner on the three ways: "2 and 3. Compare honestly and take a side"; Claude took option 2. Not yet noted as a request or built: that waits for the owner's word.

@@ -1,6 +1,6 @@
 # Briefing
 
-_Generated from memory/core.md and memory/sessions/; do not edit by hand. Next session: 69._
+_Generated from memory/core.md and memory/sessions/; do not edit by hand. Next session: 70._
 
 ## What this is
 
@@ -108,6 +108,25 @@ _The open requests (requests/ in the content repository)._
 
 ## Recent sessions
 
+### Session 69 · 2026-12-07 · OpenClaw on the VPS: as doors for the apps, and as a worker that powers Innowa for clients without a Helper (the loop stays in the Studio)
+A discussion only: nothing was built or noted. The owner's OpenClaw on the Hostinger VPS was weighed as a door and a worker for the apps, then as the brain for Innowa at a client's without a Helper. The owner chose OpenClaw as a worker through its own endpoint; compared with a loop inside OpenClaw, Claude took the side of the loop in the Studio.
+
+Done:
+- Loaded context as session 69.
+- Read how a Helper powers Innowa today: the Studio sends a run (prompt, model, the Studio's tools); Claude Code runs it on the PC with its own tools off; every tool is called back and runs on the server. On a hosted Studio only platform staff may run on the server (server/server.js, needs_helper).
+- OpenClaw for the apps: a door (WhatsApp, Telegram) for the people who open nothing, records the firm confirms; a worker for long or night jobs (Find floor plans by night, a morning message), through the connector. WhatsApp there is linked as WhatsApp Web, not Meta's business service: fine for the owner, not for clients at scale.
+- OpenClaw's endpoint read: /v1/chat/completions (off by default, gateway.http.endpoints.chatCompletions.enabled) takes the caller's own function tools and hands tool calls back; the agent is picked as openclaw/<agentId>; its token is full operator access and must stay off the public internet.
+- Option 2 (loop in the Studio, through OpenClaw) against option 3 (loop in OpenClaw, through the connector) compared on rights, tools, the chat page, control, usage, attack surface, cost and Studio work.
+- Claude's side: option 2. In option 3 one connector sign-in would act for every person at the client with one account's rights (breaks R56), and Innowa's tools and chat page would differ from the Helper's. Option 3's strengths fit a separate doors agent later.
+- Option 2 as proposed: a third place for runs beside the Helper and the server; Studio page → Workers (address, token, firm); the Studio keeps the history; usage per firm as worker. Not in the first version: shell sessions (R82) and web search in apps.
+- OpenClaw's security for it: one container per client firm, a private Docker network only the Studio reaches, every built-in tool, channel, skill and memory off for the innowa agent, only the chat endpoint on, the client's own Anthropic key with a spending limit, CPU and memory limits, egress to Anthropic only.
+
+Decided:
+- Owner: "I have open claw in my hostinger vps in separate container. How can we use it"; then "How we can power our apps using it?"
+- Owner: "If I need to test the Studio and apps at the client's remotely, instead of Helper, let's try hosted openclaw which is again powered thru claude api", "we need to configure openclaw for Innowa actions and security."
+- Owner: "Open claw as worker. It has its own end points."
+- Owner on the three ways: "2 and 3. Compare honestly and take a side"; Claude took option 2. Not yet noted as a request or built: that waits for the owner's word.
+
 ### Session 68 · 2026-12-06 · Playbooks as outcomes with proofs (R242), the chat from first principles with a proposal card (R243), the firm's home (R244), errors recorded as requests (R245), and Trace a plan 1.3.2
 Four requests and a script fix were built and merged at the owner's word. Playbooks are now outcomes with a proof each, read by Innowa, and scripts and skills have pages. The chat has its own page, a history by day and a proposal card. The app opens on the firm's home. An error shown becomes a request by itself.
 
@@ -207,24 +226,9 @@ Decided:
 - Owner: "make it as req and build it as an app" (R239), then "merge" (aec-studio#230, content#130).
 - Owner: "make the app page - say for this app as a fresh shareable page with easily loadable componenets - so that loads withpout other things of the studio" (R240), then "merge" (aec-studio#231, content#131).
 
-### Session 64 · 2026-12-05 · R237 fixed and merged: the model defaults settle once within a step; a fifth freestyle check (20 x 40 ft house) traced into the Studio in one step
-R237, the last request of the build order R223 to R238, was reproduced on the kept 15 x 50 ft house, fixed and merged at the owner's word. A new drawing (a 20 x 40 ft two-floor house) was then traced with the trace-plan script through the connector: about 12 minutes to read it, 2 minutes and no tokens to build it in the Studio.
-
-Done:
-- R237 (aec-studio#229): the rounds of the model defaults, with the relationships inside them, are worked out on a copy and come back as the fewest steps that give the same model (netSteps); if the shorter list does not give exactly the same model, the rounds are kept as they ran.
-- Checked on the 15 x 50 ft house drawn one operation at a time on Villa 2.7.0: things touched more than once in a step went from 160 to 13 (a wall replaced by a parapet or railing on its line); the log holds 590 operations, not 744; the finished model is the same.
-- App tests: 706 of 706 pass (two new, r237-settle-once); GitHub's checks passed; about 3.5 ms more per step on that house.
-- Freestyle check new 5 (a 20 x 40 ft house, two floors), in a chat that reaches the Studio: one plan file, one run of trace-plan 1.3.0, one pick. 19 spaces, 56 walls and parapets, 25 doors and windows with all 10 swings set, 35 items, nothing unplaced, no rule broken.
-- The plan file was tried first on a local copy of the app with the same script and the Library as scripts get it (forScripts); the Studio's run then gave the same numbers. Three things were put right before it was sent: a hob's side, a sofa's direction, a stair's length.
-- The project's own notes (what was read into the drawing, what differs) are kept in the project, not here.
-
-Decided:
-- Owner: "Do this and then ll chk new plan" (R237), then "Merge" (aec-studio#229).
-- Owner: "Do this" (the 20 x 40 ft drawing), then "create this plan in studio using connector": taken as his OK to the plan and to placing it, with his words kept on both.
-- Owner: "Why not kept at studio": a plan that changes a project waits for his OK even after he asked for the work in the chat.
-
 ## Earlier sessions
 
+- **64** · 2026-12-05 · R237 fixed and merged: the model defaults settle once within a step; a fifth freestyle check (20 x 40 ft house) traced into the Studio in one step — R237, the last request of the build order R223 to R238, was reproduced on the kept 15 x 50 ft house, fixed and merged at the owner's word. A new drawing (a 20 x 40 ft two-floor house) was then traced with the trace-plan script through the connector: about 12 minutes to read it, 2 minutes and no tokens to build it in the Studio.
 - **63** · 2026-12-04 · The build order finished: templates in two parts, lessons that become rules, playbook wiring checked (R231-R234); only R237 left — The rest of the build order for R223 to R238 was built and merged at the owner's word, with the small gaps noted in session 62. Every request of the order is done except R237, which needs the Studio's log. The owner then asked to check a new plan; this chat cannot reach the Studio, so that check starts in a fresh chat.
 - **62** · 2026-12-04 · The build order built: tracing rounds 1 and 3, the Library audit and its rebuild (R223-R231, R233, R236, R238) — Most of the build order for R223 to R238 was built and merged at the owner's word: nine app and nine content pull requests. The trace-plan script now sets door swings, places stairs by their start, stands furniture against walls and places room sets. The Library was audited and rebuilt for house drawings: right answers on 92 names went from 44 to 90.
 - **61** · 2026-12-04 · The build order for R223-R238 starts: all four rounds, Round 1 first — Context was loaded and the build order agreed in session 60 was read back to the owner. He asked for it to be noted as started and for all of it to be built, round by round. Nothing was built in this session; the building is the next session's work.
