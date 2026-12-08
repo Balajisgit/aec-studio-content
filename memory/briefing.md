@@ -88,7 +88,6 @@ _The open requests (requests/ in the content repository)._
 - R187 · IFC import for model integration
 - R214 · Separate the factory from the Studio: BuilderPluss's own factory, and a smaller one for each firm
 - R248 · Close-up picture of one room, shown in the chat · from project 2BHK apartment
-- R251 · Room interior elevations on the canvas: a room's walls seen from inside, one by one (in aec-studio#246)
 
 **A pipeline**
 - R4 · Try Brief to Library on a real deck (planned)
