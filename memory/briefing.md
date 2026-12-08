@@ -92,6 +92,7 @@ _The open requests (requests/ in the content repository)._
 - R253 · Elevations and sections drawn true: the slab above cut in interiors; stairs, curves and roofs as they are (in aec-studio#247)
 - R254 · Editing from elevations: slide doors and windows, put new ones in, slab, beam and parapet sizes, nudge a section line (in aec-studio#247)
 - R255 · Elevations and sections: dark mode, the Standards' text size in Sheet look, 3D cut on a section line by itself, and Innowa opening and picturing them (in aec-studio#247)
+- R256 · Keep a dimension in an elevation, section or room interior (a new kind of dimension: of a view, across and up)
 
 **A pipeline**
 - R4 · Try Brief to Library on a real deck (planned)
