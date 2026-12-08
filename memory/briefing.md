@@ -89,7 +89,6 @@ _The open requests (requests/ in the content repository)._
 - R214 · Separate the factory from the Studio: BuilderPluss's own factory, and a smaller one for each firm
 - R248 · Close-up picture of one room, shown in the chat · from project 2BHK apartment
 - R256 · Keep a dimension in an elevation, section or room interior (a new kind of dimension: of a view, across and up)
-- R257 · Dimensions, grid lines and bubbles all in Layers: grid bubbles apart from their lines, and the marks of elevations and sections (in aec-studio#248)
 
 **A pipeline**
 - R4 · Try Brief to Library on a real deck (planned)
