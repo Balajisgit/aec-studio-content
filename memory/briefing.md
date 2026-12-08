@@ -88,7 +88,6 @@ _The open requests (requests/ in the content repository)._
 - R187 · IFC import for model integration
 - R214 · Separate the factory from the Studio: BuilderPluss's own factory, and a smaller one for each firm
 - R248 · Close-up picture of one room, shown in the chat · from project 2BHK apartment
-- R255 · Elevations and sections: dark mode, the Standards' text size in Sheet look, 3D cut on a section line by itself, and Innowa opening and picturing them (in aec-studio#247)
 - R256 · Keep a dimension in an elevation, section or room interior (a new kind of dimension: of a view, across and up)
 
 **A pipeline**
