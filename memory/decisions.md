@@ -272,3 +272,10 @@ Every decision, newest last, with the session it was made in.
 - **2026-12-08 · Session 70** — Owner: "So hybrid is the way enterprise usually adapt? So this would become a harness on its own like a openclaw, pi etc?"
 - **2026-12-08 · Session 70** — Owner: "No let's use openclaws loop."
 - **2026-12-08 · Session 70** — Owner on connecting a Node.js app on the VPS: "Use the internal gateway: ws://127.0.0.1:18789", and port 50697 "is for the OpenClaw web interface".
+- **2026-12-08 · Session 71** — Owner on the plan: "1.yes 2. Yes 3. Yes build the design first" (Plan · Elevation · Section · 3D with Split; view only first; room interiors a separate request), then "Build".
+- **2026-12-08 · Session 71** — Owner on what next: "Complete 2, 3 5" (heights by dragging, room interior elevations, the sheet look).
+- **2026-12-08 · Session 71** — Owner on the list of what was pending in elevations and sections: "Note and build all".
+- **2026-12-08 · Session 71** — Owner on keeping a dimension in an elevation: "Note as request" (R256).
+- **2026-12-08 · Session 71** — Owner: "Also generally give dimensions, grid lines, bubbles all in layers."
+- **2026-12-08 · Session 71** — Owner: "I forgot my password", then "1": a Forgot password with the setup code.
+- **2026-12-08 · Session 71** — Owner said "Merge" for #246, #248, #249 and #250, and "Merge 247" for #247.

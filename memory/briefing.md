@@ -1,6 +1,6 @@
 # Briefing
 
-_Generated from memory/core.md and memory/sessions/; do not edit by hand. Next session: 71._
+_Generated from memory/core.md and memory/sessions/; do not edit by hand. Next session: 72._
 
 ## What this is
 
@@ -112,6 +112,31 @@ _The open requests (requests/ in the content repository)._
 
 ## Recent sessions
 
+### Session 71 · 2026-12-08 · Elevations, sections and room interiors on the canvas (R250-R257), fixed on a phone, and the owner's Forgot password (R258)
+Built and merged in five pull requests: the canvas shows Plan · Elevation · Section · 3D with Split; heights are dragged in them; room interiors; dimensions, tags and grid lines on the canvas, sheets and Print; editing from the views; their marks in Layers; fixed on a phone and in dark mode; and the owner sets a new password with the setup code. R256 is open.
+
+Done:
+- A design canvas for the views first (https://claude.ai/artifact/AxQEeAtb9aikNcbh6jTcbD), then R250 noted and built.
+- aec-studio#246 (R250, R251): top bar Plan · Elevation · Section · 3D and Split with 3D; side-view.js draws elevations and sections from elevation.js with pan, zoom and Fit; click selects (inspector follows), double-click goes to the plan, Measure; a section in Split cuts the 3D on its line.
+- In #246 too: heights dragged (side-edit.js): a level mark (floors above move with it, the storey below meets it), a wall's top, a window's head and sill, a door's head, one undoable step each; Inside a room (R251, its walls from inside); Sheet look.
+- aec-studio#247 (R252): height dimensions up the left and door and window tags (schedule codes, only openings seen), grid lines with bubbles, on the canvas and the sheets; a sheet view of: interior; Print of the view shown. The test house's sheets approved as now drawn.
+- In #247: R253 the slab over a room cut in its interior (stairs and curved walls already drawn true; no sloping roof Object yet); R254 slide a door or window, Put in from an elevation, slab and beam underside grips, move a section's cut ◂ 500 / 500 ▸.
+- In #247: R255 dark mode, the Standards' text height in Sheet look, 3D by itself cut on a section line, Innowa's page_open (view, side, cut, room, wall) and project_picture (side, cut, room and wall).
+- aec-studio#248 (R257): Grid bubbles a layer of their own; Layers' new group In elevations and sections: height dimensions, door and window tags, level marks, grid lines and bubbles; Print follows them.
+- aec-studio#249, from the owner's phone screenshot: Fit keeps clear only of what floats over the view, room only for marks drawn, one row of buttons on a phone, dark mode light on dark, tags never on top of each other.
+- aec-studio#250 (R258): Forgot your password? on the sign-in page: the setup code, the owner's email and a new password; owner's account only; a wrong code slowed like a wrong password; every session ends; docs/server.md says it.
+- Told the owner where the setup code is: Hostinger browser terminal, grep SETUP_CODE /opt/builderpluss/aec-studio/.env (and how to put one back if the line is gone).
+- Every pull request: syntax, tsc, npm test (772 at the end), smoke and canvas browser checks; the new checks/views.py tries the views in a browser on a real content folder (not in GitHub's checks).
+
+Decided:
+- Owner on the plan: "1.yes 2. Yes 3. Yes build the design first" (Plan · Elevation · Section · 3D with Split; view only first; room interiors a separate request), then "Build".
+- Owner on what next: "Complete 2, 3 5" (heights by dragging, room interior elevations, the sheet look).
+- Owner on the list of what was pending in elevations and sections: "Note and build all".
+- Owner on keeping a dimension in an elevation: "Note as request" (R256).
+- Owner: "Also generally give dimensions, grid lines, bubbles all in layers."
+- Owner: "I forgot my password", then "1": a Forgot password with the setup code.
+- Owner said "Merge" for #246, #248, #249 and #250, and "Merge 247" for #247.
+
 ### Session 70 · 2026-12-08 · OpenClaw's loop for Innowa with the Studio as the guard of every tool call; how the Studio runs on the VPS and how OpenClaw connects to it
 A discussion only: nothing was built or noted. A hybrid was worked out: OpenClaw runs Innowa's loop, and every tool call comes back to the Studio with the asking person's rights. The owner chose OpenClaw's loop. How the Studio runs on the VPS was read from the deploy files, and a public OpenClaw dashboard on plain HTTP was flagged to close first.
 
@@ -200,30 +225,9 @@ Decided:
 - Owner: "merge" (aec-studio#238, content#134).
 - Owner: "try again the connector": taken as his yes to the offered check and change of the portico's use in his project.
 
-### Session 66 · 2026-12-05 · The hosted Studio was dead slow: a speed log named the cause, the Library's files are walked once per request, and following GitHub no longer holds the server
-studio.builderpluss.com took minutes to load. A speed log built into the Studio named the cause within minutes: one request walked the Library's files a hundred times over and held the server for two minutes. The server was also throttled by Hostinger for three other apps in crash loops. Both were fixed, and pages now open in about 1.3 s.
-
-Done:
-- Timed a clean copy of main with 30 house projects: every request under a second. So the cause was in what a clean copy lacks, and the Studio recorded nothing about how long anything took.
-- aec-studio#232: the speed log (server/speed.js), kept in the database. Anything that takes a second or more is kept with its name: a request, a connector tool, a page or file, the server's own work, and a hold (the server answered nobody). Waiting for Claude is not counted.
-- aec-studio#232: every page says once how long it took to open, in parts; Studio > Speed shows it to the platform's people. The tests hold a speed check: a Studio with 8 projects, started again, answers a page's first requests within 2.5 s each.
-- The log on the hosted server named apps.gaps (Find floor plans, R239): 121 s and 131 s, holding the server each time; and studio.status at 3 to 5 s.
-- Cause, counted in file calls: the key that says whether the Library's files changed walks every file (about 1,900 calls) and was worked out once per Object inside one request. apps.gaps made 371,387 file calls, forScripts 182,679, the Library's pictures 188,995.
-- aec-studio#233: inside a request that only reads the Library the key is worked out once (forScripts 3,035, pictures 9,351). With nothing read off a find, the gaps skip the Library (11). A repository's state is kept 15 seconds, so opening a page no longer starts git 14 times.
-- The hosted server (Hostinger KVM 4) was under a CPU limit, set after sustained use. It also runs the owner's other apps under PM2 as root. Two of them (admin, customer) were in a crash loop every 8 s and a test copy ran Uvicorn with --reload at 90%. None is part of the Studio.
-- The owner deleted the three from PM2 in the web console and had Hostinger remove the limit (one removal per 7 days). After that: apps.gaps 0.16 s, pages open in 1.2 to 1.4 s, nothing over a second but the follow.
-- The log then showed each round of following GitHub holding the server 7.5 s every 10 minutes (the memory's sync and two fetches). aec-studio#234: a round reaches GitHub beside the server, then the check is local. Update now works as before.
-- The Helper failed a run in Find floor plans: Claude's sign-in on the PC had expired. Claude sits in %USERPROFILE%\.local\bin, which a plain Command Prompt does not search; the owner was given the full path for auth login.
-- 726 app tests pass (10 new). All three pull requests passed GitHub's checks and were merged at the owner's word.
-
-Decided:
-- Owner: "the whole studio is running dead slow - takes minutes to get loaded. betting on claude for making this studio should not become the bug of my lifetime."
-- Owner on the speed log and a speed check in the tests: "ok do. feeling slow at studio.builderpluss.com".
-- Owner: "merge" (aec-studio#232), "Merge" (aec-studio#233), "merge" (aec-studio#234).
-- Owner on the PM2 apps admin and customer on the server: "I don't want those two apps anymore"; on uat_manage_tools_api: "dont need this anymore".
-
 ## Earlier sessions
 
+- **66** · 2026-12-05 · The hosted Studio was dead slow: a speed log named the cause, the Library's files are walked once per request, and following GitHub no longer holds the server — studio.builderpluss.com took minutes to load. A speed log built into the Studio named the cause within minutes: one request walked the Library's files a hundred times over and held the server for two minutes. The server was also throttled by Hostinger for three other apps in crash loops. Both were fixed, and pages now open in about 1.3 s.
 - **65** · 2026-12-05 · Apps on the Studio: a task harness as a declared app; Find floor plans built with web search for Innowa (R239) and a page of its own (R240) — A discussion on task harnesses became a doc and then the first declared app. Find floor plans lets Innowa search the web inside the app only, keeps the pictures on the PC, counts what they hold against the Library, and leaves the ticks to the owner. It also has a page of its own. All merged at the owner's word; no real web search has run through it yet.
 - **64** · 2026-12-05 · R237 fixed and merged: the model defaults settle once within a step; a fifth freestyle check (20 x 40 ft house) traced into the Studio in one step — R237, the last request of the build order R223 to R238, was reproduced on the kept 15 x 50 ft house, fixed and merged at the owner's word. A new drawing (a 20 x 40 ft two-floor house) was then traced with the trace-plan script through the connector: about 12 minutes to read it, 2 minutes and no tokens to build it in the Studio.
 - **63** · 2026-12-04 · The build order finished: templates in two parts, lessons that become rules, playbook wiring checked (R231-R234); only R237 left — The rest of the build order for R223 to R238 was built and merged at the owner's word, with the small gaps noted in session 62. Every request of the order is done except R237, which needs the Studio's log. The owner then asked to check a new plan; this chat cannot reach the Studio, so that check starts in a fresh chat.
