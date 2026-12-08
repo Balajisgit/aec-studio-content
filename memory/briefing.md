@@ -89,6 +89,7 @@ _The open requests (requests/ in the content repository)._
 - R214 · Separate the factory from the Studio: BuilderPluss's own factory, and a smaller one for each firm
 - R248 · Close-up picture of one room, shown in the chat · from project 2BHK apartment
 - R250 · Elevations and sections on the canvas: Plan · Elevation · Section · 3D, and Split with 3D (in aec-studio#246)
+- R251 · Room interior elevations on the canvas: a room's walls seen from inside, one by one
 
 **A pipeline**
 - R4 · Try Brief to Library on a real deck (planned)
