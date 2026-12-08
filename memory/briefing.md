@@ -90,6 +90,7 @@ _The open requests (requests/ in the content repository)._
 - R248 · Close-up picture of one room, shown in the chat · from project 2BHK apartment
 - R252 · Elevations and sections to issue: height dimensions and door and window tags, grid lines, interiors on sheets, and Print of the view shown
 - R253 · Elevations and sections drawn true: the slab above cut in interiors; stairs, curves and roofs as they are
+- R254 · Editing from elevations: slide doors and windows, put new ones in, slab, beam and parapet sizes, nudge a section line
 
 **A pipeline**
 - R4 · Try Brief to Library on a real deck (planned)
