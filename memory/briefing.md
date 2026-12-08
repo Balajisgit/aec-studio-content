@@ -1,6 +1,6 @@
 # Briefing
 
-_Generated from memory/core.md and memory/sessions/; do not edit by hand. Next session: 70._
+_Generated from memory/core.md and memory/sessions/; do not edit by hand. Next session: 71._
 
 ## What this is
 
@@ -111,6 +111,25 @@ _The open requests (requests/ in the content repository)._
 
 ## Recent sessions
 
+### Session 70 · 2026-12-08 · OpenClaw's loop for Innowa with the Studio as the guard of every tool call; how the Studio runs on the VPS and how OpenClaw connects to it
+A discussion only: nothing was built or noted. A hybrid was worked out: OpenClaw runs Innowa's loop, and every tool call comes back to the Studio with the asking person's rights. The owner chose OpenClaw's loop. How the Studio runs on the VPS was read from the deploy files, and a public OpenClaw dashboard on plain HTTP was flagged to close first.
+
+Done:
+- The hybrid of options 2 and 3: OpenClaw keeps the session and runs the loop; the Studio gives each run its own tool address (one person, one project, expiring) so every tool call runs in the Studio under that person's role, its steps shown on the chat page, Stop by refusing the next call.
+- An example flow in all four modes for one ask (trace a plan, build it, render in Blender headless, enhance with an AI image model): the owner's pick is the one stop; without a PC every mode needs Blender as a Studio job (R80); Blender and the Krea key never go in the brain.
+- Compared with what enterprises do in 2026: a guard in the path of every tool call, short-lived grants bound to the person and the task, no standing keys for agents. The Studio is that guard itself, a domain harness that any loop (Claude Code, OpenClaw, Pi, a claude.ai chat) plugs into, not another harness.
+- Read in server/helpers.js that today's Helper already works this way: the loop runs in Claude Code on the PC, each run carries its tools, every call comes back to the Studio; shell sessions (R82) are the one exception.
+- OpenClaw's MCP settings read: remote servers under mcp.servers with fixed headers; oauth.identity "per-requester" gives each sender their own sign-in, which fits the doors (WhatsApp, Telegram). How the Studio chat passes the person is open: (a) the Studio vouches for the person on each request, or (b) a run key every tool call carries. A test on the VPS picks one.
+- Read from deploy/ and docs/server.md: the Studio runs on the VPS as the systemd service builderpluss (user studio, /opt/builderpluss/aec-studio, secrets in /opt/builderpluss/secrets.env, 127.0.0.1:3000 behind nginx); staging likewise as builderpluss-staging. Not checked on the server itself.
+- On the owner's note for apps on the VPS (ws://127.0.0.1:18789): the Studio uses OpenClaw's documented /v1/chat/completions on that port, not the raw WebSocket; OpenClaw reaches the Studio's tools through https://studio.builderpluss.com; the Studio is wired by pull request, never by hand on the server; the token goes in secrets.env.
+- Flagged: OpenClaw's dashboard is public on plain HTTP (port 50697). Close it and use an SSH tunnel, or put it behind nginx with HTTPS; check that 18789 listens on 127.0.0.1 only.
+
+Decided:
+- Owner: "How to have best of both worlds from 2 and 3?"
+- Owner: "So hybrid is the way enterprise usually adapt? So this would become a harness on its own like a openclaw, pi etc?"
+- Owner: "No let's use openclaws loop."
+- Owner on connecting a Node.js app on the VPS: "Use the internal gateway: ws://127.0.0.1:18789", and port 50697 "is for the OpenClaw web interface".
+
 ### Session 69 · 2026-12-07 · OpenClaw on the VPS: as doors for the apps, and as a worker that powers Innowa for clients without a Helper (the loop stays in the Studio)
 A discussion only: nothing was built or noted. The owner's OpenClaw on the Hostinger VPS was weighed as a door and a worker for the apps, then as the brain for Innowa at a client's without a Helper. The owner chose OpenClaw as a worker through its own endpoint; compared with a loop inside OpenClaw, Claude took the side of the loop in the Studio.
 
@@ -202,35 +221,9 @@ Decided:
 - Owner: "merge" (aec-studio#232), "Merge" (aec-studio#233), "merge" (aec-studio#234).
 - Owner on the PM2 apps admin and customer on the server: "I don't want those two apps anymore"; on uat_manage_tools_api: "dont need this anymore".
 
-### Session 65 · 2026-12-05 · Apps on the Studio: a task harness as a declared app; Find floor plans built with web search for Innowa (R239) and a page of its own (R240)
-A discussion on task harnesses became a doc and then the first declared app. Find floor plans lets Innowa search the web inside the app only, keeps the pictures on the PC, counts what they hold against the Library, and leaves the ticks to the owner. It also has a page of its own. All merged at the owner's word; no real web search has run through it yet.
-
-Done:
-- Loaded context twice (as session 62, then 65, the other threads having recorded 62 to 64); merged content#117 (the three docs) and aec-studio#208 (Architecture: the Studio and the factory) at the owner's word.
-- Discussion: a task harness as an app on the Studio; declared apps before coded ones; an installable web app before a wrapped or native Android app; WhatsApp as the door for people who open nothing.
-- docs/apps-on-the-studio.md (content#129): the idea, the owner's decisions, Forms as an offline web app as the first step, WhatsApp for later. Corrected before the merge: shared Forms already keep records without signal.
-- First-app ideas talked through, none chosen: a snag list, a test fit and a budget for office interiors; My kitchen in a minute, decor from shop items, Your flat furnished and a TV wall for homes.
-- Sample searches in the chat for Indian house plans, with a keyword list: plot size matched well, facing loosely; videos, shop listings and article pages were the usual misses.
-- R239 (aec-studio#230, content#130): the Apps manager and page; apps declared in apps/; a chat that works in an app is the only one given Claude's own WebSearch and WebFetch (Helper 2i).
-- R239: finds. The Studio fetches a picture from its link (never from inside the PC or its network), keeps it on the PC with its source, and refuses repeats, small pictures and blocked sites. Seven finds_ tools, for Innowa and the connector.
-- R239: gaps counted by plain code (label 1, room 2, size 2, choice 2, new Object 3); the owner ticks finds (keep, drop, trace it) and gaps on the page. The Find floor plans app, its instructions and the find-floor-plans skill.
-- R240 (aec-studio#231, content#131): an app's own page at /app/<id>, the app alone, made of four blocks loaded one by one; 7 files and 73 KB where the Studio's page took 59 files and 693 KB. Find floor plans 1.1.0 names its blocks.
-- 716 app tests pass and the content check has 0 problems. Tried in a browser with the stand-in Claude only: this chat's Claude was not signed in, so no real web search has run through the app.
-
-Decided:
-- Owner: "merge now" (content#117, aec-studio#208).
-- Owner: "what if a task harness is an app built on the studio/meta?", then "declared app. agree."
-- Owner on the phone: "declared apps, firm icon, offline, someone who never opens a lap or any app even on the phone"; offline for "Few hrs"; reading and writing "Both"; what an outsider sends is confirmed by the firm ("Yes").
-- Owner: "Let's first stick to form as webapp with offline capabilities. Whatsapp see later".
-- Owner: "Write this app discussion as a doc not request", then "merge" (content#129), after "do" (the correction).
-- Owner on a first app: "Suggest one task, one vertical, less token, clean outcome, always", "Commercial office interiors sector", "Task should be a generative in nature"; then "consumer grade, insta friendly campaign, one task, one output, primer/lead for a transaction. Residential sector".
-- Owner on the Library app: "test cases and to enrich lib", "indian houses and flats", "a separate declared app with innowa", then "do only floorplan search - no flat search. also first list key words".
-- Owner on search: "open web search needed", then "no new services - claude itself has web search - lets use this for innowa".
-- Owner: "make it as req and build it as an app" (R239), then "merge" (aec-studio#230, content#130).
-- Owner: "make the app page - say for this app as a fresh shareable page with easily loadable componenets - so that loads withpout other things of the studio" (R240), then "merge" (aec-studio#231, content#131).
-
 ## Earlier sessions
 
+- **65** · 2026-12-05 · Apps on the Studio: a task harness as a declared app; Find floor plans built with web search for Innowa (R239) and a page of its own (R240) — A discussion on task harnesses became a doc and then the first declared app. Find floor plans lets Innowa search the web inside the app only, keeps the pictures on the PC, counts what they hold against the Library, and leaves the ticks to the owner. It also has a page of its own. All merged at the owner's word; no real web search has run through it yet.
 - **64** · 2026-12-05 · R237 fixed and merged: the model defaults settle once within a step; a fifth freestyle check (20 x 40 ft house) traced into the Studio in one step — R237, the last request of the build order R223 to R238, was reproduced on the kept 15 x 50 ft house, fixed and merged at the owner's word. A new drawing (a 20 x 40 ft two-floor house) was then traced with the trace-plan script through the connector: about 12 minutes to read it, 2 minutes and no tokens to build it in the Studio.
 - **63** · 2026-12-04 · The build order finished: templates in two parts, lessons that become rules, playbook wiring checked (R231-R234); only R237 left — The rest of the build order for R223 to R238 was built and merged at the owner's word, with the small gaps noted in session 62. Every request of the order is done except R237, which needs the Studio's log. The owner then asked to check a new plan; this chat cannot reach the Studio, so that check starts in a fresh chat.
 - **62** · 2026-12-04 · The build order built: tracing rounds 1 and 3, the Library audit and its rebuild (R223-R231, R233, R236, R238) — Most of the build order for R223 to R238 was built and merged at the owner's word: nine app and nine content pull requests. The trace-plan script now sets door swings, places stairs by their start, stands furniture against walls and places room sets. The Library was audited and rebuilt for house drawings: right answers on 92 names went from 44 to 90.

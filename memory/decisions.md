@@ -268,3 +268,7 @@ Every decision, newest last, with the session it was made in.
 - **2026-12-07 · Session 69** — Owner: "If I need to test the Studio and apps at the client's remotely, instead of Helper, let's try hosted openclaw which is again powered thru claude api", "we need to configure openclaw for Innowa actions and security."
 - **2026-12-07 · Session 69** — Owner: "Open claw as worker. It has its own end points."
 - **2026-12-07 · Session 69** — Owner on the three ways: "2 and 3. Compare honestly and take a side"; Claude took option 2. Not yet noted as a request or built: that waits for the owner's word.
+- **2026-12-08 · Session 70** — Owner: "How to have best of both worlds from 2 and 3?"
+- **2026-12-08 · Session 70** — Owner: "So hybrid is the way enterprise usually adapt? So this would become a harness on its own like a openclaw, pi etc?"
+- **2026-12-08 · Session 70** — Owner: "No let's use openclaws loop."
+- **2026-12-08 · Session 70** — Owner on connecting a Node.js app on the VPS: "Use the internal gateway: ws://127.0.0.1:18789", and port 50697 "is for the OpenClaw web interface".
