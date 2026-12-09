@@ -93,6 +93,7 @@ _The open requests (requests/ in the content repository)._
 - R259 · The platform is named Innowa; BuilderPluss is its first firm, with its Library and standards its own
 - R264 · Plot booking: a Form on each plot with statuses, a 48-hour hold the server enforces, roles, history, and plots filled by status colour on the canvas · from project OM City
 - R265 · Plot sales app for a firm: in-house sales on a phone (map by phase, tap a plot, hold for a customer, follow-ups) · from project OM City
+- R266 · Public plot availability page: Available, Sold, Coming soon on the live layout, with Ask about this plot; no buyer names or prices · from project OM City
 
 **A pipeline**
 - R4 · Try Brief to Library on a real deck (planned)
