@@ -154,6 +154,10 @@ Kept for later at the owner's word. What was found on 4 Dec 2026, to be checked 
 - **Playbooks** become one part inside an app, not the top-level saved thing.
 - **R226, R233, R234**: test cases, thin playbooks and lessons that end as rules are the same idea seen from the harness side.
 
+## A website app (R260, session 72)
+
+The owner: "Thru the website admin login itself. Kinda dynamic website", then "A": the Studio is the admin, and the website stands on its own host. An app may keep a site (`site` in its definition): its sections and fields, a page template (`page.html`, filled by plain code with every value escaped), its starting words (`start.json`) and where to publish (`publishTo`). Its page has the **site** block: the draft by hand (words, lists, pictures), a Preview, **Publish**, every publish kept with **Put back**, and the receiver the host runs (one PHP file with the firm's key, downloaded from the page and uploaded beside the site's pages). Innowa drafts with `site_get` and `site_set`; publishing is a person's button, never a tool, and only the firm's knowledge keepers have it. Website words are a record, not code: no pull request. The first is `apps/website` for builderpluss.com (Hostinger web hosting).
+
 ## Open
 
 - What an app file says, exactly (the table of parts above is a first draft).

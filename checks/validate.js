@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import { settingProblem } from "./settings.mjs";
 import { replayDrawings } from "./replay-drawings.mjs";
 import { appProblems } from "./apps.mjs";
+import { siteProblems, cleanContent, fill } from "./site.mjs";
 import { KINDS as PROPOSAL_KINDS, recordProblems } from "../.github/scripts/proposals.mjs";
 
 const root = join(fileURLToPath(import.meta.url), "..", ".."), problems = [];
@@ -474,12 +475,18 @@ for (const f of (() => { try { return readdirSync(join(root, "look")); } catch {
 for (const id of (() => { try { return readdirSync(join(root, "apps")); } catch { return []; } })()) { if (id === ".gitkeep" || id === "README.md") continue;
   if (!/^[a-z][a-z0-9-]*$/.test(id)) { problems.push(`apps/${id}: an app's folder is its id, lower case with hyphens`); continue; }
   for (const f of readdirSync(join(root, "apps", id))) { const rel = `apps/${id}/${f}`;
-    if (/^[a-z0-9-]+\.md$/.test(f)) continue; const m = /^(\d+\.\d+\.\d+)\.json$/.exec(f); if (!m) { problems.push(`${rel}: an app's folder holds <version>.json and its instructions (.md)`); continue; }
+    if (/^[a-z0-9-]+\.(md|html)$/.test(f)) continue; const m = /^(\d+\.\d+\.\d+)\.json$/.exec(f); if (!m) { if (/^[a-z0-9-]+\.json$/.test(f)) continue; problems.push(`${rel}: an app's folder holds <version>.json, its instructions (.md) and, for a site, its page (.html) and starting words (.json)`); continue; }
     let a = null; try { a = JSON.parse(readFileSync(join(root, rel), "utf8")); } catch { continue; } // not JSON: said above
     for (const p of appProblems(a)) problems.push(`${rel}: ${p}`);
     if (a && a.id && a.id !== `${id}@${m[1]}`) problems.push(`${rel}: its id is ${a.id}, but it is kept as ${id}@${m[1]}`);
     for (const k of (a && Array.isArray(a.skills) ? a.skills : [])) if (!existsSync(join(root, "skills", String(k), "SKILL.md"))) problems.push(`${rel}: names skill ${k}, which is not in skills/`);
-    if (a && a.instructions && !existsSync(join(root, "apps", id, String(a.instructions)))) problems.push(`${rel}: its instructions ${a.instructions} are not in its folder`); } }
+    if (a && a.instructions && !existsSync(join(root, "apps", id, String(a.instructions)))) problems.push(`${rel}: its instructions ${a.instructions} are not in its folder`);
+    if (a && a.site && !siteProblems(a.site).length) { const S = a.site, t = join(root, "apps", id, String(S.template)); // R260: the page fills from the starting words
+      if (!existsSync(t)) problems.push(`${rel}: its page ${S.template} is not in its folder`);
+      else { let st = {}; if (S.start) { try { st = JSON.parse(readFileSync(join(root, "apps", id, String(S.start)), "utf8")); } catch (e) { problems.push(`${rel}: its starting words ${S.start} are missing or not JSON`); } }
+        for (const k of Object.keys(st || {})) if (!S.sections.some((x) => x.key === k)) problems.push(`${rel}: its starting words have ${k}, which is no section`);
+        try { const html = fill(readFileSync(t, "utf8"), { ...cleanContent(S, st), year: "2026" }); if (/<script/i.test(html)) problems.push(`${rel}: its page has a script: a site's page is words and pictures`); }
+        catch (e) { problems.push(`${rel}: its page ${S.template}: ${e.message}`); } } } } }
 // R226: the drawings traced so far, replayed with the newest trace-plan and scored against what each drawing shows
 { const r = replayDrawings(root); for (const p of r.problems) problems.push(p); }
 for (const p of problems.slice(said)) console.log("FAIL", p);
