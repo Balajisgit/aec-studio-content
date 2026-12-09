@@ -90,7 +90,6 @@ _The open requests (requests/ in the content repository)._
 - R248 · Close-up picture of one room, shown in the chat · from project 2BHK apartment
 - R256 · Keep a dimension in an elevation, section or room interior (a new kind of dimension: of a view, across and up)
 - R259 · The platform is named Innowa; BuilderPluss is its first firm, with its Library and standards its own
-- R260 · Website app: the firm's public website edited in the Studio and published to its own host with one button (in aec-studio#251)
 
 **A pipeline**
 - R4 · Try Brief to Library on a real deck (planned)
