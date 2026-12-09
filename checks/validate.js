@@ -1,6 +1,8 @@
 // checks/validate.js — the content repository's automatic check: every JSON file parses, settings.json has the right shape,
 // and nothing sits outside the agreed layout. Run on every pull request; run by hand with: node checks/validate.js
 import { factProblems } from "./facts.mjs";
+import { stepProblems } from "./forms.mjs";
+import { roleTypeProblems } from "./roles.mjs";
 import { readdirSync, readFileSync, statSync, existsSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -11,7 +13,7 @@ import { siteProblems, cleanContent, fill } from "./site.mjs";
 import { KINDS as PROPOSAL_KINDS, recordProblems } from "../.github/scripts/proposals.mjs";
 
 const root = join(fileURLToPath(import.meta.url), "..", ".."), problems = [];
-const TOP = new Set(["pipelines", "agents", "skills", "checks", "solvers", "panels", "library", "canvases", "memory", "lessons", "requests", "docs", "scripts", "proposals", "forms", "apps", "look", "settings.json", "README.md", "package.json", ".github", ".gitkeep"]);
+const TOP = new Set(["pipelines", "agents", "skills", "checks", "solvers", "panels", "library", "canvases", "memory", "lessons", "requests", "docs", "scripts", "proposals", "forms", "apps", "roles", "look", "settings.json", "README.md", "package.json", ".github", ".gitkeep"]);
 for (const n of readdirSync(root)) if (!n.startsWith(".git") && !TOP.has(n)) problems.push(`${n}: not part of the content layout (see README.md)`);
 const walk = (d) => { for (const n of readdirSync(d)) { if (n === ".git" || n === "node_modules") continue; const f = join(d, n); if (statSync(f).isDirectory()) walk(f); else if (n.endsWith(".json")) {
   try { JSON.parse(readFileSync(f, "utf8")); } catch (e) { problems.push(`${relative(root, f).split(sep).join("/")}: not valid JSON (${e.message})`); } } } };
@@ -437,7 +439,7 @@ for (const kind of (() => { try { return readdirSync(join(root, "proposals")); }
 // forms/<id>/<version>.json (R209: what was addons/ and pages/): a Form, what is recorded (fields, on) and how it is shared with
 // people outside the app (layouts of tabs of blocks, can, access, opens), with its custom blocks in forms/<id>/blocks/ (R206).
 // The app checks one fully (managers/projects/addons.js, pages.js); here the shape it relies on.
-const FTYPES = ["text", "longtext", "number", "length", "date", "choice", "photos", "person"];
+const FTYPES = ["text", "longtext", "number", "length", "date", "choice", "photos", "person", "phone", "email"]; // R273: phone, email
 const BLOCKS = { text: null, plan: "see", "3d": "see", sheets: "see", "record-form": "records", records: "see", report: "see", decisions: "decide", upload: "upload", comments: "comment", checklist: "records", files: "see", custom: null };
 const CANRE = /^(see|comment|upload|decide|edit|records(:[a-z][a-z0-9-]{1,40})?|run(:[a-z0-9-]{1,60})?)$/;
 const hasCan = (can, need, form) => !need || (need === "records" ? can.includes("records") || (form ? can.includes(`records:${form}`) : can.some((c) => c.startsWith("records:"))) || (form === "comments" && can.includes("comment")) : can.includes(need));
@@ -456,6 +458,7 @@ for (const id of (() => { try { return readdirSync(join(root, "forms")); } catch
     const keys = new Set(); for (const fl of F) { if (!fl || !/^[a-z][a-z0-9_]{0,30}$/.test(String(fl.key || "")) || keys.has(fl.key)) problems.push(`${rel}: each field has its own short key`); else keys.add(fl.key);
       if (!FTYPES.includes(fl && fl.type)) problems.push(`${rel}: field ${fl && fl.key}: type is one of ${FTYPES.join(", ")}`);
       if (fl && fl.type === "choice" && (!Array.isArray(fl.options) || !fl.options.length || (fl.default != null && !fl.options.some((o) => o.id === fl.default)))) problems.push(`${rel}: field ${fl.key}: a choice lists its options, and its default is one of them`); }
+    for (const x of stepProblems(a)) problems.push(`${rel}: ${x}`); // R273: steps, settings, colour on the space, privacy
     if (!layouts.length) continue;
     const can = Array.isArray(a.can) ? a.can : []; if (!can.length || can.some((c) => !CANRE.test(String(c)))) problems.push(`${rel}: can lists see, comment, records(:<form>), upload, decide, run(:<playbook>), edit`);
     if (!Array.isArray(a.access) || !a.access.length || a.access.some((x) => !["people", "link"].includes(x))) problems.push(`${rel}: access lists people and/or link`);
@@ -469,6 +472,14 @@ for (const id of (() => { try { return readdirSync(join(root, "forms")); } catch
         if (!hasCan(can, BLOCKS[k], form)) problems.push(`${rel}: ${L.id}/${t.id}: a ${k} block needs can ${BLOCKS[k]}${form ? ` (records:${form})` : ""}`);
         if (k === "custom" && !blocks.has(String(b.file || "").replace(/^blocks\//, ""))) problems.push(`${rel}: ${L.id}/${t.id}: its custom block ${b.file} is not in forms/${id}/blocks`);
         if (["record-form", "checklist"].includes(k) && !(form && existsSync(join(root, "forms", form)))) problems.push(`${rel}: ${L.id}/${t.id}: ${k} keeps records in a form that is not in forms/: ${form}`); } } } }
+// roles/<id>/<version>.json (R272): role types, each a base role of the Studio and the grants it adds (forms, apps, shared design options)
+for (const id of (() => { try { return readdirSync(join(root, "roles")); } catch { return []; } })()) { if (id === ".gitkeep" || id === "README.md") continue;
+  if (!/^[a-z][a-z0-9-]*$/.test(id)) { problems.push(`roles/${id}: a role type's folder is its id, lower case with hyphens`); continue; }
+  for (const f of readdirSync(join(root, "roles", id))) { const rel = `roles/${id}/${f}`, m = /^(\d+\.\d+\.\d+)\.json$/.exec(f); if (!m) { problems.push(`${rel}: a role type is kept as <version>.json`); continue; }
+    let r = null; try { r = JSON.parse(readFileSync(join(root, rel), "utf8")); } catch (e) { problems.push(`${rel}: not JSON (${e.message})`); continue; }
+    if (r.id !== `${id}@${m[1]}`) problems.push(`${rel}: its id is ${r.id}, kept as ${id}@${m[1]}`);
+    for (const x of roleTypeProblems(r)) problems.push(`${rel}: ${x}`);
+    for (const g of Array.isArray(r.grants) ? r.grants : []) { const fm = /^form:([a-z][a-z0-9-]*):/.exec(String(g)); if (fm && !existsSync(join(root, "forms", fm[1]))) problems.push(`${rel}: ${g}: there is no form ${fm[1]} in forms/`); } } }
 // look/firm.json (R207): how shared pages look; a logo is an SVG with no script
 for (const f of (() => { try { return readdirSync(join(root, "look")); } catch { return []; } })()) { const rel = `look/${f}`;
   if (f === "firm.json") { try { const L = JSON.parse(readFileSync(join(root, rel), "utf8")); for (const k of ["accent", "ink", "paper", "chip"]) if (L[k] != null && !/^#[0-9a-f]{6}$/i.test(String(L[k]))) problems.push(`${rel}: ${k} is #rrggbb`); if (L.logo && !existsSync(join(root, L.logo))) problems.push(`${rel}: its logo ${L.logo} is not there`); } catch (e) { problems.push(`${rel}: not JSON (${e.message})`); } }

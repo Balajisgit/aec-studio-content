@@ -1,0 +1,19 @@
+{
+  "id": "plot-sales@1.0.0",
+  "name": "Plot sales",
+  "about": "Sells a plotted development's plots on the project's own layout: each plot's sales record (closed, available, on hold, booked, registered) with its customer, the plot coloured by its status on the plan, the customers, and a public availability page.",
+  "useWhen": "A plotted development is being sold: holding plots for customers, booking them, keeping the customers and the next call.",
+  "instructions": "instructions.md",
+  "page": { "blocks": ["layout", "list", "chat"] },
+  "uses": { "forms": ["sales-record", "customer"] },
+  "layout": { "form": "sales-record", "of": { "use": ["plot"] } },
+  "list": { "forms": ["customer"] },
+  "public": {
+    "role": "plot-public",
+    "title": "Plot availability",
+    "labels": { "available": { "name": "Available", "color": "#2e9e6b" }, "sold": { "name": "Sold", "color": "#8e949f" }, "soon": { "name": "Coming soon", "color": "#dadde3" } },
+    "shows": { "closed": "soon", "available": "available", "hold": "sold", "booked": "sold", "registered": "sold" },
+    "facts": ["area-sqft", "facing", "corner", "park"],
+    "ask": { "form": "customer", "fields": ["name", "phone", "note"], "required": ["phone"], "sets": { "source": "public-page", "stage": "new" }, "thing": "plots" }
+  }
+}
