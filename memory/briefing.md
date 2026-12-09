@@ -97,6 +97,7 @@ _The open requests (requests/ in the content repository)._
 - R267 · App data and status flows: apps declare what they keep (on a thing, or lists on the project) and their statuses, steps, timers and settings; the Studio enforces them · from project Two-storey commercial shop
 - R268 · App permissions and model locks: apps declare their own rights (and the steps each allows) and what of the model is locked while a status holds · from project Two-storey commercial shop
 - R269 · Facts of a space from geometry, as typology measures: which spaces share an edge with it, on which side, how long (facing, corner, next to a park) · from project Two-storey commercial shop
+- R270 · App canvas hooks, general blocks, public pages and tools: an app's statuses on the canvas and in its own blocks, a public view of chosen fields, Innowa's tools for any app · from project Two-storey commercial shop
 
 **A pipeline**
 - R4 · Try Brief to Library on a real deck (planned)
