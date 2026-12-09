@@ -100,6 +100,7 @@ _The open requests (requests/ in the content repository)._
 - R270 · App canvas hooks, general blocks, public pages and tools: an app's statuses on the canvas and in its own blocks, a public view of chosen fields, Innowa's tools for any app · from project Two-storey commercial shop
 - R271 · R271: a lock that allows attribute changes only; a space's colour · from project Two-storey commercial shop
 - R272 · R272: Commenter and Guest base roles; role types from content built on a base · from project Two-storey commercial shop
+- R273 · R273: steps on a form's choice field; colour onto the space; phone and email fields; private forms · from project Two-storey commercial shop
 
 **A pipeline**
 - R4 · Try Brief to Library on a real deck (planned)
