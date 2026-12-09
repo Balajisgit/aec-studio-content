@@ -1,6 +1,6 @@
 # Briefing
 
-_Generated from memory/core.md and memory/sessions/; do not edit by hand. Next session: 72._
+_Generated from memory/core.md and memory/sessions/; do not edit by hand. Next session: 73._
 
 ## What this is
 
@@ -15,6 +15,7 @@ BuilderPluss Studio (formerly AEC Studio 6), owned by Balaji (BuilderPluss): a l
 ## The Studio and the factory (owner, 3 Dec 2026)
 
 - **The Studio** is a meta harness: the infrastructure to create and keep a project's model. In general through Innowa, the project manager, and Files and Storage; in a firm's way through the Library and playbooks (with skills, scripts, typologies, standards and codes). A project's model is model.json (guarded by the kernel's rules) with its programme options, design options, site records, Form data, notes and log.
+- **Names and business (session 72):** the platform is **Innowa** (just Innowa; the legal entity is named apart; rename open, R259). **BuilderPluss** is its first firm, selling design outcomes at a fixed scope, price and date to residential and office developers, office occupiers, property consultants and architects; its Library and standards are its own. builderpluss.com is kept in the Website app (R260) and published from the Studio; its words are edited there, never by pull request.
 - **The factory** is what builds and changes the Studio itself: sessions, requests, the briefing, decisions and the GitHub flow.
 - Two splits, not one: by purpose (factory / Studio) and by place (app repository: generic code / content repository: the firm's way and the records). Each half has parts in both repositories. The GitHub flow (propose, pull request, the owner merges) serves both: the factory changes the app with it, and a firm grows its Library and playbooks with it.
 - Today the factory sits partly inside the Studio (the Memory & Discussion manager, + Request, memory_record); separating it for hosted firms is R214.
@@ -113,6 +114,27 @@ _The open requests (requests/ in the content repository)._
 
 ## Recent sessions
 
+### Session 72 · 2026-12-09 · Innowa and BuilderPluss, positioning, the Website app (R260), the app maker (R261) and website words from a Claude chat (R262)
+The platform is Innowa; BuilderPluss is its first firm and sells outcomes. builderpluss.com is now kept in the Studio: a Website app edits a draft, Publish sends it to the site's host. Apps are made on a screen (the app maker), and a Claude chat edits the website's draft through the connector. Four requests built and merged; R259 (the rename) is open.
+
+Done:
+- Positioning for BuilderPluss, the outcome firm: USP "checked design options in days, and a model that carries through to site"; clients residential and office developers, office occupiers, property consultants (IPCs, also a channel), architects; lead with the outcome, not AI; a paid pilot.
+- R259 noted: the app renamed to Innowa, BuilderPluss an ordinary firm on it with its own Library and standards.
+- A homepage design (https://claude.ai/artifact/1UZsk1JBn5mumnJHfmT4EP); builderpluss.com is on Hostinger web hosting, not the VPS.
+- aec-studio#251 and content#140 (R260): a Website app; the site block edits a draft (words, lists, pictures), Preview, Publish signed with the firm's key to a PHP receiver on the host, every publish kept with Put back; Innowa drafts with site_get and site_set and never publishes.
+- aec-studio#252 and content#141 (R261): the app maker on the Apps page (+ New app, Change): instructions, skills, web, blocks, a website's sections, page and starting words, finds as JSON; checked as made; Claude drafts; a client firm's saved in its layer, BuilderPluss's proposed (proposals/apps/).
+- aec-studio#253 (R262): the connector offers site_get and site_set; the app chat's box suits the app. Innowa in the Website app tried end to end with the stand-in Claude.
+- The homepage words from the positioning written into the Studio's Website draft from this chat through the connector (not published); content#142 (the words as starting words) closed.
+- content#143: the homepage's outcomes, clients and steps in grids that split evenly.
+
+Decided:
+- Owner on the names: "Just Innowa is enough. No need by and all. Legal entity name is different. So no confusion".
+- Owner on the clients: "Both along with office occupiers and IPCs".
+- Owner on the website: "Not thru git. Thru the website admin login itself. Kinda dynamic website", then "A" (the Studio is the admin; the site stands on its own host).
+- Owner on the app builder: "Merge rhe previous pull and note and build app builder".
+- Owner on the website's words: "We can scare this pull, instead update studio connectors to do this from here and also let's look how innowa can handle this from the app itself?"
+- Owner said "Merge" for #251, #140, #252, #141, #253 and "Make it and merge" for content#143.
+
 ### Session 71 · 2026-12-08 · Elevations, sections and room interiors on the canvas (R250-R257), fixed on a phone, and the owner's Forgot password (R258)
 Built and merged in five pull requests: the canvas shows Plan · Elevation · Section · 3D with Split; heights are dragged in them; room interiors; dimensions, tags and grid lines on the canvas, sheets and Print; editing from the views; their marks in Layers; fixed on a phone and in dark mode; and the owner sets a new password with the setup code. R256 is open.
 
@@ -200,34 +222,9 @@ Decided:
 - Owner: "Also make error message auto record as requests to attend effortlessly".
 - Owner said "Merge" for each: aec-studio#239, #240, #241, #242, #243 and content#135, #136, #137.
 
-### Session 67 · 2026-12-06 · Find floor plans buttons, a room line with no wall (R199), a complete pack and how a view looks in the Standards (R202, R203), and why a portico sat apart in Layers (R241)
-Four pieces of shared work were built and merged at the owner's word. Ticks in Find floor plans now have buttons that start the work. A room line can be marked open so no wall is built. The Standards say what makes a pack complete and how a view looks on a sheet. A portico marked not a room by a traced plan file is explained in Layers and caught by the tracing script.
-
-Done:
-- Explained Find floor plans to the owner: Trace it and the gap ticks are only marks, and Innowa acts on them when told. aec-studio#235: Finds has Trace the ticked (N) and Gaps has Propose the ticked (N); each says it to Innowa as the person's own message, in the app's chat.
-- R199 (aec-studio#236): set_label takes own: true, a line's own label of no space; a selected room line has an Open: no wall on this line tick; a bare line marked open is drawn thin and dashed. The constructions' rules already left such a line bare.
-- R199 tried on the real Villa 2.7.0 in a browser: 7 walls to 6 and back; the kitchen and dining stay two rooms and are read as open to each other, so the no-door note no longer fires for them.
-- R199 (content#132): Innowa marks the line between rooms that are open to each other as open; House concept pack 1.2.0 tells the owner to tick it and its plans check looks for it.
-- R202 (aec-studio#237): the app reports each view of a stage's set as facts (made, missing, empty, fits, why); rules in the Standards (sheets.complete, or a stage's own) decide what is complete. With none, the app's usual rules apply; a rule that cannot be read is a finding.
-- R203 (aec-studio#237): the Standards' drawing says a text height and a look for each thing drawn (weight in mm on paper, colour, fill, hatch, dash), with bands by scale. Plans, elevations and sections on sheets are drawn with them; the canvas keeps the app's own look.
-- R202, R203 (content#133): BuilderPluss standards for homes 1.4.0 holds the six rules the app had built in and a first set of looks close to today's; Villa 2.8.0 follows it. The Library's Standards page says both in words. Hatches so far: diagonal and cross.
-- R241 cause, confirmed through the connector: the plan file a drawing was traced from marked the use Portico room: false, and Layers lists such a space apart (R212). The kept 15 x 50 ft test plan had the same mistake on Parking and Garden.
-- R241 (aec-studio#238): a Layers group for a use that is not a room reads not a room, with a tip saying why and how to change the use.
-- R241 (content#134): trace-plan 1.3.1 says when a floor is laid on a space marked not a room; the tracing skill says open: semi for a portico, sit-out, balcony or car porch; the kept plan is corrected and replays 14 of 14; the content check prints the problems its later checks find.
-- All seven pull requests passed GitHub's checks and were merged at the owner's word. 734 app tests pass (8 new); the content check has 0 problems. The buttons were tried with stand-in finds and the stand-in Claude, not a real Claude run.
-- The owner's project where the portico was noticed was put right through the connector; that is in the project's own note, not here.
-
-Decided:
-- Owner on Find floor plans: "tried. what abt trace it. and why tick boxes in gaps sections. what use"; on the two buttons: "ok".
-- Owner on R199: "what plan to build", then "go".
-- Owner on R202 and R203: "explain", then "go".
-- Owner: "merge and attend r241" (aec-studio#235, #236, #237, content#132, #133).
-- Owner in R241: "why portico is separate layer - it is also a space rit?"
-- Owner: "merge" (aec-studio#238, content#134).
-- Owner: "try again the connector": taken as his yes to the offered check and change of the portico's use in his project.
-
 ## Earlier sessions
 
+- **67** · 2026-12-06 · Find floor plans buttons, a room line with no wall (R199), a complete pack and how a view looks in the Standards (R202, R203), and why a portico sat apart in Layers (R241) — Four pieces of shared work were built and merged at the owner's word. Ticks in Find floor plans now have buttons that start the work. A room line can be marked open so no wall is built. The Standards say what makes a pack complete and how a view looks on a sheet. A portico marked not a room by a traced plan file is explained in Layers and caught by the tracing script.
 - **66** · 2026-12-05 · The hosted Studio was dead slow: a speed log named the cause, the Library's files are walked once per request, and following GitHub no longer holds the server — studio.builderpluss.com took minutes to load. A speed log built into the Studio named the cause within minutes: one request walked the Library's files a hundred times over and held the server for two minutes. The server was also throttled by Hostinger for three other apps in crash loops. Both were fixed, and pages now open in about 1.3 s.
 - **65** · 2026-12-05 · Apps on the Studio: a task harness as a declared app; Find floor plans built with web search for Innowa (R239) and a page of its own (R240) — A discussion on task harnesses became a doc and then the first declared app. Find floor plans lets Innowa search the web inside the app only, keeps the pictures on the PC, counts what they hold against the Library, and leaves the ticks to the owner. It also has a page of its own. All merged at the owner's word; no real web search has run through it yet.
 - **64** · 2026-12-05 · R237 fixed and merged: the model defaults settle once within a step; a fifth freestyle check (20 x 40 ft house) traced into the Studio in one step — R237, the last request of the build order R223 to R238, was reproduced on the kept 15 x 50 ft house, fixed and merged at the owner's word. A new drawing (a 20 x 40 ft two-floor house) was then traced with the trace-plan script through the connector: about 12 minutes to read it, 2 minutes and no tokens to build it in the Studio.

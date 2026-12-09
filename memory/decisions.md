@@ -279,3 +279,9 @@ Every decision, newest last, with the session it was made in.
 - **2026-12-08 · Session 71** — Owner: "Also generally give dimensions, grid lines, bubbles all in layers."
 - **2026-12-08 · Session 71** — Owner: "I forgot my password", then "1": a Forgot password with the setup code.
 - **2026-12-08 · Session 71** — Owner said "Merge" for #246, #248, #249 and #250, and "Merge 247" for #247.
+- **2026-12-09 · Session 72** — Owner on the names: "Just Innowa is enough. No need by and all. Legal entity name is different. So no confusion".
+- **2026-12-09 · Session 72** — Owner on the clients: "Both along with office occupiers and IPCs".
+- **2026-12-09 · Session 72** — Owner on the website: "Not thru git. Thru the website admin login itself. Kinda dynamic website", then "A" (the Studio is the admin; the site stands on its own host).
+- **2026-12-09 · Session 72** — Owner on the app builder: "Merge rhe previous pull and note and build app builder".
+- **2026-12-09 · Session 72** — Owner on the website's words: "We can scare this pull, instead update studio connectors to do this from here and also let's look how innowa can handle this from the app itself?"
+- **2026-12-09 · Session 72** — Owner said "Merge" for #251, #140, #252, #141, #253 and "Make it and merge" for content#143.
