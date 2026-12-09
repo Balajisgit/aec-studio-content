@@ -1,0 +1,169 @@
+{
+  "id": "plotted-development@1.0.0",
+  "name": "Plotted development",
+  "about": "Land laid out as plots to sell, with the roads and parks that serve them (a layout, not a building). Its spaces are plots, roads, parks and land that is not part of the layout; none is a room. A plot's number is the space's number, given or changed at any time like a room's. The Studio works out each plot's area, the sides it faces a road on, whether it is a corner plot and whether it is next to a park, from the drawing itself (its facts, R269). Phases are zones over the plots. Plot sales (R264) keeps each plot's status beside the model.",
+  "spaces": {
+    "uses": [
+      {
+        "id": "plot",
+        "name": "Plot",
+        "room": false,
+        "color": "#2e9e6b",
+        "about": "A plot for sale. Its number is the plot number on the approved layout: set it like a room number. Its status (available, on hold, booked, registered, not released) is kept by Plot sales, not in the model."
+      },
+      {
+        "id": "road",
+        "name": "Road",
+        "room": false,
+        "color": "#8a919c",
+        "about": "A road of the layout. The plots it touches face it: their facing, and whether they are corner plots, are worked out from these edges."
+      },
+      {
+        "id": "park",
+        "name": "Park",
+        "room": false,
+        "color": "#4caf50",
+        "about": "An open space or park of the layout. A plot that shares an edge with it is next to a park."
+      },
+      {
+        "id": "amenity",
+        "name": "Amenity",
+        "room": false,
+        "color": "#c77700",
+        "about": "Land kept for a use the layout serves: a clubhouse, a pump room, a transformer, a commercial site."
+      },
+      {
+        "id": "other-land",
+        "name": "Other land",
+        "room": false,
+        "color": "#b0b4bb",
+        "about": "Land inside the outline that is not part of the layout (another survey number), or a strip left between doubled lines of a drawing."
+      }
+    ]
+  },
+  "measures": [
+    {
+      "id": "plots",
+      "name": "Plots",
+      "of": "count_plot",
+      "digits": 0
+    },
+    {
+      "id": "plot-area",
+      "name": "Plot area (for sale)",
+      "of": "area_plot",
+      "unit": "m²",
+      "digits": 0,
+      "better": "higher"
+    },
+    {
+      "id": "road-area",
+      "name": "Road area",
+      "of": "area_road",
+      "unit": "m²",
+      "digits": 0
+    },
+    {
+      "id": "park-area",
+      "name": "Park area",
+      "of": "area_park",
+      "unit": "m²",
+      "digits": 0
+    },
+    {
+      "id": "saleable-share",
+      "name": "Saleable share",
+      "of": "area_plot / (area_plot + area_road + area_park + area_amenity) * 100",
+      "unit": "%",
+      "digits": 1,
+      "better": "higher",
+      "about": "Plots over the layout's plots, roads, parks and amenities."
+    },
+    {
+      "id": "park-share",
+      "name": "Park share",
+      "of": "area_park / (area_plot + area_road + area_park + area_amenity) * 100",
+      "unit": "%",
+      "digits": 1,
+      "about": "Many local rules ask for a share of the layout as open space: check yours."
+    }
+  ],
+  "checks": [
+    {
+      "id": "PD-park",
+      "code": "T7",
+      "of": "building",
+      "when": "count_plot > 0 && count_park == 0",
+      "say": "There are plots but no park yet: most layout rules ask for open space."
+    }
+  ],
+  "facts": [
+    {
+      "id": "area-sqft",
+      "name": "Area",
+      "is": "area",
+      "of": {
+        "use": [
+          "plot"
+        ]
+      },
+      "unit": "sq ft",
+      "about": "The plot's area in square feet, as buyers ask for it."
+    },
+    {
+      "id": "facing",
+      "name": "Facing",
+      "is": "sides",
+      "of": {
+        "use": [
+          "plot"
+        ]
+      },
+      "touching": [
+        "road"
+      ],
+      "about": "The sides the plot meets a road on, longest first, by the plan's north arrow."
+    },
+    {
+      "id": "corner",
+      "name": "Corner plot",
+      "is": "corner",
+      "of": {
+        "use": [
+          "plot"
+        ]
+      },
+      "touching": [
+        "road"
+      ],
+      "about": "A road on two sides at right angles."
+    },
+    {
+      "id": "park",
+      "name": "Next to a park",
+      "is": "touches",
+      "of": {
+        "use": [
+          "plot"
+        ]
+      },
+      "touching": [
+        "park"
+      ]
+    },
+    {
+      "id": "frontage",
+      "name": "Road frontage",
+      "is": "length",
+      "of": {
+        "use": [
+          "plot"
+        ]
+      },
+      "touching": [
+        "road"
+      ],
+      "unit": "m"
+    }
+  ]
+}

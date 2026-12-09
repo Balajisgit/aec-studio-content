@@ -1,0 +1,7 @@
+{
+  "id": "plotted-development@1.0.0",
+  "name": "Plotted development",
+  "about": "A layout of plots, roads and parks to sell (R263). Nothing is built by rule: lines are drawn or traced as the layout shows them, and each closed area is named a plot, a road, a park, an amenity or other land. Plot numbers are the spaces' numbers. Plot sales keeps each plot's status beside the model.",
+  "typology": "plotted-development@1.0.0",
+  "construction": "plotted-layout@1.0.0"
+}
