@@ -100,6 +100,7 @@ _The open requests (requests/ in the content repository)._
 
 **The Library**
 - R1 · Propose test1's WC and basin to the Library when wanted · from project test1
+- R263 · Plotted development typology: plots, roads, parks, other land, with plot facing, corner and park side worked out from the model · from project OM City
 
 **A setting**
 - R8 · Optional: COPY_DIR=D:\aec in .env for the folder copy
