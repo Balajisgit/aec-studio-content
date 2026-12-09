@@ -1,5 +1,6 @@
 // checks/validate.js — the content repository's automatic check: every JSON file parses, settings.json has the right shape,
 // and nothing sits outside the agreed layout. Run on every pull request; run by hand with: node checks/validate.js
+import { factProblems } from "./facts.mjs";
 import { readdirSync, readFileSync, statSync, existsSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -104,7 +105,7 @@ function looksProblems(d, at) {
   for (const k of Object.keys(d)) if (!["scale", "text", "looks", "scales", "about"].includes(k)) out.push(`${at}: ${k} is not something a drawing has`);
   return out;
 }
-const PARTS = { typology: ["typologies", ["spaces", "measures", "checks", "module", "extends"]], construction: ["constructions", ["presets", "rules", "openings", "levels", "relationships", "checks"]], standards: ["standards", ["naming", "module", "sizes", "codes", "units", "drawing", "setOut", "sheets", "areas"]], codes: ["codes", ["checks", "ratios", "values"]] };
+const PARTS = { typology: ["typologies", ["spaces", "measures", "facts", "checks", "module", "extends"]], construction: ["constructions", ["presets", "rules", "openings", "levels", "relationships", "checks"]], standards: ["standards", ["naming", "module", "sizes", "codes", "units", "drawing", "setOut", "sheets", "areas"]], codes: ["codes", ["checks", "ratios", "values"]] };
 // R153: a typology may extend another (its uses by id on top, off: true takes one out; ratios by name; measures by id; pairs
 // kept apart added); codes (library/codes) are named by the standards or the template: their ratios join the typology's.
 const byKey = (list, key) => { const m = new Map(); for (const x of list) if (x) m.set(key(x), { ...(m.get(key(x)) || {}), ...x }); return [...m.values()].filter((x) => !x.off); };
@@ -112,7 +113,7 @@ const typologyOf = (ref, rel, depth = 0) => { const x = partOf("typology", ref);
   const b = typologyOf(x.extends, rel, depth + 1), bs = b.spaces || {}, xs = x.spaces || {}, uses = byKey([...(bs.uses || []), ...(xs.uses || [])], (u) => u.id), ids = new Set(uses.map((u) => u.id));
   const apart = [...new Map([...(bs.apart || []), ...(xs.apart || [])].map((p) => [[...p].sort().join("|"), p])).values()].filter((p) => p.every((id) => ids.has(id)));
   return { ...b, ...x, spaces: { ...bs, ...xs, uses, apart, ratios: byKey([...(bs.ratios || []), ...(xs.ratios || [])], (r) => r.name), provides: { ...(bs.provides || {}), ...(xs.provides || {}) } },
-    measures: byKey([...(b.measures || []), ...(x.measures || [])], (m) => m.id), checks: byKey([...(b.checks || []), ...(x.checks || [])], (c) => c.id) }; };
+    measures: byKey([...(b.measures || []), ...(x.measures || [])], (m) => m.id), facts: byKey([...(b.facts || []), ...(x.facts || [])], (f) => f.id), checks: byKey([...(b.checks || []), ...(x.checks || [])], (c) => c.id) }; };
 const partOf = (kind, ref) => { const [i, v] = String(ref || "").split("@"); try { return JSON.parse(readFileSync(join(root, "library", PARTS[kind][0], i, `${v}.json`), "utf8")); } catch { return null; } };
 for (const [kind, [folder, keys]] of Object.entries(PARTS)) { const pd = join(root, "library", folder); if (!existsSync(pd)) continue;
   for (const id of readdirSync(pd)) { const dir = join(pd, id); if (!statSync(dir).isDirectory()) { problems.push(`library/${folder}/${id}: a ${kind} lives in a folder per id`); continue; }
@@ -186,6 +187,8 @@ try { const td = join(root, "library", "templates");
           if (!String(m.of || "").trim() || !/^[A-Za-z0-9_+\-*\/%().?:<>=!&| ]+$/.test(String(m.of))) problems.push(`${at} (${m.id}): of is a formula of the numbers Projects works out (net, built, seat, people, count_<use>…)`);
           if (m.better != null && !["higher", "lower"].includes(m.better)) problems.push(`${at} (${m.id}): better is higher or lower`);
           if (m.digits != null && !(Number.isInteger(m.digits) && m.digits >= 0 && m.digits <= 3)) problems.push(`${at} (${m.id}): digits is 0 to 3`); } } }
+      // R269: what it reads off each space (a plot's facing, corner…)
+      for (const x of factProblems(t.facts)) problems.push(`${rel}: ${x}`);
       // a typology's spaces (R100): the uses a room may have, each with an id and a name, its sizes numbers; apart names uses there are
       if (t.spaces != null) { const U = Array.isArray(t.spaces.uses) ? t.spaces.uses : null, seen = new Set(); if (!U || !U.length) problems.push(`${rel}: spaces.uses lists at least one use`);
         for (const u of U || []) { if (!u || !/^[a-z][a-z0-9-]*$/.test(String(u.id || ""))) problems.push(`${rel}: a use's id is lower case, with hyphens (${u && u.id})`); else if (seen.has(u.id)) problems.push(`${rel}: use ${u.id} twice`); else seen.add(u.id);

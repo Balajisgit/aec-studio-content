@@ -1,7 +1,7 @@
 {
   "id": "plotted-development@1.0.0",
   "name": "Plotted development",
-  "about": "Land laid out as plots to sell, with the roads and parks that serve them (a layout, not a building). Its spaces are plots, roads, parks and land that is not part of the layout; none is a room. A plot's number is the space's number, given or changed at any time like a room's. The Studio works out each plot's area, the sides it faces a road on, whether it is a corner plot and whether it is next to a park, from the drawing itself (R263). Phases are zones over the plots. Plot sales (R264) keeps each plot's status beside the model.",
+  "about": "Land laid out as plots to sell, with the roads and parks that serve them (a layout, not a building). Its spaces are plots, roads, parks and land that is not part of the layout; none is a room. A plot's number is the space's number, given or changed at any time like a room's. The Studio works out each plot's area, the sides it faces a road on, whether it is a corner plot and whether it is next to a park, from the drawing itself (its facts, R269). Phases are zones over the plots. Plot sales (R264) keeps each plot's status beside the model.",
   "spaces": {
     "uses": [
       {
@@ -95,6 +95,75 @@
       "of": "building",
       "when": "count_plot > 0 && count_park == 0",
       "say": "There are plots but no park yet: most layout rules ask for open space."
+    }
+  ],
+  "facts": [
+    {
+      "id": "area-sqft",
+      "name": "Area",
+      "is": "area",
+      "of": {
+        "use": [
+          "plot"
+        ]
+      },
+      "unit": "sq ft",
+      "about": "The plot's area in square feet, as buyers ask for it."
+    },
+    {
+      "id": "facing",
+      "name": "Facing",
+      "is": "sides",
+      "of": {
+        "use": [
+          "plot"
+        ]
+      },
+      "touching": [
+        "road"
+      ],
+      "about": "The sides the plot meets a road on, longest first, by the plan's north arrow."
+    },
+    {
+      "id": "corner",
+      "name": "Corner plot",
+      "is": "corner",
+      "of": {
+        "use": [
+          "plot"
+        ]
+      },
+      "touching": [
+        "road"
+      ],
+      "about": "A road on two sides at right angles."
+    },
+    {
+      "id": "park",
+      "name": "Next to a park",
+      "is": "touches",
+      "of": {
+        "use": [
+          "plot"
+        ]
+      },
+      "touching": [
+        "park"
+      ]
+    },
+    {
+      "id": "frontage",
+      "name": "Road frontage",
+      "is": "length",
+      "of": {
+        "use": [
+          "plot"
+        ]
+      },
+      "touching": [
+        "road"
+      ],
+      "unit": "m"
     }
   ]
 }
