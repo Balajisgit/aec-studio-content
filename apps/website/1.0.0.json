@@ -1,0 +1,58 @@
+{
+  "id": "website@1.0.0",
+  "name": "Website",
+  "about": "BuilderPluss's public website, builderpluss.com: its words, lists, contacts and pictures, kept as a draft here and put on the site with Publish. Every publish is kept, and an earlier one can be put back.",
+  "useWhen": "Changing what builderpluss.com says: the offer, the outcomes, who it is for, the pilot, the contacts, a new picture.",
+  "instructions": "instructions.md",
+  "site": {
+    "publishTo": "https://builderpluss.com/studio-publish.php",
+    "template": "page.html",
+    "start": "start.json",
+    "sections": [
+      { "key": "meta", "name": "Search and sharing", "about": "what Google and a shared link show", "fields": [
+        { "key": "title", "name": "Page title", "kind": "text", "max": 70 },
+        { "key": "description", "name": "Description", "kind": "long", "max": 160 } ] },
+      { "key": "brand", "name": "Name", "fields": [ { "key": "name", "name": "Name beside the mark", "kind": "text", "max": 40 } ] },
+      { "key": "hero", "name": "Top of the page", "fields": [
+        { "key": "eyebrow", "name": "Small line above", "kind": "text", "max": 80 },
+        { "key": "title", "name": "Headline", "kind": "text", "max": 120 },
+        { "key": "lead", "name": "Under the headline", "kind": "long", "max": 320 },
+        { "key": "primary", "name": "Main button", "kind": "text", "max": 40 },
+        { "key": "secondary", "name": "Second button", "kind": "text", "max": 40 },
+        { "key": "picture", "name": "Picture", "kind": "picture", "hint": "4:3, at least 1200 px wide" },
+        { "key": "pictureAlt", "name": "What the picture shows", "kind": "text", "max": 160 } ] },
+      { "key": "proof", "name": "Proof points", "about": "short facts you can show", "list": true, "max": 4, "fields": [
+        { "key": "big", "name": "Big words", "kind": "text", "max": 24 },
+        { "key": "small", "name": "Under them", "kind": "text", "max": 120 } ] },
+      { "key": "headings", "name": "Headings", "fields": [
+        { "key": "outcomes", "name": "Outcomes heading", "kind": "text", "max": 100 },
+        { "key": "outcomesLead", "name": "Under the outcomes heading", "kind": "long", "max": 240 },
+        { "key": "who", "name": "Who we serve heading", "kind": "text", "max": 100 },
+        { "key": "how", "name": "How it works heading", "kind": "text", "max": 60 },
+        { "key": "outcomesLink", "name": "Menu: outcomes", "kind": "text", "max": 24 },
+        { "key": "whoLink", "name": "Menu: who we serve", "kind": "text", "max": 24 },
+        { "key": "howLink", "name": "Menu: how it works", "kind": "text", "max": 24 } ] },
+      { "key": "outcomes", "name": "Outcomes", "list": true, "max": 8, "fields": [
+        { "key": "title", "name": "Outcome", "kind": "text", "max": 60 },
+        { "key": "text", "name": "What you get", "kind": "long", "max": 280 } ] },
+      { "key": "who", "name": "Who we serve", "list": true, "max": 8, "fields": [
+        { "key": "title", "name": "Who", "kind": "text", "max": 60 },
+        { "key": "text", "name": "What it does for them", "kind": "long", "max": 280 } ] },
+      { "key": "how", "name": "How it works", "list": true, "max": 6, "fields": [
+        { "key": "title", "name": "Step", "kind": "text", "max": 60 },
+        { "key": "text", "name": "What happens", "kind": "long", "max": 240 } ] },
+      { "key": "pilot", "name": "The pilot offer", "fields": [
+        { "key": "eyebrow", "name": "Small line above", "kind": "text", "max": 60 },
+        { "key": "title", "name": "The offer", "kind": "text", "max": 140 },
+        { "key": "text", "name": "Under it", "kind": "long", "max": 300 },
+        { "key": "button", "name": "Button", "kind": "text", "max": 40 },
+        { "key": "subject", "name": "Email subject", "kind": "text", "max": 80 },
+        { "key": "email", "name": "Email", "kind": "text", "max": 120 },
+        { "key": "phone", "name": "Phone", "kind": "text", "max": 30 } ] },
+      { "key": "footer", "name": "Foot of the page", "fields": [
+        { "key": "entity", "name": "Legal name", "kind": "text", "max": 120 },
+        { "key": "place", "name": "Place", "kind": "text", "max": 80 } ] }
+    ]
+  },
+  "page": { "blocks": ["site", "chat"] }
+}

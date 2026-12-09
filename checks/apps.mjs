@@ -1,10 +1,12 @@
 // checks/apps.mjs — an app's definition (R239), as the content's own check reads it: apps/<id>/<version>.json. An app is a
 // job set up for Innowa: what it is for, the skills it follows, whether Claude's own web search and page fetch may be
 // used in it, and what it collects (finds, filed on a grid). Keep in step with the app's managers/apps/apps.js.
+import { siteProblems } from "./site.mjs";
+
 const ID = /^[a-z][a-z0-9-]{1,40}@\d+\.\d+\.\d+$/, KEY = /^[a-z][a-z0-9_]{0,30}$/, SITE = /^[a-z0-9-]+(\.[a-z0-9-]+)+$/;
 const BARS = { label: 1, room: 2, size: 2, choice: 2, object: 3 }, CAPS = { searches: 10, pages: 30, saves: 60 };
 /** R240: the blocks an app's page may have. */
-const BLOCKS = ["grid", "finds", "gaps", "chat"];
+const BLOCKS = ["grid", "finds", "gaps", "site", "chat"];
 
 /** What is wrong with an app's definition, in words (empty: it is fine). @param {any} a */
 export function appProblems(a) {
@@ -24,7 +26,9 @@ export function appProblems(a) {
   }
   if (a.page != null) { const B = a.page && a.page.blocks; // R240
     if (typeof a.page !== "object" || Array.isArray(a.page) || !Array.isArray(B) || !B.length || B.some((b) => !BLOCKS.includes(b)) || new Set(B).size !== B.length) out.push(`page.blocks lists the blocks of the app's page, each once: ${BLOCKS.join(", ")}.`);
-    else if (!a.finds && B.some((b) => b !== "chat")) out.push("page.blocks: an app that collects nothing has only the chat block."); }
+    else { if (!a.finds && B.some((b) => ["grid", "finds", "gaps"].includes(b))) out.push("page.blocks: an app that collects nothing has only the chat block (and site, when it keeps a site).");
+      if (!a.site && B.includes("site")) out.push("page.blocks: the site block is for an app that keeps a site."); } }
+  out.push(...siteProblems(a.site)); // R260
   const f = a.finds;
   if (f != null) {
     if (typeof f !== "object" || Array.isArray(f)) return [...out, "finds is an object: what, grid, query, min, bars."];
