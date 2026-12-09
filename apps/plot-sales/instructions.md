@@ -19,3 +19,7 @@ kept by the Studio for this app: read them with `app_data` (app: plot-sales; dat
 - A booked or registered plot keeps its outline: the Studio refuses a change to the layout that would alter it. Cancel
   the booking first only when the lead says so.
 - Asked what is free: give the count and the numbers.
+- The app's page shows the layout coloured by status and the customers; the canvas does too, on the project's drawing.
+- A project's lead may switch on its public availability page: anyone with the link sees which plots are available, sold
+  or coming soon, with their size and facing, and can ask to be called back. Their question arrives as a customer (came
+  from: public page). Never share or post the link yourself; the lead decides who gets it.

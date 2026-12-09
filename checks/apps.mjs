@@ -7,7 +7,7 @@ import { dataProblems } from "./flows.mjs";
 const ID = /^[a-z][a-z0-9-]{1,40}@\d+\.\d+\.\d+$/, KEY = /^[a-z][a-z0-9_]{0,30}$/, SITE = /^[a-z0-9-]+(\.[a-z0-9-]+)+$/;
 const BARS = { label: 1, room: 2, size: 2, choice: 2, object: 3 }, CAPS = { searches: 10, pages: 30, saves: 60 };
 /** R240: the blocks an app's page may have. */
-const BLOCKS = ["grid", "finds", "gaps", "site", "chat"];
+const BLOCKS = ["grid", "finds", "gaps", "site", "things", "list", "chat"];
 
 /** What is wrong with an app's definition, in words (empty: it is fine). @param {any} a */
 export function appProblems(a) {
@@ -27,8 +27,11 @@ export function appProblems(a) {
   }
   if (a.page != null) { const B = a.page && a.page.blocks; // R240
     if (typeof a.page !== "object" || Array.isArray(a.page) || !Array.isArray(B) || !B.length || B.some((b) => !BLOCKS.includes(b)) || new Set(B).size !== B.length) out.push(`page.blocks lists the blocks of the app's page, each once: ${BLOCKS.join(", ")}.`);
-    else { if (!a.finds && B.some((b) => ["grid", "finds", "gaps"].includes(b))) out.push("page.blocks: an app that collects nothing has only the chat block (and site, when it keeps a site).");
-      if (!a.site && B.includes("site")) out.push("page.blocks: the site block is for an app that keeps a site."); } }
+    else { if (!a.finds && B.some((b) => ["grid", "finds", "gaps"].includes(b))) out.push("page.blocks: an app that collects nothing has only the chat block (and site, things or list, when it keeps a site or data).");
+      if (!a.site && B.includes("site")) out.push("page.blocks: the site block is for an app that keeps a site.");
+      const D = a.data && typeof a.data === "object" ? Object.values(a.data) : []; // R270
+      if (B.includes("things") && !D.some((d) => d && d.on !== "project")) out.push("page.blocks: the things block is for an app that keeps data on the drawing's things.");
+      if (B.includes("list") && !D.some((d) => d && d.on === "project")) out.push("page.blocks: the list block is for an app that keeps a list on the project."); } }
   out.push(...siteProblems(a.site)); // R260
   out.push(...dataProblems(a)); // R267, R268: what it keeps on a project and how it moves
   const f = a.finds;
