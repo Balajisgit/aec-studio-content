@@ -1,26 +1,27 @@
 {
   "meta": {
     "title": "BuilderPluss · Checked design options in days",
-    "description": "Feasibility, test fits, drawings and as-built models at a fixed price and time, for developers, occupiers and property consultants."
+    "description": "Feasibility, test fits, drawings and as-built models at a fixed price and date, for developers, occupiers, property consultants and architects."
   },
   "brand": { "name": "BuilderPluss" },
   "hero": {
     "eyebrow": "Design outcomes for the built environment",
     "title": "Checked design options in days. A model that carries through to site.",
-    "lead": "BuilderPluss delivers feasibility, test fits, drawings and as-built models at a fixed price and a fixed time, for developers, occupiers and property consultants.",
+    "lead": "Send us a plot, a floor plate or old drawings. You get options checked against your brief, the plot rules and the codes, at a fixed price and a fixed date, and a live model you keep, not a PDF.",
     "primary": "Send us a plot or floor plate",
     "secondary": "See the outcomes",
     "picture": "",
-    "pictureAlt": "Design options side by side: plan, 3D and measures"
+    "pictureAlt": "Design options side by side: plan, 3D and their measures"
   },
   "proof": [
-    { "big": "~5 min", "small": "to turn a drawing into a checked, editable model" },
-    { "big": "Every option", "small": "checked against your brief, plot rules and codes before you see it" },
+    { "big": "Days", "small": "from a plot or floor plate to options you can compare, not weeks" },
+    { "big": "Every option", "small": "checked against your brief, the plot rules and the codes before you see it" },
+    { "big": "~5 min", "small": "to turn an existing drawing into a checked, editable model" },
     { "big": "One model", "small": "plans, elevations, sections, 3D and sheets, never redrawn" }
   ],
   "headings": {
     "outcomes": "You buy the outcome, not the hours.",
-    "outcomesLead": "Each one has a scope, a price and a date agreed before we start. An architect signs off every outcome.",
+    "outcomesLead": "Each outcome has a scope, a price and a date agreed before we start. You see the options side by side, with the numbers that matter to your decision.",
     "who": "Built for the people who decide early.",
     "how": "How it works",
     "outcomesLink": "Outcomes",
@@ -28,31 +29,35 @@
     "howLink": "How it works"
   },
   "outcomes": [
-    { "title": "Feasibility and test fit", "text": "A plot or floor plate becomes 5 to 10 options, each measured on area, efficiency, rooms or seats against the brief, and setbacks." },
-    { "title": "Concept to drawings", "text": "The chosen option developed into a drawing set: plans, elevations, sections and schedules, to your standards." },
-    { "title": "Drawings to a live model", "text": "Old PDFs and CAD made into a model you keep, updated as built, with IFC export." },
-    { "title": "Visuals", "text": "Renders straight from the model, for sales, leasing and approvals." }
+    { "title": "Feasibility and fit to plot", "text": "A plot becomes 5 to 10 options inside its setbacks, each measured on built area, efficiency and the unit or room mix your brief asks for." },
+    { "title": "Office test fits", "text": "A floor plate tested for your workplace: seats, meeting rooms and support spaces against the brief, compared across options or across shortlisted buildings." },
+    { "title": "Programme and options", "text": "Your brief turned into a clear programme of spaces, then designs measured against it, so you can see which option meets it and where it falls short." },
+    { "title": "Concept to drawings", "text": "The chosen option developed into a drawing set: plans, elevations, sections, door and window schedules, to your standards." },
+    { "title": "Drawings to a live model", "text": "Old PDFs and CAD made into a model you keep, updated as built from site records, with IFC export for your consultants." },
+    { "title": "Visuals", "text": "Views straight from the model for sales, leasing and approvals, so every picture matches the design." }
   ],
   "who": [
-    { "title": "Residential developers", "text": "Judge a land deal in days. See unit mixes and layouts that fit the plot and the rules before you commit." },
-    { "title": "Office developers", "text": "Floor plates tested for efficiency and layouts ready for every leasing conversation." },
+    { "title": "Residential developers", "text": "Judge a land deal in days. See layouts and unit mixes that fit the plot and the rules before you commit to it." },
+    { "title": "Office developers", "text": "Know what each floor plate can hold, and bring a ready test fit to every leasing conversation." },
     { "title": "Office occupiers", "text": "Compare shortlisted buildings on what matters to you: seats, rooms and how well each floor fits your brief." },
-    { "title": "Property consultants", "text": "Your test-fit team on call: options for every tenant shortlist, fast, in your format." }
+    { "title": "Property consultants", "text": "Your test-fit team on call: options for every tenant's shortlist, fast and in your format, so you advise sooner." },
+    { "title": "Architects and design firms", "text": "Extra production when you need it: options, drawing sets and models from your concepts, to your standards. Your design, our hands." }
   ],
   "how": [
-    { "title": "Send the brief", "text": "A plot, a floor plate or existing drawings, with what you need from them." },
-    { "title": "We model and check", "text": "Options are built as a model and checked against the brief, the rules and the codes." },
+    { "title": "Send the brief", "text": "A plot, a floor plate or existing drawings, with what you need to decide." },
+    { "title": "We agree the outcome", "text": "What you get, the price and the date, fixed before work starts." },
+    { "title": "We model and check", "text": "Options are built as a model and checked against your brief, the plot rules and the codes." },
     { "title": "You choose", "text": "Options side by side with their measures. Pick one, and we develop it." },
     { "title": "You keep the model", "text": "Drawings, sheets and 3D come from it, and it carries on to site and as built." }
   ],
   "pilot": {
     "eyebrow": "Start with a pilot",
     "title": "Send us one plot or floor plate. Get [5] checked options in [72 hours].",
-    "text": "A fixed fee of [YOUR PRICE]. If the options help you decide, we take it further together.",
+    "text": "A fixed fee of [YOUR PRICE]. If the options help you decide, we take it further together. If not, you have spent little and learned what the site can hold.",
     "button": "Book a pilot",
     "subject": "BuilderPluss pilot",
     "email": "[YOUR EMAIL]",
-    "phone": ""
+    "phone": "[YOUR PHONE]"
   },
   "footer": { "entity": "[LEGAL ENTITY NAME]", "place": "[CITY], India" }
 }
