@@ -1,0 +1,19 @@
+{
+  "id": "plotted-layout@1.0.0",
+  "name": "Plotted layout",
+  "about": "How a plotted development is drawn (R263): lines only, nothing built by rule. The layout's outline may carry a boundary fence or a compound wall, drawn as them by hand; plots, roads and parks are the areas the lines close.",
+  "presets": [
+    {
+      "id": "boundary",
+      "name": "Boundary fence",
+      "kind": "fence",
+      "objectRef": "fence.mesh@1.2.0"
+    },
+    {
+      "id": "compound-wall",
+      "name": "Compound wall",
+      "kind": "wall",
+      "objectRef": "wall.brick-230@1.4.0"
+    }
+  ]
+}

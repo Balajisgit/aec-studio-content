@@ -6,7 +6,7 @@ import { siteProblems } from "./site.mjs";
 const ID = /^[a-z][a-z0-9-]{1,40}@\d+\.\d+\.\d+$/, KEY = /^[a-z][a-z0-9_]{0,30}$/, SITE = /^[a-z0-9-]+(\.[a-z0-9-]+)+$/;
 const BARS = { label: 1, room: 2, size: 2, choice: 2, object: 3 }, CAPS = { searches: 10, pages: 30, saves: 60 };
 /** R240: the blocks an app's page may have. */
-const BLOCKS = ["grid", "finds", "gaps", "site", "chat"];
+const BLOCKS = ["grid", "finds", "gaps", "site", "plots", "customers", "chat"];
 
 /** What is wrong with an app's definition, in words (empty: it is fine). @param {any} a */
 export function appProblems(a) {
@@ -26,8 +26,11 @@ export function appProblems(a) {
   }
   if (a.page != null) { const B = a.page && a.page.blocks; // R240
     if (typeof a.page !== "object" || Array.isArray(a.page) || !Array.isArray(B) || !B.length || B.some((b) => !BLOCKS.includes(b)) || new Set(B).size !== B.length) out.push(`page.blocks lists the blocks of the app's page, each once: ${BLOCKS.join(", ")}.`);
-    else { if (!a.finds && B.some((b) => ["grid", "finds", "gaps"].includes(b))) out.push("page.blocks: an app that collects nothing has only the chat block (and site, when it keeps a site).");
-      if (!a.site && B.includes("site")) out.push("page.blocks: the site block is for an app that keeps a site."); } }
+    else { if (!a.finds && B.some((b) => ["grid", "finds", "gaps"].includes(b))) out.push("page.blocks: an app that collects nothing has only the chat block (and site, when it keeps a site, or plots and customers, when it sells plots).");
+      if (!a.site && B.includes("site")) out.push("page.blocks: the site block is for an app that keeps a site.");
+      if (!a.sales && B.some((b) => b === "plots" || b === "customers")) out.push("page.blocks: the plots and customers blocks are for an app that sells plots (sales)."); } }
+  // R265: an app that sells a plotted development's plots
+  if (a.sales != null && (typeof a.sales !== "object" || Array.isArray(a.sales) || a.sales.what !== "plots" || (a.sales.public != null && typeof a.sales.public !== "boolean"))) out.push('sales is {"what": "plots", "public"?: true}: an app that sells plots (public: it may switch on the public availability page).');
   out.push(...siteProblems(a.site)); // R260
   const f = a.finds;
   if (f != null) {
