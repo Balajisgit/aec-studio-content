@@ -98,7 +98,7 @@ _The open requests (requests/ in the content repository)._
 - R268 · App permissions and model locks: apps declare their own rights (and the steps each allows) and what of the model is locked while a status holds · from project Two-storey commercial shop
 - R269 · Facts of a space from geometry, as typology measures: which spaces share an edge with it, on which side, how long (facing, corner, next to a park) · from project Two-storey commercial shop
 - R270 · App canvas hooks, general blocks, public pages and tools: an app's statuses on the canvas and in its own blocks, a public view of chosen fields, Innowa's tools for any app · from project Two-storey commercial shop
-- R271 · R271: a lock that allows attribute changes only; a space's colour · from project Two-storey commercial shop
+- R271 · R271: a lock that allows attribute changes only; a space's colour (in aec-studio#258) · from project Two-storey commercial shop
 - R272 · R272: Commenter and Guest base roles; role types from content built on a base · from project Two-storey commercial shop
 - R273 · R273: steps on a form's choice field; colour onto the space; phone and email fields; private forms · from project Two-storey commercial shop
 - R274 · R274: sharing = a role type given to a person or a link (consultants on design options; an app's public page) · from project Two-storey commercial shop
