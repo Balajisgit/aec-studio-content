@@ -100,7 +100,7 @@ _The open requests (requests/ in the content repository)._
 - R270 · App canvas hooks, general blocks, public pages and tools: an app's statuses on the canvas and in its own blocks, a public view of chosen fields, Innowa's tools for any app · from project Two-storey commercial shop
 - R271 · R271: a lock that allows attribute changes only; a space's colour (in aec-studio#258) · from project Two-storey commercial shop
 - R272 · R272: Commenter and Guest base roles; role types from content built on a base (in aec-studio#258) · from project Two-storey commercial shop
-- R273 · R273: steps on a form's choice field; colour onto the space; phone and email fields; private forms · from project Two-storey commercial shop
+- R273 · R273: steps on a form's choice field; colour onto the space; phone and email fields; private forms (in aec-studio#258) · from project Two-storey commercial shop
 - R274 · R274: sharing = a role type given to a person or a link (consultants on design options; an app's public page) · from project Two-storey commercial shop
 - R275 · R275: app blocks that read forms (layout, list); Plot sales rebuilt as content · from project Two-storey commercial shop
 
