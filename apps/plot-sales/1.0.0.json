@@ -6,9 +6,11 @@
   "instructions": "instructions.md",
   "page": {
     "blocks": [
+      "banner",
       "layout",
       "list",
-      "chat"
+      "chat",
+      "developer"
     ]
   },
   "uses": {
@@ -76,6 +78,7 @@
         "stage": "new"
       },
       "thing": "plots"
-    }
+    },
+    "brand": true
   }
 }
