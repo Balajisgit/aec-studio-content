@@ -18,3 +18,5 @@ do what is each person's role on the project (Sales, the lead).
 - No prices or payments here: a booking means the plot is taken.
 - The lead may switch on the public availability page; questions from it arrive as customers (came from: public page).
   Never share or post its link yourself.
+- The layout is drawn over the project's flyer when one is laid under its plan (a traced plan): its plots line up with the
+  flyer's. Never change or remove the flyer yourself.
