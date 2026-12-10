@@ -16,6 +16,7 @@ export function onFormsProblems(a) {
     if (!L) out.push(`${w}: a public page shows the app's layout: declare layout.`);
     if (!SLUG.test(String(P.role || ""))) out.push(`${w}.role names the role type its link carries (plot-public).`);
     if (P.title != null && (typeof P.title !== "string" || P.title.length > 80)) out.push(`${w}.title: a few words.`);
+    if (P.brand != null && typeof P.brand !== "boolean") out.push(`${w}.brand is true (the project's brand: its logo and line at the top, its developer's at the foot; R277) or false.`);
     if (!OBJ(P.labels) || !Object.keys(P.labels).length) out.push(`${w}.labels: {<label>: {name, color}}.`); else for (const [k, l] of Object.entries(P.labels)) if (!OBJ(l) || !String(/** @type {any} */ (l).name || "").trim() || !COLOR.test(String(/** @type {any} */ (l).color))) out.push(`${w}.labels.${k}: {name, color: #rrggbb}.`);
     if (!OBJ(P.shows) || Object.values(P.shows).some((x) => !OBJ(P.labels) || !P.labels[String(x)])) out.push(`${w}.shows: {<status>: <label>}, each one of the labels.`);
     if (P.facts != null && !(Array.isArray(P.facts) && P.facts.every((x) => typeof x === "string"))) out.push(`${w}.facts: the ids of the typology's facts it shows.`);

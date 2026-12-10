@@ -7,7 +7,7 @@ import { onFormsProblems } from "./on-forms.mjs";
 const ID = /^[a-z][a-z0-9-]{1,40}@\d+\.\d+\.\d+$/, KEY = /^[a-z][a-z0-9_]{0,30}$/, SITE = /^[a-z0-9-]+(\.[a-z0-9-]+)+$/;
 const BARS = { label: 1, room: 2, size: 2, choice: 2, object: 3 }, CAPS = { searches: 10, pages: 30, saves: 60 };
 /** R240: the blocks an app's page may have. */
-const BLOCKS = ["grid", "finds", "gaps", "site", "layout", "list", "chat"]; // R275
+const BLOCKS = ["banner", "grid", "finds", "gaps", "site", "layout", "list", "chat", "developer"]; // R275, R277: banner, developer
 
 /** What is wrong with an app's definition, in words (empty: it is fine). @param {any} a */
 export function appProblems(a) {
@@ -29,7 +29,8 @@ export function appProblems(a) {
     if (typeof a.page !== "object" || Array.isArray(a.page) || !Array.isArray(B) || !B.length || B.some((b) => !BLOCKS.includes(b)) || new Set(B).size !== B.length) out.push(`page.blocks lists the blocks of the app's page, each once: ${BLOCKS.join(", ")}.`);
     else { if (!a.finds && B.some((b) => ["grid", "finds", "gaps"].includes(b))) out.push("page.blocks: an app that collects nothing has only the chat block (and site, when it keeps a site).");
       if (!a.site && B.includes("site")) out.push("page.blocks: the site block is for an app that keeps a site.");
-      if (!a.layout && B.includes("layout")) out.push("page.blocks: the layout block is for an app that declares its layout (R275)."); if (!a.list && B.includes("list")) out.push("page.blocks: the list block is for an app that declares its list (R275)."); } }
+      if (!a.layout && B.includes("layout")) out.push("page.blocks: the layout block is for an app that declares its layout (R275)."); if (!a.list && B.includes("list")) out.push("page.blocks: the list block is for an app that declares its list (R275).");
+      if (!a.uses && (B.includes("banner") || B.includes("developer"))) out.push("page.blocks: the banner and developer blocks are for an app on a project's forms (R277)."); } }
   out.push(...onFormsProblems(a)); // R274, R275
   out.push(...siteProblems(a.site)); // R260
   const f = a.finds;
