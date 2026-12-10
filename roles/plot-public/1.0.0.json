@@ -1,0 +1,7 @@
+{
+  "id": "plot-public@1.0.0",
+  "name": "Public (by a link)",
+  "about": "Anyone with a plotted development's public availability link: sees which plots are available, sold or coming soon, and may ask about one (it arrives as a customer). Never a name, a phone or who holds what.",
+  "base": "guest",
+  "grants": ["form:customer:add"]
+}

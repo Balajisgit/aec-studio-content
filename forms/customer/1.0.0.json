@@ -1,0 +1,20 @@
+{
+  "id": "customer@1.0.0",
+  "name": "Customer",
+  "about": "Someone buying, or asking about, a plot: how to reach them, where they came from, where they are, the plots they asked about and the next call.",
+  "useWhen": "A plotted development is being sold: one record for each customer, on the project.",
+  "on": ["project"],
+  "private": true,
+  "fields": [
+    { "key": "name", "name": "Name", "type": "text", "required": true },
+    { "key": "phone", "name": "Phone", "type": "phone" },
+    { "key": "email", "name": "E-mail", "type": "email" },
+    { "key": "source", "name": "Came from", "type": "choice", "default": "walk-in", "options": [
+      { "id": "walk-in", "name": "Walk-in" }, { "id": "phone", "name": "Phone" }, { "id": "referral", "name": "Referral" }, { "id": "public-page", "name": "Public page" }, { "id": "other", "name": "Other" } ] },
+    { "key": "stage", "name": "Stage", "type": "choice", "default": "new", "options": [
+      { "id": "new", "name": "New", "color": "#64b5f6" }, { "id": "talking", "name": "Talking", "color": "#ffb74d" }, { "id": "visited", "name": "Visited", "color": "#ba68c8" }, { "id": "booked", "name": "Booked", "color": "#1565c0" }, { "id": "lost", "name": "Lost", "color": "#9e9e9e" } ] },
+    { "key": "plots", "name": "Plots asked about", "type": "text" },
+    { "key": "next", "name": "Next call", "type": "date" },
+    { "key": "note", "name": "Note", "type": "longtext" }
+  ]
+}

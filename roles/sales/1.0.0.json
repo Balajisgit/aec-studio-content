@@ -1,0 +1,7 @@
+{
+  "id": "sales@1.0.0",
+  "name": "Sales",
+  "about": "A firm's sales team on a plotted development: sees the plots' sales records and the customers, holds and releases plots for customers, keeps the customers, and works in Plot sales. Booking, cancelling and registering stay with the lead unless a role type gives them.",
+  "base": "viewer",
+  "grants": ["form:sales-record:see", "form:sales-record:step:hold", "form:sales-record:step:unhold", "form:customer:*", "app:plot-sales:use"]
+}

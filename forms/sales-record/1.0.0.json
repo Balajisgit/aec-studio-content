@@ -1,0 +1,38 @@
+{
+  "id": "sales-record@1.0.0",
+  "name": "Sales record",
+  "about": "A plot's sale: its status (closed, available, on hold, booked, registered), who it is held or booked for, and their phone. The status moves only by its steps; the plot takes the status's colour on the plan.",
+  "useWhen": "A plotted development is being sold: one record on each plot.",
+  "on": ["element"],
+  "private": true,
+  "one": true,
+  "paints": "status",
+  "settings": { "holdHours": { "name": "Hold length (hours)", "type": "hours", "default": 48, "min": 1, "max": 720 } },
+  "fields": [
+    { "key": "status", "name": "Status", "type": "choice", "default": "closed",
+      "options": [
+        { "id": "closed", "name": "Closed", "color": "#9e9e9e" },
+        { "id": "available", "name": "Available", "color": "#2e7d32" },
+        { "id": "hold", "name": "On hold", "color": "#f9a825", "ends": { "after": "holdHours", "step": "unhold" } },
+        { "id": "booked", "name": "Booked", "color": "#1565c0" },
+        { "id": "registered", "name": "Registered", "color": "#6a1b9a" }
+      ],
+      "steps": {
+        "release": { "name": "Release for sale", "from": ["closed"], "to": "available" },
+        "close": { "name": "Take off sale", "from": ["available"], "to": "closed", "confirm": "Take this plot off sale?" },
+        "hold": { "name": "Hold", "from": ["available"], "to": "hold", "needs": ["customer"], "sets": ["phone", "note"] },
+        "unhold": { "name": "Release the hold", "from": ["hold"], "to": "available", "clear": true },
+        "book": { "name": "Book", "from": ["available", "hold"], "to": "booked", "needs": ["customer"], "sets": ["phone", "booked_on", "note"] },
+        "register": { "name": "Register", "from": ["booked"], "to": "registered", "sets": ["deed", "registered_on"] },
+        "cancel": { "name": "Cancel the booking", "from": ["booked"], "to": "available", "clear": true, "confirm": "Cancel this booking? The plot is free again; the booking stays in its history." }
+      } },
+    { "key": "customer", "name": "Customer", "type": "text" },
+    { "key": "phone", "name": "Phone", "type": "phone" },
+    { "key": "booked_on", "name": "Booked on", "type": "date" },
+    { "key": "deed", "name": "Deed number", "type": "text" },
+    { "key": "registered_on", "name": "Registered on", "type": "date" },
+    { "key": "note", "name": "Note", "type": "longtext" },
+    { "key": "by", "name": "Kept by", "type": "person" }
+  ],
+  "shows": { "card": { "by": "status" } }
+}
