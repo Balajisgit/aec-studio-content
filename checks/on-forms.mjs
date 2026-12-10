@@ -8,6 +8,7 @@ export function onFormsProblems(a) {
   const out = [], U = a.uses, forms = OBJ(U) && Array.isArray(U.forms) ? U.forms : null, inUse = (f) => !!forms && forms.includes(f);
   if (U != null && (!forms || !forms.length || forms.some((f) => !SLUG.test(String(f))))) out.push("uses.forms lists the forms a project uses for the app (sales-record).");
   const L = a.layout; if (L != null) { if (!OBJ(L) || !inUse(L.form)) out.push("layout.form is one of the forms it uses.");
+    if (OBJ(L) && L.underlay != null && typeof L.underlay !== "boolean") out.push("layout.underlay is true (the project's traced plan, a flyer, drawn under the layout) or false.");
     if (!OBJ(L) || !OBJ(L.of) || !Array.isArray(L.of.use) || !L.of.use.length || L.of.use.some((u) => !SLUG.test(String(u)))) out.push("layout.of is {use: [the uses of the spaces it shows]}."); }
   const T = a.list; if (T != null && (!OBJ(T) || !Array.isArray(T.forms) || !T.forms.length || T.forms.some((f) => !inUse(f)))) out.push("list.forms are forms it uses.");
   const P = a.public; if (P != null) { const w = "public";
