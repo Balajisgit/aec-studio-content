@@ -1,0 +1,35 @@
+{
+  "id": "furniture-tidy",
+  "version": "1.0.1",
+  "name": "Furniture tidy-up, clash free",
+  "about": "Tidies the furniture and fittings standing on points of a floor (R249). It reads what the Studio draws: each piece's footprint, each wall's solid pieces and each door's swing. A piece that sits in a wall, on another piece or in a door's swing is moved by the smallest step that clears it (straight moves first, at most the furthest move set), staying in its own room. A window whose sill is below the top of a counter in front of it is raised. One layout to pick, saying what it read, what moved and by how much, and what it would not force (a tall piece in front of a window, a piece with no free place near it). Nothing to tidy gives no layout.",
+  "useWhen": "After a trace or a first layout, when furniture stands in walls, on other furniture or in door swings, and the owner wants it made clash free in one step.",
+  "gives": "candidates",
+  "scopes": [
+    "project"
+  ],
+  "settings": {
+    "maxMove": {
+      "name": "Furthest a piece is moved",
+      "kind": "mm",
+      "default": 600,
+      "min": 50,
+      "max": 2000
+    },
+    "tolerance": {
+      "name": "Overlap let pass (touching is not a clash)",
+      "kind": "mm",
+      "default": 5,
+      "min": 0,
+      "max": 50
+    },
+    "sillAbove": {
+      "name": "Sill height over a counter",
+      "kind": "mm",
+      "default": 1200,
+      "min": 900,
+      "max": 1500
+    }
+  },
+  "timeoutSeconds": 20
+}
