@@ -113,6 +113,7 @@ _The open requests (requests/ in the content repository)._
 - R1 · Propose test1's WC and basin to the Library when wanted · from project test1
 - R263 · Plotted development typology: plots, roads, parks, other land, with plot facing, corner and park side worked out from the model · from project OM City
 - R292 · Pile cap on several piles, drawn by the cap
+- R293 · Bulb spacing on an under-reamed pile
 
 **A setting**
 - R8 · Optional: COPY_DIR=D:\aec in .env for the folder copy
