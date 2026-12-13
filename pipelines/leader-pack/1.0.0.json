@@ -1,0 +1,56 @@
+{
+ "id": "leader-pack@1.0.0",
+ "name": "Leader pack",
+ "playbook": true,
+ "about": "A short pack for a non-technical leader or a client's decision maker (R288): one idea per sheet, made from the model with the Standards' Leader sheet set: the site with its roads and setbacks, what is inside (named rooms, furniture, no dimensions), how it looks (3D), the main sides, the areas. The visitor journey and Vastu at a glance are added by Innowa as notes or pictures until the Studio draws them (R285, R286). It ends when the lead says the pack is ready to show.",
+ "useWhen": "A design option is drawn and someone who does not read drawings must understand or approve it: a promoter, a sales head, a client's director. Best in a project made from the Sales office template, or any template whose Standards have a Leader sheet set.",
+ "scopes": [
+  "project"
+ ],
+ "needs": "A project whose floors are drawn, with the plot and its setbacks; a Standards with a leader sheet set (BuilderPluss 1.2.0 or later).",
+ "gives": "The Leader sheet set made from the model, and the lead's word that it is ready to show.",
+ "outcomes": [
+  {
+   "id": "plot-set",
+   "name": "The plot is drawn, with its road edges and its setbacks",
+   "by": "anyone",
+   "proof": {
+    "check": "plot-set"
+   },
+   "skills": [
+    "read-site"
+   ],
+   "notes": "A corner plot's second road takes its own setback (Plot setbacks 1.1.0)."
+  },
+  {
+   "id": "floors-drawn",
+   "name": "Every floor is drawn and furnished, rooms named",
+   "by": "anyone",
+   "proof": {
+    "checks": [
+     "floors-drawn",
+     "model-sound"
+    ]
+   },
+   "notes": "Leaders read room names and furniture, not lines: name every room."
+  },
+  {
+   "id": "sheets-made",
+   "name": "The Leader sheets are made from the model",
+   "by": "innowa",
+   "proof": {
+    "word": "lead"
+   },
+   "notes": "Make the Leader stage's sheets on the project's Sheets; look at each picture (project_picture) and say in one plain line what it shows. Add the visitor journey and the Vastu reading as notes beside them while the Studio cannot draw them."
+  },
+  {
+   "id": "ready-to-show",
+   "name": "The pack is ready to show",
+   "decision": true,
+   "question": "Is this pack ready to show to the leader?",
+   "proof": {
+    "word": "lead"
+   }
+  }
+ ]
+}
