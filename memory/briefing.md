@@ -121,6 +121,7 @@ _The open requests (requests/ in the content repository)._
 - R279 · Content: truss, rafter and purlin (reeper) Objects and a Frame the roof script
 - R281 · Content: isolated footing, pile and pile cap Objects, footing-under-column rules, IS 2911 values in codes
 - R283 · Content: dimension templates (face to face, centre to centre, setbacks, overall) and a Site marking pack (footings, columns, plinth beams)
+- R284 · Content: reinforcement as Object settings, cover and laps in the Standards, a bar schedule script
 
 **A setting**
 - R8 · Optional: COPY_DIR=D:\aec in .env for the folder copy
