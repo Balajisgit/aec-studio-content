@@ -1,0 +1,91 @@
+{
+  "id": "structure.hip@1.0.0",
+  "name": "Hip rafter",
+  "contract": "structure.hip",
+  "kind": "hip",
+  "behaves": [],
+  "on": "segment",
+  "about": "A hip rafter (R279) from an eave corner up to the ridge's end, where two slopes meet; low and high as a rafter's. Laid by Frame the roof; sizes indicative.",
+  "length": {
+    "default": 3000,
+    "min": 300,
+    "max": 30000
+  },
+  "params": {
+    "low": 3000,
+    "high": 3000,
+    "width": 75,
+    "depth": 150
+  },
+  "limits": {
+    "low": {
+      "min": -3000,
+      "max": 30000,
+      "step": 1
+    },
+    "high": {
+      "min": -3000,
+      "max": 30000,
+      "step": 1
+    },
+    "width": {
+      "min": 20,
+      "max": 400,
+      "step": 5
+    },
+    "depth": {
+      "min": 20,
+      "max": 600,
+      "step": 5
+    }
+  },
+  "symbol2d": [
+    {
+      "name": "centre line",
+      "shape": "line",
+      "from": [
+        "-length / 2",
+        "0"
+      ],
+      "to": [
+        "length / 2",
+        "0"
+      ],
+      "style": "thin"
+    },
+    {
+      "name": "member",
+      "shape": "rect",
+      "at": [
+        "0",
+        "0"
+      ],
+      "size": [
+        "length",
+        "width"
+      ],
+      "style": "hidden"
+    }
+  ],
+  "primitive3d": [
+    {
+      "name": "member",
+      "shape": "bar",
+      "slot": "metal",
+      "from": [
+        "-length / 2",
+        "0",
+        "low"
+      ],
+      "to": [
+        "length / 2",
+        "0",
+        "high"
+      ],
+      "size": [
+        "width",
+        "depth"
+      ]
+    }
+  ]
+}

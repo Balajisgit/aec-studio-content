@@ -1,0 +1,72 @@
+{
+  "id": "structure.reeper@1.0.0",
+  "name": "Reeper",
+  "contract": "structure.reeper",
+  "kind": "reeper",
+  "behaves": [],
+  "on": "segment",
+  "about": "A reeper (tile batten, R279) level along the slope at the tile gauge (IS 2858: 310 to 340 mm apart), its centre at z above its floor. Laid by Frame the roof.",
+  "length": {
+    "default": 3000,
+    "min": 200,
+    "max": 30000
+  },
+  "params": {
+    "z": 3000,
+    "width": 40,
+    "depth": 25
+  },
+  "limits": {
+    "z": {
+      "min": -3000,
+      "max": 30000,
+      "step": 1
+    },
+    "width": {
+      "min": 15,
+      "max": 400,
+      "step": 5
+    },
+    "depth": {
+      "min": 15,
+      "max": 600,
+      "step": 5
+    }
+  },
+  "symbol2d": [
+    {
+      "name": "centre line",
+      "shape": "line",
+      "from": [
+        "-length / 2",
+        "0"
+      ],
+      "to": [
+        "length / 2",
+        "0"
+      ],
+      "style": "thin"
+    }
+  ],
+  "primitive3d": [
+    {
+      "name": "member",
+      "shape": "bar",
+      "slot": "metal",
+      "from": [
+        "-length / 2",
+        "0",
+        "z"
+      ],
+      "to": [
+        "length / 2",
+        "0",
+        "z"
+      ],
+      "size": [
+        "width",
+        "depth"
+      ]
+    }
+  ]
+}

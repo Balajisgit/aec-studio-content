@@ -1,0 +1,19 @@
+{
+  "catalogue": 1,
+  "line": "Steel purlin or ridge, level",
+  "uses": [],
+  "typology": [
+    "villa",
+    "workplace"
+  ],
+  "ifc": "IfcMember",
+  "keywords": [
+    "purlin",
+    "ridge",
+    "ridge beam",
+    "roof member"
+  ],
+  "labels": [
+    "P"
+  ]
+}

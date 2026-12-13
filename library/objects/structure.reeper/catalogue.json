@@ -1,0 +1,19 @@
+{
+  "catalogue": 1,
+  "line": "Tile batten at the gauge",
+  "uses": [],
+  "typology": [
+    "villa",
+    "workplace"
+  ],
+  "ifc": "IfcMember",
+  "keywords": [
+    "reeper",
+    "batten",
+    "tile batten",
+    "roof member"
+  ],
+  "labels": [
+    "R"
+  ]
+}

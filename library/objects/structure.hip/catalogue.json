@@ -1,0 +1,18 @@
+{
+  "catalogue": 1,
+  "line": "Steel hip rafter, corner to ridge",
+  "uses": [],
+  "typology": [
+    "villa",
+    "workplace"
+  ],
+  "ifc": "IfcMember",
+  "keywords": [
+    "hip",
+    "hip rafter",
+    "roof member"
+  ],
+  "labels": [
+    "H"
+  ]
+}

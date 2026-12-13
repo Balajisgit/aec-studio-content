@@ -1,0 +1,19 @@
+{
+  "catalogue": 1,
+  "line": "Steel ring round a roof opening",
+  "uses": [],
+  "typology": [
+    "villa",
+    "workplace"
+  ],
+  "ifc": "IfcMember",
+  "keywords": [
+    "lantern ring",
+    "curb",
+    "trimmer",
+    "roof member"
+  ],
+  "labels": [
+    "LL"
+  ]
+}

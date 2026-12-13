@@ -1,0 +1,170 @@
+{
+  "id": "structure.truss@1.0.0",
+  "name": "Steel truss",
+  "contract": "structure.truss",
+  "kind": "truss",
+  "behaves": [],
+  "on": "segment",
+  "about": "A steel Howe truss on its line from wall head to wall head (R279): its bottom chord level at bearing (mm above its floor), its top chords rising to the middle by rise, a king post, posts at the quarter points and struts between. Laid by Frame the roof on the long run of a hipped roof; sizes indicative, for the engineer.",
+  "length": {
+    "default": 6000,
+    "min": 2000,
+    "max": 24000
+  },
+  "params": {
+    "bearing": 3000,
+    "rise": 2000,
+    "chord": 75,
+    "web": 50
+  },
+  "limits": {
+    "bearing": {
+      "min": -3000,
+      "max": 30000,
+      "step": 1
+    },
+    "rise": {
+      "min": 300,
+      "max": 8000,
+      "step": 1
+    },
+    "chord": {
+      "min": 40,
+      "max": 300,
+      "step": 5
+    },
+    "web": {
+      "min": 30,
+      "max": 200,
+      "step": 5
+    }
+  },
+  "symbol2d": [
+    {
+      "name": "centre line",
+      "shape": "line",
+      "from": [
+        "-length / 2",
+        "0"
+      ],
+      "to": [
+        "length / 2",
+        "0"
+      ],
+      "style": "thin"
+    },
+    {
+      "name": "truss",
+      "shape": "rect",
+      "at": [
+        "0",
+        "0"
+      ],
+      "size": [
+        "length",
+        "chord"
+      ],
+      "style": "hidden"
+    }
+  ],
+  "primitive3d": [
+    {
+      "name": "bottom chord",
+      "shape": "bar",
+      "slot": "metal",
+      "from": [
+        "-length / 2",
+        "0",
+        "bearing"
+      ],
+      "to": [
+        "length / 2",
+        "0",
+        "bearing"
+      ],
+      "size": [
+        "chord",
+        "chord"
+      ]
+    },
+    {
+      "name": "top chord",
+      "shape": "bar",
+      "slot": "metal",
+      "count": "2",
+      "from": [
+        "i == 0 ? -length / 2 : length / 2",
+        "0",
+        "bearing"
+      ],
+      "to": [
+        "0",
+        "0",
+        "bearing + rise"
+      ],
+      "size": [
+        "chord",
+        "chord"
+      ]
+    },
+    {
+      "name": "king post",
+      "shape": "bar",
+      "slot": "metal",
+      "from": [
+        "0",
+        "0",
+        "bearing"
+      ],
+      "to": [
+        "0",
+        "0",
+        "bearing + rise"
+      ],
+      "size": [
+        "web",
+        "web"
+      ]
+    },
+    {
+      "name": "post",
+      "shape": "bar",
+      "slot": "metal",
+      "count": "2",
+      "from": [
+        "(i == 0 ? -1 : 1) * length / 4",
+        "0",
+        "bearing"
+      ],
+      "to": [
+        "(i == 0 ? -1 : 1) * length / 4",
+        "0",
+        "bearing + rise / 2"
+      ],
+      "size": [
+        "web",
+        "web"
+      ]
+    },
+    {
+      "name": "strut",
+      "shape": "bar",
+      "slot": "metal",
+      "count": "2",
+      "from": [
+        "(i == 0 ? -1 : 1) * length / 4",
+        "0",
+        "bearing + rise / 2"
+      ],
+      "to": [
+        "0",
+        "0",
+        "bearing"
+      ],
+      "size": [
+        "web",
+        "web"
+      ]
+    }
+  ]
+}

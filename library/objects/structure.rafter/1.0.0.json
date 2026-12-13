@@ -1,0 +1,91 @@
+{
+  "id": "structure.rafter@1.0.0",
+  "name": "Rafter",
+  "contract": "structure.rafter",
+  "kind": "rafter",
+  "behaves": [],
+  "on": "segment",
+  "about": "A steel rafter (R279) from the eave up to the ridge or a hip, its centre line at low (its line's first end) and high (its other end), mm above its floor. Laid by Frame the roof at about 1.2 m; sizes indicative, for the engineer.",
+  "length": {
+    "default": 3000,
+    "min": 300,
+    "max": 30000
+  },
+  "params": {
+    "low": 3000,
+    "high": 3000,
+    "width": 50,
+    "depth": 100
+  },
+  "limits": {
+    "low": {
+      "min": -3000,
+      "max": 30000,
+      "step": 1
+    },
+    "high": {
+      "min": -3000,
+      "max": 30000,
+      "step": 1
+    },
+    "width": {
+      "min": 20,
+      "max": 400,
+      "step": 5
+    },
+    "depth": {
+      "min": 20,
+      "max": 600,
+      "step": 5
+    }
+  },
+  "symbol2d": [
+    {
+      "name": "centre line",
+      "shape": "line",
+      "from": [
+        "-length / 2",
+        "0"
+      ],
+      "to": [
+        "length / 2",
+        "0"
+      ],
+      "style": "thin"
+    },
+    {
+      "name": "member",
+      "shape": "rect",
+      "at": [
+        "0",
+        "0"
+      ],
+      "size": [
+        "length",
+        "width"
+      ],
+      "style": "hidden"
+    }
+  ],
+  "primitive3d": [
+    {
+      "name": "member",
+      "shape": "bar",
+      "slot": "metal",
+      "from": [
+        "-length / 2",
+        "0",
+        "low"
+      ],
+      "to": [
+        "length / 2",
+        "0",
+        "high"
+      ],
+      "size": [
+        "width",
+        "depth"
+      ]
+    }
+  ]
+}
