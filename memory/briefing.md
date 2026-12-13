@@ -114,6 +114,7 @@ _The open requests (requests/ in the content repository)._
 **The Library**
 - R1 · Propose test1's WC and basin to the Library when wanted · from project test1
 - R263 · Plotted development typology: plots, roads, parks, other land, with plot facing, corner and park side worked out from the model · from project OM City
+- R277 · Content: roof Objects (hipped Mangalore tile on steel, with lantern), a steel-roof construction and minimum pitch in codes
 
 **A setting**
 - R8 · Optional: COPY_DIR=D:\aec in .env for the folder copy
