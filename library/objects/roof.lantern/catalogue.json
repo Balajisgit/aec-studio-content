@@ -1,0 +1,20 @@
+{
+  "catalogue": 1,
+  "line": "Glazed lantern over a court",
+  "uses": [],
+  "typology": [
+    "villa",
+    "workplace"
+  ],
+  "ifc": "IfcRoof",
+  "keywords": [
+    "lantern",
+    "skylight",
+    "roof light",
+    "court",
+    "glass roof"
+  ],
+  "labels": [
+    "LN"
+  ]
+}

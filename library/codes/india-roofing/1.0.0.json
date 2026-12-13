@@ -1,0 +1,13 @@
+{
+  "id": "india-roofing@1.0.0",
+  "name": "Indian roofing codes",
+  "about": "What IS 2858:1984 (roofing with Mangalore tiles) asks, as values a roof's Objects and scripts read (R290): a pitch of at least 30 degrees, an eave overhang of at least 300 mm, battens (reepers) 310 to 340 mm apart by the tile, tiles overlapping at least 50 mm. The Hipped Mangalore-tile roof keeps its pitch and overhang to these by its own limits; Frame the roof lays reepers at the tile gauge.",
+  "values": {
+    "tilePitchMin": 30,
+    "tileOverhangMin": 300,
+    "tileBattenMin": 310,
+    "tileBattenMax": 340,
+    "tileGauge": 325,
+    "tileOverlapMin": 50
+  }
+}
