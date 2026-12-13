@@ -1,0 +1,108 @@
+{
+  "id": "structure.pile@1.0.0",
+  "name": "Under-reamed pile",
+  "contract": "structure.pile",
+  "kind": "pile",
+  "behaves": [
+    "stands-under"
+  ],
+  "about": "A bored, cast-in-situ under-reamed RCC pile (IS 2911 Part 3) under its column or pile cap (R281): a stem with one or two bulbs near its toe, its top at the foot of what it stands under. A hand-bored 230 mm pile with a 575 mm bulb (2.5 times the stem) by default. One pile under each column or cap: a cap on several piles is not drawn yet.",
+  "params": {
+    "diameter": 230,
+    "length": 3000,
+    "bulb": 575,
+    "bulbs": 1
+  },
+  "limits": {
+    "diameter": {
+      "min": 150,
+      "max": 600,
+      "step": 10
+    },
+    "length": {
+      "min": 1500,
+      "max": 12000,
+      "step": 50
+    },
+    "bulb": {
+      "min": 0,
+      "max": 1800,
+      "step": 5
+    },
+    "bulbs": {
+      "min": 0,
+      "max": 2,
+      "step": 1
+    }
+  },
+  "symbol2d": [
+    {
+      "name": "stem",
+      "shape": "circle",
+      "at": [
+        "0",
+        "0"
+      ],
+      "r": "diameter / 2",
+      "style": "hidden",
+      "slot": "concrete"
+    },
+    {
+      "name": "bulb",
+      "shape": "circle",
+      "when": "bulbs > 0 && bulb > 0",
+      "at": [
+        "0",
+        "0"
+      ],
+      "r": "bulb / 2",
+      "style": "hidden"
+    }
+  ],
+  "primitive3d": [
+    {
+      "name": "stem",
+      "shape": "cylinder",
+      "at": [
+        "0",
+        "0",
+        "0"
+      ],
+      "size": [
+        "diameter",
+        "length"
+      ],
+      "slot": "concrete"
+    },
+    {
+      "name": "bulb",
+      "shape": "cylinder",
+      "when": "bulbs > 0 && bulb > 0",
+      "at": [
+        "0",
+        "0",
+        "bulb * 0.25"
+      ],
+      "size": [
+        "bulb",
+        "bulb * 0.5"
+      ],
+      "slot": "concrete"
+    },
+    {
+      "name": "second bulb",
+      "shape": "cylinder",
+      "when": "bulbs > 1 && bulb > 0",
+      "at": [
+        "0",
+        "0",
+        "bulb * 1.6"
+      ],
+      "size": [
+        "bulb",
+        "bulb * 0.5"
+      ],
+      "slot": "concrete"
+    }
+  ]
+}

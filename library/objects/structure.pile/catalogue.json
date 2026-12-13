@@ -1,0 +1,20 @@
+{
+  "catalogue": 1,
+  "line": "Bored under-reamed pile, IS 2911 Part 3",
+  "uses": [],
+  "typology": [
+    "villa",
+    "workplace"
+  ],
+  "ifc": "IfcPile",
+  "keywords": [
+    "pile",
+    "under-reamed",
+    "hand pile",
+    "bored pile",
+    "bulb"
+  ],
+  "labels": [
+    "P"
+  ]
+}

@@ -39,7 +39,7 @@ try { for (const n of readdirSync(sessDir)) { if (n === ".gitkeep") continue; co
 // (The full check, 2D symbol and 3D primitive agreeing at every parameter case, runs in the app: Library page, checkObject.)
 // What an Object may say it does (R113: the app's kernel knows these behaviours and names no kind).
 // (R160: lets-light and stands-on are new; cuts-floor-above is a word from before, still read on the versions that say it.)
-const BEHAVIOURS = ["band", "holds-openings", "opening", "way-through", "stops-bands", "spans-host", "lets-light", "stands-on", "cuts-floor-above"], WORD = /^[a-z][a-z0-9-]*$/;
+const BEHAVIOURS = ["band", "holds-openings", "opening", "way-through", "stops-bands", "spans-host", "lets-light", "stands-on", "stands-under", "cuts-floor-above"], WORD = /^[a-z][a-z0-9-]*$/;
 const objDir = join(root, "library", "objects");
 try { for (const c of readdirSync(objDir)) { if (c === ".gitkeep") continue; const cd = join(objDir, c);
   if (!statSync(cd).isDirectory()) { problems.push(`library/objects/${c}: Objects live in a folder per contract`); continue; }
@@ -61,7 +61,8 @@ try { for (const c of readdirSync(objDir)) { if (c === ".gitkeep") continue; con
     else { const on = o.on || "node", has = (b) => o.behaves.includes(b);
       if ((has("band") || has("holds-openings") || has("opening") || has("spans-host")) && on !== "segment") problems.push(`${rel}: band, holds-openings, opening and spans-host are for an Object on a line (on: segment)`);
       if (has("spans-host") && (has("opening") || has("band") || has("holds-openings"))) problems.push(`${rel}: spans-host runs a wall's whole length: it is not an opening or a band (R147)`);
-      if ((has("stops-bands") || has("cuts-floor-above") || has("stands-on")) && on !== "node") problems.push(`${rel}: stops-bands and stands-on are for an Object at a point`);
+      if ((has("stops-bands") || has("cuts-floor-above") || has("stands-on") || has("stands-under")) && on !== "node") problems.push(`${rel}: stops-bands, stands-on and stands-under are for an Object at a point`);
+      if (has("stands-on") && has("stands-under")) problems.push(`${rel}: an Object stands on another or under it, not both (R280)`);
       if (has("lets-light") && on !== "segment") problems.push(`${rel}: lets-light is for an Object on a line`);
       if (has("way-through") && !has("opening")) problems.push(`${rel}: way-through is for an opening`); }
     for (const k of ["symbol2d", "primitive3d"]) if (!Array.isArray(o[k]) || !o[k].length) problems.push(`${rel}: ${k} is missing`);

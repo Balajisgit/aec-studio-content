@@ -1,0 +1,20 @@
+{
+  "catalogue": 1,
+  "line": "RCC pad under a column, with its PCC bed",
+  "uses": [],
+  "typology": [
+    "villa",
+    "workplace"
+  ],
+  "ifc": "IfcFooting",
+  "keywords": [
+    "footing",
+    "isolated footing",
+    "pad",
+    "foundation",
+    "pcc"
+  ],
+  "labels": [
+    "F"
+  ]
+}
