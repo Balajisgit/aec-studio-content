@@ -105,6 +105,7 @@ _The open requests (requests/ in the content repository)._
 - R275 · R275: app blocks that read forms (layout, list); Plot sales rebuilt as content (in aec-studio#258) · from project Two-storey commercial shop
 - R276 · Studio: a sloping (hipped) roof in the kernel, drawn true in plan, elevations, sections and 3D
 - R278 · Studio: members sloping in 3D (ends at different heights) and a roof framing view
+- R280 · Studio: a foundation level below ground and an Object that stands under a column
 
 **A pipeline**
 - R4 · Try Brief to Library on a real deck (planned)
