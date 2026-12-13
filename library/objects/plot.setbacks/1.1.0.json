@@ -1,0 +1,69 @@
+{
+  "id": "plot.setbacks@1.1.0",
+  "name": "Plot setbacks",
+  "contract": "plot.setbacks",
+  "kind": "setback",
+  "behaves": [],
+  "on": "face",
+  "about": "The buildable line inside a plot: each edge set in by its own distance. The edge labelled front by Front, the edge facing most away from it by Rear, the others by Side; an edge labelled rear or side itself takes that one. An edge may also carry its own distance (R289): label it front, rear or side with the value setback in mm (set_label values {setback: 5180}), and that edge takes it instead, so a corner plot's second road front, or any edge, gets its own setback. Put it on the plot and set the three distances from the brief or the local rules; Fit to plot reads the line it draws.",
+  "params": {
+    "front": 6000,
+    "rear": 3000,
+    "side": 1500
+  },
+  "limits": {
+    "front": {
+      "min": 0,
+      "max": 100000,
+      "step": 50
+    },
+    "rear": {
+      "min": 0,
+      "max": 100000,
+      "step": 50
+    },
+    "side": {
+      "min": 0,
+      "max": 100000,
+      "step": 50
+    }
+  },
+  "symbol2d": [
+    {
+      "name": "buildable line",
+      "shape": "area",
+      "style": "hidden",
+      "inset": {
+        "from": "front",
+        "away": "rear",
+        "rest": "side",
+        "by": {
+          "front": "front",
+          "rear": "rear",
+          "side": "side"
+        },
+        "own": "setback"
+      }
+    }
+  ],
+  "primitive3d": [
+    {
+      "name": "buildable line",
+      "shape": "area",
+      "slot": "concrete",
+      "inset": {
+        "from": "front",
+        "away": "rear",
+        "rest": "side",
+        "by": {
+          "front": "front",
+          "rear": "rear",
+          "side": "side"
+        },
+        "own": "setback"
+      },
+      "z": "0",
+      "height": "10"
+    }
+  ]
+}

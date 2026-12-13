@@ -1,0 +1,5 @@
+{
+  "id": "plot.setbacks@1.1.0",
+  "via": "starter",
+  "note": "R289: an edge may carry its own setback (corner plots with two road fronts)"
+}

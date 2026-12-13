@@ -1,6 +1,6 @@
 {
  "catalogue": 1,
- "line": "The buildable line inside a plot: front, rear and side setbacks",
+ "line": "The buildable line in a plot: front, rear, side, or any edge its own",
  "uses": [],
  "typology": [
   "villa",
@@ -11,6 +11,7 @@
   "setback",
   "plot",
   "site",
-  "buildable"
+  "buildable",
+  "corner plot"
  ]
 }
