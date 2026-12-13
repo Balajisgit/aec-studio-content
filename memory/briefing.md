@@ -106,6 +106,7 @@ _The open requests (requests/ in the content repository)._
 - R276 · Studio: a sloping (hipped) roof in the kernel, drawn true in plan, elevations, sections and 3D
 - R278 · Studio: members sloping in 3D (ends at different heights) and a roof framing view
 - R280 · Studio: a foundation level below ground and an Object that stands under a column
+- R282 · Studio: draw dimension strings from a dimension template in the content (one reader for every style)
 
 **A pipeline**
 - R4 · Try Brief to Library on a real deck (planned)
