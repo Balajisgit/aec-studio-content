@@ -1,0 +1,19 @@
+{
+  "catalogue": 1,
+  "line": "Steel Howe truss, wall head to wall head",
+  "uses": [],
+  "typology": [
+    "villa",
+    "workplace"
+  ],
+  "ifc": "IfcMember",
+  "keywords": [
+    "truss",
+    "roof truss",
+    "howe truss",
+    "steel truss"
+  ],
+  "labels": [
+    "T"
+  ]
+}

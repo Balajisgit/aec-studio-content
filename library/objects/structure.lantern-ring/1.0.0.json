@@ -1,0 +1,72 @@
+{
+  "id": "structure.lantern-ring@1.0.0",
+  "name": "Lantern ring",
+  "contract": "structure.lantern-ring",
+  "kind": "lantern-ring",
+  "behaves": [],
+  "on": "segment",
+  "about": "A level steel ring member round a court's opening in the roof (R279), carrying the glass lantern and the ends of the members cut by the court.",
+  "length": {
+    "default": 3000,
+    "min": 200,
+    "max": 30000
+  },
+  "params": {
+    "z": 3000,
+    "width": 100,
+    "depth": 150
+  },
+  "limits": {
+    "z": {
+      "min": -3000,
+      "max": 30000,
+      "step": 1
+    },
+    "width": {
+      "min": 15,
+      "max": 400,
+      "step": 5
+    },
+    "depth": {
+      "min": 15,
+      "max": 600,
+      "step": 5
+    }
+  },
+  "symbol2d": [
+    {
+      "name": "centre line",
+      "shape": "line",
+      "from": [
+        "-length / 2",
+        "0"
+      ],
+      "to": [
+        "length / 2",
+        "0"
+      ],
+      "style": "thin"
+    }
+  ],
+  "primitive3d": [
+    {
+      "name": "member",
+      "shape": "bar",
+      "slot": "metal",
+      "from": [
+        "-length / 2",
+        "0",
+        "z"
+      ],
+      "to": [
+        "length / 2",
+        "0",
+        "z"
+      ],
+      "size": [
+        "width",
+        "depth"
+      ]
+    }
+  ]
+}

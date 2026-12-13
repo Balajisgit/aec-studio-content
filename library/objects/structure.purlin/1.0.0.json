@@ -1,0 +1,72 @@
+{
+  "id": "structure.purlin@1.0.0",
+  "name": "Purlin",
+  "contract": "structure.purlin",
+  "kind": "purlin",
+  "behaves": [],
+  "on": "segment",
+  "about": "A level steel purlin or ridge member (R279), its centre line at z above its floor. Frame the roof lays the ridge with it.",
+  "length": {
+    "default": 3000,
+    "min": 200,
+    "max": 30000
+  },
+  "params": {
+    "z": 3000,
+    "width": 75,
+    "depth": 150
+  },
+  "limits": {
+    "z": {
+      "min": -3000,
+      "max": 30000,
+      "step": 1
+    },
+    "width": {
+      "min": 15,
+      "max": 400,
+      "step": 5
+    },
+    "depth": {
+      "min": 15,
+      "max": 600,
+      "step": 5
+    }
+  },
+  "symbol2d": [
+    {
+      "name": "centre line",
+      "shape": "line",
+      "from": [
+        "-length / 2",
+        "0"
+      ],
+      "to": [
+        "length / 2",
+        "0"
+      ],
+      "style": "thin"
+    }
+  ],
+  "primitive3d": [
+    {
+      "name": "member",
+      "shape": "bar",
+      "slot": "metal",
+      "from": [
+        "-length / 2",
+        "0",
+        "z"
+      ],
+      "to": [
+        "length / 2",
+        "0",
+        "z"
+      ],
+      "size": [
+        "width",
+        "depth"
+      ]
+    }
+  ]
+}

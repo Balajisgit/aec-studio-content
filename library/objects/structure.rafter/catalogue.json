@@ -1,0 +1,19 @@
+{
+  "catalogue": 1,
+  "line": "Steel rafter, eave to ridge or hip",
+  "uses": [],
+  "typology": [
+    "villa",
+    "workplace"
+  ],
+  "ifc": "IfcMember",
+  "keywords": [
+    "rafter",
+    "jack rafter",
+    "common rafter",
+    "roof member"
+  ],
+  "labels": [
+    "R"
+  ]
+}

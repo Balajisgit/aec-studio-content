@@ -1,0 +1,40 @@
+{
+  "id": "frame-the-roof",
+  "name": "Frame the roof",
+  "about": "The steel under a hipped tile roof (R279), as one layout to pick: trusses across the short span on the long run between the hips (wall head to wall head), hips from the eave corners to the ridge, a ridge purlin, rafters up every slope about 1.2 m apart (jack rafters to the hips), reepers level at the tile gauge, and a ring round each court the roof is open over. Every member lies under the covering at the slope's height there, on a reference line of its own (it splits no room). Comes with the member list: how many of each and their metres. Sizes are indicative, for the engineer.",
+  "useWhen": "A hipped roof is drawn on the top floor (Hipped Mangalore-tile roof) and the owner wants its framing: for the roof framing plan, the sections and an indicative member list.",
+  "needs": [
+    "floors-drawn"
+  ],
+  "gives": "candidates",
+  "scopes": [
+    "project"
+  ],
+  "reads": [
+    "project"
+  ],
+  "settings": {
+    "trussSpacing": {
+      "name": "Trusses at most this far apart",
+      "kind": "mm",
+      "default": 3000,
+      "min": 1500,
+      "max": 6000
+    },
+    "rafterSpacing": {
+      "name": "Rafters about this far apart",
+      "kind": "mm",
+      "default": 1200,
+      "min": 450,
+      "max": 2000
+    },
+    "gauge": {
+      "name": "Tile gauge (reepers apart, up the slope)",
+      "kind": "mm",
+      "default": 325,
+      "min": 310,
+      "max": 340
+    }
+  },
+  "timeoutSeconds": 20
+}
