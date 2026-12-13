@@ -126,6 +126,7 @@ _The open requests (requests/ in the content repository)._
 - R284 · Content: reinforcement as Object settings, cover and laps in the Standards, a bar schedule script
 - R286 · Content: Vastu as codes (checks and measures), reading direction and zone
 - R287 · Content: a sales office typology and template for plotted developments
+- R289 · Content: plot setbacks with a distance for every edge (corner plots with two road fronts)
 
 **A setting**
 - R8 · Optional: COPY_DIR=D:\aec in .env for the folder copy
