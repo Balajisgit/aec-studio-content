@@ -104,10 +104,10 @@ _The open requests (requests/ in the content repository)._
 - R274 · R274: sharing = a role type given to a person or a link (consultants on design options; an app's public page) (in aec-studio#258) · from project Two-storey commercial shop
 - R275 · R275: app blocks that read forms (layout, list); Plot sales rebuilt as content (in aec-studio#258) · from project Two-storey commercial shop
 - R276 · Studio: a sloping (hipped) roof in the kernel, drawn true in plan, elevations, sections and 3D
-- R278 · Studio: members sloping in 3D (ends at different heights) and a roof framing view
 - R280 · Studio: a foundation level below ground and an Object that stands under a column
 - R282 · Studio: draw dimension strings from a dimension template in the content (one reader for every style)
 - R285 · Studio: a north angle per project, a compass on the canvas, and each space's direction for checks
+- R291 · Studio: members sloping in 3D (ends at different heights) and a roof framing view
 
 **A pipeline**
 - R4 · Try Brief to Library on a real deck (planned)
@@ -119,7 +119,6 @@ _The open requests (requests/ in the content repository)._
 **The Library**
 - R1 · Propose test1's WC and basin to the Library when wanted · from project test1
 - R263 · Plotted development typology: plots, roads, parks, other land, with plot facing, corner and park side worked out from the model · from project OM City
-- R277 · Content: roof Objects (hipped Mangalore tile on steel, with lantern), a steel-roof construction and minimum pitch in codes
 - R279 · Content: truss, rafter and purlin (reeper) Objects and a Frame the roof script
 - R281 · Content: isolated footing, pile and pile cap Objects, footing-under-column rules, IS 2911 values in codes
 - R283 · Content: dimension templates (face to face, centre to centre, setbacks, overall) and a Site marking pack (footings, columns, plinth beams)
@@ -127,6 +126,7 @@ _The open requests (requests/ in the content repository)._
 - R286 · Content: Vastu as codes (checks and measures), reading direction and zone
 - R287 · Content: a sales office typology and template for plotted developments
 - R289 · Content: plot setbacks with a distance for every edge (corner plots with two road fronts)
+- R290 · Content: roof Objects (hipped Mangalore tile on steel, with lantern), a steel-roof construction and minimum pitch in codes
 
 **A setting**
 - R8 · Optional: COPY_DIR=D:\aec in .env for the folder copy
