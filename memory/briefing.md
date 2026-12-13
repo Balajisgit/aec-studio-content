@@ -113,7 +113,6 @@ _The open requests (requests/ in the content repository)._
 **The Library**
 - R1 · Propose test1's WC and basin to the Library when wanted · from project test1
 - R263 · Plotted development typology: plots, roads, parks, other land, with plot facing, corner and park side worked out from the model · from project OM City
-- R279 · Content: truss, rafter and purlin (reeper) Objects and a Frame the roof script
 - R284 · Content: reinforcement as Object settings, cover and laps in the Standards, a bar schedule script
 
 **A setting**
