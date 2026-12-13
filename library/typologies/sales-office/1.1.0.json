@@ -1,0 +1,170 @@
+{
+ "id": "sales-office@1.1.0",
+ "name": "Sales office",
+ "about": "A sales office for a plotted development or a housing project, standing on its own plot near the gate (R287): reception and accounts, a waiting lounge, a sales gallery with the model, discussion tables (often a verandah facing the view), CRM, closing and manager's cabins, a store, a pantry and toilets with a private way in. The Workplace typology underneath it; only what a sales office adds or sizes differently is said here. Drawn from the Tiruvannamalai sales office (session 73). 1.1.0: the Vastu facts of each space (R286).",
+ "extends": "workplace@1.0.0",
+ "spaces": {
+  "name": "Sales office",
+  "uses": [
+   {
+    "id": "reception",
+    "name": "Reception and accounts",
+    "minArea": 9,
+    "minSide": 2700,
+    "about": "The first desk a buyer meets, with the accounts counter (bookings, receipts) beside it; seen from the entry.",
+    "group": "arrival",
+    "unit": "seat",
+    "units": 2
+   },
+   {
+    "id": "visitor-lounge",
+    "name": "Waiting lounge",
+    "minArea": 12,
+    "minSide": 3000,
+    "about": "Sofas and a coffee table for families waiting; light, near the entry, toilets reached from it without being seen from it.",
+    "group": "arrival",
+    "unit": "visitor seat",
+    "units": 6
+   },
+   {
+    "id": "sales-gallery",
+    "name": "Sales gallery",
+    "minArea": 15,
+    "minSide": 2700,
+    "window": true,
+    "about": "The master plan model on a table and the layout boards; walked round, ideally toward the view the project sells.",
+    "group": "selling"
+   },
+   {
+    "id": "discussion",
+    "name": "Discussion area",
+    "minArea": 6,
+    "minSide": 2400,
+    "about": "Tables where a sales person sits with a family; can be a covered verandah facing the view.",
+    "group": "selling",
+    "unit": "meeting seat",
+    "units": 4
+   },
+   {
+    "id": "crm-cabin",
+    "name": "CRM and documentation",
+    "minArea": 6,
+    "minSide": 2400,
+    "about": "Customer relations and paperwork after a booking; desks and files.",
+    "group": "selling",
+    "unit": "seat",
+    "units": 2
+   },
+   {
+    "id": "closing-cabin",
+    "name": "Closing cabin",
+    "minArea": 7,
+    "minSide": 2400,
+    "about": "A quiet room to close a sale and sign; reached from the manager's cabin as well as the floor.",
+    "group": "selling",
+    "unit": "meeting seat",
+    "units": 4
+   },
+   {
+    "id": "cabin",
+    "name": "Manager's cabin",
+    "minArea": 10,
+    "minSide": 3000,
+    "about": "The sales head; a desk and a small meeting table.",
+    "group": "individual",
+    "unit": "seat",
+    "units": 1
+   },
+   {
+    "id": "store",
+    "name": "Store",
+    "minArea": 4,
+    "minSide": 1500,
+    "about": "Brochures and records; entered from the CRM and the manager's cabin, not from the lobby.",
+    "group": "support"
+   },
+   {
+    "id": "toilet-lobby",
+    "name": "Toilet vestibule",
+    "minArea": 3,
+    "minSide": 1500,
+    "about": "A turn before the toilets so their doors are not seen from the lobby.",
+    "group": "wet",
+    "wet": true
+   },
+   {
+    "id": "court",
+    "name": "Open court",
+    "room": false,
+    "about": "An open-to-sky or lantern-lit court at the centre; kept free (no posts, no rooms).",
+    "group": "social"
+   },
+   {
+    "id": "verandah",
+    "name": "Verandah (thinnai)",
+    "minArea": 8,
+    "minSide": 1800,
+    "about": "A covered sit-out along the front or the view side; a raised platform to sit on (thinnai).",
+    "group": "social"
+   }
+  ],
+  "apart": [
+   [
+    "toilet",
+    "sales-gallery"
+   ],
+   [
+    "toilet",
+    "closing-cabin"
+   ],
+   [
+    "toilet",
+    "reception"
+   ],
+   [
+    "pantry",
+    "store"
+   ]
+  ],
+  "ratios": [
+   {
+    "name": "Waiting seats for each discussion seat",
+    "of": "visitor seat",
+    "per": "meeting seat",
+    "min": 0.5
+   }
+  ]
+ },
+ "facts": [
+  {
+   "id": "zone",
+   "name": "Vastu zone",
+   "is": "zone",
+   "within": [
+    "plot"
+   ],
+   "about": "Which of the plot's nine parts the space's centre is in, set square to north (North-east … Centre): what Vastu reads. On a floor with no plot drawn round it, the parts of the whole drawing."
+  },
+  {
+   "id": "door-faces",
+   "name": "Doors face",
+   "is": "doors",
+   "about": "The compass points the space's doors face out of it."
+  },
+  {
+   "id": "entry-faces",
+   "name": "Entrance faces",
+   "is": "doors",
+   "touching": [
+    "plot",
+    "verandah",
+    "sit-out",
+    "car-porch",
+    "court",
+    "courtyard",
+    "road"
+   ],
+   "about": "The compass points of its doors to the outside (the plot, a verandah, sit-out, porch or court)."
+  }
+ ]
+}

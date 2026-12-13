@@ -148,7 +148,8 @@ function composed(t, rel) {
   if (!t || !(t.typology || t.construction || t.standards)) return t;
   const got = {}; for (const k of ["construction", "standards"]) if (t[k]) { got[k] = partOf(k, t[k]); if (!got[k]) problems.push(`${rel}: its ${k} ${t[k]} is not in the Library`); }
   const ty = t.typology ? typologyOf(t.typology, rel) : {}, co = got.construction || {}, st = got.standards || {}, sizes = { ...(st.sizes || {}), ...(t.sizes || {}) };
-  const codesRef = t.codes || st.codes, cd = codesRef ? partOf("codes", codesRef) : null; if (codesRef && !cd) problems.push(`${rel}: its codes ${codesRef} are not in the Library`);
+  const codesRef = t.codes || st.codes, cds = (codesRef ? [].concat(codesRef) : []).map((r) => { const c = partOf("codes", r); if (!c) problems.push(`${rel}: its codes ${r} are not in the Library`); return c; }).filter(Boolean); // R286: one or a list
+  const cd = cds.length ? { ratios: cds.flatMap((c) => c.ratios || []), checks: cds.flatMap((c) => c.checks || []) } : null;
   const spaces = ty.spaces ? { ...ty.spaces, ratios: byKey([...(ty.spaces.ratios || []), ...((cd && cd.ratios) || [])], (r) => r.name) } : undefined;
   const out = { ...ty, ...co, ...st, ...t, ...(spaces ? { spaces } : {}), checks: [...(ty.checks || []), ...(co.checks || []), ...((cd && cd.checks) || []), ...(t.checks || [])] };
   for (const k of ["presets"]) if (t[k] && co[k]) out[k] = byKey([...co[k], ...t[k]], (p) => p.id);
