@@ -118,6 +118,7 @@ _The open requests (requests/ in the content repository)._
 - R263 · Plotted development typology: plots, roads, parks, other land, with plot facing, corner and park side worked out from the model · from project OM City
 - R277 · Content: roof Objects (hipped Mangalore tile on steel, with lantern), a steel-roof construction and minimum pitch in codes
 - R279 · Content: truss, rafter and purlin (reeper) Objects and a Frame the roof script
+- R281 · Content: isolated footing, pile and pile cap Objects, footing-under-column rules, IS 2911 values in codes
 
 **A setting**
 - R8 · Optional: COPY_DIR=D:\aec in .env for the folder copy
