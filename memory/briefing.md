@@ -110,6 +110,7 @@ _The open requests (requests/ in the content repository)._
 - R188 · Clash detection Script and an Issues add-on
 - R294 · Foundation check script: pile and footing spacing
 - R295 · Beam check script: beams' bars against IS 456
+- R296 · Glass lantern placed on every court under a roof
 
 **The Library**
 - R1 · Propose test1's WC and basin to the Library when wanted · from project test1
