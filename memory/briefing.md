@@ -107,6 +107,7 @@ _The open requests (requests/ in the content repository)._
 - R278 · Studio: members sloping in 3D (ends at different heights) and a roof framing view
 - R280 · Studio: a foundation level below ground and an Object that stands under a column
 - R282 · Studio: draw dimension strings from a dimension template in the content (one reader for every style)
+- R285 · Studio: a north angle per project, a compass on the canvas, and each space's direction for checks
 
 **A pipeline**
 - R4 · Try Brief to Library on a real deck (planned)
