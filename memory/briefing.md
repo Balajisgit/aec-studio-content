@@ -109,7 +109,6 @@ _The open requests (requests/ in the content repository)._
 - R4 · Try Brief to Library on a real deck (planned)
 - R76 · Hybrid render: a quick Blender render and product mask, then Krea enhance as a firm script with the firm's own Krea key
 - R188 · Clash detection Script and an Issues add-on
-- R295 · Beam check script: beams' bars against IS 456
 - R296 · Glass lantern placed on every court under a roof
 
 **The Library**
