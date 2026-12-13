@@ -1,0 +1,8 @@
+{
+ "id": "sales-office@1.2.0",
+ "name": "Sales office",
+ "about": "A sales office on its own plot (R287), in three parts: the Sales office typology (on the Workplace one), an RCC frame with brick, and the BuilderPluss standards 1.4.0 with the Indian codes and the Leader sheet set. Put Plot setbacks 1.1.0 on the plot (a corner plot's second road its own distance), draw the rooms as lines and name them. 1.1.0: the Site marking sheet set (R283). 1.2.0: Vastu notes (R286): set the project's north first.",
+ "typology": "sales-office@1.1.0",
+ "construction": "rcc-frame-brick@1.2.0",
+ "standards": "builderpluss@1.4.0"
+}

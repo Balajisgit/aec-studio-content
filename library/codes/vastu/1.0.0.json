@@ -1,0 +1,71 @@
+{
+ "id": "vastu@1.0.0",
+ "name": "Vastu",
+ "about": "Where Vastu places rooms, as notes on a design (R286), never refusals: read from each space's Vastu zone (its part of the plot's nine, by the project's north) and the way its doors face. The typology must give its spaces the facts zone, door-faces and entry-faces (Villa 1.3.0, Sales office 1.1.0). Set the project's north first: with none, up the plan is north and every note is about the drawing, not the land. Follow it with a country's code: a template or Standards names both (codes: a list).",
+ "checks": [
+  {
+   "id": "VASTU-pooja",
+   "code": "Vastu",
+   "of": "room",
+   "when": "use == 'pooja' && zone != 'North-east' && zone != 'East' && zone != 'North'",
+   "say": "{name} is in the {zone} of the plot: Vastu places the pooja room in the north-east (east or north next best).",
+   "about": "The pooja room in the north-east."
+  },
+  {
+   "id": "VASTU-kitchen",
+   "code": "Vastu",
+   "of": "room",
+   "when": "use == 'kitchen' && zone != 'South-east' && zone != 'North-west'",
+   "say": "{name} is in the {zone}: Vastu places the kitchen in the south-east (north-west next best).",
+   "about": "The kitchen in the south-east, else the north-west."
+  },
+  {
+   "id": "VASTU-master",
+   "code": "Vastu",
+   "of": "room",
+   "when": "use == 'master-bedroom' && zone != 'South-west' && zone != 'South' && zone != 'West'",
+   "say": "{name} is in the {zone}: Vastu places the master bedroom in the south-west.",
+   "about": "The master bedroom in the south-west."
+  },
+  {
+   "id": "VASTU-head",
+   "code": "Vastu",
+   "of": "room",
+   "when": "use == 'closing-cabin' && zone != 'South-west' && zone != 'South' && zone != 'West'",
+   "say": "{name} is in the {zone}: the senior's seat (the closing cabin) sits best in the south-west, facing north or east.",
+   "about": "An office's senior seat in the south-west."
+  },
+  {
+   "id": "VASTU-toilet",
+   "code": "Vastu",
+   "of": "room",
+   "when": "(use == 'toilet' || use == 'accessible-toilet' || use == 'bathroom' || use == 'powder-room' || use == 'toilet-lobby') && (zone == 'North-east' || zone == 'Centre')",
+   "say": "{name} is in the {zone}: Vastu keeps toilets out of the north-east and the centre (west or north-west are usual).",
+   "about": "No toilet in the north-east or the centre."
+  },
+  {
+   "id": "VASTU-stair",
+   "code": "Vastu",
+   "of": "room",
+   "when": "use == 'stair' && (zone == 'North-east' || zone == 'Centre')",
+   "say": "{name} is in the {zone}: Vastu puts the stair in the south, west or south-west, never the north-east or the centre.",
+   "about": "No stair in the north-east or the centre."
+  },
+  {
+   "id": "VASTU-centre",
+   "code": "Vastu",
+   "of": "room",
+   "when": "zone == 'Centre' && (use == 'store' || use == 'utility' || use == 'kitchen')",
+   "say": "{name} is in the centre of the plot: Vastu keeps the centre (the Brahmasthan) open and light.",
+   "about": "The centre kept open."
+  },
+  {
+   "id": "VASTU-entry",
+   "code": "Vastu",
+   "of": "room",
+   "when": "(use == 'reception' || use == 'living' || use == 'sales-gallery') && entry_faces_count > 0 && !entry_faces_north && !entry_faces_east && !entry_faces_north_east",
+   "say": "{name}'s entrance faces {entry_faces}: Vastu prefers the main entrance facing north, east or north-east.",
+   "about": "The main entrance facing north, east or north-east."
+  }
+ ]
+}
