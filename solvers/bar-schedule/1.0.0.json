@@ -1,0 +1,66 @@
+{
+  "id": "bar-schedule",
+  "name": "Bar schedule",
+  "about": "The reinforcement of a project's concrete members (R284): each footing's, pile cap's, pile's, column's, beam's and ground beam's bars, from the settings its Object carries (or its Placement's own): mark, diameter, how many, cut length, total metres and kg, with totals by diameter and in all. Cover by member and laps as the BuilderPluss Standards give them (IS 456), bars in 12 m stock. Indicative, for the engineer. Nothing is changed.",
+  "useWhen": "The structure is placed (columns, footings or piles, beams) and the owner wants the steel: a bar schedule, the kg of each diameter, or the total for an estimate.",
+  "gives": "report",
+  "scopes": [
+    "project"
+  ],
+  "reads": [
+    "project",
+    "library"
+  ],
+  "settings": {
+    "coverFooting": {
+      "name": "Cover, footings and pile caps",
+      "kind": "mm",
+      "default": 50,
+      "min": 25,
+      "max": 100
+    },
+    "coverPile": {
+      "name": "Cover, piles",
+      "kind": "mm",
+      "default": 50,
+      "min": 25,
+      "max": 100
+    },
+    "coverColumn": {
+      "name": "Cover, columns",
+      "kind": "mm",
+      "default": 40,
+      "min": 20,
+      "max": 75
+    },
+    "coverBeam": {
+      "name": "Cover, beams",
+      "kind": "mm",
+      "default": 25,
+      "min": 15,
+      "max": 75
+    },
+    "lapBars": {
+      "name": "Lap, in bar diameters",
+      "kind": "number",
+      "default": 50,
+      "min": 30,
+      "max": 80
+    },
+    "anchorBars": {
+      "name": "Anchorage, in bar diameters",
+      "kind": "number",
+      "default": 40,
+      "min": 20,
+      "max": 80
+    },
+    "barStock": {
+      "name": "Bars come in",
+      "kind": "mm",
+      "default": 12000,
+      "min": 6000,
+      "max": 12000
+    }
+  },
+  "timeoutSeconds": 20
+}

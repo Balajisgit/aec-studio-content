@@ -1,0 +1,107 @@
+{
+  "id": "structure.ground-beam@1.1.0",
+  "name": "Ground beam",
+  "contract": "structure.ground-beam",
+  "kind": "ground-beam",
+  "behaves": [
+    "spans-host"
+  ],
+  "on": "segment",
+  "about": "A concrete ground (plinth or footing) beam below the floor: on a line of its own from column to column, or along a wall it carries (R181). Its top is set by top, measured from the floor of its level (below it: a negative number), so the Studio's beam relationships leave it alone; its depth hangs down from there. On a line of its own its line divides nothing. R284: its bars as settings, as a beam's.",
+  "length": {
+    "default": 3000,
+    "min": 300,
+    "max": 15000
+  },
+  "params": {
+    "width": 230,
+    "depth": 450,
+    "top": -300,
+    "top_bars": 2,
+    "top_dia": 12,
+    "bottom_bars": 2,
+    "bottom_dia": 12,
+    "stirrup_dia": 8,
+    "stirrup_spacing": 150
+  },
+  "limits": {
+    "width": {
+      "min": 150,
+      "max": 1200,
+      "step": 5
+    },
+    "depth": {
+      "min": 150,
+      "max": 1500,
+      "step": 5
+    },
+    "top": {
+      "min": -5000,
+      "max": 0,
+      "step": 5
+    },
+    "top_bars": {
+      "min": 2,
+      "max": 8,
+      "step": 1
+    },
+    "top_dia": {
+      "min": 6,
+      "max": 32,
+      "step": 1
+    },
+    "bottom_bars": {
+      "min": 2,
+      "max": 8,
+      "step": 1
+    },
+    "bottom_dia": {
+      "min": 6,
+      "max": 32,
+      "step": 1
+    },
+    "stirrup_dia": {
+      "min": 6,
+      "max": 32,
+      "step": 1
+    },
+    "stirrup_spacing": {
+      "min": 75,
+      "max": 300,
+      "step": 25
+    }
+  },
+  "symbol2d": [
+    {
+      "name": "ground beam",
+      "shape": "rect",
+      "style": "hidden",
+      "at": [
+        "0",
+        "0"
+      ],
+      "size": [
+        "length",
+        "width"
+      ],
+      "slot": "concrete"
+    }
+  ],
+  "primitive3d": [
+    {
+      "name": "ground beam",
+      "shape": "box",
+      "at": [
+        "0",
+        "0",
+        "top - depth"
+      ],
+      "size": [
+        "length",
+        "width",
+        "depth"
+      ],
+      "slot": "concrete"
+    }
+  ]
+}

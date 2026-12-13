@@ -1,0 +1,39 @@
+{
+  "id": "india-foundations@1.1.0",
+  "name": "Indian foundation codes",
+  "about": "What Indian codes ask of footings and piles (R281), as notes on a design: IS 456:2000 (a footing on soil at least 150 mm thick at its edge) and IS 2911 Part 3:2021 for under-reamed piles (a stem of 200 mm or more, cl. 5.2.1; bulbs 2 to 3 times the stem, 2.5 usual, cl. 5.2.2). The spacing of piles (2 bulb diameters, down to 1.5 with justification) and of bulbs (1.25 to 1.5 bulb diameters) are a structural engineer's to set: the Studio does not measure them yet. Concrete of M25 is said on the drawings; 1.1.0 checks a pile's steel, at least 0.4 percent of its stem (R284).",
+  "checks": [
+    {
+      "id": "IS456-footing-edge",
+      "code": "IS 456",
+      "of": "thing",
+      "when": "thing_kind == 'footing' && param_thickness < 150",
+      "say": "{thing} is {param_thickness} mm thick: IS 456 asks at least 150 mm at the edge of a footing on soil.",
+      "about": "A footing on soil at least 150 mm thick at its edge (IS 456:2000, 34.1.2)."
+    },
+    {
+      "id": "IS2911-stem",
+      "code": "IS 2911",
+      "of": "thing",
+      "when": "thing_kind == 'pile' && param_diameter < 200",
+      "say": "{thing}: its stem is {param_diameter} mm; IS 2911 Part 3 asks at least 200 mm for an under-reamed pile.",
+      "about": "An under-reamed pile's stem 200 mm or more (IS 2911 Part 3:2021, 5.2.1)."
+    },
+    {
+      "id": "IS2911-bulb",
+      "code": "IS 2911",
+      "of": "thing",
+      "when": "thing_kind == 'pile' && param_bulbs > 0 && (param_bulb < 2 * param_diameter || param_bulb > 3 * param_diameter)",
+      "say": "{thing}: its bulb is {param_bulb} mm on a {param_diameter} mm stem; IS 2911 Part 3 asks 2 to 3 times the stem (2.5 usual).",
+      "about": "A bulb 2 to 3 times the stem (IS 2911 Part 3:2021, 5.2.2)."
+    },
+    {
+      "id": "IS2911-steel",
+      "code": "IS 2911",
+      "of": "thing",
+      "when": "thing_kind == 'pile' && param_main_bars * param_main_dia * param_main_dia < 0.004 * param_diameter * param_diameter",
+      "say": "{thing}: {param_main_bars} bars of {param_main_dia} mm are under 0.4 percent of its {param_diameter} mm stem, as IS 2911 Part 3 asks.",
+      "about": "At least 0.4 percent steel in an under-reamed pile (IS 2911 Part 3)."
+    }
+  ]
+}

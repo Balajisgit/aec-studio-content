@@ -1,0 +1,77 @@
+{
+  "id": "structure.pile-cap@1.1.0",
+  "name": "Pile cap",
+  "contract": "structure.pile-cap",
+  "kind": "pile-cap",
+  "behaves": [
+    "stands-under"
+  ],
+  "about": "An RCC cap under a column, over its pile (R281): stands under the column, its top at the column's foot; a pile stands under the cap. R284: its bottom mesh as settings, as a footing's.",
+  "params": {
+    "width": 600,
+    "depth": 600,
+    "thickness": 450,
+    "bar_dia": 12,
+    "bar_spacing": 150
+  },
+  "limits": {
+    "width": {
+      "min": 300,
+      "max": 4000,
+      "step": 25
+    },
+    "depth": {
+      "min": 300,
+      "max": 4000,
+      "step": 25
+    },
+    "thickness": {
+      "min": 300,
+      "max": 1500,
+      "step": 25
+    },
+    "bar_dia": {
+      "min": 6,
+      "max": 32,
+      "step": 1
+    },
+    "bar_spacing": {
+      "min": 75,
+      "max": 300,
+      "step": 25
+    }
+  },
+  "symbol2d": [
+    {
+      "name": "cap",
+      "shape": "rect",
+      "at": [
+        "0",
+        "0"
+      ],
+      "size": [
+        "width",
+        "depth"
+      ],
+      "style": "hidden",
+      "slot": "concrete"
+    }
+  ],
+  "primitive3d": [
+    {
+      "name": "cap",
+      "shape": "box",
+      "at": [
+        "0",
+        "0",
+        "0"
+      ],
+      "size": [
+        "width",
+        "depth",
+        "thickness"
+      ],
+      "slot": "concrete"
+    }
+  ]
+}
