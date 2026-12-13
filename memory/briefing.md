@@ -124,7 +124,6 @@ _The open requests (requests/ in the content repository)._
 - R283 · Content: dimension templates (face to face, centre to centre, setbacks, overall) and a Site marking pack (footings, columns, plinth beams)
 - R284 · Content: reinforcement as Object settings, cover and laps in the Standards, a bar schedule script
 - R286 · Content: Vastu as codes (checks and measures), reading direction and zone
-- R287 · Content: a sales office typology and template for plotted developments
 - R290 · Content: roof Objects (hipped Mangalore tile on steel, with lantern), a steel-roof construction and minimum pitch in codes
 
 **A setting**
