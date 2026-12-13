@@ -1,0 +1,52 @@
+{
+ "id": "site-marking-pack@1.0.0",
+ "name": "Site marking pack",
+ "playbook": true,
+ "about": "Drawings the site team marks the ground from (R283): the building on the plot by its setbacks, columns face to face from the outer corner with a schedule, column centres for the engineer, and footings on their own sheet. Made from the model with the Standards' Site marking sheet set; it ends when the lead says the pack can go to site.",
+ "useWhen": "The structure is fixed (columns placed on the grid, footings sized) and the ground is to be marked. Best in a project whose Standards have a marking sheet set (BuilderPluss 1.3.0 or later).",
+ "scopes": [
+  "project"
+ ],
+ "needs": "A plot with its setbacks; the structural grid; columns (and footings, once R281 is in) placed as Objects; Standards with a marking sheet set.",
+ "gives": "The Site marking sheets made from the model, and the lead's word that they can go to site.",
+ "outcomes": [
+  {
+   "id": "plot-set",
+   "name": "The plot is drawn, with its setbacks",
+   "by": "anyone",
+   "proof": {
+    "check": "plot-set"
+   },
+   "skills": [
+    "read-site"
+   ]
+  },
+  {
+   "id": "structure-placed",
+   "name": "The grid is drawn and every column stands on it",
+   "by": "anyone",
+   "proof": {
+    "word": "lead"
+   },
+   "notes": "Name the grid lines (A, B, C… and 1, 2, 3…): the schedule names each column by them (A1, C4)."
+  },
+  {
+   "id": "sheets-made",
+   "name": "The Site marking sheets are made from the model",
+   "by": "innowa",
+   "proof": {
+    "word": "lead"
+   },
+   "notes": "Make the marking stage's sheets; look at each picture and check the face-to-face figures add up to the overall. Footing sheets stay empty until footings are drawn (R281)."
+  },
+  {
+   "id": "to-site",
+   "name": "The pack can go to site",
+   "decision": true,
+   "question": "Can this marking pack go to site?",
+   "proof": {
+    "word": "lead"
+   }
+  }
+ ]
+}
