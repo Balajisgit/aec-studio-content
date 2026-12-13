@@ -119,7 +119,6 @@ _The open requests (requests/ in the content repository)._
 - R279 · Content: truss, rafter and purlin (reeper) Objects and a Frame the roof script
 - R281 · Content: isolated footing, pile and pile cap Objects, footing-under-column rules, IS 2911 values in codes
 - R284 · Content: reinforcement as Object settings, cover and laps in the Standards, a bar schedule script
-- R286 · Content: Vastu as codes (checks and measures), reading direction and zone
 - R290 · Content: roof Objects (hipped Mangalore tile on steel, with lantern), a steel-roof construction and minimum pitch in codes
 
 **A setting**
