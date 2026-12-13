@@ -1,0 +1,62 @@
+{
+  "id": "roof.lantern@1.0.0",
+  "name": "Glass lantern",
+  "contract": "roof.lantern",
+  "kind": "roof",
+  "behaves": [],
+  "on": "face",
+  "about": "A glazed lantern over a court (R290): upright glass sides from the base (the roof's height at the court) up its height, under a shallow hipped glass top, letting light down into the court.",
+  "params": {
+    "base": 4300,
+    "height": 600,
+    "pitch": 15,
+    "overhang": 150
+  },
+  "limits": {
+    "base": {
+      "min": 2100,
+      "max": 15000,
+      "step": 50
+    },
+    "height": {
+      "min": 300,
+      "max": 2000,
+      "step": 50
+    },
+    "pitch": {
+      "min": 5,
+      "max": 30,
+      "step": 0.5
+    },
+    "overhang": {
+      "min": 0,
+      "max": 600,
+      "step": 25
+    }
+  },
+  "symbol2d": [
+    {
+      "name": "lantern",
+      "shape": "area",
+      "style": "hidden"
+    }
+  ],
+  "primitive3d": [
+    {
+      "name": "glass sides",
+      "shape": "area",
+      "slot": "glass",
+      "z": "base",
+      "height": "height"
+    },
+    {
+      "name": "glass top",
+      "shape": "roof",
+      "slot": "glass",
+      "z": "base + height",
+      "pitch": "pitch",
+      "thickness": "20",
+      "overhang": "overhang"
+    }
+  ]
+}

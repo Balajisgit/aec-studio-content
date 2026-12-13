@@ -1,0 +1,74 @@
+{
+  "id": "roof.mangalore-hipped@1.0.0",
+  "name": "Hipped Mangalore-tile roof",
+  "contract": "roof.mangalore-hipped",
+  "kind": "roof",
+  "behaves": [],
+  "on": "face",
+  "about": "A hipped roof of Mangalore tiles on steel (R290), over the floor plate it is placed on: every eave at the eave height above that floor, every slope at the pitch, hips and a ridge where they meet; a court in the plate is left open for a lantern (Glass lantern). IS 2858 asks a pitch of at least 30 degrees and an eave overhang of at least 300 mm, so it refuses less. The steel under it (trusses, rafters, reepers at the tile gauge) is framed by Frame the roof.",
+  "params": {
+    "eave": 3000,
+    "pitch": 30,
+    "overhang": 600,
+    "thickness": 60,
+    "edge": "outer"
+  },
+  "limits": {
+    "eave": {
+      "min": 2100,
+      "max": 12000,
+      "step": 50
+    },
+    "pitch": {
+      "min": 30,
+      "max": 45,
+      "step": 0.5
+    },
+    "overhang": {
+      "min": 300,
+      "max": 1500,
+      "step": 25
+    },
+    "thickness": {
+      "min": 40,
+      "max": 150,
+      "step": 5
+    },
+    "edge": {
+      "options": [
+        "outer",
+        "centre",
+        "inner"
+      ]
+    }
+  },
+  "symbol2d": [
+    {
+      "name": "eave",
+      "shape": "area",
+      "style": "thin",
+      "edge": "edge",
+      "inset": {
+        "edge": "edge",
+        "from": "overhang",
+        "away": "rest",
+        "rest": "rest",
+        "by": {
+          "overhang": "-overhang"
+        }
+      }
+    }
+  ],
+  "primitive3d": [
+    {
+      "name": "tiles",
+      "shape": "roof",
+      "slot": "tile",
+      "edge": "edge",
+      "z": "eave",
+      "pitch": "pitch",
+      "thickness": "thickness",
+      "overhang": "overhang"
+    }
+  ]
+}

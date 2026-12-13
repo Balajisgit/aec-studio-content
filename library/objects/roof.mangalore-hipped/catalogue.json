@@ -1,0 +1,21 @@
+{
+  "catalogue": 1,
+  "line": "Hipped, Mangalore tiles on steel",
+  "uses": [],
+  "typology": [
+    "villa",
+    "workplace"
+  ],
+  "ifc": "IfcRoof",
+  "keywords": [
+    "roof",
+    "hipped roof",
+    "mangalore",
+    "tile roof",
+    "sloping roof",
+    "pitched roof"
+  ],
+  "labels": [
+    "R"
+  ]
+}
