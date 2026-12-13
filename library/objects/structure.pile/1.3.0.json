@@ -1,0 +1,224 @@
+{
+  "id": "structure.pile@1.3.0",
+  "name": "Under-reamed pile",
+  "contract": "structure.pile",
+  "kind": "pile",
+  "behaves": [
+    "stands-under"
+  ],
+  "about": "A bored, cast-in-situ under-reamed RCC pile (IS 2911 Part 3) under its column or pile cap (R281): a stem with one or two bulbs near its toe, its top at the foot of what it stands under. A hand-bored 230 mm pile with a 575 mm bulb (2.5 times the stem) by default. One pile under each column or cap: a cap on several piles is not drawn yet. R284: its bars as settings: main_bars of main_dia mm down its length (IS 2911 Part 3: at least 0.4 percent of the stem), ties of tie_dia at tie_spacing. 1.2.0: a second bulb bulb_spacing above the first (IS 2911 Part 3: 1.25 to 1.5 bulb diameters apart, centre to centre). 1.3.0 draws its main bars inside its stem (R297): 3, 4, 6 or 8 round it (other numbers drawn as 4); its ties are not drawn.",
+  "params": {
+    "diameter": 230,
+    "length": 3000,
+    "bulb": 575,
+    "bulbs": 1,
+    "main_bars": 4,
+    "main_dia": 10,
+    "tie_dia": 6,
+    "tie_spacing": 150,
+    "bulb_spacing": 800,
+    "cover": 50
+  },
+  "limits": {
+    "diameter": {
+      "min": 150,
+      "max": 600,
+      "step": 10
+    },
+    "length": {
+      "min": 1500,
+      "max": 12000,
+      "step": 50
+    },
+    "bulb": {
+      "min": 0,
+      "max": 1800,
+      "step": 5
+    },
+    "bulbs": {
+      "min": 0,
+      "max": 2,
+      "step": 1
+    },
+    "main_bars": {
+      "min": 3,
+      "max": 12,
+      "step": 1
+    },
+    "main_dia": {
+      "min": 6,
+      "max": 32,
+      "step": 1
+    },
+    "tie_dia": {
+      "min": 6,
+      "max": 32,
+      "step": 1
+    },
+    "tie_spacing": {
+      "min": 75,
+      "max": 300,
+      "step": 25
+    },
+    "bulb_spacing": {
+      "min": 300,
+      "max": 3000,
+      "step": 5
+    },
+    "cover": {
+      "min": 15,
+      "max": 100,
+      "step": 5
+    }
+  },
+  "symbol2d": [
+    {
+      "name": "stem",
+      "shape": "circle",
+      "at": [
+        "0",
+        "0"
+      ],
+      "r": "diameter / 2",
+      "style": "hidden",
+      "slot": "concrete"
+    },
+    {
+      "name": "bulb",
+      "shape": "circle",
+      "when": "bulbs > 0 && bulb > 0",
+      "at": [
+        "0",
+        "0"
+      ],
+      "r": "bulb / 2",
+      "style": "hidden"
+    }
+  ],
+  "primitive3d": [
+    {
+      "name": "stem",
+      "shape": "cylinder",
+      "at": [
+        "0",
+        "0",
+        "0"
+      ],
+      "size": [
+        "diameter",
+        "length"
+      ],
+      "slot": "concrete"
+    },
+    {
+      "name": "bulb",
+      "shape": "cylinder",
+      "when": "bulbs > 0 && bulb > 0",
+      "at": [
+        "0",
+        "0",
+        "bulb * 0.25"
+      ],
+      "size": [
+        "bulb",
+        "bulb * 0.5"
+      ],
+      "slot": "concrete"
+    },
+    {
+      "name": "second bulb",
+      "shape": "cylinder",
+      "when": "bulbs > 1 && bulb > 0",
+      "at": [
+        "0",
+        "0",
+        "bulb * 0.25 + bulb_spacing"
+      ],
+      "size": [
+        "bulb",
+        "bulb * 0.5"
+      ],
+      "slot": "concrete"
+    },
+    {
+      "name": "main bar",
+      "shape": "cylinder",
+      "slot": "metal",
+      "when": "main_bars == 3",
+      "count": "3",
+      "at": [
+        "i == 0 ? 0 : (i == 1 ? -0.866 : 0.866) * (diameter / 2 - cover - tie_dia - main_dia / 2)",
+        "(i == 0 ? 1 : -0.5) * (diameter / 2 - cover - tie_dia - main_dia / 2)",
+        "0"
+      ],
+      "size": [
+        "main_dia",
+        "length"
+      ]
+    },
+    {
+      "name": "main bar",
+      "shape": "cylinder",
+      "slot": "metal",
+      "when": "main_bars == 4",
+      "count": "4",
+      "at": [
+        "(i % 2 == 0 ? -0.7071 : 0.7071) * (diameter / 2 - cover - tie_dia - main_dia / 2)",
+        "(i < 2 ? -0.7071 : 0.7071) * (diameter / 2 - cover - tie_dia - main_dia / 2)",
+        "0"
+      ],
+      "size": [
+        "main_dia",
+        "length"
+      ]
+    },
+    {
+      "name": "main bar",
+      "shape": "cylinder",
+      "slot": "metal",
+      "when": "main_bars == 6",
+      "count": "6",
+      "at": [
+        "(i == 0 ? 1 : i == 3 ? -1 : i == 1 || i == 5 ? 0.5 : -0.5) * (diameter / 2 - cover - tie_dia - main_dia / 2)",
+        "(i == 0 || i == 3 ? 0 : i < 3 ? 0.866 : -0.866) * (diameter / 2 - cover - tie_dia - main_dia / 2)",
+        "0"
+      ],
+      "size": [
+        "main_dia",
+        "length"
+      ]
+    },
+    {
+      "name": "main bar",
+      "shape": "cylinder",
+      "slot": "metal",
+      "when": "main_bars == 8",
+      "count": "8",
+      "at": [
+        "(i == 0 ? 1 : i == 4 ? -1 : i == 2 || i == 6 ? 0 : i == 1 || i == 7 ? 0.7071 : -0.7071) * (diameter / 2 - cover - tie_dia - main_dia / 2)",
+        "(i == 2 ? 1 : i == 6 ? -1 : i == 0 || i == 4 ? 0 : i < 4 ? 0.7071 : -0.7071) * (diameter / 2 - cover - tie_dia - main_dia / 2)",
+        "0"
+      ],
+      "size": [
+        "main_dia",
+        "length"
+      ]
+    },
+    {
+      "name": "main bar",
+      "shape": "cylinder",
+      "slot": "metal",
+      "when": "main_bars != 3 && main_bars != 4 && main_bars != 6 && main_bars != 8",
+      "count": "4",
+      "at": [
+        "(i % 2 == 0 ? -0.7071 : 0.7071) * (diameter / 2 - cover - tie_dia - main_dia / 2)",
+        "(i < 2 ? -0.7071 : 0.7071) * (diameter / 2 - cover - tie_dia - main_dia / 2)",
+        "0"
+      ],
+      "size": [
+        "main_dia",
+        "length"
+      ]
+    }
+  ]
+}

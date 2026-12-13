@@ -1,0 +1,549 @@
+{
+  "id": "structure.pile-cap@1.3.0",
+  "name": "Pile cap",
+  "contract": "structure.pile-cap",
+  "kind": "pile-cap",
+  "behaves": [
+    "stands-under"
+  ],
+  "about": "An RCC cap under a column with its own under-reamed piles under it (R292): piles (1 to 6) at spacing centre to centre, each pile_dia with pile_bulbs bulbs of pile_bulb, pile_length below the cap, laid out by their number: 1 in the middle, 2 in a line across its width, 3 in a triangle, 4 in a square, 5 a square with one in the middle, 6 two rows of three. The cap's own size is set to cover them (IS 2911: 2 to 3 bulb diameters apart, the cap reaching at least 150 mm past each pile). Its bottom mesh and its piles' bars are its settings, for the Bar schedule. One Placement standing under the column: no separate pile Placements. 1.3.0 draws its bottom mesh inside it (R297); its piles are drawn without their bars.",
+  "params": {
+    "width": 600,
+    "depth": 600,
+    "thickness": 450,
+    "bar_dia": 12,
+    "bar_spacing": 150,
+    "piles": 1,
+    "spacing": 1150,
+    "pile_dia": 230,
+    "pile_length": 3000,
+    "pile_bulb": 575,
+    "pile_bulbs": 1,
+    "pile_bulb_spacing": 800,
+    "pile_main_bars": 4,
+    "pile_main_dia": 10,
+    "pile_tie_dia": 6,
+    "pile_tie_spacing": 150,
+    "cover": 50
+  },
+  "limits": {
+    "width": {
+      "min": 300,
+      "max": 4000,
+      "step": 25
+    },
+    "depth": {
+      "min": 300,
+      "max": 4000,
+      "step": 25
+    },
+    "thickness": {
+      "min": 300,
+      "max": 1500,
+      "step": 25
+    },
+    "bar_dia": {
+      "min": 6,
+      "max": 32,
+      "step": 1
+    },
+    "bar_spacing": {
+      "min": 75,
+      "max": 300,
+      "step": 25
+    },
+    "piles": {
+      "min": 1,
+      "max": 6,
+      "step": 1
+    },
+    "spacing": {
+      "min": 300,
+      "max": 4000,
+      "step": 5
+    },
+    "pile_dia": {
+      "min": 150,
+      "max": 600,
+      "step": 10
+    },
+    "pile_length": {
+      "min": 1500,
+      "max": 12000,
+      "step": 50
+    },
+    "pile_bulb": {
+      "min": 0,
+      "max": 1800,
+      "step": 5
+    },
+    "pile_bulbs": {
+      "min": 0,
+      "max": 2,
+      "step": 1
+    },
+    "pile_bulb_spacing": {
+      "min": 300,
+      "max": 3000,
+      "step": 5
+    },
+    "pile_main_bars": {
+      "min": 3,
+      "max": 12,
+      "step": 1
+    },
+    "pile_main_dia": {
+      "min": 6,
+      "max": 32,
+      "step": 1
+    },
+    "pile_tie_dia": {
+      "min": 6,
+      "max": 32,
+      "step": 1
+    },
+    "pile_tie_spacing": {
+      "min": 75,
+      "max": 300,
+      "step": 25
+    },
+    "cover": {
+      "min": 15,
+      "max": 100,
+      "step": 5
+    }
+  },
+  "symbol2d": [
+    {
+      "name": "cap",
+      "shape": "rect",
+      "at": [
+        "0",
+        "0"
+      ],
+      "size": [
+        "width",
+        "depth"
+      ],
+      "style": "hidden",
+      "slot": "concrete"
+    },
+    {
+      "name": "pile",
+      "shape": "circle",
+      "when": "piles == 1",
+      "count": "1",
+      "at": [
+        "0",
+        "0"
+      ],
+      "r": "pile_dia / 2",
+      "style": "hidden"
+    },
+    {
+      "name": "pile",
+      "shape": "circle",
+      "when": "piles == 2",
+      "count": "2",
+      "at": [
+        "i == 0 ? -spacing / 2 : spacing / 2",
+        "0"
+      ],
+      "r": "pile_dia / 2",
+      "style": "hidden"
+    },
+    {
+      "name": "pile",
+      "shape": "circle",
+      "when": "piles == 3",
+      "count": "3",
+      "at": [
+        "i == 0 ? -spacing / 2 : i == 1 ? spacing / 2 : 0",
+        "i == 2 ? spacing * 0.5774 : -spacing * 0.2887"
+      ],
+      "r": "pile_dia / 2",
+      "style": "hidden"
+    },
+    {
+      "name": "pile",
+      "shape": "circle",
+      "when": "piles == 4",
+      "count": "4",
+      "at": [
+        "i == 0 || i == 2 ? -spacing / 2 : spacing / 2",
+        "i < 2 ? -spacing / 2 : spacing / 2"
+      ],
+      "r": "pile_dia / 2",
+      "style": "hidden"
+    },
+    {
+      "name": "pile",
+      "shape": "circle",
+      "when": "piles == 5",
+      "count": "5",
+      "at": [
+        "i == 4 ? 0 : i == 0 || i == 2 ? -spacing / 2 : spacing / 2",
+        "i == 4 ? 0 : i < 2 ? -spacing / 2 : spacing / 2"
+      ],
+      "r": "pile_dia / 2",
+      "style": "hidden"
+    },
+    {
+      "name": "pile",
+      "shape": "circle",
+      "when": "piles == 6",
+      "count": "6",
+      "at": [
+        "i == 0 || i == 3 ? -spacing : i == 1 || i == 4 ? 0 : spacing",
+        "i < 3 ? -spacing / 2 : spacing / 2"
+      ],
+      "r": "pile_dia / 2",
+      "style": "hidden"
+    }
+  ],
+  "primitive3d": [
+    {
+      "name": "cap",
+      "shape": "box",
+      "at": [
+        "0",
+        "0",
+        "0"
+      ],
+      "size": [
+        "width",
+        "depth",
+        "thickness"
+      ],
+      "slot": "concrete"
+    },
+    {
+      "name": "pile",
+      "shape": "cylinder",
+      "when": "piles == 1",
+      "count": "1",
+      "at": [
+        "0",
+        "0",
+        "-pile_length"
+      ],
+      "size": [
+        "pile_dia",
+        "pile_length"
+      ],
+      "slot": "concrete"
+    },
+    {
+      "name": "bulb",
+      "shape": "cylinder",
+      "when": "piles == 1 && pile_bulbs > 0 && pile_bulb > 0",
+      "count": "1",
+      "at": [
+        "0",
+        "0",
+        "pile_bulb * 0.25 - pile_length"
+      ],
+      "size": [
+        "pile_bulb",
+        "pile_bulb * 0.5"
+      ],
+      "slot": "concrete"
+    },
+    {
+      "name": "second bulb",
+      "shape": "cylinder",
+      "when": "piles == 1 && pile_bulbs > 1 && pile_bulb > 0",
+      "count": "1",
+      "at": [
+        "0",
+        "0",
+        "pile_bulb * 0.25 + pile_bulb_spacing - pile_length"
+      ],
+      "size": [
+        "pile_bulb",
+        "pile_bulb * 0.5"
+      ],
+      "slot": "concrete"
+    },
+    {
+      "name": "pile",
+      "shape": "cylinder",
+      "when": "piles == 2",
+      "count": "2",
+      "at": [
+        "i == 0 ? -spacing / 2 : spacing / 2",
+        "0",
+        "-pile_length"
+      ],
+      "size": [
+        "pile_dia",
+        "pile_length"
+      ],
+      "slot": "concrete"
+    },
+    {
+      "name": "bulb",
+      "shape": "cylinder",
+      "when": "piles == 2 && pile_bulbs > 0 && pile_bulb > 0",
+      "count": "2",
+      "at": [
+        "i == 0 ? -spacing / 2 : spacing / 2",
+        "0",
+        "pile_bulb * 0.25 - pile_length"
+      ],
+      "size": [
+        "pile_bulb",
+        "pile_bulb * 0.5"
+      ],
+      "slot": "concrete"
+    },
+    {
+      "name": "second bulb",
+      "shape": "cylinder",
+      "when": "piles == 2 && pile_bulbs > 1 && pile_bulb > 0",
+      "count": "2",
+      "at": [
+        "i == 0 ? -spacing / 2 : spacing / 2",
+        "0",
+        "pile_bulb * 0.25 + pile_bulb_spacing - pile_length"
+      ],
+      "size": [
+        "pile_bulb",
+        "pile_bulb * 0.5"
+      ],
+      "slot": "concrete"
+    },
+    {
+      "name": "pile",
+      "shape": "cylinder",
+      "when": "piles == 3",
+      "count": "3",
+      "at": [
+        "i == 0 ? -spacing / 2 : i == 1 ? spacing / 2 : 0",
+        "i == 2 ? spacing * 0.5774 : -spacing * 0.2887",
+        "-pile_length"
+      ],
+      "size": [
+        "pile_dia",
+        "pile_length"
+      ],
+      "slot": "concrete"
+    },
+    {
+      "name": "bulb",
+      "shape": "cylinder",
+      "when": "piles == 3 && pile_bulbs > 0 && pile_bulb > 0",
+      "count": "3",
+      "at": [
+        "i == 0 ? -spacing / 2 : i == 1 ? spacing / 2 : 0",
+        "i == 2 ? spacing * 0.5774 : -spacing * 0.2887",
+        "pile_bulb * 0.25 - pile_length"
+      ],
+      "size": [
+        "pile_bulb",
+        "pile_bulb * 0.5"
+      ],
+      "slot": "concrete"
+    },
+    {
+      "name": "second bulb",
+      "shape": "cylinder",
+      "when": "piles == 3 && pile_bulbs > 1 && pile_bulb > 0",
+      "count": "3",
+      "at": [
+        "i == 0 ? -spacing / 2 : i == 1 ? spacing / 2 : 0",
+        "i == 2 ? spacing * 0.5774 : -spacing * 0.2887",
+        "pile_bulb * 0.25 + pile_bulb_spacing - pile_length"
+      ],
+      "size": [
+        "pile_bulb",
+        "pile_bulb * 0.5"
+      ],
+      "slot": "concrete"
+    },
+    {
+      "name": "pile",
+      "shape": "cylinder",
+      "when": "piles == 4",
+      "count": "4",
+      "at": [
+        "i == 0 || i == 2 ? -spacing / 2 : spacing / 2",
+        "i < 2 ? -spacing / 2 : spacing / 2",
+        "-pile_length"
+      ],
+      "size": [
+        "pile_dia",
+        "pile_length"
+      ],
+      "slot": "concrete"
+    },
+    {
+      "name": "bulb",
+      "shape": "cylinder",
+      "when": "piles == 4 && pile_bulbs > 0 && pile_bulb > 0",
+      "count": "4",
+      "at": [
+        "i == 0 || i == 2 ? -spacing / 2 : spacing / 2",
+        "i < 2 ? -spacing / 2 : spacing / 2",
+        "pile_bulb * 0.25 - pile_length"
+      ],
+      "size": [
+        "pile_bulb",
+        "pile_bulb * 0.5"
+      ],
+      "slot": "concrete"
+    },
+    {
+      "name": "second bulb",
+      "shape": "cylinder",
+      "when": "piles == 4 && pile_bulbs > 1 && pile_bulb > 0",
+      "count": "4",
+      "at": [
+        "i == 0 || i == 2 ? -spacing / 2 : spacing / 2",
+        "i < 2 ? -spacing / 2 : spacing / 2",
+        "pile_bulb * 0.25 + pile_bulb_spacing - pile_length"
+      ],
+      "size": [
+        "pile_bulb",
+        "pile_bulb * 0.5"
+      ],
+      "slot": "concrete"
+    },
+    {
+      "name": "pile",
+      "shape": "cylinder",
+      "when": "piles == 5",
+      "count": "5",
+      "at": [
+        "i == 4 ? 0 : i == 0 || i == 2 ? -spacing / 2 : spacing / 2",
+        "i == 4 ? 0 : i < 2 ? -spacing / 2 : spacing / 2",
+        "-pile_length"
+      ],
+      "size": [
+        "pile_dia",
+        "pile_length"
+      ],
+      "slot": "concrete"
+    },
+    {
+      "name": "bulb",
+      "shape": "cylinder",
+      "when": "piles == 5 && pile_bulbs > 0 && pile_bulb > 0",
+      "count": "5",
+      "at": [
+        "i == 4 ? 0 : i == 0 || i == 2 ? -spacing / 2 : spacing / 2",
+        "i == 4 ? 0 : i < 2 ? -spacing / 2 : spacing / 2",
+        "pile_bulb * 0.25 - pile_length"
+      ],
+      "size": [
+        "pile_bulb",
+        "pile_bulb * 0.5"
+      ],
+      "slot": "concrete"
+    },
+    {
+      "name": "second bulb",
+      "shape": "cylinder",
+      "when": "piles == 5 && pile_bulbs > 1 && pile_bulb > 0",
+      "count": "5",
+      "at": [
+        "i == 4 ? 0 : i == 0 || i == 2 ? -spacing / 2 : spacing / 2",
+        "i == 4 ? 0 : i < 2 ? -spacing / 2 : spacing / 2",
+        "pile_bulb * 0.25 + pile_bulb_spacing - pile_length"
+      ],
+      "size": [
+        "pile_bulb",
+        "pile_bulb * 0.5"
+      ],
+      "slot": "concrete"
+    },
+    {
+      "name": "pile",
+      "shape": "cylinder",
+      "when": "piles == 6",
+      "count": "6",
+      "at": [
+        "i == 0 || i == 3 ? -spacing : i == 1 || i == 4 ? 0 : spacing",
+        "i < 3 ? -spacing / 2 : spacing / 2",
+        "-pile_length"
+      ],
+      "size": [
+        "pile_dia",
+        "pile_length"
+      ],
+      "slot": "concrete"
+    },
+    {
+      "name": "bulb",
+      "shape": "cylinder",
+      "when": "piles == 6 && pile_bulbs > 0 && pile_bulb > 0",
+      "count": "6",
+      "at": [
+        "i == 0 || i == 3 ? -spacing : i == 1 || i == 4 ? 0 : spacing",
+        "i < 3 ? -spacing / 2 : spacing / 2",
+        "pile_bulb * 0.25 - pile_length"
+      ],
+      "size": [
+        "pile_bulb",
+        "pile_bulb * 0.5"
+      ],
+      "slot": "concrete"
+    },
+    {
+      "name": "second bulb",
+      "shape": "cylinder",
+      "when": "piles == 6 && pile_bulbs > 1 && pile_bulb > 0",
+      "count": "6",
+      "at": [
+        "i == 0 || i == 3 ? -spacing : i == 1 || i == 4 ? 0 : spacing",
+        "i < 3 ? -spacing / 2 : spacing / 2",
+        "pile_bulb * 0.25 + pile_bulb_spacing - pile_length"
+      ],
+      "size": [
+        "pile_bulb",
+        "pile_bulb * 0.5"
+      ],
+      "slot": "concrete"
+    },
+    {
+      "name": "bottom bar, across its width",
+      "shape": "bar",
+      "slot": "metal",
+      "count": "floor((depth - 2 * cover) / bar_spacing) + 1",
+      "from": [
+        "-width / 2 + cover",
+        "-depth / 2 + cover + i * (depth - 2 * cover) / max(floor((depth - 2 * cover) / bar_spacing) + 1 - 1, 1)",
+        "cover + bar_dia / 2"
+      ],
+      "to": [
+        "width / 2 - cover",
+        "-depth / 2 + cover + i * (depth - 2 * cover) / max(floor((depth - 2 * cover) / bar_spacing) + 1 - 1, 1)",
+        "cover + bar_dia / 2"
+      ],
+      "size": [
+        "bar_dia",
+        "bar_dia"
+      ]
+    },
+    {
+      "name": "bottom bar, across its depth",
+      "shape": "bar",
+      "slot": "metal",
+      "count": "floor((width - 2 * cover) / bar_spacing) + 1",
+      "from": [
+        "-width / 2 + cover + i * (width - 2 * cover) / max(floor((width - 2 * cover) / bar_spacing) + 1 - 1, 1)",
+        "-depth / 2 + cover",
+        "cover + bar_dia * 1.5"
+      ],
+      "to": [
+        "-width / 2 + cover + i * (width - 2 * cover) / max(floor((width - 2 * cover) / bar_spacing) + 1 - 1, 1)",
+        "depth / 2 - cover",
+        "cover + bar_dia * 1.5"
+      ],
+      "size": [
+        "bar_dia",
+        "bar_dia"
+      ]
+    }
+  ]
+}
