@@ -1,0 +1,262 @@
+{
+  "id": "structure.column@1.4.0",
+  "name": "Column",
+  "contract": "structure.column",
+  "kind": "column",
+  "behaves": [
+    "stops-bands"
+  ],
+  "about": "A concrete column, rectangular or circular, from the floor up to the slab above (or the height you give it). Since R144 its height is set by the project's relationships (the storey less the slab and beams above it); with none set, it reaches its full rise. R284: its bars as settings: main_bars of main_dia mm (IS 456: at least 4 bars of 12 mm, 0.8 to 4 percent of its section), ties of tie_dia at tie_spacing. 1.4.0 draws its bars inside it (R297): main_bars of main_dia set in from its faces by cover and the tie, as 4, 6, 8 or 12 round its sides (other numbers drawn as 4), and one tie shown half way up, so a detail or section cuts them. A circular column draws no bars yet.",
+  "params": {
+    "width": 300,
+    "depth": 300,
+    "height": 0,
+    "circular": false,
+    "main_bars": 4,
+    "main_dia": 16,
+    "tie_dia": 8,
+    "tie_spacing": 150,
+    "cover": 40
+  },
+  "limits": {
+    "width": {
+      "min": 200,
+      "max": 1200,
+      "step": 25
+    },
+    "depth": {
+      "min": 200,
+      "max": 1200,
+      "step": 25
+    },
+    "height": {
+      "min": 0,
+      "max": 8000,
+      "step": 50
+    },
+    "main_bars": {
+      "min": 4,
+      "max": 24,
+      "step": 1
+    },
+    "main_dia": {
+      "min": 6,
+      "max": 32,
+      "step": 1
+    },
+    "tie_dia": {
+      "min": 6,
+      "max": 32,
+      "step": 1
+    },
+    "tie_spacing": {
+      "min": 75,
+      "max": 300,
+      "step": 25
+    },
+    "cover": {
+      "min": 15,
+      "max": 100,
+      "step": 5
+    }
+  },
+  "symbol2d": [
+    {
+      "name": "section",
+      "shape": "rect",
+      "when": "!circular",
+      "at": [
+        "0",
+        "0"
+      ],
+      "size": [
+        "width",
+        "depth"
+      ],
+      "style": "fill",
+      "slot": "concrete"
+    },
+    {
+      "name": "cross",
+      "shape": "line",
+      "when": "!circular",
+      "count": "2",
+      "from": [
+        "-width / 2",
+        "(i == 0 ? -1 : 1) * depth / 2"
+      ],
+      "to": [
+        "width / 2",
+        "(i == 0 ? 1 : -1) * depth / 2"
+      ],
+      "style": "thin"
+    },
+    {
+      "name": "circular section",
+      "shape": "circle",
+      "when": "circular",
+      "at": [
+        "0",
+        "0"
+      ],
+      "r": "width / 2",
+      "style": "fill",
+      "slot": "concrete"
+    }
+  ],
+  "primitive3d": [
+    {
+      "name": "shaft",
+      "shape": "box",
+      "when": "!circular",
+      "at": [
+        "0",
+        "0",
+        "0"
+      ],
+      "size": [
+        "width",
+        "depth",
+        "height > 0 ? height : rise"
+      ],
+      "slot": "concrete"
+    },
+    {
+      "name": "circular shaft",
+      "shape": "cylinder",
+      "when": "circular",
+      "at": [
+        "0",
+        "0",
+        "0"
+      ],
+      "size": [
+        "width",
+        "height > 0 ? height : rise"
+      ],
+      "slot": "concrete"
+    },
+    {
+      "name": "main bar",
+      "shape": "cylinder",
+      "slot": "metal",
+      "when": "!circular && main_bars == 4",
+      "count": "4",
+      "at": [
+        "(i % 2 == 0 ? -1 : 1) * (width / 2 - (cover + tie_dia + main_dia / 2))",
+        "(i < 2 ? -1 : 1) * (depth / 2 - (cover + tie_dia + main_dia / 2))",
+        "0"
+      ],
+      "size": [
+        "main_dia",
+        "(height > 0 ? height : rise)"
+      ]
+    },
+    {
+      "name": "main bar",
+      "shape": "cylinder",
+      "slot": "metal",
+      "when": "!circular && main_bars == 6",
+      "count": "6",
+      "at": [
+        "i < 4 ? (i % 2 == 0 ? -1 : 1) * (width / 2 - (cover + tie_dia + main_dia / 2)) : 0",
+        "i < 4 ? (i < 2 ? -1 : 1) * (depth / 2 - (cover + tie_dia + main_dia / 2)) : (i == 4 ? -1 : 1) * (depth / 2 - (cover + tie_dia + main_dia / 2))",
+        "0"
+      ],
+      "size": [
+        "main_dia",
+        "(height > 0 ? height : rise)"
+      ]
+    },
+    {
+      "name": "main bar",
+      "shape": "cylinder",
+      "slot": "metal",
+      "when": "!circular && main_bars == 8",
+      "count": "8",
+      "at": [
+        "i < 4 ? (i % 2 == 0 ? -1 : 1) * (width / 2 - (cover + tie_dia + main_dia / 2)) : i < 6 ? 0 : (i == 6 ? -1 : 1) * (width / 2 - (cover + tie_dia + main_dia / 2))",
+        "i < 4 ? (i < 2 ? -1 : 1) * (depth / 2 - (cover + tie_dia + main_dia / 2)) : i < 6 ? (i == 4 ? -1 : 1) * (depth / 2 - (cover + tie_dia + main_dia / 2)) : 0",
+        "0"
+      ],
+      "size": [
+        "main_dia",
+        "(height > 0 ? height : rise)"
+      ]
+    },
+    {
+      "name": "main bar",
+      "shape": "cylinder",
+      "slot": "metal",
+      "when": "!circular && main_bars == 12",
+      "count": "12",
+      "at": [
+        "i < 4 ? (i % 2 == 0 ? -1 : 1) * (width / 2 - (cover + tie_dia + main_dia / 2)) : i < 8 ? (i % 2 == 0 ? -1 : 1) * (width / 2 - (cover + tie_dia + main_dia / 2)) / 3 : (i < 10 ? -1 : 1) * (width / 2 - (cover + tie_dia + main_dia / 2))",
+        "i < 4 ? (i < 2 ? -1 : 1) * (depth / 2 - (cover + tie_dia + main_dia / 2)) : i < 8 ? (i < 6 ? -1 : 1) * (depth / 2 - (cover + tie_dia + main_dia / 2)) : (i % 2 == 0 ? -1 : 1) * (depth / 2 - (cover + tie_dia + main_dia / 2)) / 3",
+        "0"
+      ],
+      "size": [
+        "main_dia",
+        "(height > 0 ? height : rise)"
+      ]
+    },
+    {
+      "name": "main bar",
+      "shape": "cylinder",
+      "slot": "metal",
+      "when": "!circular && main_bars != 4 && main_bars != 6 && main_bars != 8 && main_bars != 12",
+      "count": "4",
+      "at": [
+        "(i % 2 == 0 ? -1 : 1) * (width / 2 - (cover + tie_dia + main_dia / 2))",
+        "(i < 2 ? -1 : 1) * (depth / 2 - (cover + tie_dia + main_dia / 2))",
+        "0"
+      ],
+      "size": [
+        "main_dia",
+        "(height > 0 ? height : rise)"
+      ]
+    },
+    {
+      "name": "tie (one shown)",
+      "shape": "bar",
+      "slot": "metal",
+      "when": "!circular",
+      "count": "2",
+      "from": [
+        "-(width / 2 - cover - tie_dia / 2)",
+        "(i == 0 ? -1 : 1) * (depth / 2 - cover - tie_dia / 2)",
+        "(height > 0 ? height : rise) / 2"
+      ],
+      "to": [
+        "(width / 2 - cover - tie_dia / 2)",
+        "(i == 0 ? -1 : 1) * (depth / 2 - cover - tie_dia / 2)",
+        "(height > 0 ? height : rise) / 2"
+      ],
+      "size": [
+        "tie_dia",
+        "tie_dia"
+      ]
+    },
+    {
+      "name": "tie (one shown)",
+      "shape": "bar",
+      "slot": "metal",
+      "when": "!circular",
+      "count": "2",
+      "from": [
+        "(i == 0 ? -1 : 1) * (width / 2 - cover - tie_dia / 2)",
+        "-(depth / 2 - cover - tie_dia / 2)",
+        "(height > 0 ? height : rise) / 2"
+      ],
+      "to": [
+        "(i == 0 ? -1 : 1) * (width / 2 - cover - tie_dia / 2)",
+        "(depth / 2 - cover - tie_dia / 2)",
+        "(height > 0 ? height : rise) / 2"
+      ],
+      "size": [
+        "tie_dia",
+        "tie_dia"
+      ]
+    }
+  ]
+}

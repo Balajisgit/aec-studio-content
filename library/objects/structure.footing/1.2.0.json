@@ -1,0 +1,165 @@
+{
+  "id": "structure.footing@1.2.0",
+  "name": "Isolated footing",
+  "contract": "structure.footing",
+  "kind": "footing",
+  "behaves": [
+    "stands-under"
+  ],
+  "about": "A square or rectangular RCC pad footing under its column (R281): it stands under the column, goes with it and has its top at the column's foot; its own height (z, negative) sets the founding depth. Centred by default; give it an offset where the column is flush with the building line. A PCC bed under it, wider by its projection. Drawn hidden (dashed) on the floor plan, or on the foundation level when it says so. R284: its bottom mesh as settings: bars of bar_dia mm at bar_spacing each way; the Bar schedule lists them. 1.2.0 draws its bottom mesh inside it (R297), cover up from its underside.",
+  "params": {
+    "width": 915,
+    "depth": 915,
+    "thickness": 450,
+    "pcc": 75,
+    "projection": 75,
+    "bar_dia": 12,
+    "bar_spacing": 150,
+    "cover": 50
+  },
+  "limits": {
+    "width": {
+      "min": 600,
+      "max": 6000,
+      "step": 25
+    },
+    "depth": {
+      "min": 600,
+      "max": 6000,
+      "step": 25
+    },
+    "thickness": {
+      "min": 150,
+      "max": 2000,
+      "step": 25
+    },
+    "pcc": {
+      "min": 0,
+      "max": 300,
+      "step": 25
+    },
+    "projection": {
+      "min": 0,
+      "max": 300,
+      "step": 25
+    },
+    "bar_dia": {
+      "min": 6,
+      "max": 32,
+      "step": 1
+    },
+    "bar_spacing": {
+      "min": 75,
+      "max": 300,
+      "step": 25
+    },
+    "cover": {
+      "min": 15,
+      "max": 100,
+      "step": 5
+    }
+  },
+  "symbol2d": [
+    {
+      "name": "footing",
+      "shape": "rect",
+      "at": [
+        "0",
+        "0"
+      ],
+      "size": [
+        "width",
+        "depth"
+      ],
+      "style": "hidden",
+      "slot": "concrete"
+    },
+    {
+      "name": "pcc",
+      "shape": "rect",
+      "when": "pcc > 0",
+      "at": [
+        "0",
+        "0"
+      ],
+      "size": [
+        "width + 2 * projection",
+        "depth + 2 * projection"
+      ],
+      "style": "thin"
+    }
+  ],
+  "primitive3d": [
+    {
+      "name": "footing",
+      "shape": "box",
+      "at": [
+        "0",
+        "0",
+        "0"
+      ],
+      "size": [
+        "width",
+        "depth",
+        "thickness"
+      ],
+      "slot": "concrete"
+    },
+    {
+      "name": "pcc",
+      "shape": "box",
+      "when": "pcc > 0",
+      "at": [
+        "0",
+        "0",
+        "-pcc"
+      ],
+      "size": [
+        "width + 2 * projection",
+        "depth + 2 * projection",
+        "pcc"
+      ],
+      "slot": "pcc"
+    },
+    {
+      "name": "bottom bar, across its width",
+      "shape": "bar",
+      "slot": "metal",
+      "count": "floor((depth - 2 * cover) / bar_spacing) + 1",
+      "from": [
+        "-width / 2 + cover",
+        "-depth / 2 + cover + i * (depth - 2 * cover) / max(floor((depth - 2 * cover) / bar_spacing) + 1 - 1, 1)",
+        "cover + bar_dia / 2"
+      ],
+      "to": [
+        "width / 2 - cover",
+        "-depth / 2 + cover + i * (depth - 2 * cover) / max(floor((depth - 2 * cover) / bar_spacing) + 1 - 1, 1)",
+        "cover + bar_dia / 2"
+      ],
+      "size": [
+        "bar_dia",
+        "bar_dia"
+      ]
+    },
+    {
+      "name": "bottom bar, across its depth",
+      "shape": "bar",
+      "slot": "metal",
+      "count": "floor((width - 2 * cover) / bar_spacing) + 1",
+      "from": [
+        "-width / 2 + cover + i * (width - 2 * cover) / max(floor((width - 2 * cover) / bar_spacing) + 1 - 1, 1)",
+        "-depth / 2 + cover",
+        "cover + bar_dia * 1.5"
+      ],
+      "to": [
+        "-width / 2 + cover + i * (width - 2 * cover) / max(floor((width - 2 * cover) / bar_spacing) + 1 - 1, 1)",
+        "depth / 2 - cover",
+        "cover + bar_dia * 1.5"
+      ],
+      "size": [
+        "bar_dia",
+        "bar_dia"
+      ]
+    }
+  ]
+}
