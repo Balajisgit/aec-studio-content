@@ -123,6 +123,7 @@ _The open requests (requests/ in the content repository)._
 - R281 · Content: isolated footing, pile and pile cap Objects, footing-under-column rules, IS 2911 values in codes
 - R283 · Content: dimension templates (face to face, centre to centre, setbacks, overall) and a Site marking pack (footings, columns, plinth beams)
 - R284 · Content: reinforcement as Object settings, cover and laps in the Standards, a bar schedule script
+- R286 · Content: Vastu as codes (checks and measures), reading direction and zone
 
 **A setting**
 - R8 · Optional: COPY_DIR=D:\aec in .env for the folder copy
