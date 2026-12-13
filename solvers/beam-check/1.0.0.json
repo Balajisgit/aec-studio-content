@@ -1,0 +1,39 @@
+{
+  "id": "beam-check",
+  "name": "Beam check",
+  "about": "Each beam's and ground beam's bars against IS 456:2000 (R295): least and most steel, stirrup spacing, and span over effective depth, from the bar settings its Object carries. A first look for the engineer: it knows no loads. Nothing is changed.",
+  "useWhen": "Beams are placed with their bars (Beam 1.3.0, Ground beam 1.1.0) and the owner wants them checked before the engineer's design.",
+  "gives": "report",
+  "scopes": [
+    "project"
+  ],
+  "reads": [
+    "project"
+  ],
+  "settings": {
+    "fy": {
+      "name": "Steel grade (fy, N/mm²)",
+      "kind": "number",
+      "default": 500,
+      "min": 250,
+      "max": 550
+    },
+    "cover": {
+      "name": "Cover to stirrups",
+      "kind": "mm",
+      "default": 25,
+      "min": 15,
+      "max": 75
+    },
+    "support": {
+      "name": "Beams are",
+      "kind": "choice",
+      "options": [
+        "continuous",
+        "simply supported"
+      ],
+      "default": "continuous"
+    }
+  },
+  "timeoutSeconds": 20
+}

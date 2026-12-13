@@ -1,0 +1,37 @@
+{
+  "id": "foundation-check",
+  "name": "Foundation check",
+  "about": "How far apart a project's piles and footings are (R294): every pile, including each of a pile cap's own piles, measured to every other against IS 2911 Part 3 (2 bulb diameters, never under 1.5), and every footing and pile cap against every other (overlapping, or closer than the gap set). A list with what each pair says. Nothing is changed.",
+  "useWhen": "Footings, piles or pile caps are placed and the owner wants to know none are too close or overlapping.",
+  "gives": "report",
+  "scopes": [
+    "project"
+  ],
+  "reads": [
+    "project"
+  ],
+  "settings": {
+    "usual": {
+      "name": "Piles apart, usual (bulb diameters)",
+      "kind": "number",
+      "default": 2,
+      "min": 1.5,
+      "max": 4
+    },
+    "least": {
+      "name": "Piles apart, at the least (bulb diameters)",
+      "kind": "number",
+      "default": 1.5,
+      "min": 1,
+      "max": 3
+    },
+    "gap": {
+      "name": "Least clear gap between footings",
+      "kind": "mm",
+      "default": 0,
+      "min": 0,
+      "max": 1000
+    }
+  },
+  "timeoutSeconds": 20
+}
