@@ -1,0 +1,18 @@
+{
+  "catalogue": 1,
+  "line": "RCC cap over a pile, under a column",
+  "uses": [],
+  "typology": [
+    "villa",
+    "workplace"
+  ],
+  "ifc": "IfcFooting",
+  "keywords": [
+    "pile cap",
+    "cap",
+    "foundation"
+  ],
+  "labels": [
+    "PC"
+  ]
+}
