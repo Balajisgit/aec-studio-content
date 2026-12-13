@@ -1,0 +1,119 @@
+{
+  "id": "structure.footing@1.1.0",
+  "name": "Isolated footing",
+  "contract": "structure.footing",
+  "kind": "footing",
+  "behaves": [
+    "stands-under"
+  ],
+  "about": "A square or rectangular RCC pad footing under its column (R281): it stands under the column, goes with it and has its top at the column's foot; its own height (z, negative) sets the founding depth. Centred by default; give it an offset where the column is flush with the building line. A PCC bed under it, wider by its projection. Drawn hidden (dashed) on the floor plan, or on the foundation level when it says so. R284: its bottom mesh as settings: bars of bar_dia mm at bar_spacing each way; the Bar schedule lists them.",
+  "params": {
+    "width": 915,
+    "depth": 915,
+    "thickness": 450,
+    "pcc": 75,
+    "projection": 75,
+    "bar_dia": 12,
+    "bar_spacing": 150
+  },
+  "limits": {
+    "width": {
+      "min": 600,
+      "max": 6000,
+      "step": 25
+    },
+    "depth": {
+      "min": 600,
+      "max": 6000,
+      "step": 25
+    },
+    "thickness": {
+      "min": 150,
+      "max": 2000,
+      "step": 25
+    },
+    "pcc": {
+      "min": 0,
+      "max": 300,
+      "step": 25
+    },
+    "projection": {
+      "min": 0,
+      "max": 300,
+      "step": 25
+    },
+    "bar_dia": {
+      "min": 6,
+      "max": 32,
+      "step": 1
+    },
+    "bar_spacing": {
+      "min": 75,
+      "max": 300,
+      "step": 25
+    }
+  },
+  "symbol2d": [
+    {
+      "name": "footing",
+      "shape": "rect",
+      "at": [
+        "0",
+        "0"
+      ],
+      "size": [
+        "width",
+        "depth"
+      ],
+      "style": "hidden",
+      "slot": "concrete"
+    },
+    {
+      "name": "pcc",
+      "shape": "rect",
+      "when": "pcc > 0",
+      "at": [
+        "0",
+        "0"
+      ],
+      "size": [
+        "width + 2 * projection",
+        "depth + 2 * projection"
+      ],
+      "style": "thin"
+    }
+  ],
+  "primitive3d": [
+    {
+      "name": "footing",
+      "shape": "box",
+      "at": [
+        "0",
+        "0",
+        "0"
+      ],
+      "size": [
+        "width",
+        "depth",
+        "thickness"
+      ],
+      "slot": "concrete"
+    },
+    {
+      "name": "pcc",
+      "shape": "box",
+      "when": "pcc > 0",
+      "at": [
+        "0",
+        "0",
+        "-pcc"
+      ],
+      "size": [
+        "width + 2 * projection",
+        "depth + 2 * projection",
+        "pcc"
+      ],
+      "slot": "pcc"
+    }
+  ]
+}

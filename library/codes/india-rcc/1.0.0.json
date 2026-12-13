@@ -1,0 +1,23 @@
+{
+  "id": "india-rcc@1.0.0",
+  "name": "Indian RCC code",
+  "about": "What IS 456:2000 asks of a column's bars (R284), as notes on a design: at least 4 bars, each at least 12 mm, and between 0.8 and 4 percent of its section (26.5.3.1). Beams' bars are the engineer's to check: the Studio does not read a line's members in its checks yet.",
+  "checks": [
+    {
+      "id": "IS456-column-bars",
+      "code": "IS 456",
+      "of": "thing",
+      "when": "thing_kind == 'column' && param_main_bars > 0 && (param_main_bars < 4 || param_main_dia < 12)",
+      "say": "{thing}: {param_main_bars} bars of {param_main_dia} mm; IS 456 asks at least 4 bars of 12 mm in a column.",
+      "about": "At least 4 bars of 12 mm in a column (IS 456, 26.5.3.1)."
+    },
+    {
+      "id": "IS456-column-steel",
+      "code": "IS 456",
+      "of": "thing",
+      "when": "thing_kind == 'column' && param_main_bars > 0 && param_width > 0 && (param_main_bars * 0.7854 * param_main_dia * param_main_dia < 0.008 * param_width * param_depth || param_main_bars * 0.7854 * param_main_dia * param_main_dia > 0.04 * param_width * param_depth)",
+      "say": "{thing}: its bars are outside 0.8 to 4 percent of its {param_width} × {param_depth} mm section, as IS 456 asks.",
+      "about": "Between 0.8 and 4 percent steel in a column (IS 456, 26.5.3.1)."
+    }
+  ]
+}
