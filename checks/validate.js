@@ -92,6 +92,7 @@ function completeProblems(rules, at) {
 function looksProblems(d, at) {
   if (!d || typeof d !== "object" || Array.isArray(d)) return [`${at} is {scale?, text?, looks?, scales?}`];
   const out = [], text = (t, a) => { if (t != null && !(typeof t === "number" && t >= 1 && t <= 10)) out.push(`${a} is a label's height on paper, from 1 to 10 mm (R203)`); };
+  const pats = Array.isArray(d.patterns) ? d.patterns.filter((p) => p && /^[a-z][a-z0-9-]*$/.test(String(p.id || ""))).map((p) => p.id) : []; // R303
   const list = (L, a) => { if (L == null) return; if (!Array.isArray(L)) { out.push(`${a} is a list of looks (R203)`); return; } const seen = new Set();
     L.forEach((l, i) => { const x = `${a}[${i}]`; if (!l || !/^[a-z][a-z0-9-]*$/.test(String(l.of || ""))) { out.push(`${x}: of says what it is the look of (a kind of Object, or room, item, line, open-edge, cut, beyond, ground)`); return; }
       if (seen.has(l.of)) out.push(`${x}: ${l.of} has a look already in this list`); seen.add(l.of);
@@ -100,13 +101,18 @@ function looksProblems(d, at) {
       if (l.weight != null && !(typeof l.weight === "number" && l.weight >= 0.05 && l.weight <= 2)) out.push(`${x} (${l.of}): weight is the line's width on paper, from 0.05 to 2 mm`);
       if (l.colour != null && !/^#[0-9a-fA-F]{6}$/.test(String(l.colour))) out.push(`${x} (${l.of}): colour is #rrggbb`);
       if (l.fill != null && l.fill !== "none" && !/^#[0-9a-fA-F]{6}$/.test(String(l.fill))) out.push(`${x} (${l.of}): fill is #rrggbb or none`);
-      if (l.hatch != null && !["diagonal", "cross", "none"].includes(l.hatch)) out.push(`${x} (${l.of}): hatch is diagonal, cross or none`);
+      if (l.hatch != null && !["diagonal", "cross", "none", ...pats].includes(l.hatch)) out.push(`${x} (${l.of}): hatch is diagonal, cross, none or a pattern the drawing names (R303)`);
       if (l.dash != null && !(Array.isArray(l.dash) && l.dash.length >= 2 && l.dash.length <= 6 && l.dash.every((n) => typeof n === "number" && n > 0 && n <= 20))) out.push(`${x} (${l.of}): dash is [mm on, mm off, …] on paper`); }); };
   if (d.scale != null && !(Number.isInteger(d.scale) && d.scale >= 1 && d.scale <= 5000)) out.push(`${at}.scale is a whole number from 1 to 5000`);
   text(d.text, `${at}.text`); list(d.looks, `${at}.looks`);
   if (d.scales != null && !Array.isArray(d.scales)) out.push(`${at}.scales is a list of {from, text?, looks?} (R203)`);
   (Array.isArray(d.scales) ? d.scales : []).forEach((b, i) => { const a = `${at}.scales[${i}]`; if (!b || !(Number.isInteger(b.from) && b.from >= 1 && b.from <= 5000)) { out.push(`${a}: from is the scale it starts at, a whole number`); return; } text(b.text, `${a}.text`); list(b.looks, `${a}.looks`); });
-  for (const k of Object.keys(d)) if (!["scale", "text", "looks", "scales", "about"].includes(k)) out.push(`${at}: ${k} is not something a drawing has`);
+  if (d.patterns != null && !Array.isArray(d.patterns)) out.push(`${at}.patterns is a list of {id, lines} (R303)`);
+  (Array.isArray(d.patterns) ? d.patterns : []).forEach((p, i) => { const a = `${at}.patterns[${i}]`; if (!p || !/^[a-z][a-z0-9-]*$/.test(String(p.id || "")) || ["diagonal", "cross", "none"].includes(p.id)) { out.push(`${a}: id names it in small letters (not diagonal, cross or none)`); return; }
+    if (!Array.isArray(p.lines) || !p.lines.length || p.lines.length > 6) { out.push(`${a} (${p.id}): lines is a list of 1 to 6 families`); return; }
+    p.lines.forEach((f, j) => { const b = `${a}.lines[${j}]`; if (!f || !(typeof f.spacing === "number" && f.spacing >= 5 && f.spacing <= 5000)) out.push(`${b}: spacing is mm apart in the building, 5 to 5000`);
+      for (const k of Object.keys(f || {})) if (!["angle", "spacing", "dash", "stagger", "weight", "colour"].includes(k)) out.push(`${b}: ${k} is not something a family of lines has`); }); });
+  for (const k of Object.keys(d)) if (!["scale", "text", "looks", "scales", "patterns", "about"].includes(k)) out.push(`${at}: ${k} is not something a drawing has`);
   return out;
 }
 const PARTS = { typology: ["typologies", ["spaces", "measures", "facts", "checks", "module", "extends"]], construction: ["constructions", ["presets", "rules", "openings", "levels", "relationships", "checks"]], standards: ["standards", ["naming", "module", "sizes", "codes", "units", "drawing", "setOut", "sheets", "areas", "dimensions"]], codes: ["codes", ["checks", "ratios", "values"]] };
