@@ -119,6 +119,7 @@ _The open requests (requests/ in the content repository)._
 - R300 · Drawing looks for elevations: glass tint, tile roof, columns, lighter beyond, heavy ground · from project OM city Sales office
 - R302 · Elevation symbols on the door and window Objects · from project OM city Sales office
 - R304 · Tile, stone and brick patterns in the Standards' looks · from project OM city Sales office
+- R306 · Keynote text on materials and Objects; sheets show keynotes · from project OM city Sales office
 
 **A setting**
 - R8 · Optional: COPY_DIR=D:\aec in .env for the folder copy
