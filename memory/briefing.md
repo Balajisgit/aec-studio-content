@@ -107,6 +107,7 @@ _The open requests (requests/ in the content repository)._
 - R303 · Patterns as line families in the looks (tile courses, stone courses, brick) · from project OM city Sales office
 - R305 · Keynotes: numbered markers on views and a keynote list view · from project OM city Sales office
 - R307 · Level marks on roof parts: eave, top of wall, lantern, top of cap · from project OM city Sales office
+- R308 · A light shade under roof overhangs in elevations · from project OM city Sales office
 
 **A pipeline**
 - R4 · Try Brief to Library on a real deck (planned)
