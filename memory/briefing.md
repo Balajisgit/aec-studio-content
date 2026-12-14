@@ -105,6 +105,7 @@ _The open requests (requests/ in the content repository)._
 - R275 · R275: app blocks that read forms (layout, list); Plot sales rebuilt as content (in aec-studio#258) · from project Two-storey commercial shop
 - R310 · A sheet says how much room each view takes (not equal cells) · from project OM city Sales office
 - R311 · Sheet settings in the canvas: paper, scales, views on each sheet · from project OM city Sales office
+- R312 · Project page Sheets tab only shows the sheets; no making there · from project OM city Sales office
 
 **A pipeline**
 - R4 · Try Brief to Library on a real deck (planned)
