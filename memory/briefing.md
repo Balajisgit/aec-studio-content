@@ -115,7 +115,6 @@ _The open requests (requests/ in the content repository)._
 **The Library**
 - R1 · Propose test1's WC and basin to the Library when wanted · from project test1
 - R263 · Plotted development typology: plots, roads, parks, other land, with plot facing, corner and park side worked out from the model · from project OM City
-- R304 · Tile, stone and brick patterns in the Standards' looks · from project OM city Sales office
 - R306 · Keynote text on materials and Objects; sheets show keynotes · from project OM city Sales office
 
 **A setting**
