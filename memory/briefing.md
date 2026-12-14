@@ -104,7 +104,7 @@ _The open requests (requests/ in the content repository)._
 - R274 · R274: sharing = a role type given to a person or a link (consultants on design options; an app's public page) (in aec-studio#258) · from project Two-storey commercial shop
 - R275 · R275: app blocks that read forms (layout, list); Plot sales rebuilt as content (in aec-studio#258) · from project Two-storey commercial shop
 - R321 · Freestyle holds a concept model: the canvas shows it, drawings optional (in aec-studio#294)
-- R322 · Build a freestyle concept model from one file in one step
+- R322 · Build a freestyle concept model from one file in one step (in aec-studio#294)
 - R324 · Concept sheets from a freestyle option's model
 
 **A pipeline**
