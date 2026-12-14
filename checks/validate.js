@@ -88,14 +88,15 @@ function completeProblems(rules, at) {
     if (typeof r.say !== "string" || !r.say.trim()) out.push(`${a} (${r.id}): say is the finding, in words`); });
   return out;
 }
-/** R203: the looks of a Standards' drawing: {scale?, text?, looks?: [{of, weight?, colour?, fill?, hatch?, dash?}], scales?: [{from, text?, looks?}]}. @param {any} d @param {string} at */
+/** R203: the looks of a Standards' drawing: {scale?, text?, looks?: [{of, weight?, colour?, fill?, hatch?, dash?, seen? (R300)}], scales?: [{from, text?, looks?}]}. @param {any} d @param {string} at */
 function looksProblems(d, at) {
   if (!d || typeof d !== "object" || Array.isArray(d)) return [`${at} is {scale?, text?, looks?, scales?}`];
   const out = [], text = (t, a) => { if (t != null && !(typeof t === "number" && t >= 1 && t <= 10)) out.push(`${a} is a label's height on paper, from 1 to 10 mm (R203)`); };
   const list = (L, a) => { if (L == null) return; if (!Array.isArray(L)) { out.push(`${a} is a list of looks (R203)`); return; } const seen = new Set();
     L.forEach((l, i) => { const x = `${a}[${i}]`; if (!l || !/^[a-z][a-z0-9-]*$/.test(String(l.of || ""))) { out.push(`${x}: of says what it is the look of (a kind of Object, or room, item, line, open-edge, cut, beyond, ground)`); return; }
       if (seen.has(l.of)) out.push(`${x}: ${l.of} has a look already in this list`); seen.add(l.of);
-      for (const k of Object.keys(l)) if (!["of", "weight", "colour", "fill", "hatch", "dash", "about"].includes(k)) out.push(`${x} (${l.of}): ${k} is not something a look has`);
+      for (const k of Object.keys(l)) if (!["of", "weight", "colour", "fill", "hatch", "dash", "seen", "about"].includes(k)) out.push(`${x} (${l.of}): ${k} is not something a look has`);
+      if (l.seen != null) { if (typeof l.seen !== "object" || Array.isArray(l.seen) || ["room", "item", "line", "open-edge", "cut", "beyond", "ground"].includes(l.of)) out.push(`${x} (${l.of}): seen is how a kind of Object looks in an elevation, {weight, colour, fill, hatch, dash} (R300)`); else list([{ ...l.seen, of: l.of }], `${x}.seen`); }
       if (l.weight != null && !(typeof l.weight === "number" && l.weight >= 0.05 && l.weight <= 2)) out.push(`${x} (${l.of}): weight is the line's width on paper, from 0.05 to 2 mm`);
       if (l.colour != null && !/^#[0-9a-fA-F]{6}$/.test(String(l.colour))) out.push(`${x} (${l.of}): colour is #rrggbb`);
       if (l.fill != null && l.fill !== "none" && !/^#[0-9a-fA-F]{6}$/.test(String(l.fill))) out.push(`${x} (${l.of}): fill is #rrggbb or none`);
