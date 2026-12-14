@@ -1,0 +1,1105 @@
+{
+ "id": "builderpluss@1.18.0",
+ "name": "BuilderPluss standards",
+ "about": "How BuilderPluss names levels and numbers rooms, and its standard sizes, mm: what a Construction's rules and the relationships read by name ($column_width and so on). The codes it works to: India, NBC 2016 and labour law. A firm's own standards replace these in its work. 1.2.0 (R288): a Leader sheet set: a few plain sheets for a non-technical leader (the site, what is inside, how it looks, the main elevations, the areas), and the drawing looks and area rules it needs; nothing else changed. 1.3.0 adds dimension templates (R283): face-to-face, centre-to-centre, footing edges, setbacks and overall, and the Site marking sheet set that uses them. 1.4.0 follows Vastu beside the NBC (R286). 1.5.0 follows the Indian foundation codes too (R281). 1.6.0 follows the Indian roofing code too (R290). 1.7.0: the cover to bars by member (IS 456 nominal cover: 50 footings and piles, 40 columns, 25 beams, 20 slabs), laps of 50 bar diameters, bars in 12 m stock, and the RCC code (R284). 1.8.0: pile and pile cap checks (R292, R293). 1.9.0: the Structural details sheet set (R297). 1.10.0: the Drawing set (R299): plan with its door and window schedule, column layout, and the four elevations named by the compass, the roof framing and footings left out where they would hide what a sheet is for. 1.11.0: elevation looks: glass, tile roof, columns, walls seen (R300). 1.12.0: tile, stone and brick patterns: the roof in tile courses, the plinth in stone (R304). 1.13.0: keynotes by kind; the elevations of the Drawing set show them, with the keynotes list (R306). 1.14.0: level marks at the eave, the top of the wall and the top of the roof (R307); shade under the eaves (R308). 1.15.0: the Drawing set on A2: plans and elevations at 1:100, the column layout on a sheet of its own and its schedule and section on the next. 1.16.0: the Drawing set laid out (R310): plans at 1:75; the column schedule and a column cut across beside the column layout; the door and window schedule, keynotes and notes in a strip down the right; the two elevations stacked at 1:75. 1.17.0: parts seen as their material: glass, timber, steel frames; lintels as the wall (R313). 1.18.0: a window's stone sill seen as stone (R314).",
+ "naming": {
+  "levels": {
+   "names": [
+    "Ground floor",
+    "First floor",
+    "Second floor",
+    "Third floor",
+    "Fourth floor",
+    "Fifth floor"
+   ],
+   "then": "Floor {n}",
+   "below": "Basement {b}",
+   "codes": [
+    "G",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+   ],
+   "codesThen": "{n}",
+   "codesBelow": "B{b}"
+  },
+  "rooms": {
+   "pattern": "{code}.{seq:02}"
+  }
+ },
+ "sizes": {
+  "column_width": 230,
+  "column_depth": 300,
+  "beam_width": 230,
+  "beam_depth": 450,
+  "lintel": 150,
+  "parapet": 1000,
+  "cover_footing": 50,
+  "cover_pile": 50,
+  "cover_column": 40,
+  "cover_beam": 25,
+  "cover_slab": 20,
+  "lap_bars": 50,
+  "bar_stock": 12000
+ },
+ "codes": [
+  "india-nbc-2016@1.0.0",
+  "vastu@1.0.0",
+  "india-foundations@1.2.0",
+  "india-roofing@1.0.0",
+  "india-rcc@1.0.0"
+ ],
+ "drawing": {
+  "about": "How a view looks on a sheet. A weight is the line's width on paper in mm; a colour is #rrggbb; at 1:200 and smaller the lines are lighter. Change these to the firm's own; a kind with no look here is drawn the Studio's usual way. A kind's seen look (R300) is how it looks in an elevation or a section: glass tinted, a free column grey, the tile roof terracotta, the walls white with a firm line; what is beyond is lighter. Patterns (R303) are drawn true to the building: the tile roof in its courses, the plinth's edge in stone courses; brick is there for an exposed brick wall. Elevations mark the eave, the top of the wall and the top of the roof (R307), and shade under the eaves with the sun at 45 degrees (R308). Parts look as their material (R313): glass tinted, timber brown, the steel of doors and windows dark; a door's or window's concrete is its lintel, plastered as the wall.",
+  "text": 2.5,
+  "looks": [
+   {
+    "of": "wall",
+    "weight": 0.35,
+    "colour": "#24272c",
+    "fill": "#34383e",
+    "seen": {
+     "fill": "#ffffff",
+     "colour": "#1a1a1a",
+     "weight": 0.35
+    }
+   },
+   {
+    "of": "door",
+    "weight": 0.25,
+    "colour": "#24272c",
+    "seen": {
+     "fill": "#e9dcc6",
+     "colour": "#1a1a1a",
+     "weight": 0.25
+    }
+   },
+   {
+    "of": "window",
+    "weight": 0.25,
+    "colour": "#5f86ad",
+    "seen": {
+     "fill": "#d6e8f4",
+     "colour": "#1a1a1a",
+     "weight": 0.25
+    }
+   },
+   {
+    "of": "item",
+    "weight": 0.18,
+    "colour": "#4d5560"
+   },
+   {
+    "of": "open-edge",
+    "weight": 0.18,
+    "colour": "#8f8f8f",
+    "dash": [
+     2,
+     1.5
+    ]
+   },
+   {
+    "of": "cut",
+    "weight": 0.4,
+    "colour": "#111111",
+    "fill": "#2b2f35"
+   },
+   {
+    "of": "beyond",
+    "weight": 0.2,
+    "colour": "#2a2f36"
+   },
+   {
+    "of": "ground",
+    "weight": 0.7,
+    "colour": "#111111"
+   },
+   {
+    "of": "column",
+    "seen": {
+     "fill": "#d9d6d0",
+     "colour": "#1a1a1a",
+     "weight": 0.35
+    }
+   },
+   {
+    "of": "roof",
+    "seen": {
+     "fill": "#e7c4ae",
+     "colour": "#1a1a1a",
+     "weight": 0.35,
+     "hatch": "mangalore-tile"
+    }
+   },
+   {
+    "of": "beam",
+    "seen": {
+     "fill": "#f3f1ec",
+     "colour": "#1a1a1a",
+     "weight": 0.25
+    }
+   },
+   {
+    "of": "floor",
+    "seen": {
+     "fill": "#ece8e0",
+     "colour": "#1a1a1a",
+     "weight": 0.25
+    }
+   },
+   {
+    "of": "slab",
+    "seen": {
+     "fill": "#ece8e0",
+     "colour": "#1a1a1a",
+     "weight": 0.25,
+     "hatch": "stone-courses"
+    }
+   },
+   {
+    "of": "gate",
+    "seen": {
+     "fill": "#e9dcc6",
+     "colour": "#1a1a1a",
+     "weight": 0.25
+    }
+   }
+  ],
+  "scales": [
+   {
+    "from": 200,
+    "looks": [
+     {
+      "of": "wall",
+      "weight": 0.25
+     },
+     {
+      "of": "door",
+      "weight": 0.18
+     },
+     {
+      "of": "window",
+      "weight": 0.18
+     },
+     {
+      "of": "item",
+      "weight": 0.13
+     }
+    ]
+   }
+  ],
+  "patterns": [
+   {
+    "id": "mangalore-tile",
+    "about": "Mangalore clay tiles seen on a slope: courses 110 apart, joints staggered every 260.",
+    "lines": [
+     {
+      "spacing": 110,
+      "weight": 0.13,
+      "colour": "#a5583a"
+     },
+     {
+      "angle": 90,
+      "spacing": 130,
+      "dash": [
+       110,
+       110
+      ],
+      "stagger": true,
+      "weight": 0.09,
+      "colour": "#a5583a"
+     }
+    ]
+   },
+   {
+    "id": "stone-courses",
+    "about": "Stone cladding in courses 150 high, joints staggered every 600 (a plinth).",
+    "lines": [
+     {
+      "spacing": 150,
+      "weight": 0.1,
+      "colour": "#8c867b"
+     },
+     {
+      "angle": 90,
+      "spacing": 300,
+      "dash": [
+       150,
+       150
+      ],
+      "stagger": true,
+      "weight": 0.08,
+      "colour": "#8c867b"
+     }
+    ]
+   },
+   {
+    "id": "brick",
+    "about": "Exposed brick, 75 courses, stretcher bond (joints every 230, staggered).",
+    "lines": [
+     {
+      "spacing": 75,
+      "weight": 0.08,
+      "colour": "#9a5a40"
+     },
+     {
+      "angle": 90,
+      "spacing": 115,
+      "dash": [
+       75,
+       75
+      ],
+      "stagger": true,
+      "weight": 0.07,
+      "colour": "#9a5a40"
+     }
+    ]
+   }
+  ],
+  "keynotes": [
+   {
+    "of": "roof",
+    "text": "Mangalore clay tile roof, hipped at 30 degrees (IS 2858), on steel rafters and reepers; glazed lantern over the court"
+   },
+   {
+    "of": "column",
+    "text": "RCC column, plastered and painted"
+   },
+   {
+    "of": "wall",
+    "text": "Brick wall, plastered and painted"
+   },
+   {
+    "of": "window",
+    "text": "Windows in steel frames, clear glass, with a stone sill"
+   },
+   {
+    "of": "door",
+    "text": "Doors as the door and window schedule: flush timber, or glass in steel frames"
+   },
+   {
+    "of": "slab",
+    "text": "Plinth edge clad in stone"
+   },
+   {
+    "of": "beam",
+    "text": "RCC beam, plastered and painted"
+   },
+   {
+    "of": "parapet",
+    "text": "Brick parapet, plastered, with a coping"
+   },
+   {
+    "of": "railing",
+    "text": "Steel railing, painted"
+   }
+  ],
+  "levelMarks": [
+   {
+    "of": "roof",
+    "at": "bottom",
+    "name": "Eave"
+   },
+   {
+    "of": "wall",
+    "at": "top",
+    "name": "Top of wall"
+   },
+   {
+    "of": "roof",
+    "at": "top",
+    "name": "Top of roof"
+   }
+  ],
+  "shade": {
+   "of": [
+    "roof"
+   ],
+   "sun": 45,
+   "opacity": 0.12
+  },
+  "slots": [
+   {
+    "of": "glass",
+    "seen": {
+     "fill": "#d6e8f4",
+     "colour": "#1a1a1a",
+     "weight": 0.25
+    }
+   },
+   {
+    "of": "wood",
+    "seen": {
+     "fill": "#c49a6c",
+     "colour": "#1a1a1a",
+     "weight": 0.25
+    }
+   },
+   {
+    "of": "metal",
+    "kinds": [
+     "door",
+     "window",
+     "gate",
+     "railing"
+    ],
+    "seen": {
+     "fill": "#4a4f55",
+     "colour": "#1a1a1a",
+     "weight": 0.18
+    }
+   },
+   {
+    "of": "concrete",
+    "kinds": [
+     "door",
+     "window"
+    ],
+    "seen": {
+     "fill": "#ffffff",
+     "colour": "#1a1a1a",
+     "weight": 0.25
+    }
+   },
+   {
+    "of": "stone",
+    "seen": {
+     "fill": "#d8d2c4",
+     "colour": "#1a1a1a",
+     "weight": 0.25
+    }
+   }
+  ]
+ },
+ "areas": {
+  "about": "How much each kind of space counts towards carpet area, built-up area (and so the ground coverage) and FAR, as a share from 0 to 1. A space no rule names counts fully. Change these to the authority's byelaws for a project.",
+  "rules": [
+   {
+    "open": "semi",
+    "carpet": 0,
+    "builtUp": 0,
+    "far": 0,
+    "note": "semi-open: not counted"
+   },
+   {
+    "open": "open",
+    "carpet": 0,
+    "builtUp": 0,
+    "far": 0,
+    "note": "open: not counted"
+   }
+  ]
+ },
+ "sheets": {
+  "titleBlock": [
+   "firm",
+   "project",
+   "client",
+   "sheet",
+   "drawing",
+   "stage",
+   "date",
+   "revision"
+  ],
+  "numbering": "{stage}-{seq:02}",
+  "complete": [
+   {
+    "id": "levels",
+    "of": "pack",
+    "about": "The project has no level yet.",
+    "when": "levels == 0",
+    "say": "The project has no level yet: nothing to make sheets of."
+   },
+   {
+    "id": "not-drawable",
+    "of": "view",
+    "about": "A sheet asks for a view the Studio cannot draw.",
+    "when": "!drawable",
+    "say": "{sheet} {name}: {label}: {why}."
+   },
+   {
+    "id": "note",
+    "of": "view",
+    "about": "A view is made, but something it needs is not set (the plot for the area statement, the general notes).",
+    "when": "drawable && note != ''",
+    "say": "{sheet} {name}: {note}."
+   },
+   {
+    "id": "missing",
+    "of": "view",
+    "about": "A view needs something the model lacks (a section line, the terrace level, a room to enlarge).",
+    "when": "missing",
+    "say": "{sheet} {name}: {why}."
+   },
+   {
+    "id": "empty",
+    "of": "view",
+    "about": "A view has nothing to show yet.",
+    "when": "empty && note == ''",
+    "say": "{sheet} {name}: {why}."
+   },
+   {
+    "id": "fits",
+    "of": "view",
+    "about": "A view is larger than its place on the paper at its scale.",
+    "when": "made && !fits",
+    "say": "{sheet} {name}: {label} at 1:{scale} is {width} by {height} mm, larger than its place on {paper}."
+   }
+  ],
+  "leader": {
+   "name": "Leader pack",
+   "code": "L",
+   "paper": "A3",
+   "about": "For a leader who does not read drawings: one idea per sheet, room names and no dimensions or construction notes. The visitor journey and Vastu at a glance are added by hand until the Studio can draw them from the model (R285, R286).",
+   "sheets": [
+    {
+     "name": "The site",
+     "views": [
+      {
+       "of": "site",
+       "scale": 200,
+       "shows": [
+        "plot",
+        "spaces",
+        "wall",
+        "gate",
+        "fence",
+        "north"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "What is inside",
+     "each": "level",
+     "views": [
+      {
+       "of": "plan",
+       "scale": 100,
+       "shows": [
+        "spaces",
+        "wall",
+        "door",
+        "window",
+        "furniture",
+        "sanitary",
+        "tags:room",
+        "north"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "How it looks",
+     "views": [
+      {
+       "of": "3d",
+       "note": "the building from the approach"
+      }
+     ]
+    },
+    {
+     "name": "The main sides",
+     "views": [
+      {
+       "of": "elevation",
+       "scale": 100,
+       "side": "front"
+      },
+      {
+       "of": "elevation",
+       "scale": 100,
+       "side": "right"
+      }
+     ]
+    },
+    {
+     "name": "Areas",
+     "views": [
+      {
+       "of": "statement",
+       "script": "area-statement"
+      }
+     ]
+    }
+   ]
+  },
+  "marking": {
+   "name": "Site marking",
+   "code": "M",
+   "paper": "A3",
+   "about": "For the site team that marks the ground (R283): each sheet carries one thing to mark, measured face to face from the building's outer corner and tied to the plot by its setbacks, with a schedule to read the figures from. Columns and footings are on separate sheets so they are never confused.",
+   "sheets": [
+    {
+     "name": "Building on the plot",
+     "views": [
+      {
+       "of": "site",
+       "scale": 200,
+       "shows": [
+        "plot",
+        "structure",
+        "north",
+        "dims:setbacks"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Column marking, face to face",
+     "views": [
+      {
+       "of": "plan",
+       "scale": 100,
+       "shows": [
+        "structure",
+        "grid",
+        "north",
+        "dims:column-faces"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Column schedule",
+     "views": [
+      {
+       "of": "positions",
+       "kinds": [
+        "column"
+       ],
+       "measure": "faces",
+       "name": "Column faces from the outer corner"
+      }
+     ]
+    },
+    {
+     "name": "Column centres",
+     "views": [
+      {
+       "of": "plan",
+       "scale": 100,
+       "shows": [
+        "structure",
+        "grid",
+        "north",
+        "dims:column-centres"
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Footing marking",
+     "views": [
+      {
+       "of": "plan",
+       "scale": 100,
+       "shows": [
+        "structure",
+        "grid",
+        "north",
+        "dims:footing-edges"
+       ]
+      },
+      {
+       "of": "positions",
+       "kinds": [
+        "footing"
+       ],
+       "measure": "faces",
+       "name": "Footing edges from the outer corner"
+      }
+     ]
+    }
+   ]
+  },
+  "details": {
+   "name": "Structural details",
+   "code": "S",
+   "paper": "A3",
+   "about": "Each kind of concrete member cut through at a large scale (R297): its concrete and the bars it carries, with its sizes. The bars are what each member's Object draws from its bar settings; the Bar schedule gives their numbers and lengths.",
+   "sheets": [
+    {
+     "name": "Column and beam sections",
+     "views": [
+      {
+       "of": "detail",
+       "kind": "column",
+       "cut": "level",
+       "scale": 10,
+       "name": "Column, cut across"
+      },
+      {
+       "of": "detail",
+       "kind": "beam",
+       "cut": "across",
+       "scale": 10,
+       "name": "Beam, cut across"
+      },
+      {
+       "of": "detail",
+       "kind": "ground-beam",
+       "cut": "across",
+       "scale": 10,
+       "name": "Plinth beam, cut across"
+      }
+     ]
+    },
+    {
+     "name": "Footing and pile sections",
+     "views": [
+      {
+       "of": "detail",
+       "kind": "footing",
+       "cut": "along",
+       "scale": 20,
+       "name": "Footing, cut through"
+      },
+      {
+       "of": "detail",
+       "kind": "pile-cap",
+       "cut": "along",
+       "scale": 50,
+       "name": "Pile cap and its piles, cut through"
+      },
+      {
+       "of": "detail",
+       "kind": "pile",
+       "cut": "level",
+       "scale": 10,
+       "name": "Pile, cut across"
+      }
+     ]
+    }
+   ]
+  },
+  "drawings": {
+   "name": "Drawing set",
+   "code": "A",
+   "paper": "A2",
+   "about": "The drawings for a small building on its own plot (R299): the ground floor plan with its door and window schedule, the column layout with its footings, schedule and a column cut across, and the four elevations, each named by the compass from the project's north. The roof framing under the tiles and the footings under the ground are left out of the plans and elevations (shows: -rafter, -footing); the column layout shows the footings. Each sheet carries what is needed to read it beside the drawing: the schedule, the notes.",
+   "notes": [
+    "Dimensions are in feet and inches unless said; do not scale, work to figured dimensions.",
+    "Doors and windows are as the door and window schedule; their sizes are of the openings.",
+    "Columns, footings and plinth beams are as the structural engineer's design; the bars shown are a guide."
+   ],
+   "sheets": [
+    {
+     "name": "Ground floor plan",
+     "views": [
+      {
+       "of": "plan",
+       "scale": 75,
+       "shows": [
+        "spaces",
+        "wall",
+        "door",
+        "window",
+        "structure",
+        "grid",
+        "dims:grid",
+        "dims:overall",
+        "tags:room",
+        "tags:door",
+        "tags:window",
+        "north",
+        "notes",
+        "-rafter",
+        "-reeper",
+        "-hip",
+        "-purlin",
+        "-truss",
+        "-lantern-ring",
+        "-footing",
+        "-pile",
+        "-pile-cap",
+        "-ground-beam",
+        "-roof"
+       ]
+      },
+      {
+       "of": "schedule",
+       "script": "door-window-schedule",
+       "strip": true
+      }
+     ],
+     "strip": 150
+    },
+    {
+     "name": "Column layout",
+     "views": [
+      {
+       "of": "plan",
+       "scale": 75,
+       "shows": [
+        "structure",
+        "grid",
+        "north",
+        "dims:column-faces",
+        "dims:column-centres",
+        "-rafter",
+        "-reeper",
+        "-hip",
+        "-purlin",
+        "-truss",
+        "-lantern-ring",
+        "-roof",
+        "-wall",
+        "-door",
+        "-window"
+       ]
+      },
+      {
+       "of": "positions",
+       "kinds": [
+        "column"
+       ],
+       "measure": "faces",
+       "name": "Column faces from the outer corner",
+       "strip": true,
+       "rows": 2
+      },
+      {
+       "of": "detail",
+       "kind": "column",
+       "cut": "level",
+       "scale": 10,
+       "name": "Column, cut across",
+       "strip": true
+      }
+     ],
+     "strip": 150
+    },
+    {
+     "name": "North and south elevations",
+     "views": [
+      {
+       "of": "elevation",
+       "scale": 75,
+       "side": "north",
+       "shows": [
+        "-rafter",
+        "-reeper",
+        "-hip",
+        "-purlin",
+        "-truss",
+        "-lantern-ring",
+        "-footing",
+        "-pile",
+        "-pile-cap",
+        "-ground-beam",
+        "keynotes"
+       ]
+      },
+      {
+       "of": "elevation",
+       "scale": 75,
+       "side": "south",
+       "shows": [
+        "-rafter",
+        "-reeper",
+        "-hip",
+        "-purlin",
+        "-truss",
+        "-lantern-ring",
+        "-footing",
+        "-pile",
+        "-pile-cap",
+        "-ground-beam",
+        "keynotes"
+       ]
+      },
+      {
+       "of": "keynotes",
+       "strip": true,
+       "rows": 2
+      },
+      {
+       "of": "notes",
+       "strip": true
+      }
+     ],
+     "rows": [
+      1,
+      1
+     ],
+     "strip": 140
+    },
+    {
+     "name": "East and west elevations",
+     "views": [
+      {
+       "of": "elevation",
+       "scale": 75,
+       "side": "east",
+       "shows": [
+        "-rafter",
+        "-reeper",
+        "-hip",
+        "-purlin",
+        "-truss",
+        "-lantern-ring",
+        "-footing",
+        "-pile",
+        "-pile-cap",
+        "-ground-beam",
+        "keynotes"
+       ]
+      },
+      {
+       "of": "elevation",
+       "scale": 75,
+       "side": "west",
+       "shows": [
+        "-rafter",
+        "-reeper",
+        "-hip",
+        "-purlin",
+        "-truss",
+        "-lantern-ring",
+        "-footing",
+        "-pile",
+        "-pile-cap",
+        "-ground-beam",
+        "keynotes"
+       ]
+      },
+      {
+       "of": "keynotes",
+       "strip": true,
+       "rows": 2
+      },
+      {
+       "of": "notes",
+       "strip": true
+      }
+     ],
+     "rows": [
+      1,
+      1
+     ],
+     "strip": 140
+    }
+   ]
+  }
+ },
+ "dimensions": [
+  {
+   "id": "column-faces",
+   "name": "Column face to face",
+   "about": "For the marking team: the clear gap between columns and each column's own size, from the building's outer face; then the setbacks; then the plot overall. Columns are measured on their faces, never their centres.",
+   "strings": [
+    {
+     "side": "south",
+     "tier": 1,
+     "points": [
+      "faces:column",
+      "outline"
+     ]
+    },
+    {
+     "side": "south",
+     "tier": 2,
+     "points": [
+      "plot",
+      "outline"
+     ]
+    },
+    {
+     "side": "south",
+     "tier": 3,
+     "points": [
+      "plot"
+     ]
+    },
+    {
+     "side": "west",
+     "tier": 1,
+     "points": [
+      "faces:column",
+      "outline"
+     ]
+    },
+    {
+     "side": "west",
+     "tier": 2,
+     "points": [
+      "plot",
+      "outline"
+     ]
+    },
+    {
+     "side": "west",
+     "tier": 3,
+     "points": [
+      "plot"
+     ]
+    },
+    {
+     "side": "north",
+     "tier": 1,
+     "points": [
+      "faces:column",
+      "outline"
+     ]
+    },
+    {
+     "side": "east",
+     "tier": 1,
+     "points": [
+      "faces:column",
+      "outline"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "column-centres",
+   "name": "Column centre to centre",
+   "about": "The grid spacing for the structural engineer: column centres along each grid, then the building overall.",
+   "strings": [
+    {
+     "side": "south",
+     "tier": 1,
+     "points": [
+      "centres:column"
+     ]
+    },
+    {
+     "side": "south",
+     "tier": 2,
+     "points": [
+      "outline"
+     ]
+    },
+    {
+     "side": "west",
+     "tier": 1,
+     "points": [
+      "centres:column"
+     ]
+    },
+    {
+     "side": "west",
+     "tier": 2,
+     "points": [
+      "outline"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "footing-edges",
+   "name": "Footing edge to edge",
+   "about": "For excavation: each footing's own size and the earth left between footings, from the plot edge. Needs footings drawn as Objects (R281).",
+   "strings": [
+    {
+     "side": "south",
+     "tier": 1,
+     "points": [
+      "faces:footing"
+     ]
+    },
+    {
+     "side": "south",
+     "tier": 2,
+     "points": [
+      "plot",
+      "faces:footing"
+     ]
+    },
+    {
+     "side": "west",
+     "tier": 1,
+     "points": [
+      "faces:footing"
+     ]
+    },
+    {
+     "side": "west",
+     "tier": 2,
+     "points": [
+      "plot",
+      "faces:footing"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "setbacks",
+   "name": "Setbacks",
+   "about": "The open space kept on each side, plot edge to building, and the plot overall.",
+   "strings": [
+    {
+     "side": "south",
+     "tier": 1,
+     "points": [
+      "plot",
+      "outline"
+     ]
+    },
+    {
+     "side": "west",
+     "tier": 1,
+     "points": [
+      "plot",
+      "outline"
+     ]
+    },
+    {
+     "side": "north",
+     "tier": 1,
+     "points": [
+      "plot",
+      "outline"
+     ]
+    },
+    {
+     "side": "east",
+     "tier": 1,
+     "points": [
+      "plot",
+      "outline"
+     ]
+    },
+    {
+     "side": "south",
+     "tier": 2,
+     "points": [
+      "plot"
+     ]
+    },
+    {
+     "side": "west",
+     "tier": 2,
+     "points": [
+      "plot"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "overall",
+   "name": "Building overall",
+   "about": "Only the building's overall length and width.",
+   "strings": [
+    {
+     "side": "south",
+     "tier": 1,
+     "points": [
+      "outline"
+     ]
+    },
+    {
+     "side": "west",
+     "tier": 1,
+     "points": [
+      "outline"
+     ]
+    }
+   ]
+  }
+ ]
+}
