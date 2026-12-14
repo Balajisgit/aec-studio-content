@@ -117,7 +117,6 @@ _The open requests (requests/ in the content repository)._
 **The Library**
 - R1 · Propose test1's WC and basin to the Library when wanted · from project test1
 - R263 · Plotted development typology: plots, roads, parks, other land, with plot facing, corner and park side worked out from the model · from project OM City
-- R299 · Sales office drawing set in the Standards: plan with door and window schedule, column layout, four elevations · from project OM city Sales office
 - R300 · Drawing looks for elevations: glass tint, tile roof, columns, lighter beyond, heavy ground · from project OM city Sales office
 - R302 · Elevation symbols on the door and window Objects · from project OM city Sales office
 - R304 · Tile, stone and brick patterns in the Standards' looks · from project OM city Sales office
