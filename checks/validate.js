@@ -112,7 +112,10 @@ function looksProblems(d, at) {
     if (!Array.isArray(p.lines) || !p.lines.length || p.lines.length > 6) { out.push(`${a} (${p.id}): lines is a list of 1 to 6 families`); return; }
     p.lines.forEach((f, j) => { const b = `${a}.lines[${j}]`; if (!f || !(typeof f.spacing === "number" && f.spacing >= 5 && f.spacing <= 5000)) out.push(`${b}: spacing is mm apart in the building, 5 to 5000`);
       for (const k of Object.keys(f || {})) if (!["angle", "spacing", "dash", "stagger", "weight", "colour"].includes(k)) out.push(`${b}: ${k} is not something a family of lines has`); }); });
-  for (const k of Object.keys(d)) if (!["scale", "text", "looks", "scales", "patterns", "about"].includes(k)) out.push(`${at}: ${k} is not something a drawing has`);
+  if (d.keynotes != null && !Array.isArray(d.keynotes)) out.push(`${at}.keynotes is a list of {of, text} (R305)`);
+  const kn = new Set(); (Array.isArray(d.keynotes) ? d.keynotes : []).forEach((k, i) => { const a = `${at}.keynotes[${i}]`; if (!k || !/^[a-z][a-z0-9-]*$/.test(String(k.of || ""))) { out.push(`${a}: of is a kind of Object`); return; }
+    if (kn.has(k.of)) out.push(`${a}: ${k.of} has a keynote already`); kn.add(k.of); if (typeof k.text !== "string" || !k.text.trim() || k.text.length > 160) out.push(`${a} (${k.of}): text is the note, up to 160 characters`); });
+  for (const k of Object.keys(d)) if (!["scale", "text", "looks", "scales", "patterns", "keynotes", "about"].includes(k)) out.push(`${at}: ${k} is not something a drawing has`);
   return out;
 }
 const PARTS = { typology: ["typologies", ["spaces", "measures", "facts", "checks", "module", "extends"]], construction: ["constructions", ["presets", "rules", "openings", "levels", "relationships", "checks"]], standards: ["standards", ["naming", "module", "sizes", "codes", "units", "drawing", "setOut", "sheets", "areas", "dimensions"]], codes: ["codes", ["checks", "ratios", "values"]] };
