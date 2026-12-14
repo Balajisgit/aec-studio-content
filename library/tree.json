@@ -202,6 +202,14 @@
     "parapet.brick-115",
     "fence.compound-wall"
    ]
+  },
+  {
+   "id": "concept",
+   "name": "Concept",
+   "about": "Free shapes for a freestyle concept model, swapped for real Objects when it is transferred (R323)",
+   "products": [
+    "mass.concept"
+   ]
   }
  ],
  "unlisted": [

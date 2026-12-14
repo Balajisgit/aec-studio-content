@@ -1,0 +1,19 @@
+{
+ "catalogue": 1,
+ "line": "A free shape for a concept model: an area raised to a height",
+ "uses": [],
+ "typology": [],
+ "ifc": "IfcBuildingElementProxy",
+ "keywords": [
+  "mass",
+  "massing",
+  "concept",
+  "shape",
+  "ramp",
+  "canopy",
+  "pool",
+  "lawn",
+  "podium",
+  "block"
+ ]
+}

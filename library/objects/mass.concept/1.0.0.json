@@ -1,0 +1,110 @@
+{
+  "id": "mass.concept@1.0.0",
+  "name": "Concept mass",
+  "contract": "mass.concept",
+  "kind": "mass",
+  "behaves": [],
+  "on": "face",
+  "about": "A free shape for a concept model (R323): the area its ring of lines closes, raised from base to base + height (mm above its level's floor), in one finish. For what a concept needs before the Studio has its own Object: a ramp, a canopy, a pool, a lawn, a podium, a massing block. It is swapped for the real Object when the freestyle design is transferred. A negative base sinks it (a pool).",
+  "params": {
+    "base": 0,
+    "height": 3000,
+    "finish": "concrete"
+  },
+  "limits": {
+    "base": {
+      "min": -10000,
+      "max": 100000,
+      "step": 10
+    },
+    "height": {
+      "min": 10,
+      "max": 100000,
+      "step": 10
+    },
+    "finish": {
+      "options": [
+        "concrete",
+        "stone",
+        "tile",
+        "wood",
+        "metal",
+        "glass",
+        "pcc"
+      ]
+    }
+  },
+  "symbol2d": [
+    {
+      "name": "outline",
+      "shape": "area",
+      "style": "outline",
+      "edge": "centre"
+    }
+  ],
+  "primitive3d": [
+    {
+      "name": "mass, concrete",
+      "shape": "area",
+      "slot": "concrete",
+      "edge": "centre",
+      "z": "base",
+      "height": "height",
+      "when": "finish == \"concrete\""
+    },
+    {
+      "name": "mass, stone",
+      "shape": "area",
+      "slot": "stone",
+      "edge": "centre",
+      "z": "base",
+      "height": "height",
+      "when": "finish == \"stone\""
+    },
+    {
+      "name": "mass, tile",
+      "shape": "area",
+      "slot": "tile",
+      "edge": "centre",
+      "z": "base",
+      "height": "height",
+      "when": "finish == \"tile\""
+    },
+    {
+      "name": "mass, wood",
+      "shape": "area",
+      "slot": "wood",
+      "edge": "centre",
+      "z": "base",
+      "height": "height",
+      "when": "finish == \"wood\""
+    },
+    {
+      "name": "mass, metal",
+      "shape": "area",
+      "slot": "metal",
+      "edge": "centre",
+      "z": "base",
+      "height": "height",
+      "when": "finish == \"metal\""
+    },
+    {
+      "name": "mass, glass",
+      "shape": "area",
+      "slot": "glass",
+      "edge": "centre",
+      "z": "base",
+      "height": "height",
+      "when": "finish == \"glass\""
+    },
+    {
+      "name": "mass, pcc",
+      "shape": "area",
+      "slot": "pcc",
+      "edge": "centre",
+      "z": "base",
+      "height": "height",
+      "when": "finish == \"pcc\""
+    }
+  ]
+}
