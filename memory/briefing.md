@@ -103,7 +103,6 @@ _The open requests (requests/ in the content repository)._
 - R273 · R273: steps on a form's choice field; colour onto the space; phone and email fields; private forms (in aec-studio#258) · from project Two-storey commercial shop
 - R274 · R274: sharing = a role type given to a person or a link (consultants on design options; an app's public page) (in aec-studio#258) · from project Two-storey commercial shop
 - R275 · R275: app blocks that read forms (layout, list); Plot sales rebuilt as content (in aec-studio#258) · from project Two-storey commercial shop
-- R305 · Keynotes: numbered markers on views and a keynote list view · from project OM city Sales office
 - R307 · Level marks on roof parts: eave, top of wall, lantern, top of cap · from project OM city Sales office
 - R308 · A light shade under roof overhangs in elevations · from project OM city Sales office
 
