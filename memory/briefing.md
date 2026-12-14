@@ -105,6 +105,7 @@ _The open requests (requests/ in the content repository)._
 - R275 · R275: app blocks that read forms (layout, list); Plot sales rebuilt as content (in aec-studio#258) · from project Two-storey commercial shop
 - R321 · Freestyle holds a concept model: the canvas shows it, drawings optional
 - R322 · Build a freestyle concept model from one file in one step
+- R324 · Concept sheets from a freestyle option's model
 
 **A pipeline**
 - R4 · Try Brief to Library on a real deck (planned)
