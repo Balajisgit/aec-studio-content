@@ -106,6 +106,7 @@ _The open requests (requests/ in the content repository)._
 - R315 · Freestyle design option: Claude's own design and drawings, kept as a design option and shown as made
 - R316 · Edit a freestyle option through the chat
 - R317 · Transfer a final freestyle design to a standard design option
+- R318 · Issue rule: a freestyle option issues only marked Freestyle, not from the model
 
 **A pipeline**
 - R4 · Try Brief to Library on a real deck (planned)
