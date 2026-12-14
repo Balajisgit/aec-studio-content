@@ -104,6 +104,7 @@ _The open requests (requests/ in the content repository)._
 - R274 · R274: sharing = a role type given to a person or a link (consultants on design options; an app's public page) (in aec-studio#258) · from project Two-storey commercial shop
 - R275 · R275: app blocks that read forms (layout, list); Plot sales rebuilt as content (in aec-studio#258) · from project Two-storey commercial shop
 - R315 · Freestyle design option: Claude's own design and drawings, kept as a design option and shown as made
+- R316 · Edit a freestyle option through the chat
 
 **A pipeline**
 - R4 · Try Brief to Library on a real deck (planned)
