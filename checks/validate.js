@@ -115,7 +115,9 @@ function looksProblems(d, at) {
   if (d.keynotes != null && !Array.isArray(d.keynotes)) out.push(`${at}.keynotes is a list of {of, text} (R305)`);
   const kn = new Set(); (Array.isArray(d.keynotes) ? d.keynotes : []).forEach((k, i) => { const a = `${at}.keynotes[${i}]`; if (!k || !/^[a-z][a-z0-9-]*$/.test(String(k.of || ""))) { out.push(`${a}: of is a kind of Object`); return; }
     if (kn.has(k.of)) out.push(`${a}: ${k.of} has a keynote already`); kn.add(k.of); if (typeof k.text !== "string" || !k.text.trim() || k.text.length > 160) out.push(`${a} (${k.of}): text is the note, up to 160 characters`); });
-  for (const k of Object.keys(d)) if (!["scale", "text", "looks", "scales", "patterns", "keynotes", "about"].includes(k)) out.push(`${at}: ${k} is not something a drawing has`);
+  (Array.isArray(d.levelMarks) ? d.levelMarks : d.levelMarks == null ? [] : [null]).forEach((k, i) => { const a = `${at}.levelMarks[${i}]`; if (!k || !/^[a-z][a-z0-9-]*$/.test(String(k.of || "")) || !["top", "bottom"].includes(k.at) || typeof k.name !== "string" || !k.name.trim()) out.push(`${a}: a level mark is {of: a kind, at: top or bottom, name} (R307)`); });
+  if (d.shade != null && (typeof d.shade !== "object" || Array.isArray(d.shade) || (d.shade.sun != null && !(d.shade.sun >= 10 && d.shade.sun <= 80)) || (d.shade.opacity != null && !(d.shade.opacity >= 0.05 && d.shade.opacity <= 0.5)))) out.push(`${at}.shade is {of?, sun? 10-80, opacity? 0.05-0.5} (R308)`);
+  for (const k of Object.keys(d)) if (!["scale", "text", "looks", "scales", "patterns", "keynotes", "levelMarks", "shade", "about"].includes(k)) out.push(`${at}: ${k} is not something a drawing has`);
   return out;
 }
 const PARTS = { typology: ["typologies", ["spaces", "measures", "facts", "checks", "module", "extends"]], construction: ["constructions", ["presets", "rules", "openings", "levels", "relationships", "checks"]], standards: ["standards", ["naming", "module", "sizes", "codes", "units", "drawing", "setOut", "sheets", "areas", "dimensions"]], codes: ["codes", ["checks", "ratios", "values"]] };
