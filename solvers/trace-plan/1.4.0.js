@@ -66,7 +66,7 @@ function solve(input) {
   if (Array.isArray(plan.uses) && plan.uses.length) ops.push({ op: "set_project", input: { spaces: { name: plan.usesName || "plan", uses: plan.uses } } });
   const have = new Set((input.levels || []).map((l) => l.id)), taken = new Set([...(input.points || []).map((p) => p.id)]);
   const P = (x) => Math.round(x), /* 1.0.1: exact mm as drawn; snap only joins points that close */ key = (p) => `${p[0]},${p[1]}`;
-  const levels = [...plan.levels].sort((a, b) => (a.elevation || 0) - (b.elevation || 0)); let nN = 0, nS = 0, rooms = 0, walls = 0, opens = 0, items = 0, shapes = 0; const shapePts = [];
+  const levels = [...plan.levels].sort((a, b) => (a.elevation || 0) - (b.elevation || 0)); let nN = 0, nS = 0, rooms = 0, walls = 0, opens = 0, items = 0, shapes = 0;
   // 1.3.2: a project traced before keeps its TN/TS ids: this trace's are T2N/T2S (then T3…), so no line's id is taken either
   const gen = Math.max(0, ...[...taken].map((id) => { const m = /^T(\d*)N\d+$/.exec(id); return m ? Number(m[1] || 1) : 0; })), tag = gen ? `T${gen + 1}` : "T";
   const nid = () => { let id; do id = `${tag}N${++nN}`; while (taken.has(id)); return id; }, sid = () => `${tag}S${++nS}`;
@@ -76,6 +76,7 @@ function solve(input) {
     // of one is that point, as the kernel would refuse a second one there; an item stands on a point already made where it is
     const there = (input.points || []).filter((q) => q.level === lv), close = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]) < snap;
     const existingAt = (q) => { const e = there.find((x) => close([x.x, x.y], q)); return e ? e.id : null; }; let reused = 0;
+    const shapePts = []; // 1.4.0: a shape's corners made on this level
     const held = new Set((input.placements || []).map((p) => p.where && p.where.node).filter(Boolean)), itemPts = []; // a point holds one Object (the kernel's rule)
     if (have.has(lv)) ops.push({ op: "edit_level", input: { id: lv, ...(L.name ? { name: L.name } : {}), elevation: L.elevation || 0, height: L.height || 3000 } });
     else ops.push({ op: "add_level", input: { id: lv, name: L.name || lv, elevation: L.elevation || 0, height: L.height || 3000, from: "empty" } });
