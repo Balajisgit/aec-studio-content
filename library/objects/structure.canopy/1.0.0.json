@@ -1,0 +1,149 @@
+{
+ "id": "structure.canopy@1.0.0",
+ "name": "Canopy",
+ "contract": "structure.canopy",
+ "kind": "canopy",
+ "behaves": [],
+ "about": "A flat canopy at an entrance or a drop-off: an RCC slab width by depth, its underside at height above the floor, with a deep fascia along its front and sides (fascia: how deep it reads; its colour is the fascia's material) and posts at its front corners (posts: 0 hung off the building, 2 at the front, 4 free-standing). Its point is the slab's centre; its back edge meets the building. R341.",
+ "params": {
+  "width": 7000,
+  "depth": 3800,
+  "height": 3400,
+  "thickness": 200,
+  "fascia": 550,
+  "posts": 2,
+  "post": 230
+ },
+ "limits": {
+  "width": {
+   "min": 1500,
+   "max": 20000,
+   "step": 50
+  },
+  "depth": {
+   "min": 900,
+   "max": 10000,
+   "step": 50
+  },
+  "height": {
+   "min": 2400,
+   "max": 7000,
+   "step": 50
+  },
+  "thickness": {
+   "min": 100,
+   "max": 450,
+   "step": 25
+  },
+  "fascia": {
+   "min": 0,
+   "max": 1200,
+   "step": 25
+  },
+  "posts": {
+   "min": 0,
+   "max": 4,
+   "step": 2
+  },
+  "post": {
+   "min": 100,
+   "max": 600,
+   "step": 10
+  }
+ },
+ "symbol2d": [
+  {
+   "name": "slab over",
+   "shape": "rect",
+   "at": [
+    "0",
+    "0"
+   ],
+   "size": [
+    "width",
+    "depth"
+   ],
+   "style": "hidden"
+  },
+  {
+   "name": "posts",
+   "shape": "rect",
+   "count": "posts",
+   "at": [
+    "(i == 0 || i == 2 ? -1 : 1) * (width / 2 - post / 2)",
+    "(i < 2 ? 1 : -1) * (depth / 2 - post / 2)"
+   ],
+   "size": [
+    "post",
+    "post"
+   ],
+   "style": "outline"
+  }
+ ],
+ "primitive3d": [
+  {
+   "name": "slab",
+   "shape": "box",
+   "slot": "concrete",
+   "at": [
+    "0",
+    "0",
+    "height"
+   ],
+   "size": [
+    "width",
+    "depth",
+    "thickness"
+   ]
+  },
+  {
+   "name": "fascia at the front",
+   "shape": "box",
+   "slot": "metal",
+   "when": "fascia > 0",
+   "at": [
+    "0",
+    "depth / 2 - 75",
+    "height + thickness - fascia"
+   ],
+   "size": [
+    "width",
+    "150",
+    "fascia"
+   ]
+  },
+  {
+   "name": "fascia at the sides",
+   "shape": "box",
+   "slot": "metal",
+   "when": "fascia > 0",
+   "count": "2",
+   "at": [
+    "(i == 0 ? -1 : 1) * (width / 2 - 75)",
+    "0",
+    "height + thickness - fascia"
+   ],
+   "size": [
+    "150",
+    "depth",
+    "fascia"
+   ]
+  },
+  {
+   "name": "posts",
+   "shape": "box",
+   "slot": "metal",
+   "count": "posts",
+   "at": [
+    "(i == 0 || i == 2 ? -1 : 1) * (width / 2 - post / 2)",
+    "(i < 2 ? 1 : -1) * (depth / 2 - post / 2)",
+    "0"
+   ],
+   "size": [
+    "post",
+    "post",
+    "height"
+   ]
+  }
+ ]
+}

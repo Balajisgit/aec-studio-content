@@ -1,0 +1,155 @@
+{
+ "id": "structure.pool@1.0.0",
+ "name": "Swimming pool",
+ "contract": "structure.pool",
+ "kind": "pool",
+ "behaves": [],
+ "about": "A swimming pool sunk in the ground at its point: its water length by width, depth below the deck, and a coping round its edge (coping wide; 0: none). Stands on the ground floor or a deck; the deck round it is a room or zone of its own (a pool deck). Its shell is RCC; a pool for a clubhouse is usually 25 by 10 m, a kids' pool 5 by 5 m and 600 deep. R341.",
+ "params": {
+  "length": 25000,
+  "width": 10000,
+  "depth": 1500,
+  "coping": 300
+ },
+ "limits": {
+  "length": {
+   "min": 2000,
+   "max": 50000,
+   "step": 100
+  },
+  "width": {
+   "min": 2000,
+   "max": 25000,
+   "step": 100
+  },
+  "depth": {
+   "min": 450,
+   "max": 3000,
+   "step": 50
+  },
+  "coping": {
+   "min": 0,
+   "max": 600,
+   "step": 25
+  }
+ },
+ "symbol2d": [
+  {
+   "name": "coping",
+   "shape": "rect",
+   "at": [
+    "0",
+    "0"
+   ],
+   "size": [
+    "length + 2 * coping",
+    "width + 2 * coping"
+   ],
+   "style": "outline",
+   "when": "coping > 0"
+  },
+  {
+   "name": "water",
+   "shape": "rect",
+   "at": [
+    "0",
+    "0"
+   ],
+   "size": [
+    "length",
+    "width"
+   ],
+   "style": "outline"
+  },
+  {
+   "name": "lane line",
+   "shape": "line",
+   "style": "thin",
+   "from": [
+    "-length / 2 + 500",
+    "0"
+   ],
+   "to": [
+    "length / 2 - 500",
+    "0"
+   ],
+   "when": "length > 8000"
+  },
+  {
+   "name": "depth",
+   "shape": "text",
+   "at": [
+    "0",
+    "width / 4"
+   ],
+   "text": "'Pool ' + round(depth) + ' deep'",
+   "size": "300"
+  }
+ ],
+ "primitive3d": [
+  {
+   "name": "water",
+   "shape": "box",
+   "slot": "water",
+   "at": [
+    "0",
+    "0",
+    "-depth"
+   ],
+   "size": [
+    "length",
+    "width",
+    "depth - 100"
+   ]
+  },
+  {
+   "name": "shell floor",
+   "shape": "box",
+   "slot": "concrete",
+   "at": [
+    "0",
+    "0",
+    "-depth - 200"
+   ],
+   "size": [
+    "length",
+    "width",
+    "200"
+   ]
+  },
+  {
+   "name": "coping at the ends",
+   "shape": "box",
+   "slot": "stone",
+   "when": "coping > 0",
+   "count": "2",
+   "at": [
+    "(i == 0 ? -1 : 1) * (length / 2 + coping / 2)",
+    "0",
+    "-50"
+   ],
+   "size": [
+    "coping",
+    "width + 2 * coping",
+    "100"
+   ]
+  },
+  {
+   "name": "coping at the sides",
+   "shape": "box",
+   "slot": "stone",
+   "when": "coping > 0",
+   "count": "2",
+   "at": [
+    "0",
+    "(i == 0 ? -1 : 1) * (width / 2 + coping / 2)",
+    "-50"
+   ],
+   "size": [
+    "length",
+    "coping",
+    "100"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,88 @@
+{
+ "id": "landscape.tree@1.0.0",
+ "name": "Tree",
+ "contract": "landscape.tree",
+ "kind": "tree",
+ "behaves": [],
+ "about": "A tree on the site: its canopy spread across, its height to the top, its trunk girth and how high the canopy starts (clear: the clear trunk under it, kept 500 under its top; 0: a shrub). For landscape plans and the 3D: shade, screening, an avenue. R341.",
+ "params": {
+  "canopy": 5000,
+  "height": 7000,
+  "trunk": 300,
+  "clear": 2400
+ },
+ "limits": {
+  "canopy": {
+   "min": 800,
+   "max": 15000,
+   "step": 100
+  },
+  "height": {
+   "min": 1000,
+   "max": 25000,
+   "step": 100
+  },
+  "trunk": {
+   "min": 50,
+   "max": 1500,
+   "step": 10
+  },
+  "clear": {
+   "min": 0,
+   "max": 8000,
+   "step": 100
+  }
+ },
+ "symbol2d": [
+  {
+   "name": "canopy",
+   "shape": "circle",
+   "at": [
+    "0",
+    "0"
+   ],
+   "r": "canopy / 2",
+   "style": "outline"
+  },
+  {
+   "name": "trunk",
+   "shape": "circle",
+   "at": [
+    "0",
+    "0"
+   ],
+   "r": "trunk / 2",
+   "style": "thin"
+  }
+ ],
+ "primitive3d": [
+  {
+   "name": "trunk",
+   "shape": "cylinder",
+   "slot": "wood",
+   "at": [
+    "0",
+    "0",
+    "0"
+   ],
+   "size": [
+    "trunk",
+    "min(clear, height) + max(height - clear, 500) / 3"
+   ]
+  },
+  {
+   "name": "canopy",
+   "shape": "cylinder",
+   "slot": "planting",
+   "at": [
+    "0",
+    "0",
+    "min(clear, height - 500)"
+   ],
+   "size": [
+    "canopy",
+    "height - min(clear, height - 500)"
+   ]
+  }
+ ]
+}

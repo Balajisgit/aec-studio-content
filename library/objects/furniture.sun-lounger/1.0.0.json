@@ -1,0 +1,71 @@
+{
+ "id": "furniture.sun-lounger@1.0.0",
+ "name": "Sun lounger",
+ "contract": "furniture.sun-lounger",
+ "kind": "lounger",
+ "behaves": [],
+ "about": "A pool-side sun lounger with its back raised: about 650 wide and 1950 long. R341.",
+ "params": {
+  "width": 650,
+  "length": 1950
+ },
+ "limits": {
+  "width": {
+   "min": 550,
+   "max": 900,
+   "step": 10
+  },
+  "length": {
+   "min": 1700,
+   "max": 2200,
+   "step": 10
+  }
+ },
+ "symbol2d": [
+  {
+   "name": "outline",
+   "shape": "rect",
+   "at": [
+    "0",
+    "0"
+   ],
+   "size": [
+    "width",
+    "length"
+   ],
+   "style": "outline"
+  }
+ ],
+ "primitive3d": [
+  {
+   "name": "body",
+   "shape": "box",
+   "slot": "fabric",
+   "at": [
+    "0",
+    "0",
+    "0"
+   ],
+   "size": [
+    "width",
+    "length",
+    "400"
+   ]
+  },
+  {
+   "name": "back",
+   "shape": "box",
+   "slot": "fabric",
+   "at": [
+    "0",
+    "length / 2 - 300",
+    "400"
+   ],
+   "size": [
+    "width",
+    "600",
+    "450"
+   ]
+  }
+ ]
+}

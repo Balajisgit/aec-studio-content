@@ -27,7 +27,8 @@
     "furniture.chair",
     "furniture.task-chair",
     "furniture.phone-booth-pod",
-    "furniture.swing-seat"
+    "furniture.swing-seat",
+    "furniture.sun-lounger"
    ]
   },
   {
@@ -60,7 +61,9 @@
     "furniture.training-desk-2",
     "furniture.cafe-table-4",
     "furniture.reception-desk",
-    "furniture.console-table"
+    "furniture.console-table",
+    "furniture.table-tennis",
+    "furniture.stage"
    ]
   },
   {
@@ -158,7 +161,9 @@
     "structure.ground-beam",
     "structure.stair",
     "structure.stair-dogleg",
-    "structure.loft"
+    "structure.loft",
+    "structure.canopy",
+    "structure.pool"
    ]
   },
   {
@@ -174,7 +179,8 @@
     "electrical.socket",
     "electrical.data-outlet",
     "electrical.cctv-camera",
-    "electrical.ac-unit"
+    "electrical.ac-unit",
+    "electrical.solar-array"
    ]
   },
   {
@@ -200,7 +206,16 @@
     "gate.swing",
     "railing.generic",
     "parapet.brick-115",
-    "fence.compound-wall"
+    "fence.compound-wall",
+    "landscape.tree"
+   ]
+  },
+  {
+   "id": "fitness",
+   "name": "Fitness",
+   "about": "Gym stations and sports",
+   "products": [
+    "furniture.gym-equipment"
    ]
   }
  ],

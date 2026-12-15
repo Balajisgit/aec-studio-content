@@ -1,0 +1,273 @@
+{
+ "id": "ifc@1.1.0",
+ "about": "Which Library Object each IFC class becomes when a freestyle design's as-is IFC is transferred to a standard design option (R327, R328). how: line (a wall on its centre line, its thickness from the file), opening (a door or window put in the wall it stands in, its width, height and sill from the file), point (a column at its centre, its width and depth from the file), space (a named space round its middle). A class not listed comes back in the gap list, with how many and their names: what the Studio should learn next.",
+ "classes": {
+  "IfcWall": {
+   "how": "line",
+   "object": "wall.generic@1.2.0"
+  },
+  "IfcWallStandardCase": {
+   "how": "line",
+   "object": "wall.generic@1.2.0"
+  },
+  "IfcWallElementedCase": {
+   "how": "line",
+   "object": "wall.generic@1.2.0"
+  },
+  "IfcDoor": {
+   "how": "opening",
+   "object": "door.generic@1.1.0"
+  },
+  "IfcDoorStandardCase": {
+   "how": "opening",
+   "object": "door.generic@1.1.0"
+  },
+  "IfcWindow": {
+   "how": "opening",
+   "object": "window.generic@1.1.0"
+  },
+  "IfcWindowStandardCase": {
+   "how": "opening",
+   "object": "window.generic@1.1.0"
+  },
+  "IfcColumn": {
+   "how": "point",
+   "object": "structure.column@1.4.0"
+  },
+  "IfcColumnStandardCase": {
+   "how": "point",
+   "object": "structure.column@1.4.0"
+  },
+  "IfcSpace": {
+   "how": "space"
+  },
+  "IfcOpeningElement": {
+   "how": "skip",
+   "why": "the door or window in it is put in"
+  },
+  "IfcOpeningStandardCase": {
+   "how": "skip",
+   "why": "the door or window in it is put in"
+  }
+ },
+ "types": {
+  "IfcWall/PARAPET": {
+   "how": "line",
+   "object": "wall.generic@1.2.0",
+   "params": {
+    "height": 1050
+   }
+  }
+ },
+ "uses": [
+  {
+   "match": "multipurpose|banquet|function hall|community hall|auditorium",
+   "use": "multipurpose-hall"
+  },
+  {
+   "match": "stage|green room",
+   "use": "stage"
+  },
+  {
+   "match": "gym|fitness",
+   "use": "gym"
+  },
+  {
+   "match": "yoga|aerobic|dance|zumba",
+   "use": "aerobics"
+  },
+  {
+   "match": "caf[eé]|coffee",
+   "use": "cafe"
+  },
+  {
+   "match": "kids|play ?room|creche|crèche",
+   "use": "kids-room"
+  },
+  {
+   "match": "creche|crèche",
+   "use": "creche"
+  },
+  {
+   "match": "indoor games|games|billiard|table tennis|carrom|snooker",
+   "use": "games"
+  },
+  {
+   "match": "library|reading",
+   "use": "library"
+  },
+  {
+   "match": "changing|locker room",
+   "use": "changing"
+  },
+  {
+   "match": "locker",
+   "use": "locker-area"
+  },
+  {
+   "match": "plant room|pump room|filtration|filter room",
+   "use": "plant-room"
+  },
+  {
+   "match": "pool deck|deck",
+   "use": "pool-deck"
+  },
+  {
+   "match": "drop[- ]?off",
+   "use": "drop-off"
+  },
+  {
+   "match": "security|guard",
+   "use": "security"
+  },
+  {
+   "match": "accessible|disabled|wheelchair|divyang",
+   "use": "accessible-toilet"
+  },
+  {
+   "match": "powder",
+   "use": "powder-room"
+  },
+  {
+   "match": "master bed|master room|m\\.? ?bed",
+   "use": "master-bedroom"
+  },
+  {
+   "match": "bed|guest room|suite|room \\d|children|kids room",
+   "use": "bedroom"
+  },
+  {
+   "match": "bath|toilet|wc|w\\.c\\.",
+   "use": "toilet"
+  },
+  {
+   "match": "bath|toilet|wc|w\\.c\\.",
+   "use": "bathroom"
+  },
+  {
+   "match": "shower",
+   "use": "shower"
+  },
+  {
+   "match": "kitchen",
+   "use": "kitchen"
+  },
+  {
+   "match": "pantry|kitchen",
+   "use": "pantry"
+  },
+  {
+   "match": "dress",
+   "use": "dressing"
+  },
+  {
+   "match": "pooja|puja|prayer|mandir",
+   "use": "pooja"
+  },
+  {
+   "match": "utility|wash area|laundry",
+   "use": "utility"
+  },
+  {
+   "match": "living|drawing|hall$|^hall",
+   "use": "living"
+  },
+  {
+   "match": "family lounge|lounge|family",
+   "use": "family-lounge"
+  },
+  {
+   "match": "lounge|waiting",
+   "use": "visitor-lounge"
+  },
+  {
+   "match": "reception|lobby|foyer",
+   "use": "lobby"
+  },
+  {
+   "match": "reception",
+   "use": "reception"
+  },
+  {
+   "match": "lift lobby",
+   "use": "lift-lobby"
+  },
+  {
+   "match": "corridor|gallery|lobby|circulation|passage|landing|foyer",
+   "use": "passage"
+  },
+  {
+   "match": "cafeteria|canteen",
+   "use": "cafeteria"
+  },
+  {
+   "match": "dining|restaurant|bar",
+   "use": "dining"
+  },
+  {
+   "match": "sit-?out|verandah|veranda|porch|portico",
+   "use": "sit-out"
+  },
+  {
+   "match": "verandah|veranda|sit-?out|porch",
+   "use": "verandah"
+  },
+  {
+   "match": "balcony",
+   "use": "balcony"
+  },
+  {
+   "match": "terrace|roof",
+   "use": "terrace"
+  },
+  {
+   "match": "mumty|headroom|stair head",
+   "use": "headroom"
+  },
+  {
+   "match": "stair",
+   "use": "stair"
+  },
+  {
+   "match": "lift|elevator",
+   "use": "lift"
+  },
+  {
+   "match": "court ?yard|courtyard|open court|court",
+   "use": "courtyard"
+  },
+  {
+   "match": "court",
+   "use": "court"
+  },
+  {
+   "match": "car porch|car parking|parking|garage|car space",
+   "use": "car-porch"
+  },
+  {
+   "match": "parking|car park|car space|two-wheeler",
+   "use": "parking"
+  },
+  {
+   "match": "study",
+   "use": "study"
+  },
+  {
+   "match": "office|business|admin|cabin",
+   "use": "office"
+  },
+  {
+   "match": "store|linen|housekeeping",
+   "use": "store"
+  },
+  {
+   "match": "staff|servant|maid",
+   "use": "staff-room"
+  },
+  {
+   "match": "void|double height|open to below",
+   "use": "void"
+  }
+ ],
+ "usesNote": "A space takes the first use whose words match its name or long name and which the design option's typology has (1.1.0, R341: one word serves a house, a clubhouse and an office: toilet is a bathroom in a house, a toilet in a clubhouse); none: it keeps its name alone."
+}
