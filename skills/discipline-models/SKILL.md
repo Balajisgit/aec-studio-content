@@ -42,7 +42,12 @@ Owner's words: "lets use structural design as separate - designated as structura
 
 ## A script's layouts as variants
 
-Run the script on the **design option** (structure-it reads its walls). At the pick, the owner may keep several layouts as variants of the discipline: `run_decide` with `candidates: [0, 2]`, `into: "discipline"` (and `discipline: "structure"`, or left out to use the one the layout's Objects belong to). Each layout becomes a variant. If the design option had no model of that discipline, the first one kept is chosen. Choosing among the variants is the owner's: never choose for him.
+Run the script on the **design option** (structure-it reads its walls), after its discipline model is made, so the run sees the project as it is. At the pick, the owner may keep several layouts as variants of the discipline: `run_decide` with `candidates: [0, 2]`, `into: "discipline"` (and `discipline: "structure"`, or left out to use the one the layout's Objects belong to).
+
+- Each layout becomes a variant: a **copy of the design option's chosen model of the discipline** with the layout in it. A structural variant therefore keeps the beams the Structure model took over, plus its own columns and their footings (R343).
+- If the design option had no model of that discipline, one is made first and is the chosen one.
+- The chosen model stays chosen. Choosing among the variants is the owner's: never choose for him.
+- If a layout can't go in, nothing from that pick is kept.
 
 ## Not yet
 
