@@ -1,0 +1,12 @@
+{
+ "id": "mep-engineer@1.0.0",
+ "name": "MEP engineer",
+ "about": "An MEP consultant on the design options shared with them: changes only the Electrical, HVAC and Plumbing models, never the architecture. Comments on the rest (R347).",
+ "base": "commenter",
+ "grants": [
+  "design:shared",
+  "discipline:electrical:edit",
+  "discipline:hvac:edit",
+  "discipline:plumbing:edit"
+ ]
+}

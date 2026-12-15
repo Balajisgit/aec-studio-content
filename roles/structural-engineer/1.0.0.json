@@ -1,0 +1,10 @@
+{
+ "id": "structural-engineer@1.0.0",
+ "name": "Structural engineer",
+ "about": "A structural consultant on the design options shared with them: sees the architecture, and changes only the Structure models (columns, beams, footings; their variants), never the architecture. Comments on the rest (R347).",
+ "base": "commenter",
+ "grants": [
+  "design:shared",
+  "discipline:structure:edit"
+ ]
+}
