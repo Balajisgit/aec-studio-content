@@ -1,0 +1,14 @@
+{
+ "id": "plumbing@1.0.0",
+ "name": "Plumbing",
+ "color": "#2563eb",
+ "order": 40,
+ "about": "Water and drainage: floor traps, rainwater outlets, overhead tanks and sumps.",
+ "owns": [
+  "sanitary.floor-trap*",
+  "sanitary.rainwater-outlet*",
+  "sanitary.overhead-tank*",
+  "sanitary.sump*"
+ ],
+ "sees": "The architecture's toilets, kitchens and roofs; the WCs, basins and sinks stay with the architecture as its fixtures."
+}

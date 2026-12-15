@@ -1,0 +1,10 @@
+{
+ "id": "architecture@1.0.0",
+ "name": "Architecture",
+ "base": true,
+ "color": "#6b7280",
+ "order": 0,
+ "about": "The design option itself: walls, floors, slabs, roofs, doors and windows, stairs, rooms and every Object no other discipline of the design option owns. Slabs stay here; the other disciplines see them.",
+ "owns": [],
+ "sees": ""
+}

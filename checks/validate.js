@@ -236,6 +236,25 @@ try { const md = join(root, "library", "maps", "ifc"); for (const v of readdirSy
   for (const [k, r] of rules) { if (!r || !["line", "opening", "point", "space", "skip"].includes(r.how)) { problems.push(`${rel}: ${k}: how is line, opening, point, space or skip`); continue; }
     if (["line", "opening", "point"].includes(r.how)) { const [c, ver] = String(r.object || "").split("@"); if (!c || !ver || !existsSync(join(root, "library", "objects", c, `${ver}.json`))) problems.push(`${rel}: ${k}: ${r.object} is not in the Library`); } }
   for (const u of d.uses || []) { try { new RegExp(u.match, "i"); } catch { problems.push(`${rel}: uses: ${u.match} is not a pattern`); } if (!u.use) problems.push(`${rel}: uses: each has a use`); } } } catch (e) { if (e.code !== "ENOENT") problems.push(`library/maps: ${e.message}`); }
+// library/disciplines/<id>/<version>.json (R342): a discipline of a design option's models: its name, colour, order, what it
+// owns (Object ids, a trailing * for every id that starts so) and sees. One base (architecture); no pattern owned by two.
+try { const dd = join(root, "library", "disciplines"), owner = new Map(); let bases = 0;
+  for (const id of readdirSync(dd)) { const dir = join(dd, id); if (!statSync(dir).isDirectory()) { problems.push(`library/disciplines/${id}: a discipline lives in a folder per id`); continue; }
+    const vs = readdirSync(dir).filter((v) => /^\d+\.\d+\.\d+\.json$/.test(v)).sort((a, b) => { const x = a.split(".").map(Number), y = b.split(".").map(Number); return x[0] - y[0] || x[1] - y[1] || x[2] - y[2]; });
+    for (const v of readdirSync(dir)) if (!/^\d+\.\d+\.\d+\.json$/.test(v)) problems.push(`library/disciplines/${id}/${v}: a discipline is <version>.json`);
+    for (const v of vs) { const rel = `library/disciplines/${id}/${v}`; let d; try { d = JSON.parse(readFileSync(join(dir, v), "utf8")); } catch (e) { problems.push(`${rel}: ${e.message}`); continue; }
+      if (d.id !== `${id}@${v.replace(/\.json$/, "")}`) problems.push(`${rel}: its id is ${id}@${v.replace(/\.json$/, "")}`);
+      if (!/^[a-z][a-z0-9-]*$/.test(id)) problems.push(`${rel}: the folder is lower case, with hyphens`);
+      if (!d.name || typeof d.name !== "string") problems.push(`${rel}: name is missing`);
+      if (!/^#[0-9a-fA-F]{6}$/.test(String(d.color || ""))) problems.push(`${rel}: color is #rrggbb`);
+      if (!Array.isArray(d.owns)) problems.push(`${rel}: owns is a list of Object ids (a trailing * for every id that starts so)`);
+      for (const p of Array.isArray(d.owns) ? d.owns : []) { if (!/^[a-z][a-z0-9-]*(\.[a-z0-9-]*)?\*?$/.test(String(p))) problems.push(`${rel}: owns: ${p} is not an Object id or a pattern`);
+        else if (!String(p).endsWith("*") && !existsSync(join(root, "library", "objects", String(p)))) problems.push(`${rel}: owns: there is no Object ${p}`); }
+      if (d.base && (d.owns || []).length) problems.push(`${rel}: the base discipline owns what no other does: its owns is empty`); }
+    const last = vs[vs.length - 1]; if (!last) continue; let d; try { d = JSON.parse(readFileSync(join(dir, last), "utf8")); } catch { continue; }
+    if (d.base) bases++; for (const p of d.owns || []) { if (owner.has(p) && owner.get(p) !== id) problems.push(`library/disciplines: ${p} is owned by both ${owner.get(p)} and ${id}`); owner.set(p, id); } }
+  if (bases > 1) problems.push("library/disciplines: only one discipline is the base (architecture)");
+} catch (e) { if (e.code !== "ENOENT") problems.push(`library/disciplines: ${e.message}`); }
 // library/origins/<contract>/<version>.json: where an Object came from; its id matches the path and the Object is there.
 const VIA = ["project", "pipeline", "starter"], MADE = ["chat", "pipeline", "owner"];
 try { for (const c of readdirSync(join(root, "library", "origins"))) { const cd = join(root, "library", "origins", c);

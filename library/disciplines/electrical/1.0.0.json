@@ -1,0 +1,11 @@
+{
+ "id": "electrical@1.0.0",
+ "name": "Electrical",
+ "color": "#ca8a04",
+ "order": 20,
+ "about": "Lights, switches, sockets, fans, data points, CCTV and solar panels.",
+ "owns": [
+  "electrical.*"
+ ],
+ "sees": "The architecture's rooms, walls and ceilings: lights by room, switches and sockets on walls."
+}
