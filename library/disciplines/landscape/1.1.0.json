@@ -1,0 +1,20 @@
+{
+ "id": "landscape@1.1.0",
+ "name": "Landscape",
+ "color": "#16a34a",
+ "order": 50,
+ "about": "Outside the building: trees and planting, pools and outdoor furniture. 1.1.0: embeds, the kinds its Objects sit inside by design (not a clash, R346).",
+ "owns": [
+  "landscape.*",
+  "structure.pool*",
+  "furniture.sun-lounger*"
+ ],
+ "embeds": [
+  "floor",
+  "slab",
+  "room",
+  "setback",
+  "fence"
+ ],
+ "sees": "The architecture's plot, setbacks, paving areas and building outline."
+}

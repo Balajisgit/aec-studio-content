@@ -1,0 +1,20 @@
+{
+ "id": "electrical@1.1.0",
+ "name": "Electrical",
+ "color": "#ca8a04",
+ "order": 20,
+ "about": "Lights, switches, sockets, fans, data points, CCTV and solar panels. 1.1.0: embeds, the kinds its Objects sit inside by design (not a clash, R346).",
+ "owns": [
+  "electrical.*"
+ ],
+ "embeds": [
+  "wall",
+  "slab",
+  "floor",
+  "roof",
+  "parapet",
+  "room",
+  "setback"
+ ],
+ "sees": "The architecture's rooms, walls and ceilings: lights by room, switches and sockets on walls."
+}
