@@ -250,7 +250,8 @@ try { const dd = join(root, "library", "disciplines"), owner = new Map(); let ba
       if (!Array.isArray(d.owns)) problems.push(`${rel}: owns is a list of Object ids (a trailing * for every id that starts so)`);
       for (const p of Array.isArray(d.owns) ? d.owns : []) { if (!/^[a-z][a-z0-9-]*(\.[a-z0-9-]*)?\*?$/.test(String(p))) problems.push(`${rel}: owns: ${p} is not an Object id or a pattern`);
         else if (!String(p).endsWith("*") && !existsSync(join(root, "library", "objects", String(p)))) problems.push(`${rel}: owns: there is no Object ${p}`); }
-      if (d.base && (d.owns || []).length) problems.push(`${rel}: the base discipline owns what no other does: its owns is empty`); }
+      if (d.base && (d.owns || []).length) problems.push(`${rel}: the base discipline owns what no other does: its owns is empty`);
+      if (d.embeds !== undefined && (!Array.isArray(d.embeds) || d.embeds.some((k) => typeof k !== "string" || !/^[a-z][a-z0-9-]*$/.test(k)))) problems.push(`${rel}: embeds is a list of Object kinds (wall, slab…): what its Objects sit inside by design, not a clash (R346)`); }
     const last = vs[vs.length - 1]; if (!last) continue; let d; try { d = JSON.parse(readFileSync(join(dir, last), "utf8")); } catch { continue; }
     if (d.base) bases++; for (const p of d.owns || []) { if (owner.has(p) && owner.get(p) !== id) problems.push(`library/disciplines: ${p} is owned by both ${owner.get(p)} and ${id}`); owner.set(p, id); } }
   if (bases > 1) problems.push("library/disciplines: only one discipline is the base (architecture)");

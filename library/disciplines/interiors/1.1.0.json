@@ -1,0 +1,18 @@
+{
+ "id": "interiors@1.1.0",
+ "name": "Interiors",
+ "color": "#c2410c",
+ "order": 60,
+ "about": "Loose furniture and room sets (outdoor loungers are Landscape's: an exact or longer pattern wins). 1.1.0: embeds, the kinds its Objects sit inside by design (not a clash, R346).",
+ "owns": [
+  "furniture.*",
+  "layout.*"
+ ],
+ "embeds": [
+  "floor",
+  "slab",
+  "room",
+  "setback"
+ ],
+ "sees": "The architecture's rooms, walls, doors and windows."
+}

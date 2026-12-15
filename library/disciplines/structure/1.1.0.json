@@ -1,0 +1,34 @@
+{
+ "id": "structure@1.1.0",
+ "name": "Structure",
+ "color": "#64748b",
+ "order": 10,
+ "about": "The frame: columns, beams, ground beams, footings, piles and roof framing. Once a design option has a structural model, these are placed there and the architecture's rules stop placing them. 1.1.0: embeds, the kinds its Objects sit inside by design (not a clash, R346).",
+ "owns": [
+  "structure.column*",
+  "structure.beam*",
+  "structure.ground-beam*",
+  "structure.footing*",
+  "structure.pile*",
+  "structure.truss*",
+  "structure.purlin*",
+  "structure.rafter*",
+  "structure.hip*",
+  "structure.reeper*"
+ ],
+ "embeds": [
+  "wall",
+  "slab",
+  "floor",
+  "roof",
+  "parapet",
+  "stair",
+  "loft",
+  "fence",
+  "railing",
+  "room",
+  "setback",
+  "lantern-ring"
+ ],
+ "sees": "The architecture's walls, slabs, levels and grid: columns stand on its wall corners, beams under its slabs."
+}

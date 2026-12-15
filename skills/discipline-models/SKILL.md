@@ -38,7 +38,18 @@ Owner's words: "lets use structural design as separate - designated as structura
    - `do: rename` renames it.
    - `do: remove` takes a variant off, but never the last one of its discipline.
 5. **The architecture moved on**: read what changed, then `do: seen` on the discipline model. This brings its levels in line and clears the warning. Never move its things to follow without asking.
-6. **Show** with `project_show` on the design option: the 3D view has the architecture with each chosen model beside it. On a discipline model, it shows that model with the architecture.
+6. **Show** with `project_show` on the design option: the 3D view has the architecture with each chosen model beside it. On a discipline model, it shows that model with the architecture. In the Studio, the project page's Disciplines panel and the canvas's model picker open each model. The canvas draws the other models faint under the plan and together in 3D (R344).
+
+## Clashes between the models (R346)
+
+`project_clashes` on the design option (or any of its models) reads the combined model: the architecture with each discipline's chosen model. It lists every pair of Objects from different disciplines that run into each other by more than 20 mm, in plan and in height, deepest first. Examples: a column in a doorway, a beam through a window's lintel, a light inside a beam, a column through a sofa.
+
+- What a discipline's Objects sit inside by design is not a clash. A discipline's `embeds` lists those kinds: Structure's columns in walls, slabs and floors; Electrical's switches in walls.
+- A door's or window's wall above and below counts as wall.
+- Each clash names both Objects, their models and their own ids. To fix one, change it with `project_edit` in its own model.
+- Never move the other discipline's Object without asking.
+- The project page's Disciplines panel shows the count and the list.
+- Read clashes after a discipline model changes, and before an export goes out.
 
 ## A script's layouts as variants
 
@@ -52,6 +63,4 @@ Run the script on the **design option** (structure-it reads its walls), after it
 ## Not yet
 
 - IFC out and in for each discipline (an engineer's model coming back).
-- Clash checks between the chosen models.
 - Who may edit which discipline.
-- The Studio's own canvas showing them together. Today it shows each model on its own; the chat's canvas shows them combined.
