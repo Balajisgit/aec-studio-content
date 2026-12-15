@@ -112,6 +112,7 @@ _The open requests (requests/ in the content repository)._
 **The Library**
 - R1 · Propose test1's WC and basin to the Library when wanted · from project test1
 - R263 · Plotted development typology: plots, roads, parks, other land, with plot facing, corner and park side worked out from the model · from project OM City
+- R341 · Transfer gaps closed as content: a Clubhouse typology and template, pool, canopy, solar array and tree Objects, wider doors, water and planting materials, the transfer know-how and more room words in
 
 **A setting**
 - R8 · Optional: COPY_DIR=D:\aec in .env for the folder copy
