@@ -54,8 +54,14 @@ section.block { padding-top: 96px; }
 .pilot { padding-top: 96px; padding-bottom: 96px; gap: 48px; align-items: center; }
 .pilot > div:first-child { flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
 .pilot h2 { font-size: clamp(30px, 3.6vw, 44px); letter-spacing: -.015em; line-height: 1.1; }
-.pilot .box { flex: 1 1 320px; min-width: 0; background: var(--card); border: 1px solid var(--rule); padding: 32px; display: flex; flex-direction: column; gap: 14px; }
+.pilot .box { position: relative; flex: 1 1 380px; min-width: 0; background: var(--card); border: 1px solid var(--rule); padding: 32px; display: flex; flex-direction: column; gap: 14px; }
 .pilot .box .btn { text-align: center; } .pilot .box p { font-size: 15px; color: var(--soft); }
+.pilot .box label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500; }
+.pilot .box input, .pilot .box select, .pilot .box textarea { font: inherit; font-size: 16px; font-weight: 400; color: var(--ink); background: #fff; border: 1px solid #C9C3B5; padding: 11px 12px; border-radius: 0; width: 100%; }
+.pilot .box input:focus, .pilot .box select:focus, .pilot .box textarea:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: var(--accent); }
+.pilot .box textarea { resize: vertical; } .pilot .box button { border: 0; cursor: pointer; font: inherit; font-weight: 600; }
+.pilot .box .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+.pilot .box .trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 footer { border-top: 1px solid var(--rule); } footer .row { padding-top: 28px; padding-bottom: 28px; justify-content: space-between; gap: 12px; font-size: 14px; color: #5A5E68; }
 @media (max-width: 640px) { .brand .logo { height: 40px; } .links a:not(.btn) { display: none; } .hero { padding-top: 48px; } section.block { padding-top: 64px; } .how .wrap, .pilot { padding-top: 64px; padding-bottom: 64px; } }
 </style>
@@ -116,10 +122,18 @@ footer { border-top: 1px solid var(--rule); } footer .row { padding-top: 28px; p
 <h2>{{pilot.title}}</h2>
 <p class="lead">{{pilot.text}}</p>
 </div>
-<div class="box">
-<a class="btn main" href="mailto:{{pilot.email}}?subject={{pilot.subject}}">{{pilot.button}}</a>
+<form class="box" method="post" action="/studio-contact.php">
+<label>Your name *<input name="name" required maxlength="100" autocomplete="name"></label>
+<label>Company<input name="company" maxlength="120" autocomplete="organization"></label>
+<div class="two"><label>Email *<input name="email" type="email" required maxlength="160" autocomplete="email"></label>
+<label>Phone<input name="phone" type="tel" maxlength="30" autocomplete="tel"></label></div>
+<label>Where is the site? *<input name="place" required maxlength="160" placeholder="Area, city"></label>
+<label>What do you need?<select name="need"><option value="">Choose one</option>{{#outcomes}}<option>{{title}}</option>{{/outcomes}}<option>Not sure yet</option></select></label>
+<label>About the site<textarea name="about" rows="4" maxlength="3000" placeholder="Size, what you are weighing, by when"></textarea></label>
+<label class="trap" aria-hidden="true">Leave this empty<input name="leave_empty" tabindex="-1" autocomplete="off"></label>
+<button class="btn main" type="submit">{{pilot.button}}</button>
 <p>Or write to <a href="mailto:{{pilot.email}}">{{pilot.email}}</a>{{#pilot.phone}} · <a href="tel:{{pilot.phone}}">{{pilot.phone}}</a>{{/pilot.phone}}</p>
-</div>
+</form>
 </section>
 </main>
 <footer>
