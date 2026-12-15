@@ -103,7 +103,6 @@ _The open requests (requests/ in the content repository)._
 - R273 · R273: steps on a form's choice field; colour onto the space; phone and email fields; private forms (in aec-studio#258) · from project Two-storey commercial shop
 - R274 · R274: sharing = a role type given to a person or a link (consultants on design options; an app's public page) (in aec-studio#258) · from project Two-storey commercial shop
 - R275 · R275: app blocks that read forms (layout, list); Plot sales rebuilt as content (in aec-studio#258) · from project Two-storey commercial shop
-- R331 · 3D of a freestyle IFC: the top 3D button and the chat's project_show, doors and windows seen in their walls
 - R332 · The freestyle box keeps only the extras: the file, the script, drawings, transfer
 
 **A pipeline**
