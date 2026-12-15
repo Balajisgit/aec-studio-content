@@ -44,7 +44,7 @@ nav { padding-top: 20px; padding-bottom: 20px; align-items: center; justify-cont
 section.block { padding-top: 96px; }
 .block h2 { font-size: clamp(30px, 3.6vw, 42px); letter-spacing: -.015em; line-height: 1.1; max-width: 760px; }
 .block .intro { display: flex; flex-direction: column; gap: 12px; margin-bottom: 40px; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; } .cards > div { min-width: 0; background: var(--card); border: 1px solid var(--rule); padding: 28px; display: flex; flex-direction: column; gap: 10px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 20px; } .cards > div { min-width: 0; background: var(--card); border: 1px solid var(--rule); padding: 28px; display: flex; flex-direction: column; gap: 10px; }
 .cards .n { font-size: 13px; font-weight: 600; color: var(--accent); } .cards h3 { font-size: 22px; } .cards p, .who p { color: var(--soft); font-size: 15px; white-space: pre-line; }
 .who { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); column-gap: 24px; border-top: 2px solid var(--ink); } .who > div { min-width: 0; padding: 28px 0; display: flex; flex-direction: column; gap: 10px; } .who h3 { font-size: 21px; }
 .how { background: var(--ink); color: var(--paper); margin-top: 96px; }
