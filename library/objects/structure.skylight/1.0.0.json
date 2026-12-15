@@ -1,0 +1,137 @@
+{
+ "id": "structure.skylight@1.0.0",
+ "name": "Roof skylight",
+ "contract": "structure.skylight",
+ "kind": "skylight",
+ "behaves": [],
+ "about": "A glazed rooflight standing on a flat roof at its point: an upstand (kerb) round the opening and a glass top, width by length. Place it on the roof level over the room it lights; for light to come through, draw a Void of the same size in that roof's floor. R352.",
+ "params": {
+  "width": 2000,
+  "length": 4000,
+  "kerb": 250,
+  "rise": 300
+ },
+ "limits": {
+  "width": {
+   "min": 600,
+   "max": 6000,
+   "step": 50
+  },
+  "length": {
+   "min": 600,
+   "max": 12000,
+   "step": 50
+  },
+  "kerb": {
+   "min": 150,
+   "max": 600,
+   "step": 25
+  },
+  "rise": {
+   "min": 100,
+   "max": 1200,
+   "step": 25
+  }
+ },
+ "symbol2d": [
+  {
+   "name": "kerb",
+   "shape": "rect",
+   "at": [
+    "0",
+    "0"
+   ],
+   "size": [
+    "width + 200",
+    "length + 200"
+   ],
+   "style": "outline"
+  },
+  {
+   "name": "glass",
+   "shape": "rect",
+   "at": [
+    "0",
+    "0"
+   ],
+   "size": [
+    "width",
+    "length"
+   ],
+   "style": "thin"
+  },
+  {
+   "name": "glass",
+   "shape": "line",
+   "style": "thin",
+   "from": [
+    "-width / 2",
+    "-length / 2"
+   ],
+   "to": [
+    "width / 2",
+    "length / 2"
+   ]
+  },
+  {
+   "name": "glass",
+   "shape": "line",
+   "style": "thin",
+   "from": [
+    "-width / 2",
+    "length / 2"
+   ],
+   "to": [
+    "width / 2",
+    "-length / 2"
+   ]
+  }
+ ],
+ "primitive3d": [
+  {
+   "name": "kerb",
+   "shape": "box",
+   "slot": "concrete",
+   "at": [
+    "0",
+    "0",
+    "0"
+   ],
+   "size": [
+    "width + 200",
+    "length + 200",
+    "kerb"
+   ]
+  },
+  {
+   "name": "glass",
+   "shape": "box",
+   "slot": "glass",
+   "at": [
+    "0",
+    "0",
+    "kerb"
+   ],
+   "size": [
+    "width",
+    "length",
+    "rise"
+   ]
+  },
+  {
+   "name": "frame",
+   "shape": "box",
+   "slot": "frame",
+   "at": [
+    "0",
+    "0",
+    "kerb + rise"
+   ],
+   "size": [
+    "width + 60",
+    "length + 60",
+    "40"
+   ]
+  }
+ ]
+}

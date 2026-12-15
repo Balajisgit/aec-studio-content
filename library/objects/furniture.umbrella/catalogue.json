@@ -1,0 +1,23 @@
+{
+ "catalogue": 1,
+ "line": "Patio umbrella",
+ "uses": [
+  "pool-deck",
+  "terrace",
+  "cafe",
+  "courtyard"
+ ],
+ "typology": [
+  "villa",
+  "workplace"
+ ],
+ "ifc": "IfcFurniture",
+ "keywords": [
+  "umbrella",
+  "parasol",
+  "patio umbrella",
+  "pool umbrella",
+  "sunshade"
+ ],
+ "labels": []
+}

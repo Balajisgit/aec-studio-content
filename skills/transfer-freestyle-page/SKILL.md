@@ -29,7 +29,7 @@ A freestyle page keeps its design as lists (rooms, walls with their openings, fu
 | Double height (a hall, a gym, a living room) | A level above at the next floor with the room's outline drawn as `void` (no slab goes there) and a terrace or rooms round it; a level above that with the roof over the void (a terrace use: slab and parapets). The rules put a railing and parapets on the void's edges: edit_placement those to the wall (brick-230) so the walls rise round the void; set by hand, the rules leave them. |
 | A slab wider than a span wants (Structure it) | script_start `structure-it` (maxSpan 6000 for a public building, column 300 × 450): its layouts wait for the owner's pick. A hall over 9 m wants beams across: draw them on lines that divide nothing (draw_lines `as` a beam) on the level under the roof. |
 | No roof | The roof is the floor of a level above: a terrace level with parapets. A one-level model has none. |
-| Pool, entrance canopy, rooftop solar, trees | `structure.pool` on the deck (a pool-deck room), `structure.canopy` at the entrance, `electrical.solar-array` on the roof (z: the slab), `landscape.tree` on the plot. |
+| Pool, umbrellas, skylight, entrance canopy, rooftop solar, trees | `structure.pool` in a Pool space in the deck (a pool-deck room), `furniture.umbrella` on the deck, `structure.skylight` on the roof over the room it lights, `structure.canopy` at the entrance, `electrical.solar-array` on the roof (z: the slab), `landscape.tree` on the plot. |
 | No plot | draw_lines round the site `as` `fence.compound-wall`, faces_from_lines it as the plot, set_label its road edge `front`, place `plot.setbacks` on its ring, put_in a `gate.swing` on the path. |
 | Furniture | From the Library by the page's furniture list: a sofa, tables, the reception desk, the kitchen counter; `furniture.gym-equipment`, `furniture.table-tennis`, `furniture.sun-lounger`, `furniture.stage` for a clubhouse. |
 
@@ -78,5 +78,5 @@ Write it from the page's own lists with `project_freestyle do patch`, converted 
 **Round again.** Fill the project's gaps, propose the content's, attend the Studio's, then compare again. After about three rounds, say what is left and why. The lead accepts only when no Studio gap is neither built nor deferred.
 
 **Known content fixes:**
-- **A pool:** draw its outline inside the deck as a room whose use has no floor (`room: false`). The deck's floor and slab then take a hole there and the water shows.
+- **A pool:** draw its water inside the deck as a Pool space (use `pool`, clubhouse template 1.0.2 on: no floor, slab or railing there), then put `structure.pool` (1.1.0) in it at the same size. The deck keeps its area with the pool in it, as the page counts it (R352).
 - **Trees:** stacked cylinders read rounder than one drum.
