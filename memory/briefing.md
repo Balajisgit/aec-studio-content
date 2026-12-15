@@ -103,7 +103,7 @@ _The open requests (requests/ in the content repository)._
 - R273 · R273: steps on a form's choice field; colour onto the space; phone and email fields; private forms (in aec-studio#258) · from project Two-storey commercial shop
 - R274 · R274: sharing = a role type given to a person or a link (consultants on design options; an app's public page) (in aec-studio#258) · from project Two-storey commercial shop
 - R275 · R275: app blocks that read forms (layout, list); Plot sales rebuilt as content (in aec-studio#258) · from project Two-storey commercial shop
-- R352 · Transfer loop run on OM City Clubhouse 2: grass beyond the plot in 3D, compare counts a pool in its deck, within for edge rules, Freestyle pane hides; content: umbrella, skylight, rounder tree, pool l
+- R352 · Transfer loop run on OM City Clubhouse 2: grass beyond the plot in 3D, compare counts a pool in its deck, within for edge rules, Freestyle pane hides; content: umbrella, skylight, rounder tree, pool l (in aec-studio#316)
 
 **A pipeline**
 - R4 · Try Brief to Library on a real deck (planned)
