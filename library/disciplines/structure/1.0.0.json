@@ -1,0 +1,20 @@
+{
+ "id": "structure@1.0.0",
+ "name": "Structure",
+ "color": "#64748b",
+ "order": 10,
+ "about": "The frame: columns, beams, ground beams, footings, piles and roof framing. Once a design option has a structural model, these are placed there and the architecture's rules stop placing them.",
+ "owns": [
+  "structure.column*",
+  "structure.beam*",
+  "structure.ground-beam*",
+  "structure.footing*",
+  "structure.pile*",
+  "structure.truss*",
+  "structure.purlin*",
+  "structure.rafter*",
+  "structure.hip*",
+  "structure.reeper*"
+ ],
+ "sees": "The architecture's walls, slabs, levels and grid: columns stand on its wall corners, beams under its slabs."
+}

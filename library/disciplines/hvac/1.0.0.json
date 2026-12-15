@@ -1,0 +1,11 @@
+{
+ "id": "hvac@1.0.0",
+ "name": "HVAC",
+ "color": "#0891b2",
+ "order": 30,
+ "about": "Air conditioning and ventilation: AC units (more specific than Electrical's electrical.*, so HVAC owns them when the design option has an HVAC model).",
+ "owns": [
+  "electrical.ac-unit*"
+ ],
+ "sees": "The architecture's rooms and walls, and the structure's beams for duct runs."
+}

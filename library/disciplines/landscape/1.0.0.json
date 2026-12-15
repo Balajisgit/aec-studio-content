@@ -1,0 +1,13 @@
+{
+ "id": "landscape@1.0.0",
+ "name": "Landscape",
+ "color": "#16a34a",
+ "order": 50,
+ "about": "Outside the building: trees and planting, pools and outdoor furniture.",
+ "owns": [
+  "landscape.*",
+  "structure.pool*",
+  "furniture.sun-lounger*"
+ ],
+ "sees": "The architecture's plot, setbacks, paving areas and building outline."
+}

@@ -1,0 +1,12 @@
+{
+ "id": "interiors@1.0.0",
+ "name": "Interiors",
+ "color": "#c2410c",
+ "order": 60,
+ "about": "Loose furniture and room sets (outdoor loungers are Landscape's: an exact or longer pattern wins).",
+ "owns": [
+  "furniture.*",
+  "layout.*"
+ ],
+ "sees": "The architecture's rooms, walls, doors and windows."
+}
