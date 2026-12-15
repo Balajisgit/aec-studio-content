@@ -71,6 +71,15 @@ Run the script on the **design option** (structure-it reads its walls), after it
 - The chosen model stays chosen. Choosing among the variants is the owner's: never choose for him.
 - If a layout can't go in, nothing from that pick is kept.
 
-## Not yet
+## IFC out and back (R348)
 
-- IFC out and in for each discipline (an engineer's model coming back).
+- **Out to a consultant:** `project_export` with `what: ifc-combined` on the design option. This exports the architecture with each chosen discipline model as one IFC4, and each element says its discipline in its BuilderPluss property set. Use `ifc` on one discipline model for that model alone. The project page's Disciplines panel has **Export with the disciplines**.
+- **Back from the consultant:**
+  1. Add their IFC to the project's files.
+  2. Call `project_discipline_set do: import, discipline, file` (or use **Bring back an IFC as a variant** on the panel).
+- **What comes back:** a new variant of that discipline. It is not chosen.
+  - Only what the discipline owns is taken; the architecture in the file is counted and left alone.
+  - The Studio's own export comes back exactly, with its Objects and parameters from the property set.
+  - Other software's file goes by the IFC map: IfcColumn becomes a column at its middle, and IfcBeam a beam on a reference line between its ends.
+  - Footings follow the columns by the template's rules.
+- **Gaps:** what can't come across is listed with why, for example a storey the architecture has no level for. Tell the owner.

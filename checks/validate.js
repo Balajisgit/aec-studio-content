@@ -233,8 +233,8 @@ try { const td = join(root, "library", "templates");
 try { const md = join(root, "library", "maps", "ifc"); for (const v of readdirSync(md)) { const rel = `library/maps/ifc/${v}`, m = /^(\d+\.\d+\.\d+)\.json$/.exec(v); if (!m) { problems.push(`${rel}: a map is <version>.json`); continue; }
   let d; try { d = JSON.parse(readFileSync(join(md, v), "utf8")); } catch (e) { problems.push(`${rel}: ${e.message}`); continue; } if (d.id !== `ifc@${m[1]}`) problems.push(`${rel}: its id is ifc@${m[1]}`);
   const rules = [...Object.entries(d.classes || {}), ...Object.entries(d.types || {})];
-  for (const [k, r] of rules) { if (!r || !["line", "opening", "point", "space", "skip"].includes(r.how)) { problems.push(`${rel}: ${k}: how is line, opening, point, space or skip`); continue; }
-    if (["line", "opening", "point"].includes(r.how)) { const [c, ver] = String(r.object || "").split("@"); if (!c || !ver || !existsSync(join(root, "library", "objects", c, `${ver}.json`))) problems.push(`${rel}: ${k}: ${r.object} is not in the Library`); } }
+  for (const [k, r] of rules) { if (!r || !["line", "opening", "point", "space", "skip", "beam", "follows"].includes(r.how)) { problems.push(`${rel}: ${k}: how is line, opening, point, space, skip, beam (R348: on a line between its ends) or follows (R348: placed by the rules)`); continue; }
+    if (["line", "opening", "point", "beam"].includes(r.how)) { const [c, ver] = String(r.object || "").split("@"); if (!c || !ver || !existsSync(join(root, "library", "objects", c, `${ver}.json`))) problems.push(`${rel}: ${k}: ${r.object} is not in the Library`); } }
   for (const u of d.uses || []) { try { new RegExp(u.match, "i"); } catch { problems.push(`${rel}: uses: ${u.match} is not a pattern`); } if (!u.use) problems.push(`${rel}: uses: each has a use`); } } } catch (e) { if (e.code !== "ENOENT") problems.push(`library/maps: ${e.message}`); }
 // library/disciplines/<id>/<version>.json (R342): a discipline of a design option's models: its name, colour, order, what it
 // owns (Object ids, a trailing * for every id that starts so) and sees. One base (architecture); no pattern owned by two.
