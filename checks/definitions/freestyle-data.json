@@ -1,0 +1,6 @@
+{
+  "id": "freestyle-data",
+  "name": "The freestyle page carries its design data",
+  "about": "R351: the freestyle page carries a design-data block that reads (rooms, doors and windows, Objects, looks in the Studio's frame), written from the page as it is when the owner calls it final: what the transfer loop compares against.",
+  "implementedBy": "app: managers/pipelines/checks.js"
+}

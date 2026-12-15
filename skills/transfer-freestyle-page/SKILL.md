@@ -41,7 +41,7 @@ Say in a few lines how long it took, what came across, what the findings were an
 
 A transfer is finished when it **matches the page**, not when it is drawn. The playbook `transfer-freestyle` holds the loop's outcomes: built, numbers match, looks judged, and the lead's acceptance.
 
-**The page's design-data.** Every freestyle page carries one block the Studio reads:
+**The page's design-data.** Exploring stays free: nothing is asked of a page's data while the owner is still shaping the idea (R351). When he calls it final, the first step of the transfer writes one block the Studio reads, **from the page as it is at that moment**:
 
 ```html
 <script type="application/json" id="design-data">
@@ -60,7 +60,7 @@ A transfer is finished when it **matches the page**, not when it is drawn. The p
 - **Objects:** each is a Library kind, such as tree, lounger, pool, canopy, solar-array or umbrella, with its middle.
 - **Looks:** colours or words.
 
-A page without the block gets one written from its own lists with `project_freestyle do patch`, converted to the Studio's frame (metres × 1000; y = depth − y when the page's y runs south). Pages written from now on carry it from the start.
+Write it from the page's own lists with `project_freestyle do patch`, converted to the Studio's frame (metres × 1000; y = depth − y when the page's y runs south). Write it again at each transfer, since the page may have changed. What the block cannot say (a curved wall, a decorative screen, a sculptural roof) goes in its `notes` (a list of plain lines), never dropped: the owner sees them in the compare.
 
 **Compare.** Call `project_freestyle do compare` on the standard option.
 - `match` is true only when every room, door, window and Object of the page is there, in its place and size.
@@ -70,12 +70,12 @@ A page without the block gets one written from its own lists with `project_frees
 |---|---|---|
 | project | Something not drawn, placed, named or sized as the page has it | project_edit on the standard option |
 | content | The Library lacks it: an Object of that kind (an umbrella, a skylight), a material for a look (render cream, timber deck), a map word, a use (a pool with no floor under it) | One Library proposal for all of them, for the owner's merge. Reusable, never a one-off for this project. |
-| studio | Nothing in the content can say it (the ground beyond the plot) | Note it as a request; it is rare |
+| studio | Nothing in the content can say it (the ground beyond the plot, a curved wall) | **Attended, never just noted** (R351): a request with its evidence (the compare page, a picture of each side), then built (code, tests, a screenshot) as a pull request for the owner's merge, or deferred by the owner in his words (build now, or later?). Then compare again. |
 
 - The looks are listed for judging side by side: the canvas's **Freestyle** button opens the page beside the Studio's 3D.
 - The compare is kept as `Freestyle/<page> compare.md` in the project's files.
 
-**Round again.** Fill the project's gaps, propose the content's, then compare again. After about three rounds, say what is left and why. The lead accepts.
+**Round again.** Fill the project's gaps, propose the content's, attend the Studio's, then compare again. After about three rounds, say what is left and why. The lead accepts only when no Studio gap is neither built nor deferred.
 
 **Known content fixes:**
 - **A pool:** draw its outline inside the deck as a room whose use has no floor (`room: false`). The deck's floor and slab then take a hole there and the water shows.
