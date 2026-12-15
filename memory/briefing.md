@@ -106,6 +106,7 @@ _The open requests (requests/ in the content repository)._
 - R321 · Freestyle holds a concept model: the canvas shows it, drawings optional (in aec-studio#294)
 - R322 · Build a freestyle concept model from one file in one step (in aec-studio#294)
 - R324 · Concept sheets from a freestyle option's model (in aec-studio#295)
+- R325 · Freestyle keeps an as-is model: an IFC file, made by a script the Studio runs
 
 **A pipeline**
 - R4 · Try Brief to Library on a real deck (planned)
