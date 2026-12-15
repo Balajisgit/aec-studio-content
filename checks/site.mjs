@@ -33,7 +33,19 @@ export function siteProblems(s) {
       if (!String(f.name || "").trim()) out.push(`${at}.${f.key}: name is required.`);
       if (!FIELD_KINDS.includes(f.kind || "text")) out.push(`${at}.${f.key}: kind is one of ${FIELD_KINDS.join(", ")}.`);
       if (f.max != null && (!Number.isInteger(f.max) || f.max < 1 || f.max > MAX[f.kind || "text"])) out.push(`${at}.${f.key}: max is a whole number from 1 to ${MAX[f.kind || "text"]}.`); } }
+  if (s.contact != null) { const c = s.contact, field = (ref) => { const [a, b] = String(ref || "").split("."), sec = S.find((x) => x && x.key === a); return sec && !sec.list && (sec.fields || []).find((f) => f && f.key === b); };
+    if (!c || typeof c !== "object" || !field(c.to)) out.push("site.contact.to names the field that holds the address the site's form writes to (pilot.email).");
+    if (c && c.subject != null && !field(c.subject)) out.push("site.contact.subject names a field (pilot.subject)."); } // R340
   return out;
+}
+
+/** An email address the site's form may write to. @param {string} v */
+export const safeEmail = (v) => /^[A-Za-z0-9._%+-]{1,64}@[A-Za-z0-9.-]{1,190}\.[A-Za-z]{2,24}$/.test(String(v || ""));
+/** Where the site's quote form writes (R340): the address and subject in the site's words, sent with Publish, never from the form. @param {any} site @param {any} c @returns {{to: string, subject: string}|null} */
+export function contactOf(site, c) {
+  const k = (site || {}).contact; if (!k) return null; const cc = cleanContent(site, c), get = (ref) => { const [a, b] = String(ref || "").split("."); return cc[a] && !Array.isArray(cc[a]) ? String(cc[a][b] || "") : ""; };
+  const to = get(k.to).trim(); if (!safeEmail(to)) return null;
+  return { to, subject: (get(k.subject) || "A request from the website").replace(/[\r\n]+/g, " ").slice(0, 120) };
 }
 
 /** Whether a link may go on the page: https or http, mailto, tel, a part of the page (#…) or a path on the site. @param {string} v */
