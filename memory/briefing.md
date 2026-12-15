@@ -105,6 +105,7 @@ _The open requests (requests/ in the content repository)._
 - R275 · R275: app blocks that read forms (layout, list); Plot sales rebuilt as content (in aec-studio#258) · from project Two-storey commercial shop
 - R333 · Freestyle canvas: Claude's own page (SVG and three.js) in a sealed frame
 - R334 · IFC canvas: the as-is IFC views as a canvas of their own
+- R335 · No code of Claude's runs in the Studio: freestyle files come as data
 
 **A pipeline**
 - R4 · Try Brief to Library on a real deck (planned)
