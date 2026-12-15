@@ -103,6 +103,7 @@ _The open requests (requests/ in the content repository)._
 - R273 · R273: steps on a form's choice field; colour onto the space; phone and email fields; private forms (in aec-studio#258) · from project Two-storey commercial shop
 - R274 · R274: sharing = a role type given to a person or a link (consultants on design options; an app's public page) (in aec-studio#258) · from project Two-storey commercial shop
 - R275 · R275: app blocks that read forms (layout, list); Plot sales rebuilt as content (in aec-studio#258) · from project Two-storey commercial shop
+- R349 · Canvas: an opacity slider for the other models drawn under the plan; the tick box on the line of its words
 
 **A pipeline**
 - R4 · Try Brief to Library on a real deck (planned)
