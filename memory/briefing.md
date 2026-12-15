@@ -116,7 +116,6 @@ _The open requests (requests/ in the content repository)._
 **The Library**
 - R1 · Propose test1's WC and basin to the Library when wanted · from project test1
 - R263 · Plotted development typology: plots, roads, parks, other land, with plot facing, corner and park side worked out from the model · from project OM City
-- R323 · Free shapes for concept models: a mass Object, and shapes in trace-plan (in aec-studio-content#172)
 - R328 · IFC to Library mapping for the freestyle transfer
 
 **A setting**
