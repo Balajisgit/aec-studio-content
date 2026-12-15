@@ -1,0 +1,106 @@
+{
+ "id": "furniture.table-tennis@1.0.0",
+ "name": "Table tennis table",
+ "contract": "furniture.table-tennis",
+ "kind": "games-table",
+ "behaves": [],
+ "about": "A table tennis table, 2740 by 1525 and 760 high with its net, and the clear space round it to play (clear: mm all round; 2000 for casual play, 5500 lengthwise in a match). R341.",
+ "params": {
+  "clear": 2000
+ },
+ "limits": {
+  "clear": {
+   "min": 500,
+   "max": 5500,
+   "step": 100
+  }
+ },
+ "symbol2d": [
+  {
+   "name": "outline",
+   "shape": "rect",
+   "at": [
+    "0",
+    "0"
+   ],
+   "size": [
+    "1525",
+    "2740"
+   ],
+   "style": "outline"
+  },
+  {
+   "name": "clear space",
+   "shape": "rect",
+   "at": [
+    "0",
+    "0"
+   ],
+   "size": [
+    "(1525) + 2 * clear",
+    "(2740) + 2 * clear"
+   ],
+   "style": "hidden"
+  },
+  {
+   "name": "net",
+   "shape": "line",
+   "from": [
+    "-915",
+    "0"
+   ],
+   "to": [
+    "915",
+    "0"
+   ],
+   "style": "thin"
+  }
+ ],
+ "primitive3d": [
+  {
+   "name": "body",
+   "shape": "box",
+   "slot": "wood",
+   "at": [
+    "0",
+    "0",
+    "0"
+   ],
+   "size": [
+    "1525",
+    "2740",
+    "760"
+   ]
+  },
+  {
+   "name": "clear space",
+   "shape": "box",
+   "slot": "marking",
+   "at": [
+    "0",
+    "0",
+    "0"
+   ],
+   "size": [
+    "(1525) + 2 * clear",
+    "(2740) + 2 * clear",
+    "1"
+   ]
+  },
+  {
+   "name": "net",
+   "shape": "box",
+   "slot": "fabric",
+   "at": [
+    "0",
+    "0",
+    "760"
+   ],
+   "size": [
+    "1830",
+    "20",
+    "152"
+   ]
+  }
+ ]
+}

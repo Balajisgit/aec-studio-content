@@ -1,0 +1,9 @@
+{
+ "id": "water",
+ "name": "Water",
+ "color": "#3aa6c8",
+ "roughness": 0.05,
+ "metalness": 0.2,
+ "opacity": 0.85,
+ "about": "Water in a pool, a pond or a water body."
+}

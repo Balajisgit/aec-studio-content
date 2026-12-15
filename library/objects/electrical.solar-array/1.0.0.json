@@ -1,0 +1,98 @@
+{
+ "id": "electrical.solar-array@1.0.0",
+ "name": "Solar array",
+ "contract": "electrical.solar-array",
+ "kind": "solar-array",
+ "behaves": [],
+ "about": "Solar panels on a roof or the ground in rows: columns across by rows deep, each panel panel wide by span long, on a steel frame raised to height at its back, gap between them. Stand it on the roof slab (z) at its centre. kW: about 0.55 kW a panel of the usual size. R341.",
+ "params": {
+  "columns": 4,
+  "rows": 3,
+  "panel": 1130,
+  "span": 2280,
+  "gap": 300,
+  "height": 900
+ },
+ "limits": {
+  "columns": {
+   "min": 1,
+   "max": 20,
+   "step": 1
+  },
+  "rows": {
+   "min": 1,
+   "max": 10,
+   "step": 1
+  },
+  "panel": {
+   "min": 900,
+   "max": 1400,
+   "step": 10
+  },
+  "span": {
+   "min": 1600,
+   "max": 2500,
+   "step": 10
+  },
+  "gap": {
+   "min": 0,
+   "max": 1500,
+   "step": 50
+  },
+  "height": {
+   "min": 300,
+   "max": 2000,
+   "step": 50
+  }
+ },
+ "symbol2d": [
+  {
+   "name": "panels",
+   "shape": "rect",
+   "count": "columns * rows",
+   "at": [
+    "(-(columns - 1) / 2 + (i - floor(i / columns) * columns)) * (panel + gap)",
+    "(-(rows - 1) / 2 + floor(i / columns)) * (span + gap)"
+   ],
+   "size": [
+    "panel",
+    "span"
+   ],
+   "style": "outline"
+  }
+ ],
+ "primitive3d": [
+  {
+   "name": "panels",
+   "shape": "box",
+   "slot": "glass",
+   "count": "columns * rows",
+   "at": [
+    "(-(columns - 1) / 2 + (i - floor(i / columns) * columns)) * (panel + gap)",
+    "(-(rows - 1) / 2 + floor(i / columns)) * (span + gap)",
+    "height"
+   ],
+   "size": [
+    "panel",
+    "span",
+    "40"
+   ]
+  },
+  {
+   "name": "frame legs",
+   "shape": "box",
+   "slot": "metal",
+   "count": "rows * 2",
+   "at": [
+    "(i - floor(i / 2) * 2 == 0 ? -1 : 1) * ((columns - 1) / 2 * (panel + gap) + panel / 2 - 40)",
+    "(-(rows - 1) / 2 + floor(i / 2)) * (span + gap)",
+    "0"
+   ],
+   "size": [
+    "80",
+    "80",
+    "height"
+   ]
+  }
+ ]
+}

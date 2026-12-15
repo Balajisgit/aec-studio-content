@@ -1,0 +1,27 @@
+{
+ "catalogue": 1,
+ "line": "Entrance canopy with fascia, on posts or hung",
+ "uses": [
+  "drop-off",
+  "passage",
+  "sit-out",
+  "lobby",
+  "plot"
+ ],
+ "typology": [
+  "villa",
+  "workplace"
+ ],
+ "ifc": "IfcRoof",
+ "keywords": [
+  "canopy",
+  "porch canopy",
+  "entrance canopy",
+  "drop-off",
+  "portico",
+  "awning"
+ ],
+ "labels": [
+  "CN"
+ ]
+}

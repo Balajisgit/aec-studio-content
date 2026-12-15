@@ -1,0 +1,93 @@
+{
+ "id": "furniture.stage@1.0.0",
+ "name": "Stage",
+ "contract": "furniture.stage",
+ "kind": "stage",
+ "behaves": [],
+ "about": "A raised stage at the end of a hall: width by depth, height above the floor, with steps up at one side (steps: true). R341.",
+ "params": {
+  "width": 6000,
+  "depth": 3000,
+  "height": 600,
+  "steps": true
+ },
+ "limits": {
+  "width": {
+   "min": 2000,
+   "max": 20000,
+   "step": 100
+  },
+  "depth": {
+   "min": 1500,
+   "max": 8000,
+   "step": 100
+  },
+  "height": {
+   "min": 300,
+   "max": 1200,
+   "step": 50
+  }
+ },
+ "symbol2d": [
+  {
+   "name": "outline",
+   "shape": "rect",
+   "at": [
+    "0",
+    "0"
+   ],
+   "size": [
+    "width",
+    "depth"
+   ],
+   "style": "outline"
+  },
+  {
+   "name": "steps",
+   "shape": "rect",
+   "when": "steps",
+   "at": [
+    "width / 2 + 600",
+    "-depth / 2 + 600"
+   ],
+   "size": [
+    "1200",
+    "1200"
+   ],
+   "style": "outline"
+  }
+ ],
+ "primitive3d": [
+  {
+   "name": "body",
+   "shape": "box",
+   "slot": "wood",
+   "at": [
+    "0",
+    "0",
+    "0"
+   ],
+   "size": [
+    "width",
+    "depth",
+    "height"
+   ]
+  },
+  {
+   "name": "steps",
+   "shape": "box",
+   "slot": "wood",
+   "when": "steps",
+   "at": [
+    "width / 2 + 600",
+    "-depth / 2 + 600",
+    "0"
+   ],
+   "size": [
+    "1200",
+    "1200",
+    "height / 2"
+   ]
+  }
+ ]
+}

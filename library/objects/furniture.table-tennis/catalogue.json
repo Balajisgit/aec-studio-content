@@ -1,0 +1,19 @@
+{
+ "catalogue": 1,
+ "line": "2.74 × 1.525 m with its play space",
+ "uses": [
+  "games"
+ ],
+ "typology": [
+  "villa",
+  "workplace"
+ ],
+ "ifc": "IfcFurniture",
+ "keywords": [
+  "table tennis",
+  "ping pong",
+  "tt table",
+  "indoor games"
+ ],
+ "labels": []
+}

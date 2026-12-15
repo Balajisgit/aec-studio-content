@@ -1,0 +1,27 @@
+{
+ "catalogue": 1,
+ "line": "Shade tree or shrub; any spread",
+ "uses": [
+  "plot",
+  "courtyard",
+  "pool-deck"
+ ],
+ "typology": [
+  "villa",
+  "workplace"
+ ],
+ "ifc": "IfcGeographicElement",
+ "keywords": [
+  "tree",
+  "shade tree",
+  "landscape",
+  "planting",
+  "avenue tree",
+  "coconut",
+  "neem",
+  "shrub"
+ ],
+ "labels": [
+  "T"
+ ]
+}

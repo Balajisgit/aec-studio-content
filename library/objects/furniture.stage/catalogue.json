@@ -1,0 +1,20 @@
+{
+ "catalogue": 1,
+ "line": "Raised stage with steps",
+ "uses": [
+  "stage",
+  "multipurpose-hall"
+ ],
+ "typology": [
+  "villa",
+  "workplace"
+ ],
+ "ifc": "IfcFurniture",
+ "keywords": [
+  "stage",
+  "platform",
+  "dais",
+  "podium"
+ ],
+ "labels": []
+}

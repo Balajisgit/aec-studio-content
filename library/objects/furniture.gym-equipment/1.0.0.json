@@ -1,0 +1,87 @@
+{
+ "id": "furniture.gym-equipment@1.0.0",
+ "name": "Gym equipment",
+ "contract": "furniture.gym-equipment",
+ "kind": "gym-equipment",
+ "behaves": [],
+ "about": "A gym station, by its type: treadmill (a running deck and its console), bike (an upright or spin bike), bench (a weights bench with its rack) or multi (a multi-gym frame). Its footprint is its type's usual size with the clear space a user needs drawn round it in plan (clear: mm all round). One Object with choices (R228). R341.",
+ "params": {
+  "type": "treadmill",
+  "clear": 500
+ },
+ "limits": {
+  "type": {
+   "options": [
+    "treadmill",
+    "bike",
+    "bench",
+    "multi"
+   ]
+  },
+  "clear": {
+   "min": 0,
+   "max": 1000,
+   "step": 50
+  }
+ },
+ "symbol2d": [
+  {
+   "name": "outline",
+   "shape": "rect",
+   "at": [
+    "0",
+    "0"
+   ],
+   "size": [
+    "type == 'treadmill' ? 850 : type == 'bike' ? 600 : type == 'bench' ? 1400 : 1800",
+    "type == 'treadmill' ? 2000 : type == 'bike' ? 1200 : type == 'bench' ? 1800 : 1800"
+   ],
+   "style": "outline"
+  },
+  {
+   "name": "clear space",
+   "shape": "rect",
+   "at": [
+    "0",
+    "0"
+   ],
+   "size": [
+    "(type == 'treadmill' ? 850 : type == 'bike' ? 600 : type == 'bench' ? 1400 : 1800) + 2 * clear",
+    "(type == 'treadmill' ? 2000 : type == 'bike' ? 1200 : type == 'bench' ? 1800 : 1800) + 2 * clear"
+   ],
+   "style": "hidden"
+  }
+ ],
+ "primitive3d": [
+  {
+   "name": "body",
+   "shape": "box",
+   "slot": "metal",
+   "at": [
+    "0",
+    "0",
+    "0"
+   ],
+   "size": [
+    "type == 'treadmill' ? 850 : type == 'bike' ? 600 : type == 'bench' ? 1400 : 1800",
+    "type == 'treadmill' ? 2000 : type == 'bike' ? 1200 : type == 'bench' ? 1800 : 1800",
+    "type == 'treadmill' ? 1500 : type == 'bike' ? 1300 : type == 'bench' ? 1900 : 2100"
+   ]
+  },
+  {
+   "name": "clear space",
+   "shape": "box",
+   "slot": "marking",
+   "at": [
+    "0",
+    "0",
+    "0"
+   ],
+   "size": [
+    "(type == 'treadmill' ? 850 : type == 'bike' ? 600 : type == 'bench' ? 1400 : 1800) + 2 * clear",
+    "(type == 'treadmill' ? 2000 : type == 'bike' ? 1200 : type == 'bench' ? 1800 : 1800) + 2 * clear",
+    "1"
+   ]
+  }
+ ]
+}

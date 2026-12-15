@@ -1,0 +1,8 @@
+{
+ "id": "marking",
+ "name": "Floor marking",
+ "color": "#d9cf9f",
+ "roughness": 0.9,
+ "opacity": 0.35,
+ "about": "A marking on the floor: the clear space a piece of equipment or a game needs round it (R341)."
+}

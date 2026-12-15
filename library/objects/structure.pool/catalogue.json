@@ -1,0 +1,24 @@
+{
+ "catalogue": 1,
+ "line": "Sunk pool with coping; any size",
+ "uses": [
+  "pool-deck",
+  "plot"
+ ],
+ "typology": [
+  "villa",
+  "workplace"
+ ],
+ "ifc": "IfcBuildingElementProxy",
+ "keywords": [
+  "swimming pool",
+  "pool",
+  "kids pool",
+  "lap pool",
+  "plunge pool",
+  "water body"
+ ],
+ "labels": [
+  "SP"
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "catalogue": 1,
+ "line": "Treadmill, bike, weights bench or multi-gym",
+ "uses": [
+  "gym"
+ ],
+ "typology": [
+  "villa",
+  "workplace"
+ ],
+ "ifc": "IfcFurniture",
+ "keywords": [
+  "gym equipment",
+  "treadmill",
+  "cross trainer",
+  "exercise bike",
+  "spin bike",
+  "weights bench",
+  "multi gym",
+  "fitness"
+ ],
+ "labels": []
+}

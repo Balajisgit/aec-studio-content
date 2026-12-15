@@ -1,0 +1,24 @@
+{
+ "catalogue": 1,
+ "line": "Rooftop solar panels in rows",
+ "uses": [
+  "terrace",
+  "plot"
+ ],
+ "typology": [
+  "villa",
+  "workplace"
+ ],
+ "ifc": "IfcSolarDevice",
+ "keywords": [
+  "solar",
+  "solar panels",
+  "pv",
+  "photovoltaic",
+  "rooftop solar",
+  "solar array"
+ ],
+ "labels": [
+  "PV"
+ ]
+}

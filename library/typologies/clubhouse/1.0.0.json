@@ -1,0 +1,404 @@
+{
+ "id": "clubhouse@1.0.0",
+ "name": "Clubhouse",
+ "about": "A clubhouse for a gated community, a plotted layout or an apartment complex: what it is for. A lobby, a multipurpose hall (often double height, with a stage), a gym and a yoga room, a café opening onto a pool deck, a kids' room, indoor games, a library, toilets (one accessible) and changing rooms by the pool, an office, a store and the pool's plant room. The pool, the entrance canopy, rooftop solar and the trees are Library Objects placed on the deck, the drop-off, the terrace and the plot. Its capacities are counted from the rooms: people in the hall and the yoga room, café seats, gym stations. Drawn from the OM City clubhouse transfer (R341).",
+ "spaces": {
+  "name": "Clubhouse",
+  "uses": [
+   {
+    "id": "lobby",
+    "name": "Lobby and reception",
+    "minArea": 15,
+    "minSide": 3000,
+    "about": "The way in: a reception desk where members sign in, waiting seats, and the doors to the hall, the gym and the café; seen from the entrance.",
+    "group": "arrival",
+    "unit": "seat",
+    "units": 2
+   },
+   {
+    "id": "multipurpose-hall",
+    "name": "Multipurpose hall",
+    "minArea": 80,
+    "minSide": 7000,
+    "window": true,
+    "about": "Functions, meetings and festivals: about 1 m² a person seated in rows (0.65 at a pinch), 1.5 at banquet tables. Often double height (5 to 7 m) with a stage at one end; its slab spans want columns or deep beams.",
+    "group": "social",
+    "unit": "person",
+    "unitArea": 1
+   },
+   {
+    "id": "stage",
+    "name": "Stage and green room",
+    "minArea": 15,
+    "minSide": 3000,
+    "about": "A raised stage at the hall's end, with a green room or store behind it.",
+    "group": "social"
+   },
+   {
+    "id": "gym",
+    "name": "Gymnasium",
+    "minArea": 50,
+    "minSide": 5000,
+    "window": true,
+    "about": "Cardio row and free weights: about 4.5 m² a station. Often double height and glazed to a view.",
+    "group": "fitness",
+    "unit": "station",
+    "unitArea": 4.5
+   },
+   {
+    "id": "aerobics",
+    "name": "Yoga and aerobics",
+    "minArea": 30,
+    "minSide": 4500,
+    "window": true,
+    "about": "A sprung or matted floor, mirrors on one wall: about 3 m² a person.",
+    "group": "fitness",
+    "unit": "person",
+    "unitArea": 3
+   },
+   {
+    "id": "cafe",
+    "name": "Café and lounge",
+    "minArea": 25,
+    "minSide": 4000,
+    "window": true,
+    "about": "Tables and a counter, opening onto the pool deck or a lawn: about 1.5 m² a seat.",
+    "group": "social",
+    "unit": "seat",
+    "unitArea": 1.5
+   },
+   {
+    "id": "kitchen",
+    "name": "Kitchen and pantry",
+    "minArea": 10,
+    "minSide": 2400,
+    "window": true,
+    "wet": true,
+    "about": "Serves the café and the hall's functions; a service door of its own.",
+    "group": "support"
+   },
+   {
+    "id": "kids-room",
+    "name": "Kids play room",
+    "minArea": 20,
+    "minSide": 3500,
+    "window": true,
+    "about": "Soft play for small children, near the café and the lobby, seen from them.",
+    "group": "social"
+   },
+   {
+    "id": "games",
+    "name": "Indoor games",
+    "minArea": 25,
+    "minSide": 4000,
+    "window": true,
+    "about": "Table tennis (a table with 2 m round it: about 7 by 4.5 m), carrom, cards and billiards.",
+    "group": "social"
+   },
+   {
+    "id": "library",
+    "name": "Library and reading",
+    "minArea": 15,
+    "minSide": 3000,
+    "window": true,
+    "about": "Quiet reading and a few desks; away from the hall and the games.",
+    "group": "social",
+    "unit": "seat",
+    "unitArea": 2.5
+   },
+   {
+    "id": "office",
+    "name": "Office",
+    "minArea": 8,
+    "minSide": 2400,
+    "window": true,
+    "about": "The club's manager and accounts.",
+    "group": "support",
+    "unit": "seat",
+    "units": 2
+   },
+   {
+    "id": "store",
+    "name": "Store",
+    "minArea": 4,
+    "minSide": 1500,
+    "about": "Chairs and tables for the hall, sports kit, housekeeping.",
+    "group": "support"
+   },
+   {
+    "id": "toilet",
+    "name": "Toilets",
+    "minArea": 3,
+    "minSide": 1500,
+    "wet": true,
+    "about": "Men's and women's, reached from the lobby without being seen from it.",
+    "group": "wet"
+   },
+   {
+    "id": "accessible-toilet",
+    "name": "Accessible toilet",
+    "minArea": 2.6,
+    "minSide": 1500,
+    "wet": true,
+    "about": "A WC a wheelchair can turn in (1500 by 1750 at least, NBC 2016); one at every floor people use.",
+    "group": "wet"
+   },
+   {
+    "id": "changing",
+    "name": "Changing rooms and showers",
+    "minArea": 10,
+    "minSide": 2400,
+    "wet": true,
+    "about": "Beside the pool and the gym: lockers, showers, WCs; men's and women's.",
+    "group": "wet"
+   },
+   {
+    "id": "plant-room",
+    "name": "Pool plant room",
+    "minArea": 6,
+    "minSide": 2000,
+    "about": "The pool's filter, pumps and balancing tank; near the pool, below or beside the deck.",
+    "group": "support"
+   },
+   {
+    "id": "security",
+    "name": "Security cabin",
+    "minArea": 3,
+    "minSide": 1500,
+    "about": "At the gate or the drop-off.",
+    "group": "support",
+    "unit": "seat",
+    "units": 1
+   },
+   {
+    "id": "passage",
+    "name": "Passage",
+    "minSide": 1200,
+    "about": "A corridor or a foyer: 1.2 m clear at least in a public building."
+   },
+   {
+    "id": "stair",
+    "name": "Stair",
+    "minSide": 1200,
+    "about": "A public stair: 1.2 m clear at least (NBC 2016)."
+   },
+   {
+    "id": "lift",
+    "name": "Lift",
+    "minSide": 1500,
+    "about": "A lift a wheelchair fits; needed above one floor in a public building."
+   },
+   {
+    "id": "pool-deck",
+    "name": "Pool deck",
+    "minArea": 20,
+    "minSide": 1500,
+    "open": "open",
+    "about": "The paved deck round the pool, with loungers; the pool is an Object on it (Swimming pool)."
+   },
+   {
+    "id": "drop-off",
+    "name": "Drop-off",
+    "minSide": 3000,
+    "open": "semi",
+    "about": "Where a car stops at the entrance, often under a canopy."
+   },
+   {
+    "id": "verandah",
+    "name": "Verandah",
+    "minArea": 8,
+    "minSide": 1800,
+    "open": "semi",
+    "about": "A covered sit-out along the front, the café or the lawn."
+   },
+   {
+    "id": "terrace",
+    "name": "Terrace",
+    "open": "open"
+   },
+   {
+    "id": "courtyard",
+    "name": "Courtyard",
+    "minSide": 1500,
+    "open": "open"
+   },
+   {
+    "id": "plot",
+    "name": "Plot",
+    "room": false,
+    "about": "The site: its lines carry a boundary wall, a fence or nothing. Label its road edge front; put Plot setbacks (Library) on it for the buildable line.",
+    "labels": [
+     "front",
+     "rear",
+     "side"
+    ]
+   },
+   {
+    "id": "footprint",
+    "name": "Footprint",
+    "room": false,
+    "about": "Where the building goes on the plot: an outline over the rooms, nothing built yet."
+   },
+   {
+    "id": "void",
+    "name": "Void",
+    "room": false,
+    "about": "An opening in the floor: no slab goes there. A double-height hall or gym is a void on the floor above it, with its walls rising through both."
+   }
+  ],
+  "apart": [
+   [
+    "toilet",
+    "kitchen"
+   ],
+   [
+    "toilet",
+    "cafe"
+   ],
+   [
+    "changing",
+    "kitchen"
+   ],
+   [
+    "changing",
+    "cafe"
+   ],
+   [
+    "plant-room",
+    "library"
+   ]
+  ]
+ },
+ "measures": [
+  {
+   "id": "hall-people",
+   "name": "Hall capacity",
+   "of": "person",
+   "digits": 0,
+   "better": "higher",
+   "about": "People the hall and the yoga room hold: about 1 m² a person seated in the hall, 3 in the yoga room; from the chairs where they are placed."
+  },
+  {
+   "id": "cafe-seats",
+   "name": "Café and other seats",
+   "of": "seat",
+   "digits": 0,
+   "better": "higher"
+  },
+  {
+   "id": "gym-stations",
+   "name": "Gym stations",
+   "of": "station",
+   "digits": 0,
+   "better": "higher"
+  },
+  {
+   "id": "toilets",
+   "name": "Toilets",
+   "of": "count_toilet + count_accessible_toilet",
+   "digits": 0
+  },
+  {
+   "id": "carpet-area",
+   "name": "Carpet area",
+   "of": "net",
+   "unit": "m²",
+   "digits": 0,
+   "better": "higher",
+   "about": "Every room inside its walls."
+  },
+  {
+   "id": "built-up-area",
+   "name": "Built-up area",
+   "of": "built",
+   "unit": "m²",
+   "digits": 0
+  },
+  {
+   "id": "far",
+   "name": "FAR",
+   "of": "built / area_plot",
+   "digits": 2,
+   "about": "Built area over the plot's; once the plot is drawn."
+  },
+  {
+   "id": "ground-coverage",
+   "name": "Ground coverage",
+   "of": "built_0 / area_plot * 100",
+   "unit": "%",
+   "digits": 0,
+   "about": "The ground floor's built area over the plot's; once the plot is drawn."
+  }
+ ],
+ "checks": [
+  {
+   "id": "C-toilets",
+   "code": "T7",
+   "of": "building",
+   "when": "rooms > 0 && count_toilet == 0",
+   "say": "There are no toilets yet: a clubhouse needs men's and women's toilets off the lobby."
+  },
+  {
+   "id": "C-accessible",
+   "code": "T7",
+   "of": "building",
+   "when": "rooms > 2 && count_accessible_toilet == 0",
+   "say": "There is no accessible toilet: a public building needs one on every floor people use (NBC 2016)."
+  },
+  {
+   "id": "C-stair",
+   "code": "T7",
+   "of": "building",
+   "when": "floors > 1 && count_stair == 0",
+   "say": "The rooms are on {floors} floors and there is no stair yet."
+  },
+  {
+   "id": "C-lift",
+   "code": "T7",
+   "of": "building",
+   "when": "floors > 1 && count_lift == 0",
+   "say": "The clubhouse is on {floors} floors with no lift: a public building above one floor needs one a wheelchair fits."
+  },
+  {
+   "id": "C-changing",
+   "code": "T7",
+   "of": "building",
+   "when": "count_pool_deck > 0 && count_changing == 0",
+   "say": "There is a pool deck and no changing rooms: put men's and women's changing rooms with showers beside the pool."
+  }
+ ],
+ "facts": [
+  {
+   "id": "zone",
+   "name": "Vastu zone",
+   "is": "zone",
+   "within": [
+    "plot"
+   ],
+   "about": "Which of the plot's nine parts the space's centre is in, set square to north (North-east … Centre): what Vastu reads. On a floor with no plot drawn round it, the parts of the whole drawing."
+  },
+  {
+   "id": "door-faces",
+   "name": "Doors face",
+   "is": "doors",
+   "about": "The compass points the space's doors face out of it."
+  },
+  {
+   "id": "entry-faces",
+   "name": "Entrance faces",
+   "is": "doors",
+   "touching": [
+    "plot",
+    "verandah",
+    "sit-out",
+    "car-porch",
+    "court",
+    "courtyard",
+    "road",
+    "pool-deck",
+    "drop-off"
+   ],
+   "about": "The compass points of its doors to the outside (the plot, a verandah, sit-out, porch or court)."
+  }
+ ]
+}

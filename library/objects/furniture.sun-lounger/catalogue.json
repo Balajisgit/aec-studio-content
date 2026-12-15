@@ -1,0 +1,21 @@
+{
+ "catalogue": 1,
+ "line": "Pool-side lounger",
+ "uses": [
+  "pool-deck",
+  "terrace"
+ ],
+ "typology": [
+  "villa",
+  "workplace"
+ ],
+ "ifc": "IfcFurniture",
+ "keywords": [
+  "sun lounger",
+  "lounger",
+  "deck chair",
+  "pool chair",
+  "chaise"
+ ],
+ "labels": []
+}
