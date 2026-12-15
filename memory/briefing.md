@@ -108,6 +108,7 @@ _The open requests (requests/ in the content repository)._
 - R324 · Concept sheets from a freestyle option's model (in aec-studio#295)
 - R325 · Freestyle keeps an as-is model: an IFC file, made by a script the Studio runs
 - R326 · The canvas shows a freestyle option's IFC as it is: 3D and a plan cut per storey
+- R327 · Transfer a freestyle IFC to a standard option, with a gap list
 
 **A pipeline**
 - R4 · Try Brief to Library on a real deck (planned)
