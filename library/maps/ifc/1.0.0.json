@@ -1,0 +1,105 @@
+{
+ "id": "ifc@1.0.0",
+ "about": "Which Library Object each IFC class becomes when a freestyle design's as-is IFC is transferred to a standard design option (R327, R328). how: line (a wall on its centre line, its thickness from the file), opening (a door or window put in the wall it stands in, its width, height and sill from the file), point (a column at its centre, its width and depth from the file), space (a named space round its middle). A class not listed comes back in the gap list, with how many and their names: what the Studio should learn next.",
+ "classes": {
+  "IfcWall": {
+   "how": "line",
+   "object": "wall.generic@1.2.0"
+  },
+  "IfcWallStandardCase": {
+   "how": "line",
+   "object": "wall.generic@1.2.0"
+  },
+  "IfcWallElementedCase": {
+   "how": "line",
+   "object": "wall.generic@1.2.0"
+  },
+  "IfcDoor": {
+   "how": "opening",
+   "object": "door.generic@1.1.0"
+  },
+  "IfcDoorStandardCase": {
+   "how": "opening",
+   "object": "door.generic@1.1.0"
+  },
+  "IfcWindow": {
+   "how": "opening",
+   "object": "window.generic@1.1.0"
+  },
+  "IfcWindowStandardCase": {
+   "how": "opening",
+   "object": "window.generic@1.1.0"
+  },
+  "IfcColumn": {
+   "how": "point",
+   "object": "structure.column@1.4.0"
+  },
+  "IfcColumnStandardCase": {
+   "how": "point",
+   "object": "structure.column@1.4.0"
+  },
+  "IfcSpace": {
+   "how": "space"
+  },
+  "IfcOpeningElement": {
+   "how": "skip",
+   "why": "the door or window in it is put in"
+  },
+  "IfcOpeningStandardCase": {
+   "how": "skip",
+   "why": "the door or window in it is put in"
+  }
+ },
+ "types": {
+  "IfcWall/PARAPET": {
+   "how": "line",
+   "object": "wall.generic@1.2.0",
+   "params": {
+    "height": 1050
+   }
+  }
+ },
+ "uses": [
+  {
+   "match": "bed|guest room|suite|room \\d",
+   "use": "bedroom"
+  },
+  {
+   "match": "bath|toilet|wc",
+   "use": "toilet"
+  },
+  {
+   "match": "kitchen|pantry",
+   "use": "kitchen"
+  },
+  {
+   "match": "corridor|gallery|lobby|circulation",
+   "use": "circulation"
+  },
+  {
+   "match": "stair",
+   "use": "stair"
+  },
+  {
+   "match": "lift",
+   "use": "lift"
+  },
+  {
+   "match": "office|business",
+   "use": "office"
+  },
+  {
+   "match": "dining|restaurant|bar",
+   "use": "dining"
+  },
+  {
+   "match": "store|linen|housekeeping|locker",
+   "use": "store"
+  },
+  {
+   "match": "parking|car park|car space|two-wheeler",
+   "use": "parking"
+  }
+ ],
+ "usesNote": "A space takes the first use whose words match its name or long name, only when the design option's typology has that use; otherwise it keeps its name alone."
+}

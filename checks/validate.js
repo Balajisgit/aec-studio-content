@@ -229,6 +229,13 @@ try { const td = join(root, "library", "templates");
 } catch (e) { if (e.code !== "ENOENT") problems.push(`library/templates: ${e.message}`); }
 // library/proposals/<contract>@<version>.json: records the app commits when the owner proposes a Project Object; the
 // library-proposals Action turns each into a pull request that adds it to library/objects/ and removes the record.
+// library/maps/ifc/<version>.json (R328): which Library Object each IFC class becomes in a freestyle transfer; each Object it names is in the Library.
+try { const md = join(root, "library", "maps", "ifc"); for (const v of readdirSync(md)) { const rel = `library/maps/ifc/${v}`, m = /^(\d+\.\d+\.\d+)\.json$/.exec(v); if (!m) { problems.push(`${rel}: a map is <version>.json`); continue; }
+  let d; try { d = JSON.parse(readFileSync(join(md, v), "utf8")); } catch (e) { problems.push(`${rel}: ${e.message}`); continue; } if (d.id !== `ifc@${m[1]}`) problems.push(`${rel}: its id is ifc@${m[1]}`);
+  const rules = [...Object.entries(d.classes || {}), ...Object.entries(d.types || {})];
+  for (const [k, r] of rules) { if (!r || !["line", "opening", "point", "space", "skip"].includes(r.how)) { problems.push(`${rel}: ${k}: how is line, opening, point, space or skip`); continue; }
+    if (["line", "opening", "point"].includes(r.how)) { const [c, ver] = String(r.object || "").split("@"); if (!c || !ver || !existsSync(join(root, "library", "objects", c, `${ver}.json`))) problems.push(`${rel}: ${k}: ${r.object} is not in the Library`); } }
+  for (const u of d.uses || []) { try { new RegExp(u.match, "i"); } catch { problems.push(`${rel}: uses: ${u.match} is not a pattern`); } if (!u.use) problems.push(`${rel}: uses: each has a use`); } } } catch (e) { if (e.code !== "ENOENT") problems.push(`library/maps: ${e.message}`); }
 // library/origins/<contract>/<version>.json: where an Object came from; its id matches the path and the Object is there.
 const VIA = ["project", "pipeline", "starter"], MADE = ["chat", "pipeline", "owner"];
 try { for (const c of readdirSync(join(root, "library", "origins"))) { const cd = join(root, "library", "origins", c);
