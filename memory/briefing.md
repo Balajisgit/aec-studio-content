@@ -120,6 +120,7 @@ _The open requests (requests/ in the content repository)._
 - R246 · Error: The project has changed since this run copied it (3 steps: Trace a plan: The plan as traced: 10 spaces, 34 walls, 13 openings, 4 to look at; Tidy furn…
 - R247 · Error: The project has changed since this run copied it (4 steps): place it in a project as it was copied from, or redo the run (R121).
 - R320 · Error: Innowa could not answer: Authentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own t…
+- R336 · Error: Innowa could not answer: Not logged in · Please run /login
 
 **Other**
 - R5 · Archive the old app (AEC Agent Studio 2)
