@@ -104,6 +104,7 @@ _The open requests (requests/ in the content repository)._
 - R274 · R274: sharing = a role type given to a person or a link (consultants on design options; an app's public page) (in aec-studio#258) · from project Two-storey commercial shop
 - R275 · R275: app blocks that read forms (layout, list); Plot sales rebuilt as content (in aec-studio#258) · from project Two-storey commercial shop
 - R329 · Freestyle opens in the normal canvas: storeys as levels, plan, split, layers by IFC class, inspector with the IFC's own data
+- R330 · Elevation and Section of a freestyle IFC, from its own 3D
 
 **A pipeline**
 - R4 · Try Brief to Library on a real deck (planned)
