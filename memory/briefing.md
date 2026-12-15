@@ -105,6 +105,7 @@ _The open requests (requests/ in the content repository)._
 - R275 · R275: app blocks that read forms (layout, list); Plot sales rebuilt as content (in aec-studio#258) · from project Two-storey commercial shop
 - R329 · Freestyle opens in the normal canvas: storeys as levels, plan, split, layers by IFC class, inspector with the IFC's own data
 - R330 · Elevation and Section of a freestyle IFC, from its own 3D
+- R331 · 3D of a freestyle IFC: the top 3D button and the chat's project_show, doors and windows seen in their walls
 
 **A pipeline**
 - R4 · Try Brief to Library on a real deck (planned)
