@@ -106,6 +106,7 @@ _The open requests (requests/ in the content repository)._
 - R329 · Freestyle opens in the normal canvas: storeys as levels, plan, split, layers by IFC class, inspector with the IFC's own data
 - R330 · Elevation and Section of a freestyle IFC, from its own 3D
 - R331 · 3D of a freestyle IFC: the top 3D button and the chat's project_show, doors and windows seen in their walls
+- R332 · The freestyle box keeps only the extras: the file, the script, drawings, transfer
 
 **A pipeline**
 - R4 · Try Brief to Library on a real deck (planned)
