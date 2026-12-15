@@ -40,6 +40,17 @@ Owner's words: "lets use structural design as separate - designated as structura
 5. **The architecture moved on**: read what changed, then `do: seen` on the discipline model. This brings its levels in line and clears the warning. Never move its things to follow without asking.
 6. **Show** with `project_show` on the design option: the 3D view has the architecture with each chosen model beside it. On a discipline model, it shows that model with the architecture. In the Studio, the project page's Disciplines panel and the canvas's model picker open each model. The canvas draws the other models faint under the plan and together in 3D (R344).
 
+## Who may change which model (R347)
+
+A project's lead and editors change every model, as before. A consultant gets a role type whose grant `discipline:<id>:edit` lets them change that discipline's models of the design options shared with them, and nothing else. The Library has four:
+
+- **Structural engineer:** Structure.
+- **MEP engineer:** Electrical, HVAC and Plumbing.
+- **Landscape designer:** Landscape.
+- **Interior designer:** Interiors.
+
+These consultants see the architecture and comment on it, but a change to it is refused. A discipline model is shared when its design option is.
+
 ## Clashes between the models (R346)
 
 `project_clashes` on the design option (or any of its models) reads the combined model: the architecture with each discipline's chosen model. It lists every pair of Objects from different disciplines that run into each other by more than 20 mm, in plan and in height, deepest first. Examples: a column in a doorway, a beam through a window's lintel, a light inside a beam, a column through a sofa.
@@ -63,4 +74,3 @@ Run the script on the **design option** (structure-it reads its walls), after it
 ## Not yet
 
 - IFC out and in for each discipline (an engineer's model coming back).
-- Who may edit which discipline.

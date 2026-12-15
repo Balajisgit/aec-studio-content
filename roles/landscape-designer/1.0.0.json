@@ -1,0 +1,10 @@
+{
+ "id": "landscape-designer@1.0.0",
+ "name": "Landscape designer",
+ "about": "A landscape consultant on the design options shared with them: changes only the Landscape models (planting, pools, outdoor furniture), never the architecture (R347).",
+ "base": "commenter",
+ "grants": [
+  "design:shared",
+  "discipline:landscape:edit"
+ ]
+}

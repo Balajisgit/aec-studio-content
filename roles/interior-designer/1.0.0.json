@@ -1,0 +1,10 @@
+{
+ "id": "interior-designer@1.0.0",
+ "name": "Interior designer",
+ "about": "An interior designer on the design options shared with them: changes only the Interiors models (furniture, room sets), never the architecture (R347).",
+ "base": "commenter",
+ "grants": [
+  "design:shared",
+  "discipline:interiors:edit"
+ ]
+}
