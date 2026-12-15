@@ -1,0 +1,6 @@
+{
+  "id": "freestyle-matches",
+  "name": "The transfer matches the freestyle page",
+  "about": "R350: the freestyle page's design-data and the standard design option made from it match in the numbers: every room (its place, area, name and use), every door and window (its place and width) and every Object the page shows (its kind and place). The looks are judged by a person, side by side.",
+  "implementedBy": "app: managers/pipelines/checks.js"
+}
