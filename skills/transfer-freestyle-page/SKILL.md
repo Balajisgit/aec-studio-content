@@ -36,3 +36,47 @@ A freestyle page keeps its design as lists (rooms, walls with their openings, fu
 ## 4. Tell the owner
 
 Say in a few lines how long it took, what came across, what the findings were and how each closed, and what waits for him (a column layout to pick, a Library piece missing). Keep the project's note (project_note) with his words. What the Library lacked is a request (or a Library proposal), never invented in the model.
+
+## 4. The loop: compare, fill, compare again (R350)
+
+A transfer is finished when it **matches the page**, not when it is drawn. The playbook `transfer-freestyle` holds the loop's outcomes: built, numbers match, looks judged, and the lead's acceptance.
+
+**The page's design-data.** Every freestyle page carries one block the Studio reads:
+
+```html
+<script type="application/json" id="design-data">
+{"version": 1,
+ "levels":   [{"id": "L0", "name": "Ground floor", "elevation": 0, "height": 4000}],
+ "rooms":    [{"name": "Multipurpose hall", "level": "L0", "use": "multipurpose-hall", "x": 0, "y": 8000, "w": 13000, "h": 12000}],
+ "openings": [{"kind": "door", "level": "L0", "x": 16000, "y": 0, "width": 3000}],
+ "objects":  [{"kind": "tree", "level": "L0", "x": -2500, "y": 18000}, {"kind": "pool", "level": "L0", "x": 26000, "y": -6500}],
+ "looks":    {"walls": "#f3eee2", "roof": "#f7f5ef", "glass": "#2b3a42", "deck": "#c8955f", "ground": "grass", "water": "#4fb3c9", "accent": "#f2c200"}}
+</script>
+```
+
+- **Frame:** the Studio's own: mm, x east, y north, levels by the Studio's ids.
+- **Rooms:** `x, y` is the lower left corner, or give a `polygon`.
+- **Openings:** `x, y` is the opening's middle on its wall. `kind` is door, window, glass or gate.
+- **Objects:** each is a Library kind, such as tree, lounger, pool, canopy, solar-array or umbrella, with its middle.
+- **Looks:** colours or words.
+
+A page without the block gets one written from its own lists with `project_freestyle do patch`, converted to the Studio's frame (metres × 1000; y = depth − y when the page's y runs south). Pages written from now on carry it from the start.
+
+**Compare.** Call `project_freestyle do compare` on the standard option.
+- `match` is true only when every room, door, window and Object of the page is there, in its place and size.
+- Each gap says where it is filled (`fill`):
+
+| fill | What it means | How it is filled |
+|---|---|---|
+| project | Something not drawn, placed, named or sized as the page has it | project_edit on the standard option |
+| content | The Library lacks it: an Object of that kind (an umbrella, a skylight), a material for a look (render cream, timber deck), a map word, a use (a pool with no floor under it) | One Library proposal for all of them, for the owner's merge. Reusable, never a one-off for this project. |
+| studio | Nothing in the content can say it (the ground beyond the plot) | Note it as a request; it is rare |
+
+- The looks are listed for judging side by side: the canvas's **Freestyle** button opens the page beside the Studio's 3D.
+- The compare is kept as `Freestyle/<page> compare.md` in the project's files.
+
+**Round again.** Fill the project's gaps, propose the content's, then compare again. After about three rounds, say what is left and why. The lead accepts.
+
+**Known content fixes:**
+- **A pool:** draw its outline inside the deck as a room whose use has no floor (`room: false`). The deck's floor and slab then take a hole there and the water shows.
+- **Trees:** stacked cylinders read rounder than one drum.
