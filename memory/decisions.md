@@ -285,3 +285,9 @@ Every decision, newest last, with the session it was made in.
 - **2026-12-09 · Session 72** — Owner on the app builder: "Merge rhe previous pull and note and build app builder".
 - **2026-12-09 · Session 72** — Owner on the website's words: "We can scare this pull, instead update studio connectors to do this from here and also let's look how innowa can handle this from the app itself?"
 - **2026-12-09 · Session 72** — Owner said "Merge" for #251, #140, #252, #141, #253 and "Make it and merge" for content#143.
+- **2026-12-15 · Session 73** — Owner on scope: "Object related things should be content only. Thru params we study try to handle. Only geometry solving needed to be a studio one."
+- **2026-12-15 · Session 73** — Owner on freestyle: "Freestyle as design option. And it carries what an design option has."
+- **2026-12-15 · Session 73** — Owner: "No guide, no objects, nothing. Tats y it is called freestyle. Let u and innowa builds as if u don't now anything abt studio".
+- **2026-12-15 · Session 73** — Owner: "Freestyle mode also should work like the Studio one. Just new mode shows ifc with its own objects."
+- **2026-12-15 · Session 73** — Owner on the sealed page: "b is more expressive as u r than A rit?", then "ok. and make the ifc workings done recently as ifc canvas. make sure all these codes not enters the studio".
+- **2026-12-15 · Session 73** — Owner said "Ok note build and merge", "Script", "Ok" and "ok" for the merges of aec-studio#296-#300 and content#173.

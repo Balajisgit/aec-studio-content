@@ -1,6 +1,6 @@
 # Briefing
 
-_Generated from memory/core.md and memory/sessions/; do not edit by hand. Next session: 73._
+_Generated from memory/core.md and memory/sessions/; do not edit by hand. Next session: 74._
 
 ## What this is
 
@@ -127,6 +127,26 @@ _The open requests (requests/ in the content repository)._
 
 ## Recent sessions
 
+### Session 73 · 2026-12-15 · Roofs, foundations, a sales office drawing set (R276-R314), freestyle design options (R315-R335): a sealed Freestyle canvas, an IFC canvas, transfer with a gap list
+What a hand-made sales office design needed became Studio and content work: hipped roofs, foundations, dimensions, direction, a drawing set with looks, keynotes and sheet settings on the canvas. Freestyle design options grew into two canvases: Claude's own page in a sealed frame, and any IFC as it is, transferable to a standard option with a gap list. No code of Claude's runs in the Studio.
+
+Done:
+- R276-R298: hipped roofs (concave, valleys), sloping members; foundation levels, footings, piles, caps and checks; dimension templates; north angle and compass; Vastu as codes; setbacks per edge; reinforcement and bar schedules; the sales office typology and template; the Leader pack.
+- R299-R314: the sales office drawing set (A2 option); elevation looks, symbols, patterns, material colours and eave shade; keynotes; roof level marks; views sized on a sheet; sheet settings in the canvas; the project Sheets tab only shows sheets; door and window 1.5.0 with frames, handles and sashes.
+- R315-R319: freestyle design options (made, edited through the chat, transferred, issued marked Freestyle); the Studio chat picks its model (optional).
+- R325-R328: a freestyle option keeps an as-is IFC; the Studio reads it (ifc-read.js: storeys, elements, triangles, property sets, plan cut); transfer builds a standard option (walls, openings, columns, rooms named) with a gap list; the IFC to Library map in content (library/maps/ifc).
+- R329-R332: the IFC in the normal canvas: storeys as levels, plan, elevation, section, 3D, split, layers by IFC class, inspector; the chat's project_show draws it too; the freestyle box keeps only the extras.
+- R333-R335 (aec-studio#300): canvases in the slot: Freestyle (Claude's page with SVG and three.js in a sandboxed frame, no network, the Studio's three.js inside it) and IFC (the as-is views); the Studio runs no code of Claude's; files come as data, in parts when big.
+- R321 kept only the connector's project_freestyle and the Object check counting a part's finish (aec-studio#296); R322-R324 declined (concept model in Studio formats); aec-studio#294, #295 and content#172 closed.
+
+Decided:
+- Owner on scope: "Object related things should be content only. Thru params we study try to handle. Only geometry solving needed to be a studio one."
+- Owner on freestyle: "Freestyle as design option. And it carries what an design option has."
+- Owner: "No guide, no objects, nothing. Tats y it is called freestyle. Let u and innowa builds as if u don't now anything abt studio".
+- Owner: "Freestyle mode also should work like the Studio one. Just new mode shows ifc with its own objects."
+- Owner on the sealed page: "b is more expressive as u r than A rit?", then "ok. and make the ifc workings done recently as ifc canvas. make sure all these codes not enters the studio".
+- Owner said "Ok note build and merge", "Script", "Ok" and "ok" for the merges of aec-studio#296-#300 and content#173.
+
 ### Session 72 · 2026-12-09 · Innowa and BuilderPluss, positioning, the Website app (R260), the app maker (R261) and website words from a Claude chat (R262)
 The platform is Innowa; BuilderPluss is its first firm and sells outcomes. builderpluss.com is now kept in the Studio: a Website app edits a draft, Publish sends it to the site's host. Apps are made on a screen (the app maker), and a Claude chat edits the website's draft through the connector. Four requests built and merged; R259 (the rename) is open.
 
@@ -211,32 +231,9 @@ Decided:
 - Owner: "Open claw as worker. It has its own end points."
 - Owner on the three ways: "2 and 3. Compare honestly and take a side"; Claude took option 2. Not yet noted as a request or built: that waits for the owner's word.
 
-### Session 68 · 2026-12-06 · Playbooks as outcomes with proofs (R242), the chat from first principles with a proposal card (R243), the firm's home (R244), errors recorded as requests (R245), and Trace a plan 1.3.2
-Four requests and a script fix were built and merged at the owner's word. Playbooks are now outcomes with a proof each, read by Innowa, and scripts and skills have pages. The chat has its own page, a history by day and a proposal card. The app opens on the firm's home. An error shown becomes a request by itself.
-
-Done:
-- R242 (aec-studio#239, content#136, content#135): a playbook may hold outcomes with proofs and decisions; never started; playbook_proofs, outcome_done, outcome_decide; project_edit names its playbook in the log; script pages with Run; skill pages; routines listed apart.
-- R242 content: House concept pack, House working drawings and Office floor plan 2.0.0 are outcomes; Test fit, Fit to plot and Library check-up removed (their scripts' pages stand in); eight routines marked; checks floors-drawn and design-locked.
-- R242 fix on the way: the run engine held the project store, which makes no sheets, so the pack checks never passed in a real run; it now has the Projects manager.
-- R243 (aec-studio#240): a chat page (#/chat, first in the panel) with the history by day, search, labels, star, rename and titles from Innowa; the chat stays when the page changes (R154's follow and pin taken back); a new chat has no label and takes the first project it works on.
-- R243 (aec-studio#240): Stop, Copy, Edit the last message and Retry the last reply (both refused when the answer changed something); Innowa can offer a new chat for a new subject. A mockup came first: https://claude.ai/artifact/TqT3cBEF68vyU56V3oEAbz
-- R243 (aec-studio#241): project_propose: a change tried, never taken, shown as a card with the plan as it would be and Yes, Change, No; on Yes the app takes it exactly as proposed, keeps the note and wakes Innowa; a project that moved on is not changed.
-- R244 (aec-studio#242): the app opens on the firm's home: what waits (decisions, proposal cards, merges, open requests), projects with a small plan and where each stands, in motion, chats lately, the week and the Library in numbers; the canvas has its own entry.
-- Trace a plan 1.3.2 (content#137): the owner's error (Step 141 add_node refused: TN22 is there already) came from an item drawn at a wall's corner; a point already there is now used; two items on one point and a level traced twice are said.
-- R245 (aec-studio#243): an error shown (a notice or message box after a failed call, a page that breaks, a failed chat reply, a run that could not run) is a request of kind bug by the app, one per kind, told again once a day, opened again after done.
-- All of it tried in a browser with a stand-in for Claude (the proposal card through the Studio's real tools), on a computer and a phone. App tests 754 pass; the content check has 0 problems; every pull request passed GitHub's checks.
-
-Decided:
-- Owner: "need to overhaul the playbook from the first principle."; on scripts inside it: "yes"; on the words: "as u suggest".
-- Owner: "innowa is going to use the playbooks - not projects - innowa runs logs in the project may hsow which playbook it used"; then "go as per ur suggestions and build the request and build it".
-- Owner on the chat: "Annoying thing. How it's window looks. It should have all the ui things that claude chat has. Also how the history is organized. What if I start a suddenly a chat abt new things."
-- Owner after the chat mockup: "Note and build"; on the proposal card: "Build next".
-- Owner: "Need a dashboard screen of the firm as home screen."
-- Owner: "Also make error message auto record as requests to attend effortlessly".
-- Owner said "Merge" for each: aec-studio#239, #240, #241, #242, #243 and content#135, #136, #137.
-
 ## Earlier sessions
 
+- **68** · 2026-12-06 · Playbooks as outcomes with proofs (R242), the chat from first principles with a proposal card (R243), the firm's home (R244), errors recorded as requests (R245), and Trace a plan 1.3.2 — Four requests and a script fix were built and merged at the owner's word. Playbooks are now outcomes with a proof each, read by Innowa, and scripts and skills have pages. The chat has its own page, a history by day and a proposal card. The app opens on the firm's home. An error shown becomes a request by itself.
 - **67** · 2026-12-06 · Find floor plans buttons, a room line with no wall (R199), a complete pack and how a view looks in the Standards (R202, R203), and why a portico sat apart in Layers (R241) — Four pieces of shared work were built and merged at the owner's word. Ticks in Find floor plans now have buttons that start the work. A room line can be marked open so no wall is built. The Standards say what makes a pack complete and how a view looks on a sheet. A portico marked not a room by a traced plan file is explained in Layers and caught by the tracing script.
 - **66** · 2026-12-05 · The hosted Studio was dead slow: a speed log named the cause, the Library's files are walked once per request, and following GitHub no longer holds the server — studio.builderpluss.com took minutes to load. A speed log built into the Studio named the cause within minutes: one request walked the Library's files a hundred times over and held the server for two minutes. The server was also throttled by Hostinger for three other apps in crash loops. Both were fixed, and pages now open in about 1.3 s.
 - **65** · 2026-12-05 · Apps on the Studio: a task harness as a declared app; Find floor plans built with web search for Innowa (R239) and a page of its own (R240) — A discussion on task harnesses became a doc and then the first declared app. Find floor plans lets Innowa search the web inside the app only, keeps the pictures on the PC, counts what they hold against the Library, and leaves the ticks to the owner. It also has a page of its own. All merged at the owner's word; no real web search has run through it yet.
