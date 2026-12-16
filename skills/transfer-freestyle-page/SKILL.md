@@ -40,6 +40,8 @@ Say in a few lines how long it took, what came across, what the findings were an
 
 ## 4. The loop: compare, fill, compare again (R350)
 
+**Where the owner sees it (R354).** Every compare you ask for is kept as a round in `Freestyle/<page> transfer.json`; `project_freestyle do status` reads them (rounds, the latest whole, whether the page changed since, the playbook's outcomes). The owner sees the same on the canvas: the freestyle design says **Transferred** (to which design option, how many rounds, matches or gaps, page changed since), and **Open the transfer** goes to the standard one's **Transfer** tab, with Compare again, **Run the loop** (which asks you, in the chat, to run this loop) and a box for his own words where an outcome waits for them. The playbook's own check reads the compare without keeping a round.
+
 A transfer is finished when it **matches the page**, not when it is drawn. The playbook `transfer-freestyle` holds the loop's outcomes: built, numbers match, looks judged, and the lead's acceptance.
 
 **The page's design-data.** Exploring stays free: nothing is asked of a page's data while the owner is still shaping the idea (R351). When he calls it final, the first step of the transfer writes one block the Studio reads, **from the page as it is at that moment**:
