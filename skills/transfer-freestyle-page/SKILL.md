@@ -8,6 +8,8 @@ A freestyle page keeps its design as lists (rooms, walls with their openings, fu
 
 ## 1. Before you draw
 
+**Where it goes (R357).** Read `project_freestyle do targets` first: the empty standard options of its programme option, the one made from it before, and whether a new one can be made. Transfer with `into` as the owner says: an empty option's id, `new` (with a name if he gives one), or the one made before, which is then **updated** by the loop (compare, fill, compare again) rather than made again. With a choice and no word from him, ask which. A design option with a drawing is never drawn over.
+
 1. **Make the standard option**: project_freestyle `do: transfer` on the freestyle option. From a page nothing is built; the answer names the new option (`made`). An untouched standard option of the same programme option is built into.
 2. **Set its template first** (set_project `template`): the typology's uses are what rooms are named with, the construction puts the walls, floors, slabs, beams, parapets and railings on the room lines by itself. Pick by what the building is for: a house `villa`, a clubhouse `clubhouse`, a sales office `sales-office`, an office one of the `workplace-*`. Set `north` (Vastu and the compass read it).
 3. **Read the page's lists**: files_get the page. Note its units (feet: × 304.8; metres: × 1000), its axes (a page's y often runs south, down the screen; the Studio's runs north: y = depth − y) and whether its rooms are given on wall centre lines (then add_room with `sizes: centre`) or as clear sizes.
