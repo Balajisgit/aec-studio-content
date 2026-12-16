@@ -126,6 +126,7 @@ _The open requests (requests/ in the content repository)._
 - R320 · Error: Innowa could not answer: Authentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own t…
 - R336 · Error: Innowa could not answer: Not logged in · Please run /login
 - R366 · library_propose cannot find Project Objects kept with project_keep_object (and placed) in a standard design option · from project Kerala Cottage 20x60
+- R368 · Error: Prepare could not run: That Project Object is no longer in any project on this PC.
 
 **Other**
 - R5 · Archive the old app (AEC Agent Studio 2)
