@@ -6,8 +6,16 @@ about: A proposal from a claude.ai chat (6 Dec 2026), not built and not yet agre
 ---
 # Playbooks from first principles
 
+> **R355 (session 74): three kinds, each where it runs.**
+> - **Playbook**: outcomes to reach on a project, each proved by a check or the lead's word; worked to with Innowa, in the chat, in any order.
+> - **Workflow** (what was a playbook of steps): stages in a fixed order with the owner's decisions between; started, and run stage by stage (As built, Living model).
+> - **Routine**: one skill or script, started and run by itself (make an Object, render views).
+>
+> A playbook's outcome may name the routines and workflows it is reached with (`uses: ["render-views", "as-built"]`); running one proves nothing by itself: the outcome's own proof decides. On the canvas, the **Run** tab starts any of the three on the design open and shows the playbooks it is worked to (the transfer's rounds among them). On **Playbooks → Runs**, every project worked to a playbook is listed with the routine and workflow runs; each opens its page: outcomes, the words kept, the steps of the log taken for it, Open on the canvas.
+
+
 > **Built as R242 (6 Dec 2026): aec-studio#239 and content#136.** What differs from the plan below:
-> - **Three playbooks are outcomes now**, not four: House concept pack, House working drawings, Office floor plan. **As built and Living model stay playbooks of steps**: their accepted draft is the only way into the design kept from site records (R197), and that gate lives in a run.
+> - **Three playbooks are outcomes now**, not four: House concept pack, House working drawings, Office floor plan. **As built and Living model stay workflows** (R355: what was called a playbook of steps): their accepted draft is the only way into the design kept from site records (R197), and that gate lives in a run.
 > - **The wrappers round one skill are kept as routines**, listed apart from playbooks: a session on a PC and the owner's keep still need a run. The three round one script (Test fit, Fit to plot, Library check-up) are gone; the script's page and Run stand in.
 > - **The step-by-step run is not retired** (build order, step 6): scripts, routines, As built and plans for unattended work still use it.
 > - **In House working drawings three outcomes are proved by a word** (structure, services, sizes and tags): no check reads them from the model yet.
