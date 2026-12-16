@@ -123,7 +123,6 @@ _The open requests (requests/ in the content repository)._
 - R247 · Error: The project has changed since this run copied it (4 steps): place it in a project as it was copied from, or redo the run (R121).
 - R320 · Error: Innowa could not answer: Authentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own t…
 - R336 · Error: Innowa could not answer: Not logged in · Please run /login
-- R363 · A chat that missed its reply's end stays working: the timer runs on (95 min seen) and Stop does nothing until a reload · from project Kerala Cottage 20x60
 
 **Other**
 - R5 · Archive the old app (AEC Agent Studio 2)
