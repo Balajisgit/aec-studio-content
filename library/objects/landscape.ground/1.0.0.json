@@ -1,0 +1,62 @@
+{
+ "id": "landscape.ground@1.0.0",
+ "name": "Ground",
+ "contract": "landscape.ground",
+ "kind": "ground",
+ "behaves": [],
+ "about": "Site context for a presentation: a flat stretch of ground (grass by default, any material by its slot), width by length, centred on its point and its top 160 mm under the floor (below a pool's water at -100 and a 150 mm slab's underside) so the building stands on land. Put it on a Site context layer, with trees, roads or neighbours from the Library, so a view can hide it all with the layer's eye; a project that needs none simply has none. R352.",
+ "params": {
+  "width": 100000,
+  "length": 100000,
+  "thickness": 50
+ },
+ "limits": {
+  "width": {
+   "min": 2000,
+   "max": 1000000,
+   "step": 500
+  },
+  "length": {
+   "min": 2000,
+   "max": 1000000,
+   "step": 500
+  },
+  "thickness": {
+   "min": 10,
+   "max": 500,
+   "step": 10
+  }
+ },
+ "symbol2d": [
+  {
+   "name": "edge",
+   "shape": "rect",
+   "at": [
+    "0",
+    "0"
+   ],
+   "size": [
+    "width",
+    "length"
+   ],
+   "style": "thin"
+  }
+ ],
+ "primitive3d": [
+  {
+   "name": "ground",
+   "shape": "box",
+   "slot": "grass",
+   "at": [
+    "0",
+    "0",
+    "-thickness - 160"
+   ],
+   "size": [
+    "width",
+    "length",
+    "thickness"
+   ]
+  }
+ ]
+}
