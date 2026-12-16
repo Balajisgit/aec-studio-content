@@ -1,0 +1,79 @@
+{
+ "id": "transfer-freestyle@1.2.0",
+ "name": "Transfer a freestyle design",
+ "playbook": true,
+ "about": "R350: a freestyle design (a page made freely, as in a chat with no Studio) built as a standard design option that matches it, by a loop: transfer, compare (project_freestyle do compare: the page's design-data against the model, the numbers exactly, the looks side by side in the canvas's Compare), fill each gap where it belongs, compare again. Most gaps are filled in the content (a Library Object, a material, a map word, a use) so the next transfer has them; few in the project; rarely the Studio. Exploring stays free: nothing is asked of the page's data until the owner calls it final; then its design-data block is written from the page as it is. Every gap is attended: the project's filled, the content's proposed, the Studio's built and merged or deferred by the lead in his words. It ends when the numbers match and the lead accepts. (1.1.0, R351)",
+ "useWhen": "The owner says a freestyle design is final and wants it as the Studio's model (to draw, check, export, detail), or a transfer was made and does not look like the page.",
+ "scopes": [
+  "project"
+ ],
+ "needs": "A freestyle design option with a page the owner calls final.",
+ "gives": "A standard design option that matches the page in its numbers, its looks judged by the lead, the content's gaps proposed to the Library, and a compare page in the project's files.",
+ "outcomes": [
+  {
+   "id": "page-data",
+   "name": "The page's design data is written from the final page",
+   "by": "innowa",
+   "proof": {
+    "check": "freestyle-data"
+   },
+   "skills": [
+    "transfer-freestyle-page"
+   ],
+   "notes": "Read the page as it is now (files_get) and write its design-data block from its own lists, in the Studio's frame (the skill says the form), with project_freestyle do patch. Anything the block cannot say (a curve, a decorative screen) goes in the block's notes, never dropped. Write it again at each transfer: the page may have changed since."
+  },
+  {
+   "id": "built",
+   "name": "A standard design option is made from the freestyle design and built",
+   "by": "anyone",
+   "proof": {
+    "checks": [
+     "floors-drawn"
+    ]
+   },
+   "skills": [
+    "transfer-freestyle-page"
+   ],
+   "notes": "project_freestyle do transfer on the freestyle option, then build it as the skill says: its template first, the rooms, doors and windows, then the outdoors and the furniture. Work on the standard option (its id) for the rest of the playbook."
+  },
+  {
+   "id": "numbers-match",
+   "name": "Its numbers match the page",
+   "by": "innowa",
+   "proof": {
+    "check": "freestyle-matches"
+   },
+   "skills": [
+    "transfer-freestyle-page"
+   ],
+   "notes": "project_freestyle do compare. Fill each gap whose fill is project with project_edit. For a gap whose fill is content, make one Library proposal for all of them (a new Object or version, a material, a map word, a use) and tell the owner it waits for his merge: never a one-off for this project. Compare again; about three rounds, then say what is left."
+  },
+  {
+   "id": "looks-judged",
+   "name": "The looks are judged side by side and the gaps proposed",
+   "by": "innowa",
+   "proof": {
+    "word": "lead"
+   },
+   "notes": "Open the standard option on the canvas with Compare (R358: the freestyle page beside the model, or any other design option, or this one at an earlier step) (the page beside the Studio's 3D), and read the compare's looks: colours and materials, the site, how each Object looks. Say in plain lines what differs and where each is filled (content: a material or Object; Studio: only what nothing in the content can say, such as the ground beyond the plot). Propose the content's; note the Studio's as a request."
+  },
+  {
+   "id": "studio-gaps",
+   "name": "Every Studio gap is built and merged, or deferred by the lead",
+   "by": "innowa",
+   "proof": {
+    "word": "lead"
+   },
+   "notes": "For each gap whose fill is studio: note it as a request with its evidence (the compare page, a picture of the page and of the model), build it (code, tests, a screenshot) as a pull request, and ask the owner to merge; or ask him: build now, or later? A later keeps the request open with his words. Then compare again."
+  },
+  {
+   "id": "accepted",
+   "name": "The lead accepts the transfer",
+   "decision": true,
+   "question": "Does the standard design option match the freestyle design well enough, with what is left noted?",
+   "proof": {
+    "word": "lead"
+   }
+  }
+ ]
+}
