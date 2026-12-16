@@ -103,7 +103,6 @@ _The open requests (requests/ in the content repository)._
 - R273 · R273: steps on a form's choice field; colour onto the space; phone and email fields; private forms (in aec-studio#258) · from project Two-storey commercial shop
 - R274 · R274: sharing = a role type given to a person or a link (consultants on design options; an app's public page) (in aec-studio#258) · from project Two-storey commercial shop
 - R275 · R275: app blocks that read forms (layout, list); Plot sales rebuilt as content (in aec-studio#258) · from project Two-storey commercial shop
-- R361 · Compare on freestyle designs too (two pages side by side, a page beside a model, Open it here); a freestyle page removed from the project's files is said (in its canvas and in Compare), not shown blan (in aec-studio#324)
 
 **A pipeline**
 - R4 · Try Brief to Library on a real deck (planned)
