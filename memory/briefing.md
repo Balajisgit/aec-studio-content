@@ -105,6 +105,7 @@ _The open requests (requests/ in the content repository)._
 - R275 · R275: app blocks that read forms (layout, list); Plot sales rebuilt as content (in aec-studio#258) · from project Two-storey commercial shop
 - R362 · Innowa's thinking shown as it works, like Claude's chat: short headlines while it thinks, folded as Thought for N min after the reply
 - R364 · Check a freestyle page's 3D before it is shown as ready: catch parts far bigger than the plot (a size in mm used as metres) and errors, and send them back to Innowa · from project Kerala Cottage 20x60
+- R365 · Transfer compare: judge a room by its net (clear) area, not gross · from project Kerala Cottage 20x60
 
 **A pipeline**
 - R4 · Try Brief to Library on a real deck (planned)
