@@ -1,0 +1,151 @@
+{
+ "id": "furniture.umbrella@1.0.0",
+ "name": "Patio umbrella",
+ "contract": "furniture.umbrella",
+ "kind": "umbrella",
+ "behaves": [],
+ "about": "A pool-side or café umbrella at its point: a weighted base, a pole and a round canopy (diameter) whose edge stands at clear above the floor and whose crown at height. R352.",
+ "params": {
+  "diameter": 2700,
+  "height": 2600,
+  "clear": 2100
+ },
+ "limits": {
+  "diameter": {
+   "min": 1800,
+   "max": 4000,
+   "step": 100
+  },
+  "height": {
+   "min": 2200,
+   "max": 3200,
+   "step": 50
+  },
+  "clear": {
+   "min": 1900,
+   "max": 2600,
+   "step": 50
+  }
+ },
+ "symbol2d": [
+  {
+   "name": "canopy",
+   "shape": "circle",
+   "at": [
+    "0",
+    "0"
+   ],
+   "r": "diameter / 2",
+   "style": "outline"
+  },
+  {
+   "name": "rib",
+   "shape": "line",
+   "style": "thin",
+   "from": [
+    "-diameter / 2",
+    "0"
+   ],
+   "to": [
+    "diameter / 2",
+    "0"
+   ]
+  },
+  {
+   "name": "rib",
+   "shape": "line",
+   "style": "thin",
+   "from": [
+    "0",
+    "-diameter / 2"
+   ],
+   "to": [
+    "0",
+    "diameter / 2"
+   ]
+  },
+  {
+   "name": "pole",
+   "shape": "circle",
+   "at": [
+    "0",
+    "0"
+   ],
+   "r": "40",
+   "style": "thin"
+  }
+ ],
+ "primitive3d": [
+  {
+   "name": "base",
+   "shape": "box",
+   "slot": "concrete",
+   "at": [
+    "0",
+    "0",
+    "0"
+   ],
+   "size": [
+    "450",
+    "450",
+    "80"
+   ]
+  },
+  {
+   "name": "pole",
+   "shape": "cylinder",
+   "slot": "metal",
+   "at": [
+    "0",
+    "0",
+    "80"
+   ],
+   "size": [
+    "50",
+    "height - 80"
+   ]
+  },
+  {
+   "name": "canopy edge",
+   "shape": "cylinder",
+   "slot": "fabric",
+   "at": [
+    "0",
+    "0",
+    "clear"
+   ],
+   "size": [
+    "diameter",
+    "(height - clear) * 0.35"
+   ]
+  },
+  {
+   "name": "canopy middle",
+   "shape": "cylinder",
+   "slot": "fabric",
+   "at": [
+    "0",
+    "0",
+    "clear + (height - clear) * 0.35"
+   ],
+   "size": [
+    "diameter * 0.65",
+    "(height - clear) * 0.35"
+   ]
+  },
+  {
+   "name": "canopy crown",
+   "shape": "cylinder",
+   "slot": "fabric",
+   "at": [
+    "0",
+    "0",
+    "clear + (height - clear) * 0.7"
+   ],
+   "size": [
+    "diameter * 0.3",
+    "(height - clear) * 0.3"
+   ]
+  }
+ ]
+}

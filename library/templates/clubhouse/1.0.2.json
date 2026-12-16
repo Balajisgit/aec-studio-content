@@ -1,0 +1,11 @@
+{
+ "id": "clubhouse@1.0.2",
+ "name": "Clubhouse",
+ "about": "A clubhouse on its own plot, in three parts: the Clubhouse typology (its rooms, sizes and capacities), an RCC frame with brick (walls on every room line, floors, slabs, beams, parapets, railings, lintels, a footing under every column) and the BuilderPluss standards with the Indian codes (NBC 2016 for a public building, Vastu notes, foundations, roofing, RCC). Draw the rooms as lines and name them: the rest follows. A double-height hall or gym: a level above with a void over it and the hall's walls rising to it. The pool, canopy, solar array and trees are Library Objects. A storey is 4 m (a hall or gym of two, 8 m less the slab). Set the project's north first (Vastu). R341. 1.0.1: footings under ground-floor columns only (R345). 1.0.2 (R352): the Pool use, and no railing round a pool's water.",
+ "typology": "clubhouse@1.1.0",
+ "construction": "rcc-frame-brick@1.5.0",
+ "standards": "builderpluss@1.18.0",
+ "levels": {
+  "height": 4000
+ }
+}

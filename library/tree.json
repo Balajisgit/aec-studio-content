@@ -28,7 +28,8 @@
     "furniture.task-chair",
     "furniture.phone-booth-pod",
     "furniture.swing-seat",
-    "furniture.sun-lounger"
+    "furniture.sun-lounger",
+    "furniture.umbrella"
    ]
   },
   {
@@ -163,6 +164,7 @@
     "structure.stair-dogleg",
     "structure.loft",
     "structure.canopy",
+    "structure.skylight",
     "structure.pool"
    ]
   },
@@ -207,6 +209,7 @@
     "railing.generic",
     "parapet.brick-115",
     "fence.compound-wall",
+    "landscape.ground",
     "landscape.tree"
    ]
   },

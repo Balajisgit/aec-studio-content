@@ -1,0 +1,23 @@
+{
+ "catalogue": 1,
+ "line": "Rooflight",
+ "uses": [
+  "multipurpose-hall",
+  "lobby",
+  "gym",
+  "courtyard"
+ ],
+ "typology": [
+  "villa",
+  "workplace"
+ ],
+ "ifc": "IfcWindow",
+ "keywords": [
+  "skylight",
+  "rooflight",
+  "roof light",
+  "roof glazing",
+  "lantern"
+ ],
+ "labels": []
+}

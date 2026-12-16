@@ -1,0 +1,21 @@
+{
+ "catalogue": 1,
+ "line": "Site context",
+ "uses": [
+  "plot"
+ ],
+ "typology": [
+  "villa",
+  "workplace"
+ ],
+ "ifc": "IfcGeographicElement",
+ "keywords": [
+  "ground",
+  "grass",
+  "lawn",
+  "site context",
+  "landscape",
+  "terrain"
+ ],
+ "labels": []
+}
