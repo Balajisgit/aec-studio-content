@@ -113,6 +113,7 @@ _The open requests (requests/ in the content repository)._
 - R4 · Try Brief to Library on a real deck (planned)
 - R76 · Hybrid render: a quick Blender render and product mask, then Krea enhance as a firm script with the firm's own Krea key
 - R188 · Clash detection Script and an Issues add-on
+- R373 · Transfer: the page is the brief - copy it exactly, change only what cannot be built and say so; rule notes recorded, never asked · from project Kerala Cottage 20x60
 
 **The Library**
 - R1 · Propose test1's WC and basin to the Library when wanted · from project test1
