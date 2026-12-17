@@ -105,6 +105,7 @@ _The open requests (requests/ in the content repository)._
 - R275 · R275: app blocks that read forms (layout, list); Plot sales rebuilt as content (in aec-studio#258) · from project Two-storey commercial shop
 - R374 · Library plan 1/6: the sealed engine - a separate JS engine (no files, network, clock; time and memory limits; seeded random) running three.js geometry and returning triangles per material slot
 - R375 · Library plan 2/6: script Objects - a data part (settings, limits, host, behaviour, IFC, slots) and a build script; kernel solids, 3D and pictures use their mesh, cached per version and settings
+- R376 · Library plan 3/6: 2D, quantities and IFC from the mesh - plan and sections cut from it, volumes and areas per slot, IFC4 triangulated faces
 
 **A pipeline**
 - R4 · Try Brief to Library on a real deck (planned)
