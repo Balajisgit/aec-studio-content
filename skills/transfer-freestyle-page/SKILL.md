@@ -6,6 +6,15 @@ about: Use when the owner says a freestyle design (a page of your own, or one br
 
 A freestyle page keeps its design as lists (rooms, walls with their openings, furniture, heights) and its own script draws them. A transfer is those lists rebuilt in the Studio's model: exact, fast (the OM City clubhouse took about 70 seconds for its shell) and checked by the Studio's own rules. An IFC transfer (do model, then transfer) is automatic but carries only walls, doors, windows, columns and rooms; a page is rebuilt by you.
 
+## The page is the brief (R373)
+
+The owner made the freestyle page so that he would not have to be asked again. **Copy it exactly**: every room where it is and as big, every wall, door and window, every piece of furniture where it stands, the roof (its form, pitch, overhang and tiles), the posts, the plinth, the site (trees, the car, the pool, the compound wall) and the looks.
+
+- Do not improve on it, re-plan it, or move what it placed (a kitchen counter stays on the wall the page put it on).
+- Change something only where it **cannot be built** as drawn (a stair that does not fit its room), and say so in the project note with why. Never ask.
+- The rules' notes (a room under the typology's size, Vastu) are **recorded** in the project note, not asked: the page is his design.
+- His word is asked once, at the end: does it match well enough?
+
 ## 1. Before you draw
 
 **Where it goes (R357).** Read `project_freestyle do targets` first: the empty standard options of its programme option, the one made from it before, and whether a new one can be made. Transfer with `into` as the owner says: an empty option's id, `new` (with a name if he gives one), or the one made before, which is then **updated** by the loop (compare, fill, compare again) rather than made again. With a choice and no word from him, ask which. A design option with a drawing is never drawn over.
@@ -30,7 +39,8 @@ A freestyle page keeps its design as lists (rooms, walls with their openings, fu
 | A room with no use | Its use from the template; if the template has none that fits, the building wants its own typology (the Clubhouse came from this). |
 | Double height (a hall, a gym, a living room) | A level above at the next floor with the room's outline drawn as `void` (no slab goes there) and a terrace or rooms round it; a level above that with the roof over the void (a terrace use: slab and parapets). The rules put a railing and parapets on the void's edges: edit_placement those to the wall (brick-230) so the walls rise round the void; set by hand, the rules leave them. |
 | A slab wider than a span wants (Structure it) | script_start `structure-it` (maxSpan 6000 for a public building, column 300 × 450): its layouts wait for the owner's pick. A hall over 9 m wants beams across: draw them on lines that divide nothing (draw_lines `as` a beam) on the level under the roof. |
-| No roof | The roof is the floor of a level above: a terrace level with parapets. A one-level model has none. |
+| No roof | As the page has it (R369: its `roofs`). A pitched roof is a roof Object on the floor plate it covers (`roof.mangalore-hipped`: pitch and overhang as the page's); a form no Library roof makes (gablets) is a Library proposal, and meanwhile the nearest form, said in the note. A flat roof is the floor of a level above: a terrace level with parapets. |
+| Posts, pillars, columns | Each where the page has it: `structure.column` (round or square, its size from the page) on a point, under the balcony or the verandah roof they hold. |
 | Pool, umbrellas, skylight, entrance canopy, rooftop solar, trees | `structure.pool` in a Pool space in the deck (a pool-deck room), `furniture.umbrella` on the deck, `structure.skylight` on the roof over the room it lights, `structure.canopy` at the entrance, `electrical.solar-array` on the roof (z: the slab), `landscape.tree` on the plot. |
 | Ground, lawn, neighbours (site context) | A presentation look, not every project's: make a layer "Site context" (add_layer), put `landscape.ground` (grass, sized past the plot) and any trees, roads or neighbours from the Library on its points (set_layer), so the layer's eye hides it all (R352). |
 | No plot | draw_lines round the site `as` `fence.compound-wall`, faces_from_lines it as the plot, set_label its road edge `front`, place `plot.setbacks` on its ring, put_in a `gate.swing` on the path. |
@@ -38,7 +48,7 @@ A freestyle page keeps its design as lists (rooms, walls with their openings, fu
 
 ## 4. Tell the owner
 
-Say in a few lines how long it took, what came across, what the findings were and how each closed, and what waits for him (a column layout to pick, a Library piece missing). Keep the project's note (project_note) with his words. What the Library lacked is a request (or a Library proposal), never invented in the model.
+Say in a few lines how long it took, what came across, what the findings were and how each closed, and what waits for him (a Library piece missing). Keep the project's note (project_note): what was changed from the page and why (only what cannot be built), and the rules' notes recorded. Do not ask him about choices the page made (R373). What the Library lacked is a Library proposal, never invented in the model.
 
 ## 4. The loop: compare, fill, compare again (R350)
 
@@ -51,18 +61,22 @@ A transfer is finished when it **matches the page**, not when it is drawn. The p
 ```html
 <script type="application/json" id="design-data">
 {"version": 1,
+ "measure":  "clear",
  "levels":   [{"id": "L0", "name": "Ground floor", "elevation": 0, "height": 4000}],
  "rooms":    [{"name": "Multipurpose hall", "level": "L0", "use": "multipurpose-hall", "x": 0, "y": 8000, "w": 13000, "h": 12000}],
  "openings": [{"kind": "door", "level": "L0", "x": 16000, "y": 0, "width": 3000}],
- "objects":  [{"kind": "tree", "level": "L0", "x": -2500, "y": 18000}, {"kind": "pool", "level": "L0", "x": 26000, "y": -6500}],
+ "objects":  [{"kind": "tree", "level": "L0", "x": -2500, "y": 18000}, {"kind": "pool", "level": "L0", "x": 26000, "y": -6500}, {"kind": "column", "level": "L0", "x": 1200, "y": 7400}],
+ "roofs":    [{"level": "L1", "form": "hip-gablet", "pitch": 30, "overhang": 900, "material": "Mangalore tile"}],
  "looks":    {"walls": "#f3eee2", "roof": "#f7f5ef", "glass": "#2b3a42", "deck": "#c8955f", "ground": "grass", "water": "#4fb3c9", "accent": "#f2c200"}}
 </script>
 ```
 
 - **Frame:** the Studio's own: mm, x east, y north, levels by the Studio's ids.
+- **Measure (R365):** `clear` when the page gives rooms inside their walls (the usual), `centre` when to the walls' centre lines.
 - **Rooms:** `x, y` is the lower left corner, or give a `polygon`.
 - **Openings:** `x, y` is the opening's middle on its wall. `kind` is door, window, glass or gate.
-- **Objects:** each is a Library kind, such as tree, lounger, pool, canopy, solar-array or umbrella, with its middle.
+- **Objects:** each is a Library kind, such as tree, lounger, pool, canopy, solar-array or umbrella, with its middle. **Everything the page draws** goes here: the furniture, the structure (each post or pillar as `column`) and the site (trees, the car, the pool, the compound wall).
+- **Roofs (R369):** each roof the page draws: `level` (the floor it covers), `form` (hip, gable, hip-gablet, flat, shed), `pitch`, `overhang`, `material`. Compare says when the page draws a roof or posts the block leaves out.
 - **Looks:** colours or words.
 
 Write it from the page's own lists with `project_freestyle do patch`, converted to the Studio's frame (metres × 1000; y = depth − y when the page's y runs south). Write it again at each transfer, since the page may have changed. What the block cannot say (a curved wall, a decorative screen, a sculptural roof) goes in its `notes` (a list of plain lines), never dropped: the owner sees them in the compare.
