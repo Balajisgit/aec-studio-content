@@ -103,7 +103,7 @@ _The open requests (requests/ in the content repository)._
 - R273 · R273: steps on a form's choice field; colour onto the space; phone and email fields; private forms (in aec-studio#258) · from project Two-storey commercial shop
 - R274 · R274: sharing = a role type given to a person or a link (consultants on design options; an app's public page) (in aec-studio#258) · from project Two-storey commercial shop
 - R275 · R275: app blocks that read forms (layout, list); Plot sales rebuilt as content (in aec-studio#258) · from project Two-storey commercial shop
-- R364 · Check a freestyle page's 3D before it is shown as ready: catch parts far bigger than the plot (a size in mm used as metres) and errors, and send them back to Innowa · from project Kerala Cottage 20x60
+- R364 · Check a freestyle page's 3D before it is shown as ready: catch parts far bigger than the plot (a size in mm used as metres) and errors, and send them back to Innowa (in aec-studio#327) · from project Kerala Cottage 20x60
 - R365 · Transfer compare: judge a room by its net (clear) area, not gross · from project Kerala Cottage 20x60
 
 **A pipeline**
