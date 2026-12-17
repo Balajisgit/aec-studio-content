@@ -107,6 +107,7 @@ _The open requests (requests/ in the content repository)._
 - R369 · Transfer: the page's design data covers the roof, structure, materials of every surface and the site, and compare flags each missing · from project Kerala Cottage 20x60
 - R370 · Transfer: fill looks in the project first (project materials and Project Objects), propose them to the Library as one batch afterwards, never blocking · from project Kerala Cottage 20x60
 - R371 · Transfer: Innowa judges the looks by eye - snapshots of the page's 3D from the sealed frame, and the model's 3D from the same views · from project Kerala Cottage 20x60
+- R372 · Transfer runs unattended to the end: compare, fill, look in rounds until it matches or is stuck, then one report for the owner · from project Kerala Cottage 20x60
 
 **A pipeline**
 - R4 · Try Brief to Library on a real deck (planned)
