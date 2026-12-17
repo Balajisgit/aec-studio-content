@@ -105,6 +105,7 @@ _The open requests (requests/ in the content repository)._
 - R275 · R275: app blocks that read forms (layout, list); Plot sales rebuilt as content (in aec-studio#258) · from project Two-storey commercial shop
 - R365 · Transfer compare: judge a room by its net (clear) area, not gross · from project Kerala Cottage 20x60
 - R369 · Transfer: the page's design data covers the roof, structure, materials of every surface and the site, and compare flags each missing · from project Kerala Cottage 20x60
+- R370 · Transfer: fill looks in the project first (project materials and Project Objects), propose them to the Library as one batch afterwards, never blocking · from project Kerala Cottage 20x60
 
 **A pipeline**
 - R4 · Try Brief to Library on a real deck (planned)
