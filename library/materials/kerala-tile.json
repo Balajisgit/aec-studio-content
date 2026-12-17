@@ -1,0 +1,15 @@
+{
+ "id": "kerala-tile",
+ "name": "Kerala tile",
+ "color": "#9b4828",
+ "roughness": 0.85,
+ "map": {
+  "image": "kerala-tile.jpg",
+  "size": [
+   900,
+   900
+  ]
+ },
+ "from": "Kerala_Cottage_20x60.html",
+ "about": "From the Kerala cottage page: its texture as the page painted it by code."
+}

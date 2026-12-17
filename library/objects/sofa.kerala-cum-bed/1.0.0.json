@@ -1,0 +1,58 @@
+{
+ "id": "sofa.kerala-cum-bed@1.0.0",
+ "name": "Sofa-cum-bed",
+ "contract": "sofa.kerala-cum-bed",
+ "kind": "sofa",
+ "behaves": [],
+ "about": "Sofa-cum-bed, from the Kerala cottage page: 1 in the cottage, living room (sleeps 2 more guests). Its settings: Length, Depth, Seat height, Arms, Seat cushions.",
+ "params": {
+  "len": 1981,
+  "dep": 792,
+  "seat": 427,
+  "arms": true,
+  "cush": 3
+ },
+ "limits": {
+  "len": {
+   "min": 1219,
+   "max": 2438,
+   "step": 76,
+   "measure": "length"
+  },
+  "dep": {
+   "min": 762,
+   "max": 1067,
+   "step": 15,
+   "measure": "length"
+  },
+  "seat": {
+   "min": 366,
+   "max": 518,
+   "step": 15,
+   "measure": "length"
+  },
+  "cush": {
+   "min": 1,
+   "max": 4,
+   "step": 1,
+   "measure": "count"
+  }
+ },
+ "slots": {
+  "fabric": "kerala-fabric",
+  "fabric-teal": "kerala-fabric-teal"
+ },
+ "bim": {
+  "ifcClass": "IfcFurniture"
+ },
+ "source": {
+  "page": "Kerala_Cottage_20x60.html",
+  "object": "sofa",
+  "size": [
+   1981,
+   792,
+   792
+  ]
+ },
+ "script": "// Sofa-cum-bed: from the Kerala cottage page (Kerala_Cottage_20x60.html), its own code. The page draws in feet with y up and\n// its front to +z; the Studio gives settings in mm. R379.\nimport * as THREE from \"three\";\nexport const frame = { unit: \"ft\", up: \"y\", front: \"+z\" };\nconst mat = (name, o) => Object.assign(new THREE.MeshStandardMaterial(o), { name });\nconst M = {\n plaster: mat(\"plaster\", {color:0xf4ede0,roughness:.95}),\n plasterWarm: mat(\"plaster-warm\", {color:0xe9dcc4,roughness:.95}),\n laterite: mat(\"laterite\", {color:0x9b4a2e,roughness:1}),\n wood: mat(\"wood\", {color:0x6b3f22,roughness:.7}),\n darkWood: mat(\"dark-wood\", {color:0x3e2414,roughness:.6}),\n door: mat(\"door\", {color:0x7a4a28,roughness:.6}),\n mainDoor: mat(\"main-door\", {color:0x5a3018,roughness:.45,metalness:.05}),\n glass: mat(\"glass\", {color:0x9cc7d4,roughness:.08,metalness:.2,transparent:true,opacity:.45,emissive:0x000000}),\n tile: mat(\"tile\", {color:0xb05a32,roughness:.85,side:THREE.DoubleSide}),\n ridge: mat(\"ridge\", {color:0x8c3a1c,roughness:.8}),\n jali: mat(\"jali\", {color:0x5a3a1e,roughness:.8,side:THREE.DoubleSide}),\n brass: mat(\"brass\", {color:0xc9972f,roughness:.3,metalness:.85}),\n grass: mat(\"grass\", {color:0x5d8a3a,roughness:1}),\n deck: mat(\"deck\", {color:0x96663f,roughness:.8}),\n floorWood: mat(\"floor-wood\", {color:0x805230,roughness:.6}),\n redOxide: mat(\"red-oxide\", {color:0x8f3424,roughness:.35}),\n paver: mat(\"paver\", {color:0x8f786a,roughness:.9}),\n stone: mat(\"stone\", {color:0xd8d0c0,roughness:.9}),\n water: mat(\"water\", {color:0x3fb2c6,roughness:.05,metalness:.1,transparent:true,opacity:.9,emissive:0x000000}),\n asphalt: mat(\"asphalt\", {color:0x4a4a4c,roughness:1}),\n white: mat(\"white\", {color:0xfbfbf8,roughness:.3}),\n fabric: mat(\"fabric\", {color:0xd9c7a3,roughness:1}),\n fabricTeal: mat(\"fabric-teal\", {color:0x2f6f6a,roughness:1}),\n bedding: mat(\"bedding\", {color:0xf3efe6,roughness:1}),\n counter: mat(\"counter\", {color:0x3c3a37,roughness:.4}),\n trunk: mat(\"trunk\", {color:0x7d6a52,roughness:1}),\n leaf: mat(\"leaf\", {color:0x3f7a2e,roughness:.9,side:THREE.DoubleSide}),\n shrub: mat(\"shrub\", {color:0x2f6a2a,roughness:1}),\n flower: mat(\"flower\", {color:0xd8345f,roughness:1}),\n hammock: mat(\"hammock\", {color:0xe3a33b,roughness:1}),\n railing: mat(\"railing\", {color:0x4a2c17,roughness:.6}),\n glassShower: mat(\"glass-shower\", {color:0xcfe6ee,transparent:true,opacity:.3,roughness:.05}),\n};\nconst N=(k,label,min,max,step,val,unit)=>({k,label,min,max,step,val,unit:unit===undefined?'ft':unit});\nconst C=(k,label,opts,val)=>({k,label,opts,val});\nconst B=(k,label,val)=>({k,label,bool:true,val});\nconst D2R=Math.PI/180;\nfunction srand(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}\nconst V3=(x,y,z)=>new THREE.Vector3(x,y,z);\nconst WALL={fill:'#2b2b2b'};\nconst WD={fill:'#6b3f22'};\nconst LINE={stroke:'#333',w:1};\nconst THIN={stroke:'#8b8178',w:1};\nconst FUR={fill:'#efe6d8',stroke:'#9a8a76',w:1};\nfunction wallStubs(g,w,top,t,sill){const s=1.25;\n  boxW(-w/2-s,0,-t/2,-w/2,top+1,t/2,M.plasterWarm,g);boxW(w/2,0,-t/2,w/2+s,top+1,t/2,M.plasterWarm,g);\n  boxW(-w/2,top,-t/2,w/2,top+1,t/2,M.plasterWarm,g);if(sill>0)boxW(-w/2,0,-t/2,w/2,sill,t/2,M.plasterWarm,g);}\nfunction doorFrame(g,w,y0,y1,t,ft,bottom){const d=t/2+.03;\n  boxW(-w/2,y0,-d,-w/2+ft,y1,d,M.wood,g);boxW(w/2-ft,y0,-d,w/2,y1,d,M.wood,g);boxW(-w/2,y1-ft,-d,w/2,y1,d,M.wood,g);\n  if(bottom)boxW(-w/2-.15,y0-.12,-d-.12,w/2+.15,y0+ft,d+.12,M.wood,g);}\nfunction stubPlan(d,w,t){d.rect(-w/2-1.25,-t/2,-w/2,t/2,WALL);d.rect(w/2,-t/2,w/2+1.25,t/2,WALL);}\nfunction glazedLeaf(pv,x0,x1,h,kick,bars){const s=.18;\n  boxW(x0,0,-.07,x0+s,h,.07,M.wood,pv);boxW(x1-s,0,-.07,x1,h,.07,M.wood,pv);boxW(x0,h-s,-.07,x1,h,.07,M.wood,pv);\n  if(kick>0)boxW(x0,0,-.06,x1,kick,.06,M.door,pv);boxW(x0,kick,-.07,x1,kick+s,.07,M.wood,pv);\n  const gl=boxW(x0+s,kick+s,-.02,x1-s,h-s,.02,M.glass,pv,0,true);\n  for(let i=1;i<=bars;i++){const y=kick+s+(h-kick-2*s)*i/(bars+1);boxW(x0,y-.05,-.06,x1,y+.05,.06,M.wood,pv);}}\nfunction lathe(profile,mat,g,y0){const m=new THREE.Mesh(new THREE.LatheGeometry(profile.map(([r,y])=>new THREE.Vector2(r,y)),28),mat);m.position.y=y0||0;m.castShadow=true;m.receiveShadow=true;g.add(m);return m;}\nfunction leafGeo(L,width){const lg=new THREE.PlaneGeometry(1,1,1,10),pa=lg.attributes.position;\n  for(let i=0;i<pa.count;i++){const u=pa.getX(i)+.5,v=pa.getY(i)+.5,l=L*v;pa.setXYZ(i,l,.55*l-.075*l*l*(9/L),(u-.5)*width*(1-v*.85));}lg.computeVertexNormals();return lg;}\nfunction boxUV(geo,w,h,d,unit){const uv=geo.attributes.uv;for(let i=0;i<uv.count;i++){const f=Math.floor(i/4);let su,sv;if(f<2){su=d;sv=h}else if(f<4){su=w;sv=d}else{su=w;sv=h}uv.setXY(i,uv.getX(i)*su/unit,uv.getY(i)*sv/unit);}uv.needsUpdate=true;}\nfunction boxW(x0,y0,z0,x1,y1,z1,mat,parent,uvUnit,noShadow){\n  const w=Math.abs(x1-x0),h=Math.abs(y1-y0),d=Math.abs(z1-z0);\n  const geo=new THREE.BoxGeometry(Math.max(w,.01),Math.max(h,.01),Math.max(d,.01));\n  if(uvUnit) boxUV(geo,w,h,d,uvUnit);\n  const m=new THREE.Mesh(geo,mat);m.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);\n  m.castShadow=!noShadow;m.receiveShadow=true;parent.add(m);return m;}\nfunction beam(a,b,w,h,mat,parent){const len=a.distanceTo(b);const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,len),mat);m.position.copy(a).add(b).multiplyScalar(.5);m.lookAt(b);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m;}\nfunction cyl(x,y0,z,y1,r,mat,parent,seg){const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,y1-y0,seg||16),mat);m.position.set(x,(y0+y1)/2,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m;}\nfunction polyFace(pts,mat,parent,uvScale){\n  const p0=pts[0];const e1=new THREE.Vector3().subVectors(pts[1],p0).normalize();\n  const n=new THREE.Vector3();\n  for(let i=0;i<pts.length;i++){const a=pts[i],b=pts[(i+1)%pts.length];n.x+=(a.y-b.y)*(a.z+b.z);n.y+=(a.z-b.z)*(a.x+b.x);n.z+=(a.x-b.x)*(a.y+b.y);}\n  n.normalize();\n  const e2=new THREE.Vector3().crossVectors(n,e1).normalize(); if(e2.y<0) e2.negate();\n  const c2=pts.map(p=>{const d=new THREE.Vector3().subVectors(p,p0);return new THREE.Vector2(d.dot(e1),d.dot(e2));});\n  const tris=THREE.ShapeUtils.triangulateShape(c2,[]);\n  const pos=[],uv=[];\n  tris.forEach(t=>t.forEach(i=>{pos.push(pts[i].x,pts[i].y,pts[i].z);uv.push(c2[i].x/uvScale,c2[i].y/uvScale);}));\n  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.computeVertexNormals();\n  const m=new THREE.Mesh(g,mat);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m;}\nconst OBJ = {id:'sofa',name:'Sofa-cum-bed',grp:'Furniture',used:'1 in the cottage, living room (sleeps 2 more guests)',\n params:[N('len','Length',4,8,.25,6.5),N('dep','Depth',2.5,3.5,.05,2.6),N('seat','Seat height',1.2,1.7,.05,1.4),B('arms','Arms',true),N('cush','Seat cushions',1,4,1,3,'')],\n build(p,g){const {len,dep,seat}=p,a=p.arms?.5:0;boxW(-len/2,0,-dep/2,len/2,seat-.3,dep/2,M.fabric,g);boxW(-len/2,0,-dep/2,len/2,2.6,-dep/2+.7,M.fabric,g);\n  if(p.arms)[-1,1].forEach(s=>boxW(s*len/2-(s>0?a:0),0,-dep/2,s*len/2+(s<0?a:0),2,dep/2,M.fabric,g));\n  const cw=(len-2*a-.1)/p.cush;for(let i=0;i<p.cush;i++){const x=-len/2+a+.05+i*cw;boxW(x+.03,seat-.3,-dep/2+.7,x+cw-.03,seat,dep/2-.05,M.fabricTeal,g);}},\n plan(p,d){const {len,dep}=p,a=p.arms?.5:0;d.rect(-len/2,-dep/2,len/2,dep/2,{fill:'#efe6d8',stroke:'#9a8a76',rx:.2});d.line(-len/2+a,-dep/2+.7,len/2-a,-dep/2+.7,THIN);\n  const cw=(len-2*a-.1)/p.cush;for(let i=1;i<p.cush;i++)d.line(-len/2+a+.05+i*cw,-dep/2+.7,-len/2+a+.05+i*cw,dep/2,THIN);if(a){d.line(-len/2+a,-dep/2,-len/2+a,dep/2,THIN);d.line(len/2-a,-dep/2,len/2-a,dep/2,THIN);}}};\nconst FEET = [[\"len\",\"len\"],[\"dep\",\"dep\"],[\"seat\",\"seat\"],[\"arms\",\"arms\",2],[\"cush\",\"cush\",1]];\nexport function build(s, kit) {\n  const p = {};\n  for (const q of OBJ.params) p[q.k] = q.val;\n  for (const [k, pk, how] of FEET) if (s[k] !== undefined) { const q = OBJ.params.find((x) => x.k === pk); p[pk] = how === 2 ? (q && typeof q.val === \"number\" ? Number(s[k]) : s[k]) : how ? s[k] : s[k] / 304.8; }\n  OBJ.build.call(OBJ, p, kit.group);\n}\n"
+}

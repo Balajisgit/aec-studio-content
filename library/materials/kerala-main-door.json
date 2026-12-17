@@ -1,0 +1,9 @@
+{
+ "id": "kerala-main-door",
+ "name": "Kerala main door",
+ "color": "#5a3018",
+ "roughness": 0.45,
+ "metalness": 0.05,
+ "from": "Kerala_Cottage_20x60.html",
+ "about": "From the Kerala cottage page."
+}

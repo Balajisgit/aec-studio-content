@@ -1,0 +1,17 @@
+{
+ "id": "kerala-water",
+ "name": "Kerala water",
+ "color": "#42b3c7",
+ "roughness": 0.05,
+ "metalness": 0.1,
+ "opacity": 0.9,
+ "map": {
+  "image": "kerala-water.jpg",
+  "size": [
+   1500,
+   1500
+  ]
+ },
+ "from": "Kerala_Cottage_20x60.html",
+ "about": "From the Kerala cottage page: its texture as the page painted it by code."
+}

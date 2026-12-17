@@ -1,0 +1,15 @@
+{
+ "id": "kerala-jali",
+ "name": "Kerala jali",
+ "color": "#5a391e",
+ "roughness": 0.8,
+ "map": {
+  "image": "kerala-jali.jpg",
+  "size": [
+   600,
+   600
+  ]
+ },
+ "from": "Kerala_Cottage_20x60.html",
+ "about": "From the Kerala cottage page: its texture as the page painted it by code."
+}

@@ -1,0 +1,9 @@
+{
+ "id": "kerala-brass",
+ "name": "Kerala brass",
+ "color": "#c9972f",
+ "roughness": 0.3,
+ "metalness": 0.85,
+ "from": "Kerala_Cottage_20x60.html",
+ "about": "From the Kerala cottage page."
+}
