@@ -88,7 +88,7 @@ Write it from the page's own lists with `project_freestyle do patch`, converted 
 | fill | What it means | How it is filled |
 |---|---|---|
 | project | Something not drawn, placed, named or sized as the page has it | project_edit on the standard option |
-| content | The Library lacks it: an Object of that kind (an umbrella, a skylight), a material for a look (render cream, timber deck), a map word, a use (a pool with no floor under it) | One Library proposal for all of them, for the owner's merge. Reusable, never a one-off for this project. |
+| content | The Library lacks it: an Object of that kind (an umbrella, a skylight), a material for a look (render cream, timber deck), a map word, a use (a pool with no floor under it) | **In the project first (R370)**, so the model matches now: a colour as the model's own material (`add_material` with the slot the 3D shows it by, as the gap says: walls `wall`, roof `tile`, glass `glass`, deck `wood`, ground `grass`); an Object or a roof form the Library lacks as a Project Object (`project_keep_object`, then `place` it by its name). Then one Library proposal of all of them (`library_proposals`, `library_propose`) for the owner's merge after the transfer: reusable, never waited for. |
 | studio | Nothing in the content can say it (the ground beyond the plot, a curved wall) | **Attended, never just noted** (R351): a request with its evidence (the compare page, a picture of each side), then built (code, tests, a screenshot) as a pull request for the owner's merge, or deferred by the owner in his words (build now, or later?). Then compare again. |
 
 - The looks are listed for judging side by side: the canvas's **Freestyle** button opens the page beside the Studio's 3D.
