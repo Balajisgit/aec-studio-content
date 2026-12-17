@@ -1,6 +1,6 @@
 # Briefing
 
-_Generated from memory/core.md and memory/sessions/; do not edit by hand. Next session: 75._
+_Generated from memory/core.md and memory/sessions/; do not edit by hand. Next session: 76._
 
 ## What this is
 
@@ -132,6 +132,20 @@ _The open requests (requests/ in the content repository)._
 
 ## Recent sessions
 
+### Session 75 · 2026-12-17 · Innowa shows its thinking (R362), a stuck chat clears itself (R363), a freestyle page's 3D is checked (R364)
+While Innowa made a freestyle design the chat showed only a timer, a stuck chat could not be stopped, and the page's 3D did not load. Innowa's thinking now shows as short headlines while it works, a chat that missed its reply's end clears itself, and a freestyle page's 3D is checked when it opens, with Ask Innowa to fix it.
+
+Done:
+- R363: a chat that missed its reply's end (95 min seen, Stop did nothing until a reload) asks the Studio every 15 s whether it is still working and ends the wait; Stop with nothing running clears it. aec-studio#325.
+- R362: Claude's thinking, streamed a paragraph at a time, becomes short headlines among the reply's steps (live, then folded as Thought for 6m 32s); made from the thinking itself, no extra run; Helper 2k passes it from the PC. aec-studio#326.
+- R364: the sealed frame checks a freestyle page's 3D (the Studio still runs none of it): parts far bigger than the scene, parts with no size, no scene, script errors; said over the page with Ask Innowa to fix it, kept beside the page, read in project_freestyle do status. aec-studio#327.
+- Found on Kerala Cottage 20x60: the page used a radius in mm as metres (95 m posts hid the 3D). Fixed in that project (project work); the check flags it and passes the fixed page and both OM City Clubhouse pages.
+
+Decided:
+- Owner on R362: "note it", "ya", and for headlines "Free lines first" over a Haiku run per headline.
+- Owner on R363 and R364: "ok" (note and fix), "ok build and merge", "Go ahead".
+- Owner's merge words: "ok build and merge" for aec-studio#325, "Merge" for #326, "Ok" for #327.
+
 ### Session 74 · 2026-12-16 · Freestyle made fast (R337-R341), discipline models (R342-R349), the transfer loop (R350-R354), playbook, workflow, routine where each runs (R355-R357), Compare on the canvas (R358-R361)
 Freestyle pages came fast and free, and a transfer loop now brings a standard option up to its page: compare, fill the gaps (project, Library, Studio), compare again, the owner's words at the end. Design options got discipline models with variants. Playbook, workflow and routine each show where they run. Compare puts any two design options side by side.
 
@@ -219,27 +233,9 @@ Decided:
 - Owner: "I forgot my password", then "1": a Forgot password with the setup code.
 - Owner said "Merge" for #246, #248, #249 and #250, and "Merge 247" for #247.
 
-### Session 70 · 2026-12-08 · OpenClaw's loop for Innowa with the Studio as the guard of every tool call; how the Studio runs on the VPS and how OpenClaw connects to it
-A discussion only: nothing was built or noted. A hybrid was worked out: OpenClaw runs Innowa's loop, and every tool call comes back to the Studio with the asking person's rights. The owner chose OpenClaw's loop. How the Studio runs on the VPS was read from the deploy files, and a public OpenClaw dashboard on plain HTTP was flagged to close first.
-
-Done:
-- The hybrid of options 2 and 3: OpenClaw keeps the session and runs the loop; the Studio gives each run its own tool address (one person, one project, expiring) so every tool call runs in the Studio under that person's role, its steps shown on the chat page, Stop by refusing the next call.
-- An example flow in all four modes for one ask (trace a plan, build it, render in Blender headless, enhance with an AI image model): the owner's pick is the one stop; without a PC every mode needs Blender as a Studio job (R80); Blender and the Krea key never go in the brain.
-- Compared with what enterprises do in 2026: a guard in the path of every tool call, short-lived grants bound to the person and the task, no standing keys for agents. The Studio is that guard itself, a domain harness that any loop (Claude Code, OpenClaw, Pi, a claude.ai chat) plugs into, not another harness.
-- Read in server/helpers.js that today's Helper already works this way: the loop runs in Claude Code on the PC, each run carries its tools, every call comes back to the Studio; shell sessions (R82) are the one exception.
-- OpenClaw's MCP settings read: remote servers under mcp.servers with fixed headers; oauth.identity "per-requester" gives each sender their own sign-in, which fits the doors (WhatsApp, Telegram). How the Studio chat passes the person is open: (a) the Studio vouches for the person on each request, or (b) a run key every tool call carries. A test on the VPS picks one.
-- Read from deploy/ and docs/server.md: the Studio runs on the VPS as the systemd service builderpluss (user studio, /opt/builderpluss/aec-studio, secrets in /opt/builderpluss/secrets.env, 127.0.0.1:3000 behind nginx); staging likewise as builderpluss-staging. Not checked on the server itself.
-- On the owner's note for apps on the VPS (ws://127.0.0.1:18789): the Studio uses OpenClaw's documented /v1/chat/completions on that port, not the raw WebSocket; OpenClaw reaches the Studio's tools through https://studio.builderpluss.com; the Studio is wired by pull request, never by hand on the server; the token goes in secrets.env.
-- Flagged: OpenClaw's dashboard is public on plain HTTP (port 50697). Close it and use an SSH tunnel, or put it behind nginx with HTTPS; check that 18789 listens on 127.0.0.1 only.
-
-Decided:
-- Owner: "How to have best of both worlds from 2 and 3?"
-- Owner: "So hybrid is the way enterprise usually adapt? So this would become a harness on its own like a openclaw, pi etc?"
-- Owner: "No let's use openclaws loop."
-- Owner on connecting a Node.js app on the VPS: "Use the internal gateway: ws://127.0.0.1:18789", and port 50697 "is for the OpenClaw web interface".
-
 ## Earlier sessions
 
+- **70** · 2026-12-08 · OpenClaw's loop for Innowa with the Studio as the guard of every tool call; how the Studio runs on the VPS and how OpenClaw connects to it — A discussion only: nothing was built or noted. A hybrid was worked out: OpenClaw runs Innowa's loop, and every tool call comes back to the Studio with the asking person's rights. The owner chose OpenClaw's loop. How the Studio runs on the VPS was read from the deploy files, and a public OpenClaw dashboard on plain HTTP was flagged to close first.
 - **69** · 2026-12-07 · OpenClaw on the VPS: as doors for the apps, and as a worker that powers Innowa for clients without a Helper (the loop stays in the Studio) — A discussion only: nothing was built or noted. The owner's OpenClaw on the Hostinger VPS was weighed as a door and a worker for the apps, then as the brain for Innowa at a client's without a Helper. The owner chose OpenClaw as a worker through its own endpoint; compared with a loop inside OpenClaw, Claude took the side of the loop in the Studio.
 - **68** · 2026-12-06 · Playbooks as outcomes with proofs (R242), the chat from first principles with a proposal card (R243), the firm's home (R244), errors recorded as requests (R245), and Trace a plan 1.3.2 — Four requests and a script fix were built and merged at the owner's word. Playbooks are now outcomes with a proof each, read by Innowa, and scripts and skills have pages. The chat has its own page, a history by day and a proposal card. The app opens on the firm's home. An error shown becomes a request by itself.
 - **67** · 2026-12-06 · Find floor plans buttons, a room line with no wall (R199), a complete pack and how a view looks in the Standards (R202, R203), and why a portico sat apart in Layers (R241) — Four pieces of shared work were built and merged at the owner's word. Ticks in Find floor plans now have buttons that start the work. A room line can be marked open so no wall is built. The Standards say what makes a pack complete and how a view looks on a sheet. A portico marked not a room by a traced plan file is explained in Layers and caught by the tracing script.

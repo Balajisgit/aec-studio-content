@@ -297,3 +297,6 @@ Every decision, newest last, with the session it was made in.
 - **2026-12-16 · Session 74** — Owner on the kinds: "playbook of steps - renamed as workflow? then play book may use both routine and/or a workflow?", "let it be playbook for now. and run tab in the canvas - we can start and see any of the three and logs in the run page rit?", and "script can be moved to routine?".
 - **2026-12-16 · Session 74** — Owner on Compare: "we can have compare design options - can compare anytwo in split mode in canvas - left and right panel will be the active panes(cursor active)"; on transfer: "ask to which design option(if there is any empty) or new when clicks".
 - **2026-12-16 · Session 74** — Owner's merge words: "ok note build and merge", "do all three till merge", "merge", "Ok do and merge in order", "ok note build and merge", "ok go" and "ok" for aec-studio#305-#324 and aec-studio-content#180-#190.
+- **2026-12-17 · Session 75** — Owner on R362: "note it", "ya", and for headlines "Free lines first" over a Haiku run per headline.
+- **2026-12-17 · Session 75** — Owner on R363 and R364: "ok" (note and fix), "ok build and merge", "Go ahead".
+- **2026-12-17 · Session 75** — Owner's merge words: "ok build and merge" for aec-studio#325, "Merge" for #326, "Ok" for #327.
