@@ -1,0 +1,10 @@
+{
+ "id": "kerala-glass",
+ "name": "Kerala glass",
+ "color": "#9cc7d4",
+ "roughness": 0.08,
+ "metalness": 0.2,
+ "opacity": 0.45,
+ "from": "Kerala_Cottage_20x60.html",
+ "about": "From the Kerala cottage page."
+}
