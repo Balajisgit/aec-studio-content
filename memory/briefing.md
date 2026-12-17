@@ -123,6 +123,7 @@ _The open requests (requests/ in the content repository)._
 - R320 · Error: Innowa could not answer: Authentication error · Claude Code isn't signed in inside this container, so a retry won't help · Do the work with your own t…
 - R336 · Error: Innowa could not answer: Not logged in · Please run /login
 - R368 · Error: Prepare could not run: That Project Object is no longer in any project on this PC.
+- R380 · Pictures of script Objects drop sheets facing away (a page's roof tiles, a leaf): draw a script Object's faces from either side
 
 **Other**
 - R5 · Archive the old app (AEC Agent Studio 2)
