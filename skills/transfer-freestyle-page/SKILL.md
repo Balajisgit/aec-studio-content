@@ -94,7 +94,9 @@ Write it from the page's own lists with `project_freestyle do patch`, converted 
 - The looks are listed for judging side by side: the canvas's **Freestyle** button opens the page beside the Studio's 3D.
 - The compare is kept as `Freestyle/<page> compare.md` in the project's files.
 
-**Round again.** Fill the project's gaps, propose the content's, attend the Studio's, then compare again. After about three rounds, say what is left and why. The lead accepts only when no Studio gap is neither built nor deferred.
+**Judge the looks yourself (R371).** The page's 3D is pictured from three set views (front-left, front-right, rear) when its page opens on the freestyle canvas: `project_freestyle do status` lists them under `check.pictures`; read each with `files_get`. Picture the model from the same views with `project_picture` `view3d`. Set each pair side by side, fix what differs in the project (the roof, the posts, the colours as the model's own materials, the plinth, the site), and record your judgement with `project_freestyle do look` (`ok`, `differences`, `note`). The owner is not asked to judge them.
+
+**Run it unattended (R372).** Start with `project_freestyle do loop` from the chat, work one round (fill to the page, compare, look) and end your reply: the Studio wakes you for each next round, saying what is left. It ends by itself when the numbers match and your last look is ok, when two rounds close nothing, or after ten, and gives the owner **one report**: what matches, what is left and where it is filled, and the one question, accept? Studio gaps go in that report as requests; never stop the loop to ask. `do loop` with `stop: true` ends it early.
 
 **Known content fixes:**
 - **A pool:** draw its water inside the deck as a Pool space (use `pool`, clubhouse template 1.0.2 on: no floor, slab or railing there), then put `structure.pool` (1.1.0) in it at the same size. The deck keeps its area with the pool in it, as the page counts it (R352).

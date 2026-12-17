@@ -1,0 +1,79 @@
+{
+ "id": "transfer-freestyle@1.5.0",
+ "name": "Transfer a freestyle design",
+ "playbook": true,
+ "about": "R350: a freestyle design (a page made freely, as in a chat with no Studio) built as a standard design option that matches it, by a loop: transfer, compare (project_freestyle do compare: the page's design-data against the model, the numbers exactly, the looks side by side in the canvas's Compare), fill each gap where it belongs, compare again. Most gaps are filled in the content (a Library Object, a material, a map word, a use) so the next transfer has them; few in the project; rarely the Studio. Exploring stays free: nothing is asked of the page's data until the owner calls it final; then its design-data block is written from the page as it is. Every gap is attended: the project's filled, the content's proposed, the Studio's built and merged or deferred by the lead in his words. It ends when the numbers match and the lead accepts. The page is the brief (1.3.0, R373): copied exactly, the owner's own choices kept, a change only where it cannot be built, said with why, never asked; the rules' notes recorded, not asked. Looks are filled in the project first (1.4.0, R370): the model's own materials and Project Objects now, one Library proposal of them all after, never waited for. Innowa judges the looks by eye, the page's 3D beside the model's from the same views (1.5.0, R371), and the loop runs unattended with one report for the owner (R372). (1.1.0, R351)",
+ "useWhen": "The owner says a freestyle design is final and wants it as the Studio's model (to draw, check, export, detail), or a transfer was made and does not look like the page.",
+ "scopes": [
+  "project"
+ ],
+ "needs": "A freestyle design option with a page the owner calls final.",
+ "gives": "A standard design option that matches the page in its numbers and its looks (judged by Innowa from pictures of both), the project's own materials and Objects proposed to the Library after, a compare page in the project's files, and one report for the owner to accept.",
+ "outcomes": [
+  {
+   "id": "page-data",
+   "name": "The page's design data is written from the final page",
+   "by": "innowa",
+   "proof": {
+    "check": "freestyle-data"
+   },
+   "skills": [
+    "transfer-freestyle-page"
+   ],
+   "notes": "Read the page as it is now (files_get) and write its design-data block from its own lists, in the Studio's frame (the skill says the form), with project_freestyle do patch. Anything the block cannot say (a curve, a decorative screen) goes in the block's notes, never dropped. Write it again at each transfer: the page may have changed since. Everything the page draws goes in it (R369): rooms (with measure: clear when the page gives sizes inside the walls), openings, Objects (furniture, structure such as posts as column, the site: trees, the car, the pool, the ground), roofs (level, form, pitch, overhang, material) and looks. Compare says what the page draws and the block leaves out."
+  },
+  {
+   "id": "built",
+   "name": "A standard design option is made from the freestyle design and built",
+   "by": "anyone",
+   "proof": {
+    "checks": [
+     "floors-drawn"
+    ]
+   },
+   "skills": [
+    "transfer-freestyle-page"
+   ],
+   "notes": "project_freestyle do transfer on the freestyle option, then build it as the skill says: its template first, the rooms, doors and windows, then the outdoors and the furniture. Work on the standard option (its id) for the rest of the playbook. The page is the brief (R373): every room, wall, opening, piece of furniture, roof, post and site item where the page has it. Do not improve on it, re-plan it or move what it placed; a change only where it cannot be built (a stair that does not fit), said in the project note with why. The rules' notes (a room under the typology's size, Vastu) are recorded in the note, never asked: the page is the owner's design."
+  },
+  {
+   "id": "numbers-match",
+   "name": "Its numbers match the page",
+   "by": "innowa",
+   "proof": {
+    "check": "freestyle-matches"
+   },
+   "skills": [
+    "transfer-freestyle-page"
+   ],
+   "notes": "project_freestyle do compare. Fill each gap whose fill is project with project_edit, to the page (R373: never ask the owner about a choice the page made). Fill the content's in the project first (R370): a colour as the model's own material (add_material on the slot the 3D shows it by, as the gap says: walls wall, roof tile, glass, deck wood, ground grass); an Object or a roof form the Library lacks as a Project Object (project_keep_object, placed by its name). The loop does not wait for the Library. Compare again; about three rounds, then say what is left."
+  },
+  {
+   "id": "looks-judged",
+   "name": "The looks are judged side by side and match",
+   "by": "innowa",
+   "proof": {
+    "check": "freestyle-looked"
+   },
+   "notes": "R371: Innowa judges, not the owner. The page's 3D from the set views is pictured when its page opens on the freestyle canvas (do status: check.pictures; files_get each); the model's from the same views with project_picture view3d. Set each pair side by side and fix what differs in the project: the roof (form, pitch, overhang, tiles), the posts, the walls' and roof's colours (the model's own materials), the plinth, the site (palms, car, compound wall, pool). Record it with project_freestyle do look {ok, differences, note}: ok when they look alike from every view, what is left in differences. Then make one Library proposal of what the project made (R370)."
+  },
+  {
+   "id": "studio-gaps",
+   "name": "Every Studio gap is built and merged, or deferred by the lead",
+   "by": "innowa",
+   "proof": {
+    "word": "lead"
+   },
+   "notes": "For each gap whose fill is studio: note it as a request with its evidence (the compare page, the pictures of the page and of the model). In an unattended loop (R372) do not stop for it: it goes in the loop's report, and the owner says build now or later there, with his acceptance. A later keeps the request open with his words."
+  },
+  {
+   "id": "accepted",
+   "name": "The lead accepts the transfer",
+   "decision": true,
+   "question": "Does the standard design option match the freestyle design well enough, with what is left noted? (Asked once, in the loop's report.)",
+   "proof": {
+    "word": "lead"
+   }
+  }
+ ]
+}
