@@ -65,7 +65,11 @@ try { for (const c of readdirSync(objDir)) { if (c === ".gitkeep") continue; con
       if (has("stands-on") && has("stands-under")) problems.push(`${rel}: an Object stands on another or under it, not both (R280)`);
       if (has("lets-light") && on !== "segment") problems.push(`${rel}: lets-light is for an Object on a line`);
       if (has("way-through") && !has("opening")) problems.push(`${rel}: way-through is for an opening`); }
-    for (const k of ["symbol2d", "primitive3d"]) if (!Array.isArray(o[k]) || !o[k].length) problems.push(`${rel}: ${k} is missing`);
+    // R375: a script Object builds its own shape in the app's sealed engine (its plan comes from it); any other needs both
+    if (o.script !== undefined) { if (typeof o.script !== "string" || !/export\s+(function|const)\s+build\b/.test(o.script)) problems.push(`${rel}: script must export function build(settings, kit)`);
+      else if (o.script.length > 512 * 1024) problems.push(`${rel}: script is longer than 512 KB`);
+      else if (/\bimport\s[^;]*from\s*["'](?!three["'])/.test(o.script)) problems.push(`${rel}: a script imports only "three"`); }
+    else for (const k of ["symbol2d", "primitive3d"]) if (!Array.isArray(o[k]) || !o[k].length) problems.push(`${rel}: ${k} is missing`);
     if (o.params && typeof o.params !== "object") problems.push(`${rel}: params must be an object of defaults`);
     // R64: an Object on a segment (a wall, a door) says the stretch of line it fits; on a face: it goes on a ring of lines (a slab, a floor)
     if (o.on != null && !["node", "segment", "face"].includes(o.on)) problems.push(`${rel}: on must be node, segment or face`);
