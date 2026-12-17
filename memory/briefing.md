@@ -107,6 +107,7 @@ _The open requests (requests/ in the content repository)._
 - R375 · Library plan 2/6: script Objects - a data part (settings, limits, host, behaviour, IFC, slots) and a build script; kernel solids, 3D and pictures use their mesh, cached per version and settings
 - R376 · Library plan 3/6: 2D, quantities and IFC from the mesh - plan and sections cut from it, volumes and areas per slot, IFC4 triangulated faces
 - R377 · Library plan 4/6: absorb from the page - materials, textures (as images or as texture scripts) and hatches captured in the sealed frame; each Object its own slots; match before adding
+- R378 · Library plan 5/6: checks and tiers - builds, stays in its box, matches its source, kit only, not a duplicate, sensible size; project, Library and standard tiers
 
 **A pipeline**
 - R4 · Try Brief to Library on a real deck (planned)
