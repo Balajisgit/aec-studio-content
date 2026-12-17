@@ -1,0 +1,6 @@
+{
+  "id": "freestyle-looked",
+  "name": "The transfer looks like the freestyle page",
+  "about": "R371: Innowa set the freestyle page's 3D (pictured from set views when the page opens on its canvas) beside the standard design option's from the same views (project_picture view3d), fixed what differed and recorded its judgement (project_freestyle do look) as ok, since the page last changed.",
+  "implementedBy": "app: managers/pipelines/checks.js"
+}
