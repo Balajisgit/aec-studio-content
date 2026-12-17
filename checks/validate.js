@@ -446,9 +446,14 @@ try { for (const p of readdirSync(join(root, "pipelines"))) { const pd = join(ro
 // lessons/<agent id>.md and lessons/all.md: Markdown, one lesson per line (agents that name the lessons source are given them).
 for (const n of (() => { try { return readdirSync(join(root, "lessons")); } catch { return []; } })()) if (n !== ".gitkeep" && n !== "README.md" && !(/^[a-z][a-z0-9-]*\.md$/.test(n) && (n === "all.md" || agents.has(n.slice(0, -3)) || existsSync(join(root, "pipelines", n.slice(0, -3)))))) problems.push(`lessons/${n}: lessons are lessons/all.md, lessons/<agent id>.md for an agent in agents/, or lessons/<playbook>.md for a pipeline in pipelines/ (R115)`);
 // materials (R92): how a finish is shown in 3D. library/materials/<id>.json, its id a part's slot (wood, metal, glass) or a
-// kind (wall, slab, door): {id, name, color: #rrggbb, roughness?, metalness?, opacity? (each 0 to 1), about?}.
-for (const n of (() => { try { return readdirSync(join(root, "library", "materials")); } catch { return []; } })()) {
+// kind (wall, slab, door): {id, name, color: #rrggbb, roughness?, metalness?, opacity? (each 0 to 1), map?, hatch?, from?, about?}.
+// R377: map, its texture: {image: a picture beside it (library/materials/<file>.png|jpg|webp) or a data: URL, or script: a
+// texture script (export function texture(settings, kit)), settings?, size: [w, h] mm}; hatch: {lines: [{angle?, spacing, dash?, stagger?}]}.
+const matFiles = (() => { try { return readdirSync(join(root, "library", "materials")); } catch { return []; } })();
+for (const n of matFiles) {
   const rel = `library/materials/${n}`; if (n === ".gitkeep") continue;
+  if (/^[a-z0-9][a-z0-9.-]*\.(png|jpe?g|webp)$/.test(n)) { const used = matFiles.some((j) => j.endsWith(".json") && (() => { try { return (JSON.parse(readFileSync(join(root, "library", "materials", j), "utf8")).map || {}).image === n; } catch { return false; } })());
+    if (!used) problems.push(`${rel}: a picture here is a material's texture: no material names it (map.image)`); continue; }
   if (!/^[a-z][a-z0-9-]*\.json$/.test(n)) { problems.push(`${rel}: a material is library/materials/<id>.json`); continue; }
   let r = null; try { r = JSON.parse(readFileSync(join(root, rel), "utf8")); } catch { problems.push(`${rel}: not valid JSON`); continue; }
   if (!r || typeof r !== "object" || Array.isArray(r)) { problems.push(`${rel}: a material is a JSON object`); continue; }
@@ -457,7 +462,13 @@ for (const n of (() => { try { return readdirSync(join(root, "library", "materia
   if (!/^#[0-9a-fA-F]{6}$/.test(String(r.color || ""))) problems.push(`${rel}: color must be a hex colour, #rrggbb`);
   for (const k of ["roughness", "metalness", "opacity"]) if (r[k] != null && !(typeof r[k] === "number" && r[k] >= 0 && r[k] <= 1)) problems.push(`${rel}: ${k} must be a number from 0 to 1`);
   if (r.opacity === 0) problems.push(`${rel}: opacity 0 would hide the part`);
-  for (const k of Object.keys(r)) if (!["id", "name", "color", "roughness", "metalness", "opacity", "about"].includes(k)) problems.push(`${rel}: ${k} is not something a material says`); }
+  if (r.map != null) { const m = r.map;
+    if (!m || typeof m !== "object" || (!m.image && !m.script)) problems.push(`${rel}: map is {image} or {script}, with size [w, h] mm`);
+    else { if (m.image != null && !(/^data:image\/(png|jpeg|webp);base64,/.test(String(m.image)) ? String(m.image).length <= 600000 : matFiles.includes(String(m.image)))) problems.push(`${rel}: map.image is a picture beside it in library/materials, or a data: URL of at most 600 KB`);
+      if (m.script != null && !(typeof m.script === "string" && /export\s+function\s+texture\b/.test(m.script) && m.script.length <= 65536)) problems.push(`${rel}: map.script exports function texture(settings, kit), at most 64 KB`);
+      if (m.size != null && !(Array.isArray(m.size) && m.size.length === 2 && m.size.every((v) => typeof v === "number" && v > 0))) problems.push(`${rel}: map.size is [w, h] in mm`); } }
+  if (r.hatch != null && !(r.hatch && Array.isArray(r.hatch.lines) && r.hatch.lines.length && r.hatch.lines.length <= 6 && r.hatch.lines.every((l) => l && typeof l.spacing === "number" && l.spacing > 0))) problems.push(`${rel}: hatch is {lines: [1 to 6 {angle?, spacing, dash?, stagger?}]}`);
+  for (const k of Object.keys(r)) if (!["id", "name", "color", "roughness", "metalness", "opacity", "map", "hatch", "from", "about"].includes(k)) problems.push(`${rel}: ${k} is not something a material says`); }
 // solvers/<id>/<version>.js with its manifest <version>.json (R62 step 3): code that defines solve(input, geo); the manifest says what it reads
 for (const id of (() => { try { return readdirSync(join(root, "solvers")); } catch { return []; } })()) { if (id === ".gitkeep") continue;
   if (!/^[a-z0-9-]+$/.test(id)) { problems.push(`solvers/${id}: a solver's folder is its id, lower case with hyphens`); continue; }
