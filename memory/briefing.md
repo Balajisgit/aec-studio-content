@@ -1,6 +1,6 @@
 # Briefing
 
-_Generated from memory/core.md and memory/sessions/; do not edit by hand. Next session: 76._
+_Generated from memory/core.md and memory/sessions/; do not edit by hand. Next session: 77._
 
 ## What this is
 
@@ -129,6 +129,26 @@ _The open requests (requests/ in the content repository)._
 
 ## Recent sessions
 
+### Session 76 · 2026-12-18 · The Library absorbs freestyle pages (R374–R381), openings cut their own void (R382), and the OSR leftovers built (R383–R385, R336)
+A freestyle page's own Objects, colours and textures now come into the Studio as they are: script Objects run sealed, the page's looks are absorbed. Doors and windows cut a void the size of their frame and the wall stays whole round them. Innowa got web access, snapshots for renders, a plain sign-in message, and freestyle files that follow their option's name.
+
+Done:
+- R374–R376: Library Objects may be scripts (three.js), run in a sealed QuickJS engine on the server; shapes go to the browser; plans, quantities and IFC come from the shape. aec-studio#332–#334.
+- R377: a freestyle page's looks (colours, finishes, textures, also ones made by code, and hatches) absorbed into the standard option, matched to the project's and the Library's materials first (project_freestyle do absorb). aec-studio#335.
+- R378: script Objects checked in tiers (project, Library, standard): kit only, builds at every case, size, in its box, every setting does something, matches its source. aec-studio#336.
+- R379–R381: the Kerala page's 23 script Objects and 25 materials in the Library (content#195–#197); pictures wait for shapes; the painter draws both faces; the connector passes dry and into. aec-studio#337–#339.
+- R382: an opening cuts a void in its wall the size of its frame; the wall stays whole above and below; fixings (horns, lugs, trims) never cut; a lintel or stone sill right across is in the void; an Object may say its own hole. aec-studio#341.
+- R383: snapshots of a freestyle page's 3D for renders: Snapshots button on the canvas or ask Innowa; 9 views framed tight, 2400 px, the 3D alone, in Files → Renders, out of date when the page changes. aec-studio#342.
+- R384: Innowa may search the web and read pages in its chats, giving each fact's page and link, dating rules and prices; a chat in an app keeps the app's rule. aec-studio#343.
+- R336: Claude not signed in where Innowa runs: the chat says which PC and how to sign in, keeps the message for Retry, warns above the chat box, and no longer notes it as a bug. aec-studio#344.
+- R385: renaming a freestyle option renames its page and what is kept beside it (check, pictures, looks, transfer, snapshots), dates kept. aec-studio#345.
+
+Decided:
+- Owner on the Library: "Library shud be built with these kind of pages incoming objects. Lib can't be built restricting them. Utilize those colors, materials, textures etc. What if we absorb them?" and "build and merge as in the order. onenote - texture can alsobe a code -not a big deal".
+- Owner on openings: "Windows doors or any opening- goes as boolean into the walls. Tats the rit way"; on fixings: "what if a door has projections - from a frame usually we have to fix in the wall"; merged at "ok".
+- Owner on the OSR leftovers: "3, 2, 1, 4 and 6 note, build and merge in this order".
+- Owner's merge words: "Ok" for R380 and R381.
+
 ### Session 75 · 2026-12-17 · Innowa shows its thinking (R362), a stuck chat clears itself (R363), a freestyle page's 3D is checked (R364)
 While Innowa made a freestyle design the chat showed only a timer, a stuck chat could not be stopped, and the page's 3D did not load. Innowa's thinking now shows as short headlines while it works, a chat that missed its reply's end clears itself, and a freestyle page's 3D is checked when it opens, with Ask Innowa to fix it.
 
@@ -205,33 +225,9 @@ Decided:
 - Owner on the website's words: "We can scare this pull, instead update studio connectors to do this from here and also let's look how innowa can handle this from the app itself?"
 - Owner said "Merge" for #251, #140, #252, #141, #253 and "Make it and merge" for content#143.
 
-### Session 71 · 2026-12-08 · Elevations, sections and room interiors on the canvas (R250-R257), fixed on a phone, and the owner's Forgot password (R258)
-Built and merged in five pull requests: the canvas shows Plan · Elevation · Section · 3D with Split; heights are dragged in them; room interiors; dimensions, tags and grid lines on the canvas, sheets and Print; editing from the views; their marks in Layers; fixed on a phone and in dark mode; and the owner sets a new password with the setup code. R256 is open.
-
-Done:
-- A design canvas for the views first (https://claude.ai/artifact/AxQEeAtb9aikNcbh6jTcbD), then R250 noted and built.
-- aec-studio#246 (R250, R251): top bar Plan · Elevation · Section · 3D and Split with 3D; side-view.js draws elevations and sections from elevation.js with pan, zoom and Fit; click selects (inspector follows), double-click goes to the plan, Measure; a section in Split cuts the 3D on its line.
-- In #246 too: heights dragged (side-edit.js): a level mark (floors above move with it, the storey below meets it), a wall's top, a window's head and sill, a door's head, one undoable step each; Inside a room (R251, its walls from inside); Sheet look.
-- aec-studio#247 (R252): height dimensions up the left and door and window tags (schedule codes, only openings seen), grid lines with bubbles, on the canvas and the sheets; a sheet view of: interior; Print of the view shown. The test house's sheets approved as now drawn.
-- In #247: R253 the slab over a room cut in its interior (stairs and curved walls already drawn true; no sloping roof Object yet); R254 slide a door or window, Put in from an elevation, slab and beam underside grips, move a section's cut ◂ 500 / 500 ▸.
-- In #247: R255 dark mode, the Standards' text height in Sheet look, 3D by itself cut on a section line, Innowa's page_open (view, side, cut, room, wall) and project_picture (side, cut, room and wall).
-- aec-studio#248 (R257): Grid bubbles a layer of their own; Layers' new group In elevations and sections: height dimensions, door and window tags, level marks, grid lines and bubbles; Print follows them.
-- aec-studio#249, from the owner's phone screenshot: Fit keeps clear only of what floats over the view, room only for marks drawn, one row of buttons on a phone, dark mode light on dark, tags never on top of each other.
-- aec-studio#250 (R258): Forgot your password? on the sign-in page: the setup code, the owner's email and a new password; owner's account only; a wrong code slowed like a wrong password; every session ends; docs/server.md says it.
-- Told the owner where the setup code is: Hostinger browser terminal, grep SETUP_CODE /opt/builderpluss/aec-studio/.env (and how to put one back if the line is gone).
-- Every pull request: syntax, tsc, npm test (772 at the end), smoke and canvas browser checks; the new checks/views.py tries the views in a browser on a real content folder (not in GitHub's checks).
-
-Decided:
-- Owner on the plan: "1.yes 2. Yes 3. Yes build the design first" (Plan · Elevation · Section · 3D with Split; view only first; room interiors a separate request), then "Build".
-- Owner on what next: "Complete 2, 3 5" (heights by dragging, room interior elevations, the sheet look).
-- Owner on the list of what was pending in elevations and sections: "Note and build all".
-- Owner on keeping a dimension in an elevation: "Note as request" (R256).
-- Owner: "Also generally give dimensions, grid lines, bubbles all in layers."
-- Owner: "I forgot my password", then "1": a Forgot password with the setup code.
-- Owner said "Merge" for #246, #248, #249 and #250, and "Merge 247" for #247.
-
 ## Earlier sessions
 
+- **71** · 2026-12-08 · Elevations, sections and room interiors on the canvas (R250-R257), fixed on a phone, and the owner's Forgot password (R258) — Built and merged in five pull requests: the canvas shows Plan · Elevation · Section · 3D with Split; heights are dragged in them; room interiors; dimensions, tags and grid lines on the canvas, sheets and Print; editing from the views; their marks in Layers; fixed on a phone and in dark mode; and the owner sets a new password with the setup code. R256 is open.
 - **70** · 2026-12-08 · OpenClaw's loop for Innowa with the Studio as the guard of every tool call; how the Studio runs on the VPS and how OpenClaw connects to it — A discussion only: nothing was built or noted. A hybrid was worked out: OpenClaw runs Innowa's loop, and every tool call comes back to the Studio with the asking person's rights. The owner chose OpenClaw's loop. How the Studio runs on the VPS was read from the deploy files, and a public OpenClaw dashboard on plain HTTP was flagged to close first.
 - **69** · 2026-12-07 · OpenClaw on the VPS: as doors for the apps, and as a worker that powers Innowa for clients without a Helper (the loop stays in the Studio) — A discussion only: nothing was built or noted. The owner's OpenClaw on the Hostinger VPS was weighed as a door and a worker for the apps, then as the brain for Innowa at a client's without a Helper. The owner chose OpenClaw as a worker through its own endpoint; compared with a loop inside OpenClaw, Claude took the side of the loop in the Studio.
 - **68** · 2026-12-06 · Playbooks as outcomes with proofs (R242), the chat from first principles with a proposal card (R243), the firm's home (R244), errors recorded as requests (R245), and Trace a plan 1.3.2 — Four requests and a script fix were built and merged at the owner's word. Playbooks are now outcomes with a proof each, read by Innowa, and scripts and skills have pages. The chat has its own page, a history by day and a proposal card. The app opens on the firm's home. An error shown becomes a request by itself.

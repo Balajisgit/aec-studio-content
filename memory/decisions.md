@@ -300,3 +300,7 @@ Every decision, newest last, with the session it was made in.
 - **2026-12-17 · Session 75** — Owner on R362: "note it", "ya", and for headlines "Free lines first" over a Haiku run per headline.
 - **2026-12-17 · Session 75** — Owner on R363 and R364: "ok" (note and fix), "ok build and merge", "Go ahead".
 - **2026-12-17 · Session 75** — Owner's merge words: "ok build and merge" for aec-studio#325, "Merge" for #326, "Ok" for #327.
+- **2026-12-18 · Session 76** — Owner on the Library: "Library shud be built with these kind of pages incoming objects. Lib can't be built restricting them. Utilize those colors, materials, textures etc. What if we absorb them?" and "build and merge as in the order. onenote - texture can alsobe a code -not a big deal".
+- **2026-12-18 · Session 76** — Owner on openings: "Windows doors or any opening- goes as boolean into the walls. Tats the rit way"; on fixings: "what if a door has projections - from a frame usually we have to fix in the wall"; merged at "ok".
+- **2026-12-18 · Session 76** — Owner on the OSR leftovers: "3, 2, 1, 4 and 6 note, build and merge in this order".
+- **2026-12-18 · Session 76** — Owner's merge words: "Ok" for R380 and R381.
