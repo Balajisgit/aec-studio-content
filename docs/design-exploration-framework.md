@@ -2,7 +2,7 @@
 title: Design exploration in freestyle: from a brief to a concept worth modelling (for the platform)
 audience: platform
 order: 8
-about: A framework from a claude.ai chat (sessions 77 and 78, Dec 2026). Agreed in discussion with the owner and tried in mock-ups; nothing of it is built in the app or the content yet. It says how a design is explored before BIM, which sources make the variants, how they are picked and combined, how an image model is briefed, and what the screen is like.
+about: A framework from a claude.ai chat (sessions 77 to 79, Dec 2026). Agreed in discussion with the owner and tried in mock-ups; nothing of it is built in the app or the content yet. It says how a design is explored before BIM, which sources make the variants, how they are picked and combined, how an image model is briefed, and what the screen is like.
 ---
 # Design exploration in freestyle
 
@@ -68,6 +68,36 @@ A layout is fixed first; its footprints become the slots that elements are desig
 - **Claude's thinking:** the brief, the programme, the organising ideas, the options as data, reading the tests.
 - **An image model:** how it could look. Never where or how big.
 
+### The search tools, and TinyFish
+
+"Web search" above names a job, not a tool. Claude's own search and page reading is the default; Innowa already has it in its chats (R384). **TinyFish is one optional search tool beside it.** The owner agreed to this on 23 Dec 2026 ("ok"). It is not connected to the Studio yet; until it is, and whenever it is down, the default does the same job.
+
+Where it helps:
+
+| Step | What TinyFish does |
+|---|---|
+| Source 2, web facts | Finds and reads rules, sizes and rates |
+| Source 3, web inspirations | Finds built examples and gets their image links |
+| Layout stage 3, precedents | Gathers comparable projects |
+| Element stage 3, references | Gathers examples of one element, such as a deck or a pavilion |
+
+It has no part in Claude's own variants, the image model, the user's own pictures, the tests or the model.
+
+How a search becomes a variant:
+
+1. **The tool finds** pages, image links and facts, each with its source.
+2. **Innowa looks** at every picture and drops the wrong ones.
+3. **Innowa notes** the idea taken and what not to copy.
+4. **The user picks.** What is kept feeds the web facts and web inspirations variants.
+
+What a first try showed (a swimming pool for a plotted community, in a claude.ai chat, 23 Dec 2026):
+
+- It read a state's pool rules in full from a PDF, and found built Indian clubhouses with their plans.
+- It returns links, often with no caption, and does not judge a picture. About 40 pictures were opened for one list and 10 kept; the rest included adverts and an AI-made palace.
+- A place name on a pin is a claim, not a fact, until it is checked.
+- Some sites refuse it (IndiaMART and Justdial did), and single Pinterest pins ask for a sign-in. A refusal is respected and said, and never worked round.
+- Search and page reading had not lowered the account's balance when it was checked. Prices can change, so check before relying on it.
+
 ## 4. The five sources of variants
 
 The concept step is the important one. The owner: "we need to engage 1.claude, 2.web search (facts), 3.web search(inspirations) 4.image gen model and 5.users own inspirations. Individually to generate on the brief then do pick&combine to arrive a one or many."
@@ -127,6 +157,7 @@ Six rules from the tests:
 - One picture-based change per context sheet.
 - Every inspiration keeps its source and says what was taken.
 - An inspiration is read for its idea and never copied.
+- A picture found by search is looked at before it is used, and a made-up (AI) picture is never passed off as a built example.
 - The Library and firm standards stay out until transfer to BIM.
 - Sizes in metres; the origin at the south-west corner of the site's bounding box, x east, y north.
 
@@ -152,7 +183,7 @@ Proposed; the owner has not said yes to drafting it.
 A combination, each kind doing what it is for:
 
 - **Playbooks:** two, "Explore a layout" and "Explore an element", each as outcomes with a proof and the owner's decisions (fix the layout; choose the language; fix the element). Order not forced.
-- **Skills:** the know-how. Reading precedents for their idea, writing options as data, building a context sheet, reading a generated picture back.
+- **Skills:** the know-how. Finding precedents and reading them for their idea (section 3's search tools; TinyFish optional), writing options as data, building a context sheet, reading a generated picture back.
 - **Scripts:** the layout test (coverage, setbacks, overlaps, near and apart) and the context sheet maker.
 - **Checks:** a variant fits the outline and nothing overlaps; a context sheet obeys the six rules.
 - **Rules:** section 8.
@@ -173,5 +204,6 @@ Three mock-ups as claude.ai artifacts, private to the owner. All use sample data
 - AI images on the variant cards: the way in section 6 is proposed, not agreed in detail, and not tried.
 - A context sheet made to the six rules: not yet made or tested.
 - The 3D render and BIM stages for a kept variant: not worked through.
-- The five sources have not run for real: every variant in the mock-ups was written by hand.
+- The five sources have not run for real: every variant in the mock-ups was written by hand. Search alone has been tried, on the pool in section 3; no variant was made from it.
+- TinyFish is not connected to the Studio.
 - The feed has not been tried on a real phone.
