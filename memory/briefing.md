@@ -1,6 +1,6 @@
 # Briefing
 
-_Generated from memory/core.md and memory/sessions/; do not edit by hand. Next session: 77._
+_Generated from memory/core.md and memory/sessions/; do not edit by hand. Next session: 78._
 
 ## What this is
 
@@ -129,6 +129,30 @@ _The open requests (requests/ in the content repository)._
 
 ## Recent sessions
 
+### Session 77 · 2026-12-23 · A design-exploration framework for freestyle, a context sheet tested on two image models, and three mock-ups ending in a prompt-driven concept feed
+Discussion and mock-ups only; nothing built in the app or the content. The stages before BIM were agreed (brief, concepts with variants seen as AI images, 3D render, BIM), with five sources for variants and one way to pick and combine them. A context sheet for image models was tested and six rules came out of it.
+
+Done:
+- Stages agreed for design exploration in freestyle: brief and context; concepts with variants, each seen as an AI image; 3D render; BIM. The Library and firm standards stay out until BIM; site limits are in from the start; 3D is there from the first idea; cost is a later stage of its own.
+- A design is split in two: layout is where (the footprint), element is what (everything above ground). Seven stages were set out for each, with what web search (facts and inspiration), Claude's thinking and an image model add at each.
+- Five sources each make a variant alone from the brief: Claude, web facts, web inspirations, an image model, the owner's own pictures. Mixing and editing come after and are not a sixth source. The image model has two separate jobs: a source of ideas, and the renderer of every variant from its model.
+- Context sheet (one image: 3D, plan and picture marks, a clear prompt) built by hand and run by the owner on Gemini and ChatGPT, three times. Gemini applied all asked changes; ChatGPT missed picture-based ones among three. Both changed kept things (service block, pond, land outside).
+- Six sheet rules from the tests: one change per sheet when it borrows from a picture, up to three otherwise; tight close-ups with an outline; a swatch for every main material; the Keep list names each change's neighbours; the view shows all it names; surroundings drawn, not described.
+- Mock-up 1, concept stage (claude.ai artifact NZ9W88kgCqRXCSEFGMbEG4): one design view beside one conversation; numbered marks on 3D, plan and pictures, uploaded ones too; a context sheet assembled on every Send. Scripted, sample data.
+- Mock-up 2, freestyle concept explorer (artifact QpdceNV3QEXCskyCytcJJQ): layout and element tabs, seven stages each, meant to ask Claude at each stage. Run only with a stand-in for Claude; real calls never tried. The owner reported the brief text could not be seen; a fix was made, not confirmed.
+- Mock-up 3, concept feed (artifact DuCWLzNBTveaX1g4G7EB8G): a prompt at the bottom sparks variant cards; a card opens full view like a reel. Up and down moves between alternatives, left and right between the whole variant and its five components; chat edits what is on screen; nothing is overwritten.
+- In the concept feed: Remix on a component brings in the same component from another variant; the heart uses it or keeps the variant; tap a model, then drag to turn it. Cards are hand-written samples and prompts read a few words only. Tested in a headless browser, not on a real phone.
+- How to put the framework into the Studio was discussed, not built: a combination of playbooks, skills, scripts, checks and rules, with its lists read afterwards so freestyling stays free and R351 is untouched. The owner has not said yes to drafting it.
+
+Decided:
+- Owner on the stages: "Until step 6, lib and standards won't/shudnt creep in. Rit?" and "No plan only. Let 3d be Der. It enhances the communication."; on cost: "Cost as a stage of its own bur for later."
+- Owner on what the work is for: "Editing picture is not the goal. Editing the model is the ultimate, picture annotation along with model annotations (2d and3d) improves the context".
+- Owner on the context sheet: "whenever ver hit send, context assembly should happen by innowa combining 2d, 3d and pic annotations with a clear promoting and assembled in a sheet as image".
+- Owner on concepts: "we need to engage 1.claude, 2.web search (facts), 3.web search(inspirations) 4.image gen model and 5.users own inspirations. Individually to generate on the brief then do pick&combine to arrive a one or many."
+- Owner on the screen: "Give a chat at the bottom, a prompt sparks cards - each card is the variants - tap and open its components"; "a reels page like with full view and options at side"; "Side buttons on strip - looks bulky - let it be like insta".
+- Owner on moving about: "When in detail mode/insta page of the component, sliding horizontal moves to next component."; on turning a model: "use click the screen on the model and rotate. Give this for all model screen".
+- Owner on how variants are shown: "concpets with variants - all shud finally shown as images generated by ai irespective of sources - or wat u suggest"; "balance is - 3d render and BIM".
+
 ### Session 76 · 2026-12-18 · The Library absorbs freestyle pages (R374–R381), openings cut their own void (R382), and the OSR leftovers built (R383–R385, R336)
 A freestyle page's own Objects, colours and textures now come into the Studio as they are: script Objects run sealed, the page's looks are absorbed. Doors and windows cut a void the size of their frame and the wall stays whole round them. Innowa got web access, snapshots for renders, a plain sign-in message, and freestyle files that follow their option's name.
 
@@ -204,29 +228,9 @@ Decided:
 - Owner on the sealed page: "b is more expressive as u r than A rit?", then "ok. and make the ifc workings done recently as ifc canvas. make sure all these codes not enters the studio".
 - Owner said "Ok note build and merge", "Script", "Ok" and "ok" for the merges of aec-studio#296-#300 and content#173.
 
-### Session 72 · 2026-12-09 · Innowa and BuilderPluss, positioning, the Website app (R260), the app maker (R261) and website words from a Claude chat (R262)
-The platform is Innowa; BuilderPluss is its first firm and sells outcomes. builderpluss.com is now kept in the Studio: a Website app edits a draft, Publish sends it to the site's host. Apps are made on a screen (the app maker), and a Claude chat edits the website's draft through the connector. Four requests built and merged; R259 (the rename) is open.
-
-Done:
-- Positioning for BuilderPluss, the outcome firm: USP "checked design options in days, and a model that carries through to site"; clients residential and office developers, office occupiers, property consultants (IPCs, also a channel), architects; lead with the outcome, not AI; a paid pilot.
-- R259 noted: the app renamed to Innowa, BuilderPluss an ordinary firm on it with its own Library and standards.
-- A homepage design (https://claude.ai/artifact/1UZsk1JBn5mumnJHfmT4EP); builderpluss.com is on Hostinger web hosting, not the VPS.
-- aec-studio#251 and content#140 (R260): a Website app; the site block edits a draft (words, lists, pictures), Preview, Publish signed with the firm's key to a PHP receiver on the host, every publish kept with Put back; Innowa drafts with site_get and site_set and never publishes.
-- aec-studio#252 and content#141 (R261): the app maker on the Apps page (+ New app, Change): instructions, skills, web, blocks, a website's sections, page and starting words, finds as JSON; checked as made; Claude drafts; a client firm's saved in its layer, BuilderPluss's proposed (proposals/apps/).
-- aec-studio#253 (R262): the connector offers site_get and site_set; the app chat's box suits the app. Innowa in the Website app tried end to end with the stand-in Claude.
-- The homepage words from the positioning written into the Studio's Website draft from this chat through the connector (not published); content#142 (the words as starting words) closed.
-- content#143: the homepage's outcomes, clients and steps in grids that split evenly.
-
-Decided:
-- Owner on the names: "Just Innowa is enough. No need by and all. Legal entity name is different. So no confusion".
-- Owner on the clients: "Both along with office occupiers and IPCs".
-- Owner on the website: "Not thru git. Thru the website admin login itself. Kinda dynamic website", then "A" (the Studio is the admin; the site stands on its own host).
-- Owner on the app builder: "Merge rhe previous pull and note and build app builder".
-- Owner on the website's words: "We can scare this pull, instead update studio connectors to do this from here and also let's look how innowa can handle this from the app itself?"
-- Owner said "Merge" for #251, #140, #252, #141, #253 and "Make it and merge" for content#143.
-
 ## Earlier sessions
 
+- **72** · 2026-12-09 · Innowa and BuilderPluss, positioning, the Website app (R260), the app maker (R261) and website words from a Claude chat (R262) — The platform is Innowa; BuilderPluss is its first firm and sells outcomes. builderpluss.com is now kept in the Studio: a Website app edits a draft, Publish sends it to the site's host. Apps are made on a screen (the app maker), and a Claude chat edits the website's draft through the connector. Four requests built and merged; R259 (the rename) is open.
 - **71** · 2026-12-08 · Elevations, sections and room interiors on the canvas (R250-R257), fixed on a phone, and the owner's Forgot password (R258) — Built and merged in five pull requests: the canvas shows Plan · Elevation · Section · 3D with Split; heights are dragged in them; room interiors; dimensions, tags and grid lines on the canvas, sheets and Print; editing from the views; their marks in Layers; fixed on a phone and in dark mode; and the owner sets a new password with the setup code. R256 is open.
 - **70** · 2026-12-08 · OpenClaw's loop for Innowa with the Studio as the guard of every tool call; how the Studio runs on the VPS and how OpenClaw connects to it — A discussion only: nothing was built or noted. A hybrid was worked out: OpenClaw runs Innowa's loop, and every tool call comes back to the Studio with the asking person's rights. The owner chose OpenClaw's loop. How the Studio runs on the VPS was read from the deploy files, and a public OpenClaw dashboard on plain HTTP was flagged to close first.
 - **69** · 2026-12-07 · OpenClaw on the VPS: as doors for the apps, and as a worker that powers Innowa for clients without a Helper (the loop stays in the Studio) — A discussion only: nothing was built or noted. The owner's OpenClaw on the Hostinger VPS was weighed as a door and a worker for the apps, then as the brain for Innowa at a client's without a Helper. The owner chose OpenClaw as a worker through its own endpoint; compared with a loop inside OpenClaw, Claude took the side of the loop in the Studio.
