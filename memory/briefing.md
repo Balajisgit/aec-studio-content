@@ -1,6 +1,6 @@
 # Briefing
 
-_Generated from memory/core.md and memory/sessions/; do not edit by hand. Next session: 78._
+_Generated from memory/core.md and memory/sessions/; do not edit by hand. Next session: 79._
 
 ## What this is
 
@@ -129,6 +129,17 @@ _The open requests (requests/ in the content repository)._
 
 ## Recent sessions
 
+### Session 78 · 2026-12-23 · The design-exploration framework written down as a document in the content
+The framework discussed in session 77 is now one document, docs/design-exploration-framework.md: the stages, where and what, the five sources, pick and combine, how a variant is shown, the context sheet and its six rules, the screen, and how it could go into the Studio. A write-up only; nothing is built.
+
+Done:
+- docs/design-exploration-framework.md written (audience platform, order 8): twelve short sections, with the owner's decisions quoted and everything else marked as a proposal.
+- It holds the seven layout stages (site and brief, programme, precedents, zoning, options, test, fix) and the seven element stages (slot, requirements, references, language, variants, test, fix), taken from the explorer mock-up of session 77.
+- It records as proposed, not agreed in detail: the AI image as the face of a variant with the model as the truth, and the image model's two separate jobs (a source of ideas; the renderer of every variant).
+
+Decided:
+- Owner: "write the frame work and include in the session". Session 77 was already recorded and an earlier session is never changed, so the document is recorded here as session 78.
+
 ### Session 77 · 2026-12-23 · A design-exploration framework for freestyle, a context sheet tested on two image models, and three mock-ups ending in a prompt-driven concept feed
 Discussion and mock-ups only; nothing built in the app or the content. The stages before BIM were agreed (brief, concepts with variants seen as AI images, 3D render, BIM), with five sources for variants and one way to pick and combine them. A context sheet for image models was tested and six rules came out of it.
 
@@ -208,28 +219,9 @@ Decided:
 - Owner on Compare: "we can have compare design options - can compare anytwo in split mode in canvas - left and right panel will be the active panes(cursor active)"; on transfer: "ask to which design option(if there is any empty) or new when clicks".
 - Owner's merge words: "ok note build and merge", "do all three till merge", "merge", "Ok do and merge in order", "ok note build and merge", "ok go" and "ok" for aec-studio#305-#324 and aec-studio-content#180-#190.
 
-### Session 73 · 2026-12-15 · Roofs, foundations, a sales office drawing set (R276-R314), freestyle design options (R315-R335): a sealed Freestyle canvas, an IFC canvas, transfer with a gap list
-What a hand-made sales office design needed became Studio and content work: hipped roofs, foundations, dimensions, direction, a drawing set with looks, keynotes and sheet settings on the canvas. Freestyle design options grew into two canvases: Claude's own page in a sealed frame, and any IFC as it is, transferable to a standard option with a gap list. No code of Claude's runs in the Studio.
-
-Done:
-- R276-R298: hipped roofs (concave, valleys), sloping members; foundation levels, footings, piles, caps and checks; dimension templates; north angle and compass; Vastu as codes; setbacks per edge; reinforcement and bar schedules; the sales office typology and template; the Leader pack.
-- R299-R314: the sales office drawing set (A2 option); elevation looks, symbols, patterns, material colours and eave shade; keynotes; roof level marks; views sized on a sheet; sheet settings in the canvas; the project Sheets tab only shows sheets; door and window 1.5.0 with frames, handles and sashes.
-- R315-R319: freestyle design options (made, edited through the chat, transferred, issued marked Freestyle); the Studio chat picks its model (optional).
-- R325-R328: a freestyle option keeps an as-is IFC; the Studio reads it (ifc-read.js: storeys, elements, triangles, property sets, plan cut); transfer builds a standard option (walls, openings, columns, rooms named) with a gap list; the IFC to Library map in content (library/maps/ifc).
-- R329-R332: the IFC in the normal canvas: storeys as levels, plan, elevation, section, 3D, split, layers by IFC class, inspector; the chat's project_show draws it too; the freestyle box keeps only the extras.
-- R333-R335 (aec-studio#300): canvases in the slot: Freestyle (Claude's page with SVG and three.js in a sandboxed frame, no network, the Studio's three.js inside it) and IFC (the as-is views); the Studio runs no code of Claude's; files come as data, in parts when big.
-- R321 kept only the connector's project_freestyle and the Object check counting a part's finish (aec-studio#296); R322-R324 declined (concept model in Studio formats); aec-studio#294, #295 and content#172 closed.
-
-Decided:
-- Owner on scope: "Object related things should be content only. Thru params we study try to handle. Only geometry solving needed to be a studio one."
-- Owner on freestyle: "Freestyle as design option. And it carries what an design option has."
-- Owner: "No guide, no objects, nothing. Tats y it is called freestyle. Let u and innowa builds as if u don't now anything abt studio".
-- Owner: "Freestyle mode also should work like the Studio one. Just new mode shows ifc with its own objects."
-- Owner on the sealed page: "b is more expressive as u r than A rit?", then "ok. and make the ifc workings done recently as ifc canvas. make sure all these codes not enters the studio".
-- Owner said "Ok note build and merge", "Script", "Ok" and "ok" for the merges of aec-studio#296-#300 and content#173.
-
 ## Earlier sessions
 
+- **73** · 2026-12-15 · Roofs, foundations, a sales office drawing set (R276-R314), freestyle design options (R315-R335): a sealed Freestyle canvas, an IFC canvas, transfer with a gap list — What a hand-made sales office design needed became Studio and content work: hipped roofs, foundations, dimensions, direction, a drawing set with looks, keynotes and sheet settings on the canvas. Freestyle design options grew into two canvases: Claude's own page in a sealed frame, and any IFC as it is, transferable to a standard option with a gap list. No code of Claude's runs in the Studio.
 - **72** · 2026-12-09 · Innowa and BuilderPluss, positioning, the Website app (R260), the app maker (R261) and website words from a Claude chat (R262) — The platform is Innowa; BuilderPluss is its first firm and sells outcomes. builderpluss.com is now kept in the Studio: a Website app edits a draft, Publish sends it to the site's host. Apps are made on a screen (the app maker), and a Claude chat edits the website's draft through the connector. Four requests built and merged; R259 (the rename) is open.
 - **71** · 2026-12-08 · Elevations, sections and room interiors on the canvas (R250-R257), fixed on a phone, and the owner's Forgot password (R258) — Built and merged in five pull requests: the canvas shows Plan · Elevation · Section · 3D with Split; heights are dragged in them; room interiors; dimensions, tags and grid lines on the canvas, sheets and Print; editing from the views; their marks in Layers; fixed on a phone and in dark mode; and the owner sets a new password with the setup code. R256 is open.
 - **70** · 2026-12-08 · OpenClaw's loop for Innowa with the Studio as the guard of every tool call; how the Studio runs on the VPS and how OpenClaw connects to it — A discussion only: nothing was built or noted. A hybrid was worked out: OpenClaw runs Innowa's loop, and every tool call comes back to the Studio with the asking person's rights. The owner chose OpenClaw's loop. How the Studio runs on the VPS was read from the deploy files, and a public OpenClaw dashboard on plain HTTP was flagged to close first.
