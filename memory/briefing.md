@@ -1,6 +1,6 @@
 # Briefing
 
-_Generated from memory/core.md and memory/sessions/; do not edit by hand. Next session: 79._
+_Generated from memory/core.md and memory/sessions/; do not edit by hand. Next session: 80._
 
 ## What this is
 
@@ -129,6 +129,26 @@ _The open requests (requests/ in the content repository)._
 
 ## Recent sessions
 
+### Session 79 · 2026-12-25 · The design flow settled at four steps, tried on real rooms, and shown as a simple four-step feed
+The design-exploration flow was run for real on sample rooms and settled by the owner at four steps: brief; themes and layouts; inspirations for every element; live 3D with snapshots. A new mock-up of the concept feed shows it with one question on each screen. Mock-ups and trials only; nothing in the Studio changed.
+
+Done:
+- docs/design-exploration-framework.md: TinyFish added as an optional search tool, for facts and for Pinterest inspirations.
+- The flow run for real on sample rooms: Pinterest themes and layouts, a photo for each element, then a live three.js room built from the approved photos, with snapshots.
+- Artifact "Four-step concept feed" (B9bsUwz36w4R5he6PNjBhX), a mock-up beside session 77's: write the brief, swipe a look, swipe a layout, tap any of 15 pieces to swap it, open the room in live 3D.
+- Lesson: the first version of that feed offered hearts, typing, hints, Kept and Remix for the same choices, and the owner found it redundant. The second has one question and one main button per screen, with the picks already made.
+- Lesson: live three.js rooms look realistic on a page when the light is calculated beforehand and stored with the model; each swap of a piece needs its own light calculation.
+- Side trials, not part of the flow: one Pinterest photo rebuilt in 3D and fitted to a real hall, a live configurator with prices, and films made from the 3D rooms.
+
+Decided:
+- Owner on the flow: "Upto 4 is the steps. Remaining are random derivatives". The four: brief; themes and layouts; element inspirations; live 3D and snapshots. Iterating, a film or a configurator come only when asked for.
+- Owner on the sources to start with: "Web facts(tf), web inspirations(tf) and claude thinking..let's have this 3 sources first."
+- Owner on the 3D tools: "Let's use bob for rendering when needed. Use 3js in freestyles."
+- Owner on inspirations: "Not materials alone - I want the shapes too for the elements from its inspiration images".
+- Owner on layouts: "When draws layout from best examples, let include freestyle threejs 3d too."
+- Owner on a new option for the same room: "Change the layout too. Shud not look like the previous."
+- Owner on the first four-step feed: "Lot redundancy and not intuitive". It was rebuilt as one question per screen.
+
 ### Session 78 · 2026-12-23 · The design-exploration framework written down as a document in the content
 The framework discussed in session 77 is now one document, docs/design-exploration-framework.md: the stages, where and what, the five sources, pick and combine, how a variant is shown, the context sheet and its six rules, the screen, and how it could go into the Studio. A write-up only; nothing is built.
 
@@ -198,29 +218,9 @@ Decided:
 - Owner on R363 and R364: "ok" (note and fix), "ok build and merge", "Go ahead".
 - Owner's merge words: "ok build and merge" for aec-studio#325, "Merge" for #326, "Ok" for #327.
 
-### Session 74 · 2026-12-16 · Freestyle made fast (R337-R341), discipline models (R342-R349), the transfer loop (R350-R354), playbook, workflow, routine where each runs (R355-R357), Compare on the canvas (R358-R361)
-Freestyle pages came fast and free, and a transfer loop now brings a standard option up to its page: compare, fill the gaps (project, Library, Studio), compare again, the owner's words at the end. Design options got discipline models with variants. Playbook, workflow and routine each show where they run. Compare puts any two design options side by side.
-
-Done:
-- R337-R341: progress while Innowa writes; freestyle fast (first look in minutes, changes by patch, an empty A1 used) and free (presentation-quality first look); a quote form on the website; transfer gaps closed as content (Clubhouse typology, pool, canopy, solar, tree Objects).
-- R342-R349: discipline models: any number from the Library, each design option with its own, variants as copies of the chosen; script layouts as variants; a Disciplines panel, a canvas model picker and the others under the plan; clashes; edit rights per discipline; IFC out and back.
-- R350-R351: the transfer loop: a design-data block written from the final page at transfer; project_freestyle do compare (rooms, openings, Objects; each gap filled in the project, the Library or the Studio; looks judged side by side); playbook transfer-freestyle; Studio gaps attended.
-- R352-R353 (the loop on OM City Clubhouse 2): umbrella, skylight, rounder tree, a Pool use (no floor, slab or railing: edge rules' within); site context as content (a Ground Object on a layer); no flicker at wall and slab joints; new materials picked up by an open canvas.
-- R354, R357: every compare kept as a round, do status, a Transferred badge; the Freestyle pane was empty (no scripts): fixed. Transfer asks where (an empty option, new, or update the one made before) and never draws over a design option.
-- R355-R356: playbook (outcomes, worked to with Innowa), workflow (was playbook of steps), routine (a script is one, no AI cost); uses names them; projects worked to playbooks are runs (Playbooks → Runs, each with its page, and the canvas's Run tab, which starts all three).
-- R358-R361: Compare: any two design options side by side (standard, a freestyle page, an earlier step), in step with the canvas, a strip of differences, a tap makes either side active; like with like for discipline models; on freestyle designs too; a removed page is said. R359, a live crash, fixed.
-- Merged: aec-studio#305-#324, aec-studio-content#180-#190. OM City Clubhouse 1's page, removed by hand from the project's files, was put back from a copy.
-
-Decided:
-- Owner on disciplines: "each design option has its own discipline models - firms can add n no disciplines each design option may have variants", then "ok note,build and merge."
-- Owner on the transfer loop: "first build the loop and then ll run to fix the gaps of this proj?", "Will affect the innowa or clsude design exploration" (so the data block is written at transfer, not while exploring), and "Even the Studio gap should attend."
-- Owner on the ground: "It is a presentation style. Not every project needs. Also can be a content us studio. Site context - a layer, we can put anything from library".
-- Owner on the kinds: "playbook of steps - renamed as workflow? then play book may use both routine and/or a workflow?", "let it be playbook for now. and run tab in the canvas - we can start and see any of the three and logs in the run page rit?", and "script can be moved to routine?".
-- Owner on Compare: "we can have compare design options - can compare anytwo in split mode in canvas - left and right panel will be the active panes(cursor active)"; on transfer: "ask to which design option(if there is any empty) or new when clicks".
-- Owner's merge words: "ok note build and merge", "do all three till merge", "merge", "Ok do and merge in order", "ok note build and merge", "ok go" and "ok" for aec-studio#305-#324 and aec-studio-content#180-#190.
-
 ## Earlier sessions
 
+- **74** · 2026-12-16 · Freestyle made fast (R337-R341), discipline models (R342-R349), the transfer loop (R350-R354), playbook, workflow, routine where each runs (R355-R357), Compare on the canvas (R358-R361) — Freestyle pages came fast and free, and a transfer loop now brings a standard option up to its page: compare, fill the gaps (project, Library, Studio), compare again, the owner's words at the end. Design options got discipline models with variants. Playbook, workflow and routine each show where they run. Compare puts any two design options side by side.
 - **73** · 2026-12-15 · Roofs, foundations, a sales office drawing set (R276-R314), freestyle design options (R315-R335): a sealed Freestyle canvas, an IFC canvas, transfer with a gap list — What a hand-made sales office design needed became Studio and content work: hipped roofs, foundations, dimensions, direction, a drawing set with looks, keynotes and sheet settings on the canvas. Freestyle design options grew into two canvases: Claude's own page in a sealed frame, and any IFC as it is, transferable to a standard option with a gap list. No code of Claude's runs in the Studio.
 - **72** · 2026-12-09 · Innowa and BuilderPluss, positioning, the Website app (R260), the app maker (R261) and website words from a Claude chat (R262) — The platform is Innowa; BuilderPluss is its first firm and sells outcomes. builderpluss.com is now kept in the Studio: a Website app edits a draft, Publish sends it to the site's host. Apps are made on a screen (the app maker), and a Claude chat edits the website's draft through the connector. Four requests built and merged; R259 (the rename) is open.
 - **71** · 2026-12-08 · Elevations, sections and room interiors on the canvas (R250-R257), fixed on a phone, and the owner's Forgot password (R258) — Built and merged in five pull requests: the canvas shows Plan · Elevation · Section · 3D with Split; heights are dragged in them; room interiors; dimensions, tags and grid lines on the canvas, sheets and Print; editing from the views; their marks in Layers; fixed on a phone and in dark mode; and the owner sets a new password with the setup code. R256 is open.
